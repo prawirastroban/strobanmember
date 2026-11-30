@@ -111,6 +111,8 @@ const SEOMeta = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    // Product detail owns its async metadata through Helmet.
+    if (pathname.startsWith("/katalog/")) return;
     const meta = resolveMeta(pathname);
     const url = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
     const ogType = meta.ogType ?? "website";

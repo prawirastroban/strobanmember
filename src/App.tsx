@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { usePresenceTracker } from "@/hooks/usePresence";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
@@ -60,6 +61,7 @@ import Loyalty from "./pages/Loyalty";
 import Promo from "./pages/Promo";
 import Cabang from "./pages/Cabang";
 import Katalog from "./pages/Katalog";
+import ProductDetail from "./pages/ProductDetail";
 import Pricelist from "./pages/Pricelist";
 import Pesanan from "./pages/Pesanan";
 
@@ -183,6 +185,7 @@ const NativeBootstrap = () => {
 };
 
 const App = () => (
+  <HelmetProvider>
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
     <LanguageProvider>
@@ -230,6 +233,7 @@ const App = () => (
             <Route path="/pesanan" element={<ProtectedRoute><Pesanan /></ProtectedRoute>} />
             <Route path="/cabang" element={<Cabang />} />
             <Route path="/katalog" element={<Katalog />} />
+            <Route path="/katalog/:slug" element={<ProductDetail />} />
             <Route path="/pricelist" element={<AdminRoute><Pricelist /></AdminRoute>} />
 
             <Route
@@ -441,6 +445,7 @@ const App = () => (
     </LanguageProvider>
     </ThemeProvider>
   </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

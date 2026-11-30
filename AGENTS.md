@@ -11,3 +11,5 @@
 - Published `app_releases` rows must carry the Android versionCode as `build_number` (required by the release form); the registry returns null for a missing build, because installed AABs compare it against their own versionCode and a date fallback makes every phone look outdated.
 - Keep public active-banner SELECT separate from authenticated staff SELECT on `home_banners`; this avoids anonymous role-helper evaluation while preserving existing write policies.
 - Policy target changes must use an audited inventory guard and compare complete policy snapshots with only approved roles replaced; this prevents expression drift and out-of-scope changes for transactions, master data, and operational data.
+- Catalog detail URLs include a readable name and stable UUID; resolve active records by UUID to avoid schema changes and slug collisions.
+- Catalog detail metadata is owned by Helmet, while SEOMeta skips those paths to prevent asynchronous metadata overwrites; client-only tags do not guarantee social crawler previews.
