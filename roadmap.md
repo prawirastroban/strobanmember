@@ -1,7 +1,8 @@
 # Dashboard: satu judul utama
 # Halaman produk katalog — tahap 1
-- [ ] Tambahkan halaman publik bertautan unik, metadata dan aksi katalog yang sudah ada; katalog utama dan database tidak diubah.
+- [x] Tambahkan halaman publik bertautan unik, metadata dan aksi katalog yang sudah ada; katalog utama dan database tidak diubah.
 - [ ] Verifikasi produk aktif, tautan tidak valid, metadata, keranjang dan tampilan HP/tablet/desktop.
+- [ ] Perbaiki judul SEO tertimpa dan canonical ganda; verifikasi buka langsung serta navigasi kembali ke katalog.
 
 - [x] Perbaiki layar pembaruan Android: versi terpasang dibaca langsung, tombol Google Play tetap muncul saat di bawah minimum; empat tes lolos dan tujuan tombol terverifikasi melalui simulasi Android (perangkat fisik belum diuji).
 - [x] Periksa judul utama berulang dan pemakaian ulang panel.

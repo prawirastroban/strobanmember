@@ -80,13 +80,14 @@ const upsertMeta = (
 };
 
 const upsertCanonical = (href: string) => {
-  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([data-rh])');
   if (!el) {
     el = document.createElement("link");
     el.rel = "canonical";
     document.head.appendChild(el);
   }
   el.href = href;
+  return el;
 };
 
 const resolveMeta = (pathname: string): RouteMeta => {
@@ -119,7 +120,7 @@ const SEOMeta = () => {
 
     document.title = meta.title;
     upsertMeta("name", "description", meta.description);
-    upsertCanonical(url);
+    const canonical = upsertCanonical(url);
 
     upsertMeta("property", "og:title", meta.title);
     upsertMeta("property", "og:description", meta.description);
@@ -137,6 +138,8 @@ const SEOMeta = () => {
       const el = document.head.querySelector('meta[name="robots"]');
       if (el) el.parentElement?.removeChild(el);
     }
+    // Release only our canonical when changing routes; Helmet owns product links.
+    return () => canonical.remove();
   }, [pathname]);
 
   return null;

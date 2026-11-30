@@ -12,4 +12,4 @@
 - Keep public active-banner SELECT separate from authenticated staff SELECT on `home_banners`; this avoids anonymous role-helper evaluation while preserving existing write policies.
 - Policy target changes must use an audited inventory guard and compare complete policy snapshots with only approved roles replaced; this prevents expression drift and out-of-scope changes for transactions, master data, and operational data.
 - Catalog detail URLs include a readable name and stable UUID; resolve active records by UUID to avoid schema changes and slug collisions.
-- Catalog detail metadata is owned by Helmet, while SEOMeta skips those paths to prevent asynchronous metadata overwrites; client-only tags do not guarantee social crawler previews.
+- Catalog detail metadata is owned by Helmet; BrandingSync and SEOMeta skip product metadata, and SEOMeta releases its own canonical on route changes with no static canonical, preventing overwrites and duplicate links. Client-only tags do not guarantee social crawler previews.

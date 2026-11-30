@@ -20,17 +20,18 @@ const upsertMeta = (selector: string, attr: "name" | "property", key: string, co
 const BrandingSync = () => {
   const { siteTitle, faviconUrl, siteDescription, brandName } = useBranding();
   const location = useLocation();
+  const productOwnsMetadata = location.pathname.startsWith("/katalog/");
 
   // Update document title (browser tab text). Re-apply on every route change so
   // pages that temporarily override document.title don't permanently mask the
   // brand title.
   useEffect(() => {
-    if (siteTitle) document.title = siteTitle;
-  }, [siteTitle, location.pathname]);
+    if (siteTitle && !productOwnsMetadata) document.title = siteTitle;
+  }, [siteTitle, location.pathname, productOwnsMetadata]);
 
   // Update Open Graph / Twitter / Apple meta tags
   useEffect(() => {
-    if (siteTitle) {
+    if (siteTitle && !productOwnsMetadata) {
       upsertMeta('meta[property="og:title"]', "property", "og:title", siteTitle);
       upsertMeta('meta[name="twitter:title"]', "name", "twitter:title", siteTitle);
     }
@@ -38,7 +39,7 @@ const BrandingSync = () => {
       upsertMeta('meta[property="og:site_name"]', "property", "og:site_name", brandName);
       upsertMeta('meta[name="apple-mobile-web-app-title"]', "name", "apple-mobile-web-app-title", brandName);
     }
-  }, [siteTitle, brandName]);
+  }, [siteTitle, brandName, productOwnsMetadata]);
 
   // Update favicon
   useEffect(() => {
@@ -61,11 +62,11 @@ const BrandingSync = () => {
 
   // Update meta description
   useEffect(() => {
-    if (!siteDescription) return;
+    if (!siteDescription || productOwnsMetadata) return;
     upsertMeta('meta[name="description"]', "name", "description", siteDescription);
     upsertMeta('meta[property="og:description"]', "property", "og:description", siteDescription);
     upsertMeta('meta[name="twitter:description"]', "name", "twitter:description", siteDescription);
-  }, [siteDescription]);
+  }, [siteDescription, productOwnsMetadata]);
 
   return null;
 };
