@@ -1,4 +1,8 @@
 # Dashboard: satu judul utama
+# Detail Customer: penyesuaian poin loyalitas
+- [x] Tambahkan saldo, riwayat poin dan dialog tambah/kurang dengan alasan menggunakan fungsi yang sudah tersedia.
+- [x] Tiga tes aturan lolos; tambah/kurang satu poin diuji melalui akun sendiri dan saldo dikembalikan ke 34 poin (riwayat audit pengujian tetap tersimpan). HP/tablet/desktop tidak melebar, satu h1, tanpa error aplikasi; cashback dan poin otomatis tidak diubah.
+
 # Halaman produk katalog — tahap 1
 - [x] Tambahkan halaman publik bertautan unik, metadata dan aksi katalog yang sudah ada; katalog utama dan database tidak diubah.
 - [ ] Verifikasi produk aktif, tautan tidak valid, metadata, keranjang dan tampilan HP/tablet/desktop.

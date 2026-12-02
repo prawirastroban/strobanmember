@@ -20,6 +20,9 @@ import EditCustomerDialog from "./EditCustomerDialog";
 import AddVehicleDialog from "./AddVehicleDialog";
 import QuickBookingDialog from "./QuickBookingDialog";
 import AdminCashbackAdjustDialog from "./AdminCashbackAdjustDialog";
+import AdminLoyaltyAdjustDialog from "./AdminLoyaltyAdjustDialog";
+import { useQuery } from "@tanstack/react-query";
+import { Star } from "lucide-react";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useCashbackBalance, type CashbackLedgerRow } from "@/hooks/useCashbackBalance";
 import { cn } from "@/lib/utils";
@@ -69,7 +72,7 @@ const CustomerDetail = () => {
   const { id: customerId } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { isStaff } = useUserRole();
+  const { isStaff, isAdmin } = useUserRole();
   const { balance: cashbackBalance, history: cashbackHistory, refresh: refreshCashback } =
     useCashbackBalance(customerId);
 
@@ -87,6 +90,22 @@ const CustomerDetail = () => {
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Vehicle | null>(null);
   const [showCashbackDialog, setShowCashbackDialog] = useState(false);
+  const [showLoyaltyDialog, setShowLoyaltyDialog] = useState(false);
+  const loyalty = useQuery({
+    queryKey: ["customer-loyalty", customerId],
+    enabled: !!customerId,
+    queryFn: async () => {
+      if (!customerId) throw new Error("Pelanggan tidak ditemukan");
+      const [balance, history] = await Promise.all([
+        supabase.from("loyalty_points").select("total_points").eq("user_id", customerId).abortSignal(AbortSignal.timeout(15000)).maybeSingle(),
+        supabase.from("loyalty_transactions").select("id, points, transaction_type, description, created_at").eq("user_id", customerId).order("created_at", { ascending: false }).limit(20).abortSignal(AbortSignal.timeout(15000)),
+      ]);
+      if (balance.error) throw balance.error;
+      if (history.error) throw history.error;
+      return { points: balance.data?.total_points ?? 0, history: history.data ?? [] };
+    },
+    retry: false,
+  });
 
   const fetchData = async () => {
     if (!customerId) return;
@@ -439,6 +458,51 @@ const CustomerDetail = () => {
         </CardContent>
       </Card>
 
+      {/* Section F: Loyalty Points */}
+      <Card className="min-w-0">
+        <CardHeader className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+          <div className="min-w-0">
+            <CardTitle className="flex items-center gap-2"><Star className="h-5 w-5 shrink-0 text-primary" /> Poin Loyalitas</CardTitle>
+            <CardDescription>
+              Saldo saat ini: <span className="font-semibold text-foreground tabular-nums">{loyalty.isPending ? "…" : loyalty.isError ? "—" : `${(loyalty.data?.points ?? 0).toLocaleString("id-ID")} poin`}</span>
+            </CardDescription>
+          </div>
+          {(isStaff || isAdmin) && (
+            <Button size="sm" className="min-h-11 shrink-0 gap-1" onClick={() => setShowLoyaltyDialog(true)} disabled={loyalty.isPending || loyalty.isError || loyalty.isFetching}>
+              <Plus className="h-4 w-4" /> Sesuaikan Poin
+            </Button>
+          )}
+        </CardHeader>
+        <CardContent>
+          {loyalty.isPending ? (
+            <div className="flex justify-center py-6" role="status" aria-label="Memuat poin loyalitas"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+          ) : loyalty.isError ? (
+            <div className="flex flex-col items-center gap-3 py-6">
+              <p className="text-sm text-destructive" role="alert">Poin dan riwayat gagal dimuat.</p>
+              <Button variant="outline" onClick={() => loyalty.refetch()} disabled={loyalty.isFetching} className="min-h-11">{loyalty.isFetching ? "Memuat…" : "Coba lagi"}</Button>
+            </div>
+          ) : !loyalty.data?.history.length ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">Belum ada riwayat poin.</p>
+          ) : (
+            <div className="max-w-full overflow-x-auto rounded-md border">
+              <Table>
+                <TableHeader><TableRow><TableHead>Tanggal</TableHead><TableHead>Jenis</TableHead><TableHead className="text-right">Poin</TableHead><TableHead>Keterangan</TableHead></TableRow></TableHeader>
+                <TableBody>
+                  {loyalty.data.history.map((row) => (
+                    <TableRow key={row.id}>
+                      <TableCell className="whitespace-nowrap text-sm">{format(new Date(row.created_at), "dd MMM yyyy HH:mm")}</TableCell>
+                      <TableCell><Badge variant="outline">{{ add: "Tambah", deduct: "Kurangi", service: "Servis", referral: "Referral", reward_redeemed: "Penukaran hadiah" }[row.transaction_type] ?? row.transaction_type}</Badge></TableCell>
+                      <TableCell className={cn("text-right font-medium tabular-nums whitespace-nowrap", row.points < 0 ? "text-destructive" : "text-foreground")}>{row.points > 0 ? "+" : ""}{row.points.toLocaleString("id-ID")}</TableCell>
+                      <TableCell className="min-w-40 max-w-xs break-words text-sm">{row.description || "—"}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Dialogs */}
       <EditCustomerDialog
         open={showEditDialog}
@@ -479,6 +543,18 @@ const CustomerDetail = () => {
           customerName={profile.full_name || undefined}
           currentBalance={cashbackBalance}
           onSaved={refreshCashback}
+        />
+      )}
+
+      {customerId && (isStaff || isAdmin) && (
+        <AdminLoyaltyAdjustDialog
+          key={customerId}
+          open={showLoyaltyDialog}
+          onOpenChange={setShowLoyaltyDialog}
+          customerId={customerId}
+          customerName={profile.full_name || undefined}
+          currentPoints={loyalty.data?.points ?? 0}
+          onSaved={() => { void loyalty.refetch(); }}
         />
       )}
 
