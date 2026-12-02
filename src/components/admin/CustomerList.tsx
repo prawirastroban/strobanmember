@@ -106,10 +106,10 @@ const CustomerList = () => {
     setIsLoading(true);
     try {
       const [profilesRes, vehiclesRes, bookingsRes, rolesRes] = await Promise.all([
-        supabase.from("profiles").select("id, full_name, phone, customer_id, is_verified, phone_verified, created_at, assigned_branch"),
-        supabase.from("vehicles").select("user_id"),
-        supabase.from("bookings").select("user_id, customer_email"),
-        supabase.from("user_roles").select("user_id, role"),
+        fetchAllRows((from, to) => supabase.from("profiles").select("id, full_name, phone, customer_id, is_verified, phone_verified, created_at, assigned_branch").order("created_at", { ascending: false }).order("id").range(from, to)),
+        fetchAllRows((from, to) => supabase.from("vehicles").select("user_id").order("id").range(from, to)),
+        fetchAllRows((from, to) => supabase.from("bookings").select("user_id, customer_email").order("id").range(from, to)),
+        fetchAllRows((from, to) => supabase.from("user_roles").select("user_id, role").order("user_id").range(from, to)),
       ]);
 
       if (profilesRes.error) throw profilesRes.error;
@@ -929,5 +929,18 @@ const CustomerList = () => {
     </>
   );
 };
+
+
+// Loads every row in 1000-row pages (backend caps each request at 1000).
+async function fetchAllRows<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: any }>): Promise<{ data: T[]; error: any }> {
+  const size = 1000;
+  const all: T[] = [];
+  for (let from = 0; ; from += size) {
+    const { data, error } = await page(from, from + size - 1);
+    if (error) return { data: all, error };
+    all.push(...(data ?? []));
+    if (!data || data.length < size) return { data: all, error: null };
+  }
+}
 
 export default CustomerList;
