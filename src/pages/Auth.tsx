@@ -262,8 +262,8 @@ const Auth = () => {
             localStorage.removeItem("pending_ref_code");
           }
         } catch { /* ignore */ }
-        // Always land on Home after any successful login/session restore.
-        navigate("/", { replace: true });
+        // Kembali ke halaman tujuan (aman, bukan /auth).
+        navigate(redirectPath, { replace: true });
       })();
     }
   }, [user, authLoading, redirectPath, navigate]);
@@ -275,7 +275,7 @@ const Auth = () => {
       return;
     }
     setIsLoading(true);
-    const ok = await verifyCaptcha(loginCaptchaToken || "unavailable");
+    const ok = loginCaptchaUnavailable && !loginCaptchaToken ? true : await verifyCaptcha(loginCaptchaToken);
     if (!ok) {
       toast({ variant: "destructive", title: "Verifikasi gagal", description: "Captcha tidak valid, silakan coba lagi." });
       setLoginCaptchaToken("");
@@ -305,8 +305,7 @@ const Auth = () => {
       try {
         const { data: { user: freshUser } } = await supabase.auth.getUser();
         if (freshUser) {
-          // Always land on Home after login.
-          navigate("/", { replace: true });
+          navigate(redirectPath, { replace: true });
         }
       } catch { /* useEffect fallback will handle */ }
     } catch (err) {
@@ -329,7 +328,7 @@ const Auth = () => {
       return;
     }
     setIsLoading(true);
-    const ok = await verifyCaptcha(signupCaptchaToken || "unavailable");
+    const ok = signupCaptchaUnavailable && !signupCaptchaToken ? true : await verifyCaptcha(signupCaptchaToken);
     if (!ok) {
       toast({ variant: "destructive", title: "Verifikasi gagal", description: "Captcha tidak valid, silakan coba lagi." });
       setSignupCaptchaToken("");
