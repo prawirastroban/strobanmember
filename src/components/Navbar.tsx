@@ -1,141 +1,33 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { useUserRole } from "@/hooks/useUserRole";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { CarFront, LogOut, User, Settings, CalendarCheck, MapPin, Phone, Wrench, Info, Disc3, Package, LayoutDashboard, ClipboardCheck, Tag, LayoutGrid, ShoppingBag, Search } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import MobileNav from "./MobileNav";
 import DesktopSidebar from "./DesktopSidebar";
-import LanguageSwitcher from "./LanguageSwitcher";
 import NotificationBell from "./NotificationBell";
 import PullToRefresh from "./PullToRefresh";
-import { useEffect, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import StaffQuickBookingDialog from "./admin/StaffQuickBookingDialog";
-import { toast } from "sonner";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
 import { useBranding } from "@/hooks/useBranding";
 import { useCart } from "@/contexts/CartContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 
-const SCROLL_THRESHOLD = 400;
-
 const Navbar = ({ homeHero = false, redHeader = true }: { homeHero?: boolean; redHeader?: boolean }) => {
   homeHero = homeHero || redHeader;
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { logoLight, brandName } = useBranding();
   const { openLoginDialog } = useLoginDialog();
-  const { isStaff, isAdminOrStaff, isLoading: roleLoading } = useUserRole();
   const { count: cartCount } = useCart();
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useLanguage();
-  const [showBookBtn, setShowBookBtn] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showSignOutDialog, setShowSignOutDialog] = useState(false);
-  const [pendingBookings, setPendingBookings] = useState(0);
-  const [activeBooking, setActiveBooking] = useState<{ id: string; status: string; pendingSpkId?: string | null } | null>(null);
-  const [showQuickBooking, setShowQuickBooking] = useState(false);
-
-  // Fetch pending bookings + customer approval shortcut for status button
-  useEffect(() => {
-    if (!user) {
-      setActiveBooking(null);
-      setPendingBookings(0);
-      return;
-    }
-    const fetchPending = async () => {
-      const { count } = await supabase
-        .from("bookings")
-        .select("*", { count: "exact", head: true })
-        .eq("user_id", user.id)
-        .eq("status", "pending");
-      setPendingBookings(count || 0);
-    };
-    const fetchActive = async () => {
-      // Highest priority: any SPK that needs the customer approval, even if
-      // its booking is not the latest active booking shown in the tracker.
-      const { data: pendingSpk } = await supabase
-        .from("spk_orders")
-        .select("id, booking_id, status")
-        .eq("customer_id", user.id)
-        .eq("status", "awaiting_customer_approval")
-        .not("booking_id", "is", null)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (pendingSpk?.id) {
-        setActiveBooking({
-          id: pendingSpk.booking_id ?? pendingSpk.id,
-          status: pendingSpk.status,
-          pendingSpkId: pendingSpk.id,
-        });
-        return;
-      }
-
-      const { data } = await supabase
-        .from("bookings")
-        .select("id, status")
-        .eq("user_id", user.id)
-        .not("status", "in", "(completed,cancelled)")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (!data) { setActiveBooking(null); return; }
-      setActiveBooking({ ...data, pendingSpkId: null });
-    };
-    fetchPending();
-    fetchActive();
-
-    const bookingChannel = supabase
-      .channel("navbar-booking-badge")
-      .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `user_id=eq.${user.id}` }, () => {
-        fetchPending();
-        fetchActive();
-      })
-      .subscribe();
-
-    const spkChannel = supabase
-      .channel("navbar-spk-approval-badge")
-      .on("postgres_changes", { event: "*", schema: "public", table: "spk_orders", filter: `customer_id=eq.${user.id}` }, () => {
-        fetchActive();
-      })
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(bookingChannel);
-      supabase.removeChannel(spkChannel);
-    };
-  }, [user]);
-
   useEffect(() => {
     const onScroll = () => {
-      setShowBookBtn(window.scrollY > SCROLL_THRESHOLD);
       const s = window.scrollY > 10;
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
@@ -147,45 +39,6 @@ const Navbar = ({ homeHero = false, redHeader = true }: { homeHero?: boolean; re
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const handleSignOut = async () => {
-    await signOut();
-    localStorage.clear();
-    sessionStorage.clear();
-    navigate("/");
-    window.location.reload();
-  };
-
-  const getInitials = () => {
-    if (user?.user_metadata?.full_name) {
-      return user.user_metadata.full_name
-        .split(" ")
-        .map((n: string) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2);
-    }
-    return user?.email?.slice(0, 2).toUpperCase() || "U";
-  };
-
-  const navLinks = [
-    { label: t.navbar.dashboard || "Beranda", path: "/", icon: CarFront },
-    { label: "Katalog", path: "/katalog", icon: LayoutGrid },
-    { label: "Promo", path: "/promo", icon: Tag },
-    { label: t.branches?.title || "Cabang", path: "/cabang", icon: MapPin },
-  ];
-
-  const scrollToSection = (hash: string) => {
-    const id = hash.replace("/#", "");
-    if (window.location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 300);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <>
@@ -251,9 +104,6 @@ const Navbar = ({ homeHero = false, redHeader = true }: { homeHero?: boolean; re
       </div>
     </nav>
     <PullToRefresh />
-    {isAdminOrStaff && (
-      <StaffQuickBookingDialog open={showQuickBooking} onOpenChange={setShowQuickBooking} />
-    )}
     </>
   );
 };
