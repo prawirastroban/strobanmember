@@ -220,7 +220,6 @@ const Admin = () => {
       <Route path="reports" element={<Navigate to="/dashboard/keuangan/report" replace />} />
       <Route path="keuangan" element={<Navigate to="/dashboard/keuangan/report" replace />} />
 
-      {/* Test Transactions — Owner only */}
 
       {/* Catch-all: route dashboard tak dikenal → kembali ke /dashboard (tanpa 404) */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

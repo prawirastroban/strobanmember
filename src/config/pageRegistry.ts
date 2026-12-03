@@ -115,7 +115,6 @@ export const pageRegistry: PageEntry[] = [
   { path: "/dashboard/keuangan",             title: "Keuangan Index (legacy)",  status: "REDIRECTED", scope: "dashboard", replacedBy: "/dashboard/keuangan/report" },
   { path: "/dashboard/keuangan/payment",     title: "Keuangan Payment (legacy)", status: "REDIRECTED", scope: "dashboard", replacedBy: "/dashboard/history?tab=payments" },
 
-  // ── Archived (file masih ada di _archive/, tidak ter-mount) ───────────────
 ];
 
 /** Cari entry registry berdasarkan pathname eksak. */
