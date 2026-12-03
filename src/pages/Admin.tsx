@@ -15,7 +15,6 @@ import PromosManager from "@/components/admin/PromosManager";
 import PromoPopupManager from "@/components/admin/PromoPopupManager";
 import HomeBannerManager from "@/components/admin/HomeBannerManager";
 import HistoryHub from "@/components/admin/HistoryHub";
-import TestTransactions from "@/components/admin/TestTransactions";
 import ComplaintsManager from "@/components/admin/ComplaintsManager";
 import SlotsManager from "@/components/admin/SlotsManager";
 import BranchManager from "@/components/admin/BranchManager";
@@ -222,7 +221,6 @@ const Admin = () => {
       <Route path="keuangan" element={<Navigate to="/dashboard/keuangan/report" replace />} />
 
       {/* Test Transactions — Owner only */}
-      <Route path="test-transactions" element={<OwnerOnly><AdminLayout title="Test Transactions" description="One-click Midtrans sandbox testing"><TestTransactions /></AdminLayout></OwnerOnly>} />
 
       {/* Catch-all: route dashboard tak dikenal → kembali ke /dashboard (tanpa 404) */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button";
 
 import { CanvasHeader } from "@/components/spk/canvas/CanvasHeader";
 import { CustomerCard } from "@/components/spk/canvas/CustomerCard";
-import { VehicleCard } from "@/components/spk/canvas/VehicleCard";
 import { ComplaintCard } from "@/components/spk/canvas/ComplaintCard";
 import { ServiceOrderCard } from "@/components/spk/canvas/ServiceOrderCard";
 import { MechanicTabs, MechanicEstimasi, TyrePaperCard } from "@/components/spk/canvas/v2/MechanicTabs";

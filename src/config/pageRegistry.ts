@@ -99,7 +99,6 @@ export const pageRegistry: PageEntry[] = [
   { path: "/dashboard/feedback/internal",        title: "Bug & Masukan Internal", status: "ACTIVE", scope: "dashboard", notes: "Hidden — tidak di sidebar." },
   { path: "/dashboard/pwa-settings",             title: "PWA & Install Banner",   status: "ACTIVE", scope: "dashboard" },
   { path: "/dashboard/app-version",              title: "Versi Aplikasi",         status: "ACTIVE", scope: "dashboard" },
-  { path: "/dashboard/test-transactions",        title: "Test Transactions",      status: "ACTIVE", scope: "dashboard", notes: "Hidden — utility Owner." },
   { path: "/dashboard/page-audit",               title: "Audit Halaman",          status: "ACTIVE", scope: "dashboard", notes: "Hidden — Owner only." },
 
   // ── Dashboard REDIRECTED (legacy) ────────────────────────────────────────
@@ -117,12 +116,6 @@ export const pageRegistry: PageEntry[] = [
   { path: "/dashboard/keuangan/payment",     title: "Keuangan Payment (legacy)", status: "REDIRECTED", scope: "dashboard", replacedBy: "/dashboard/history?tab=payments" },
 
   // ── Archived (file masih ada di _archive/, tidak ter-mount) ───────────────
-  { path: "(archived) ServiceHistory.tsx",   title: "Riwayat Servis lama",      status: "ARCHIVED", scope: "public",
-    replacedBy: "/profile/history-perawatan",
-    notes: "src/pages/_archive/ServiceHistory.tsx" },
-  { path: "(archived) FinanceDashboard.tsx", title: "Finance Dashboard lama",   status: "ARCHIVED", scope: "dashboard",
-    replacedBy: "/dashboard/keuangan/report",
-    notes: "src/components/admin/_archive/FinanceDashboard.tsx" },
 ];
 
 /** Cari entry registry berdasarkan pathname eksak. */

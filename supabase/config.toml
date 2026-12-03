@@ -1,15 +1,9 @@
 project_id = "yrwttzxrnomaiqxyjrqn"
 
-[functions.chat]
-verify_jwt = false
-
 [functions.register-push-token]
 verify_jwt = false
 
 [functions.send-service-reminders]
-verify_jwt = false
-
-[functions.midtrans-webhook]
 verify_jwt = false
 
 [functions.service-consultation]
@@ -27,5 +21,3 @@ verify_jwt = false
 [functions.dispatch-notification]
 verify_jwt = false
 
-[functions.ga4-analytics]
-verify_jwt = false
