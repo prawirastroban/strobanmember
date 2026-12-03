@@ -416,7 +416,6 @@ const PaymentsManager = () => {
                                 </Button>
                               </>
                             )}
-                            )}
                             <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs" onClick={() => openDetail(p)}>
                               <Eye className="h-3.5 w-3.5" /> Detail
                             </Button>
@@ -651,7 +650,6 @@ const PaymentsManager = () => {
                       <Check className="h-4 w-4" /> Konfirmasi Lunas
                     </Button>
                   </>
-                )}
                 )}
                 <Button variant="outline" onClick={() => { setSelectedPayment(null); setBookingDetail(null); }}>
                   Tutup
