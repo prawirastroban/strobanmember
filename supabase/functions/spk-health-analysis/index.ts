@@ -8,6 +8,31 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
+// Only signed-in internal users (owner, admin, branch admin, mechanics) may call this.
+const INTERNAL_ROLES = ["admin", "staff", "admin_cabang", "mekanik", "head_mekanik"];
+async function isInternalCaller(req: Request): Promise<boolean> {
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (!authHeader.startsWith("Bearer ")) return false;
+  const url = Deno.env.get("SUPABASE_URL");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !anonKey || !serviceRoleKey) return false;
+  const userClient = createClient(url, anonKey, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data, error } = await userClient.auth.getUser();
+  if (error || !data?.user) return false;
+  const admin = createClient(url, serviceRoleKey);
+  const { data: roles } = await admin
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", data.user.id)
+    .in("role", INTERNAL_ROLES)
+    .limit(1);
+  return !!roles && roles.length > 0;
+}
+
+
 type HealthReport = {
   overall_status: "Excellent" | "Good" | "Needs Attention" | "Critical";
   score: number;
@@ -87,6 +112,12 @@ Berikan analisis dalam bahasa Indonesia sebagai JSON valid dengan kunci: overall
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
+    if (!(await isInternalCaller(req))) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const { spk_id } = await req.json();
     if (!spk_id) {
       return new Response(JSON.stringify({ error: "spk_id required" }), {

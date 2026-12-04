@@ -72,58 +72,12 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const { action, userId, newPassword, email, newEmail, role, assignedBranch, phone, channel } = body;
 
-    // Public action: confirm email for verified users (no auth required)
+    // Retired public action (P0-5): it let anyone confirm the email of any account
+    // without logging in. All accounts are confirmed at signup now (0 unconfirmed),
+    // so it always answers "not confirmed" and the app falls back to its normal
+    // login error. Kept only so older Android builds get a clean response.
     if (action === "confirm_email_by_email") {
-      if (!email) {
-        return new Response(JSON.stringify({ error: "email required" }), {
-          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-
-      // Rate limit: 5 attempts per 10 min per email
-      const { data: rlOk } = await supabaseAdmin.rpc("check_rate_limit", {
-        _key: `confirm-email:${email.toLowerCase()}`,
-        _max: 5,
-        _window_seconds: 600,
-      });
-      if (rlOk === false) {
-        return new Response(
-          JSON.stringify({ error: "Terlalu banyak percobaan. Coba lagi nanti." }),
-          { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-        );
-      }
-
-      // Find user by email
-      const { data: userList, error: listError } = await supabaseAdmin.auth.admin.listUsers();
-      if (listError) throw listError;
-
-      const targetUser = userList.users.find((u: any) => u.email === email);
-      if (!targetUser) {
-        return new Response(JSON.stringify({ success: false, error: "User not found" }), {
-          status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-
-      // Check if user is admin-verified in profiles
-      const { data: profile } = await supabaseAdmin
-        .from("profiles")
-        .select("is_verified")
-        .eq("id", targetUser.id)
-        .single();
-
-      if (!profile || !profile.is_verified) {
-        return new Response(JSON.stringify({ success: false, error: "User not verified" }), {
-          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-
-      // Confirm email
-      const { error: confirmError } = await supabaseAdmin.auth.admin.updateUserById(targetUser.id, {
-        email_confirm: true,
-      });
-      if (confirmError) throw confirmError;
-
-      return new Response(JSON.stringify({ success: true }), {
+      return new Response(JSON.stringify({ success: false, error: "disabled" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

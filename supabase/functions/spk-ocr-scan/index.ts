@@ -1,6 +1,32 @@
 // SPK OCR Scan — reads a photo of the paper SPK form and returns structured
 // fields with per-field confidence. No DB writes; pure read/parse helper.
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+
+// Only signed-in internal users (owner, admin, branch admin, mechanics) may call this.
+const INTERNAL_ROLES = ["admin", "staff", "admin_cabang", "mekanik", "head_mekanik"];
+async function isInternalCaller(req: Request): Promise<boolean> {
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (!authHeader.startsWith("Bearer ")) return false;
+  const url = Deno.env.get("SUPABASE_URL");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !anonKey || !serviceRoleKey) return false;
+  const userClient = createClient(url, anonKey, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data, error } = await userClient.auth.getUser();
+  if (error || !data?.user) return false;
+  const admin = createClient(url, serviceRoleKey);
+  const { data: roles } = await admin
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", data.user.id)
+    .in("role", INTERNAL_ROLES)
+    .limit(1);
+  return !!roles && roles.length > 0;
+}
+
 
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/heic"];
 
@@ -128,6 +154,8 @@ Deno.serve(async (req) => {
     });
 
   try {
+    if (!(await isInternalCaller(req))) return json({ error: "Unauthorized" }, 401);
+
     const key = Deno.env.get("LOVABLE_API_KEY");
     if (!key) return json({ error: "LOVABLE_API_KEY belum dikonfigurasi" }, 500);
 
