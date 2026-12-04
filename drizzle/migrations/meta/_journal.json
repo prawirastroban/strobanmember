@@ -127,6 +127,13 @@
       "when": 1795506478067,
       "tag": "0017_restrict_storage_policy_targets",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796349269914,
+      "tag": "0018_guard_customer_booking_write",
+      "breakpoints": true
     }
   ]
 }
