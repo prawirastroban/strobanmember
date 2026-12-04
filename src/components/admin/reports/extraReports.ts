@@ -149,28 +149,6 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
       }));
     },
   },
-  {
-    id: "finance-referral-cost",
-    category: "finance",
-    title: "Biaya Referral (Komisi)",
-    description: "Total komisi referral dalam periode",
-    columns: [
-      { key: "date", label: "Tanggal", format: "date" },
-      { key: "count", label: "Komisi", format: "number", align: "right", total: true },
-      { key: "amount", label: "Nilai", format: "currency", align: "right", total: true },
-    ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("referral_commissions")
-        .select("created_at, commission_amount")
-        .gte("created_at", `${start}T00:00:00`).lte("created_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => (r.created_at || "").slice(0, 10));
-      return Object.entries(grp).sort(([a], [b]) => a.localeCompare(b)).map(([date, items]) => ({
-        date,
-        count: items.length,
-        amount: items.reduce((s: number, r: any) => s + Number(r.commission_amount || 0), 0),
-      }));
-    },
-  },
 
   // ===== PROMOS =====
   {
@@ -244,51 +222,6 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
     },
   },
 
-  // ===== REFERRAL =====
-  {
-    id: "referral-success",
-    category: "referral",
-    title: "Referral Berhasil",
-    description: "Konversi referral menjadi komisi",
-    columns: [
-      { key: "date", label: "Tanggal", format: "date" },
-      { key: "count", label: "Komisi", format: "number", align: "right", total: true },
-      { key: "amount", label: "Total", format: "currency", align: "right", total: true },
-    ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("referral_commissions")
-        .select("created_at, commission_amount")
-        .gte("created_at", `${start}T00:00:00`).lte("created_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => (r.created_at || "").slice(0, 10));
-      return Object.entries(grp).sort(([a], [b]) => a.localeCompare(b)).map(([date, items]) => ({
-        date,
-        count: items.length,
-        amount: items.reduce((s: number, r: any) => s + Number(r.commission_amount || 0), 0),
-      }));
-    },
-  },
-  {
-    id: "referral-revenue",
-    category: "referral",
-    title: "Revenue dari Referral",
-    description: "Nilai booking yang berasal dari referral (komisi-related)",
-    columns: [
-      { key: "referrer_id", label: "Referrer" },
-      { key: "count", label: "Booking", format: "number", align: "right", total: true },
-      { key: "amount", label: "Komisi", format: "currency", align: "right", total: true },
-    ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("referral_commissions")
-        .select("referrer_id, commission_amount, created_at")
-        .gte("created_at", `${start}T00:00:00`).lte("created_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => r.referrer_id || "-");
-      return Object.entries(grp).map(([id, items]) => ({
-        referrer_id: String(id).slice(0, 12),
-        count: items.length,
-        amount: items.reduce((s: number, r: any) => s + Number(r.commission_amount || 0), 0),
-      })).sort((a, b) => b.amount - a.amount);
-    },
-  },
 
   // ===== INVENTORY (Tires) =====
   {
@@ -308,52 +241,6 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
         .select("brand, size, pattern, stock, price")
         .order("brand", { ascending: true });
       return (data || []) as any[];
-    },
-  },
-  {
-    id: "inventory-fast-moving",
-    category: "inventory",
-    title: "Fast Moving",
-    description: "Ban paling laku di periode",
-    columns: [
-      { key: "tire_label", label: "Ban" },
-      { key: "qty", label: "Qty Terjual", format: "number", align: "right", total: true },
-      { key: "revenue", label: "Revenue", format: "currency", align: "right", total: true },
-    ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("tire_orders")
-        .select("brand, size, pattern, qty, total_price, created_at, status")
-        .gte("created_at", `${start}T00:00:00`).lte("created_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => `${r.brand || "-"} ${r.size || ""} ${r.pattern || ""}`.trim());
-      return Object.entries(grp).map(([label, items]) => ({
-        tire_label: label,
-        qty: items.reduce((s: number, r: any) => s + Number(r.qty || 0), 0),
-        revenue: items.reduce((s: number, r: any) => s + Number(r.total_price || 0), 0),
-      })).sort((a, b) => b.qty - a.qty).slice(0, 100);
-    },
-  },
-  {
-    id: "inventory-slow-moving",
-    category: "inventory",
-    title: "Slow Moving",
-    description: "Stok ban tanpa penjualan 30 hari terakhir",
-    columns: [
-      { key: "brand", label: "Brand" },
-      { key: "size", label: "Ukuran" },
-      { key: "pattern", label: "Pattern" },
-      { key: "stock", label: "Stok", format: "number", align: "right", total: true },
-    ],
-    load: async () => {
-      const since = new Date(); since.setDate(since.getDate() - 30);
-      const sinceIso = since.toISOString();
-      const [{ data: stocks }, { data: orders }] = await Promise.all([
-        supabase.from("tires").select("brand, size, pattern, stock"),
-        supabase.from("tire_orders").select("brand, size, pattern, qty, created_at").gte("created_at", sinceIso),
-      ]);
-      const soldKeys = new Set((orders || []).map((o: any) => `${o.brand}|${o.size}|${o.pattern}`));
-      return (stocks || [])
-        .filter((t: any) => Number(t.stock) > 0 && !soldKeys.has(`${t.brand}|${t.size}|${t.pattern}`))
-        .sort((a: any, b: any) => Number(b.stock) - Number(a.stock));
     },
   },
 

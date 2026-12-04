@@ -12,11 +12,11 @@
 // ============================================================================
 
 import {
-  CalendarCheck, BarChart2, MessageSquareWarning, CalendarClock, Users,
+  CalendarCheck, BarChart2, CalendarClock, Users,
   Building2, Truck, Megaphone, LayoutGrid, Tag, Trophy, Gift,
   Image as ImageIcon, Clock, FileBarChart, Wallet,
-  FileCheck2, Share2, TrendingUp, FileText,
-  ShieldAlert, Bug, Download, Activity,
+  FileCheck2, TrendingUp, FileText,
+  ShieldAlert, Bug, Download,
   LayoutDashboard, ClipboardList, ListChecks, Plus, Workflow, Zap, Settings2, Wrench, BarChart3,
 } from "lucide-react";
 
@@ -192,13 +192,11 @@ export const dashboardMenu: MenuItem[] = [
       { title: "Branding & Logo",  url: "/dashboard/marketing/branding", icon: ImageIcon },
       { title: "Pop-up Promo",     url: "/dashboard/marketing/popups",   icon: Megaphone },
       { title: "Banner Beranda",   url: "/dashboard/marketing/banners",  icon: ImageIcon },
-      { title: "Referral & Komisi", url: "/dashboard/keuangan/referral", icon: Share2, requiredRole: "owner" },
     ],
   },
 
   { title: "Transaction History", url: "/dashboard/history", icon: Clock },
 
-  { title: "Web Analytics", url: "/dashboard/analytics", icon: Activity, requiredRole: "owner", section: "laporan" },
 
   {
     title: "Daftar Laporan",
@@ -232,7 +230,6 @@ export const dashboardMenu: MenuItem[] = [
   },
 
   // Pusat Kontrol
-  { title: "Keluhan Kendaraan",  url: "/dashboard/complaints",          icon: MessageSquareWarning },
   { title: "Bug & Masukan",      url: "/dashboard/feedback",            icon: Bug },
 ];
 

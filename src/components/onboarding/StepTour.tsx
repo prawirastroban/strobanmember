@@ -4,7 +4,7 @@ const features = [
   { icon: CalendarCheck, title: "Booking Servis", desc: "Pilih cabang, tanggal, dan jam. Bisa antar-jemput." },
   { icon: ShoppingBag, title: "Katalog & Ban", desc: "Lihat paket servis, oli, dan harga ban lengkap." },
   { icon: History, title: "Riwayat Perawatan", desc: "Semua servis tercatat rapi beserta garansi." },
-  { icon: Gift, title: "Poin & Referral", desc: "Kumpulkan poin, tukar reward, ajak teman dapat cashback." },
+  { icon: Gift, title: "Poin & Promo", desc: "Kumpulkan poin dan pakai voucher promo saat booking." },
   { icon: Bell, title: "Notifikasi", desc: "Progres servis dan reminder servis berkala." },
 ];
 

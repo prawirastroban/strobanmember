@@ -52,7 +52,6 @@ import MyVehicles from "./pages/MyVehicles";
 import VehicleDetail from "./pages/VehicleDetail";
 import InvoiceView from "./pages/InvoiceView";
 import BookingStatus from "./pages/BookingStatus";
-import ServiceProgress from "./pages/ServiceProgress";
 import ServiceCompleted from "./pages/ServiceCompleted";
 import MyBooking from "./pages/MyBooking";
 import ManualPayment from "./pages/ManualPayment";
@@ -65,7 +64,6 @@ import ProductDetail from "./pages/ProductDetail";
 import Pricelist from "./pages/Pricelist";
 import Pesanan from "./pages/Pesanan";
 
-import Referral from "./pages/Referral";
 import LegalPage from "./pages/LegalPage";
 import PublicReviewForm from "./pages/PublicReviewForm";
 import PublicBookingTracker from "./pages/PublicBookingTracker";
@@ -73,7 +71,6 @@ import ClaimAccount from "./pages/ClaimAccount";
 import Feedback from "./pages/Feedback";
 import CashbackHistory from "./pages/CashbackHistory";
 import NotificationCenter from "./pages/NotificationCenter";
-import UpdateCenter from "./pages/UpdateCenter";
 import OAuthBrokerFallback from "./pages/OAuthBrokerFallback";
 import SPKDetail from "./pages/spk/SPKDetail";
 import SPKNewForm from "./pages/spk/SPKNewForm";
@@ -306,14 +303,7 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/service/progress/:bookingId"
-              element={
-                <ProtectedRoute>
-                  <ServiceProgress />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/service/progress/:bookingId" element={<Navigate to="/my-booking" replace />} />
             <Route
               path="/service/completed/:bookingId"
               element={
@@ -366,20 +356,13 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/referral"
-              element={
-                <ProtectedRoute>
-                  <Referral />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/referral" element={<Navigate to="/profile" replace />} />
             <Route path="/legal/:slug" element={<LegalPage />} />
             <Route path="/review/:token" element={<PublicReviewForm />} />
             <Route path="/t/:token" element={<PublicBookingTracker />} />
             <Route path="/claim/:token" element={<ClaimAccount />} />
             <Route path="/feedback" element={<Feedback />} />
-            <Route path="/update-center" element={<UpdateCenter />} />
+            <Route path="/update-center" element={<Navigate to="/" replace />} />
             <Route path="/spk" element={<Navigate to="/dashboard/spk/all" replace />} />
             <Route
               path="/spk/new"

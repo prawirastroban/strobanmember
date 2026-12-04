@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   ShoppingBag, Wallet, CreditCard, Users, Car, Trophy, Tag, Building2, FileBarChart, Timer,
-  Share2, Package, Truck, Wand2, Search, Rocket, Star, Pin, FileText,
+  Share2, Package, Truck, Search, Rocket, Star, Pin, FileText,
 } from "lucide-react";
 import { CATEGORIES, reportsByCategory, ALL_REPORTS, findReport, getCategory } from "./ReportRegistry";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -238,29 +238,6 @@ export default function ReportsOverview() {
             );
           })}
 
-          {/* 📋 Custom Report */}
-          <Card
-            onClick={() => navigate("/dashboard/reports/builder")}
-            className="cursor-pointer transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_20px_hsl(var(--primary)/0.25)] hover:border-primary/50 bg-gradient-to-br from-primary/5 to-transparent"
-          >
-            <CardContent className="p-5">
-              <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-lg bg-primary/10 text-primary">
-                  <Wand2 className="h-5 w-5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold flex items-center gap-1.5">
-                    <span aria-hidden>📋</span>
-                    Custom Report
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                    Susun laporan sendiri: data source, rows, columns, values & filters — tanpa coding.
-                  </p>
-                  <div className="text-xs text-primary mt-2">Buka Builder →</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </section>
 

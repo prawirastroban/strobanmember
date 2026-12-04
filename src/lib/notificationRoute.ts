@@ -60,11 +60,11 @@ export function resolveNotificationRoute(
     case "cancel_rejected":
     case "cancel_request": return "/profile/history-perawatan";
     case "tire_order": return "/pesanan";
-    case "referral": return "/referral";
+    case "referral": return "/profile";
     case "new_registration": return "/dashboard/customers";
     case "promo_used": return "/promo";
     case "reward_used": return "/loyalty";
-    case "referral_commission": return "/referral";
+    case "referral_commission": return "/profile";
     default: return "/";
   }
 }

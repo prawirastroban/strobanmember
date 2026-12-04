@@ -15,19 +15,16 @@ import PromosManager from "@/components/admin/PromosManager";
 import PromoPopupManager from "@/components/admin/PromoPopupManager";
 import HomeBannerManager from "@/components/admin/HomeBannerManager";
 import HistoryHub from "@/components/admin/HistoryHub";
-import ComplaintsManager from "@/components/admin/ComplaintsManager";
 import SlotsManager from "@/components/admin/SlotsManager";
 import BranchManager from "@/components/admin/BranchManager";
 import BrandingManager from "@/components/admin/BrandingManager";
 import ManualPaymentManager from "@/components/admin/keuangan/ManualPaymentManager";
-import ReferralManager from "@/components/admin/keuangan/ReferralManager";
 import LegalDocumentsManager from "@/components/admin/LegalDocumentsManager";
 import AuditLogPanel from "@/components/admin/AuditLogPanel";
 import { useUserRole } from "@/hooks/useUserRole";
 import ReportsOverview from "@/components/admin/reports/ReportsOverview";
 import ReportCategoryPage from "@/components/admin/reports/ReportCategoryPage";
 import ReportDetailPage from "@/components/admin/reports/ReportDetailPage";
-import ReportBuilderPage from "@/components/admin/reports/builder/ReportBuilderPage";
 import PrintView from "@/components/admin/reports/PrintView";
 import PickupSettingsCard from "@/components/admin/PickupSettingsCard";
 import InternalReports from "@/components/admin/internal/InternalReports";
@@ -52,7 +49,6 @@ const CashbackRulesManager = lazy(() => import("@/components/admin/CashbackRules
 
 const FinancialReport = lazy(() => import("@/components/admin/FinancialReport"));
 const CRMDashboard = lazy(() => import("@/components/admin/CRMDashboard"));
-const WebAnalyticsDashboard = lazy(() => import("@/components/admin/analytics/WebAnalyticsDashboard"));
 
 const DashFallback = () => (
   <div className="flex items-center justify-center py-24">
@@ -122,7 +118,7 @@ const Admin = () => {
       <Route path="scanner" element={<Navigate to="/dashboard/bookings?action=scan" replace />} />
       <Route path="crm" element={<AdminLayout title="CRM" description="Customer relationship & service performance"><Lz><CRMDashboard /></Lz></AdminLayout>} />
       <Route path="slots" element={<AdminLayout title="Kapasitas Slot" description="Atur kapasitas slot booking per cabang & tanggal"><SlotsManager /></AdminLayout>} />
-      <Route path="complaints" element={<AdminLayout title="Keluhan Kendaraan" description="Keluhan & diagnosa dari pelanggan & guest"><ComplaintsManager /></AdminLayout>} />
+      <Route path="complaints" element={<Navigate to="/dashboard/feedback" replace />} />
       <Route path="customers" element={<AdminLayout title="Customer Management" description="View and manage customers"><CustomerList /></AdminLayout>} />
       <Route path="customers/:id" element={<AdminLayout title="Customer Detail" showPageHeading={false}><CustomerDetail /></AdminLayout>} />
       <Route path="branches" element={<OwnerOnly><AdminLayout title="Pengaturan Cabang" description="Kelola lokasi cabang yang tampil di halaman publik /cabang"><BranchManager /></AdminLayout></OwnerOnly>} />
@@ -156,20 +152,20 @@ const Admin = () => {
 
       {/* Daftar Laporan (Reports Hub) */}
       <Route path="reports" element={<AdminLayout title="Daftar Laporan" description="Pusat laporan analitik & ekspor data"><ReportsOverview /></AdminLayout>} />
-      <Route path="reports/builder" element={<AdminLayout title="Custom Report Builder" description="Susun laporan sendiri dengan pivot, calculated field & filter"><ReportBuilderPage /></AdminLayout>} />
+      <Route path="reports/builder" element={<Navigate to="/dashboard/reports" replace />} />
       <Route path="reports/print/:id" element={<PrintView />} />
       <Route path="reports/:category" element={<AdminLayout title="Daftar Laporan" showPageHeading={false}><ReportCategoryPage /></AdminLayout>} />
       <Route path="reports/:category/:id" element={<AdminLayout title="Daftar Laporan" showPageHeading={false}><ReportDetailPage /></AdminLayout>} />
 
       {/* Web Analytics (Phase 1 skeleton) */}
-      <Route path="analytics" element={<AdminLayout title="Web Analytics" description="Visitor, traffic, conversion & insight"><Lz><WebAnalyticsDashboard /></Lz></AdminLayout>} />
+      <Route path="analytics" element={<Navigate to="/dashboard" replace />} />
 
       {/* Keuangan sub-routes — Owner + CS (no branch-scoped) */}
       <Route path="keuangan/report" element={<NoBranchOnly><AdminLayout title="Financial Report" description="Revenue & payment analytics"><Lz><FinancialReport /></Lz></AdminLayout></NoBranchOnly>} />
       {/* Legacy → consolidated into Pusat Histori */}
       <Route path="keuangan/payment" element={<Navigate to="/dashboard/history?tab=payments" replace />} />
       <Route path="keuangan/manual-payment" element={<OwnerOnly><AdminLayout title="Pembayaran Manual" description="Kelola rekening, QRIS, dan verifikasi bukti transfer"><ManualPaymentManager /></AdminLayout></OwnerOnly>} />
-      <Route path="keuangan/referral" element={<OwnerOnly><AdminLayout title="Referral & Komisi" description="Atur komisi, pencairan, voucher referral"><ReferralManager /></AdminLayout></OwnerOnly>} />
+      <Route path="keuangan/referral" element={<Navigate to="/dashboard" replace />} />
 
       {/* Legal & Pengaduan — Owner only */}
       <Route path="legal" element={<OwnerOnly><AdminLayout title="Legal & Dokumen" description="Kelola syarat & ketentuan, kebijakan, FAQ, dan pengaduan pelanggan"><LegalDocumentsManager /></AdminLayout></OwnerOnly>} />
