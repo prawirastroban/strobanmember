@@ -141,6 +141,13 @@
       "when": 1796356317354,
       "tag": "0019_server_side_booking_voucher_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796356785104,
+      "tag": "0020_mark_used_vouchers",
+      "breakpoints": true
     }
   ]
 }
