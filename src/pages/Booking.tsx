@@ -402,6 +402,7 @@ const Booking = () => {
         service_type: combinedType,
         service_name: combinedName,
         service_ids: selectedServices.map((s) => s.id),
+        service_quantities: selectedServices.map((s) => qtyOf(s.id)),
 
         // Harga penuh; potongan saldo cashback diterapkan server setelah validasi aturan.
         service_price: Math.max(0, priceInfo.final + pickupTotalFee),
@@ -439,7 +440,9 @@ const Booking = () => {
 
     if (error || !booking) {
       setIsSubmitting(false);
-      toast.error("Gagal membuat booking", { description: error?.message });
+      toast.error("Gagal membuat booking", {
+        description: error?.message?.replace(/^(PRICE|SLOT|VOUCHER|BOOKING_GUARD):\s*/, ""),
+      });
       return;
     }
 

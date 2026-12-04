@@ -530,6 +530,7 @@ export type Database = {
           service_location: string
           service_name: string
           service_price: number
+          service_quantities: number[] | null
           service_status: string
           service_type: string
           status: string
@@ -605,6 +606,7 @@ export type Database = {
           service_location?: string
           service_name: string
           service_price: number
+          service_quantities?: number[] | null
           service_status?: string
           service_type: string
           status?: string
@@ -679,6 +681,7 @@ export type Database = {
           service_location?: string
           service_name?: string
           service_price?: number
+          service_quantities?: number[] | null
           service_status?: string
           service_type?: string
           status?: string
@@ -3952,6 +3955,10 @@ export type Database = {
           site_title: string
         }[]
       }
+      get_booking_queue_position: {
+        Args: { _booking_id: string }
+        Returns: number
+      }
       get_booking_slots: {
         Args: { _branch: string; _date: string }
         Returns: {
@@ -4022,6 +4029,13 @@ export type Database = {
       get_slot_availability: {
         Args: { _branch: string; _date: string; _time: string }
         Returns: Json
+      }
+      get_slot_booked_counts: {
+        Args: { _branch: string; _date: string }
+        Returns: {
+          booked: number
+          booking_time: string
+        }[]
       }
       get_spk_load_names: {
         Args: { _branch_ids: string[]; _user_ids: string[] }
@@ -4137,6 +4151,10 @@ export type Database = {
           _bank_name: string
         }
         Returns: Json
+      }
+      slot_has_room: {
+        Args: { _branch: string; _date: string; _time: string }
+        Returns: boolean
       }
       spk_branch_matches: {
         Args: { _branch_id: string; _user_id: string }

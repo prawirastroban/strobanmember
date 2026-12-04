@@ -36,12 +36,8 @@ export function useSlotAvailability(
     try {
       const [slotsRes, bookingsRes] = await Promise.all([
         (supabase as any).rpc("get_booking_slots", { _branch: branch, _date: dateStr }),
-        supabase
-          .from("bookings")
-          .select("booking_time, status")
-          .eq("branch", branch)
-          .eq("booking_date", dateStr)
-          .neq("status", "cancelled"),
+        // Count all customers' bookings (server-side), not just the signed-in user's.
+        (supabase as any).rpc("get_slot_booked_counts", { _branch: branch, _date: dateStr }),
       ]);
 
       const slotMap = new Map<string, { max: number; status: string }>();
@@ -51,7 +47,7 @@ export function useSlotAvailability(
 
       const counts = new Map<string, number>();
       (bookingsRes.data ?? []).forEach((b: any) => {
-        counts.set(b.booking_time, (counts.get(b.booking_time) ?? 0) + 1);
+        counts.set(b.booking_time, Number(b.booked) || 0);
       });
 
       const result: Record<string, SlotInfo> = {};

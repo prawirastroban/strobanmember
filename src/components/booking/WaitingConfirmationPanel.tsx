@@ -47,23 +47,11 @@ export const WaitingConfirmationPanel = ({ bookingId, branch, bookingDate, lastU
     let active = true;
     (async () => {
       try {
-        const { data: self } = await supabase
-          .from("bookings")
-          .select("created_at")
-          .eq("id", bookingId)
-          .maybeSingle();
-        if (!self || !active) return;
-
-        let q = supabase
-          .from("bookings")
-          .select("id", { count: "exact", head: true })
-          .eq("booking_date", bookingDate)
-          .in("status", ["pending", "waiting_confirmation"])
-          .lt("created_at", self.created_at);
-        if (branch) q = q.eq("branch", branch);
-
-        const { count } = await q;
-        if (active) setQueuePos((count ?? 0) + 1);
+        // Server counts every customer's booking (RLS would only show our own).
+        const { data } = await (supabase as any).rpc("get_booking_queue_position", {
+          _booking_id: bookingId,
+        });
+        if (active && typeof data === "number") setQueuePos(data);
       } catch {
         /* silent */
       }
