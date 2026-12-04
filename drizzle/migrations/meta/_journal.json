@@ -162,6 +162,13 @@
       "when": 1796360577865,
       "tag": "0022_stop_staff_created_customer_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796362539039,
+      "tag": "0023_guard_profile_self_write",
+      "breakpoints": true
     }
   ]
 }
