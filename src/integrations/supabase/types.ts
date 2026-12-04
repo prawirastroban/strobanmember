@@ -3904,6 +3904,16 @@ export type Database = {
       claim_promo: { Args: { _promo_id: string }; Returns: Json }
       confirm_booking: { Args: { _booking_id: string }; Returns: Json }
       confirm_manual_payment: { Args: { _payment_id: string }; Returns: Json }
+      consume_booking_voucher: {
+        Args: {
+          _base: number
+          _booking_id: string
+          _code: string
+          _promo_claim_id: string
+          _source: string
+        }
+        Returns: number
+      }
       convert_referral_to_voucher: { Args: { _amount: number }; Returns: Json }
       create_notification: {
         Args: {

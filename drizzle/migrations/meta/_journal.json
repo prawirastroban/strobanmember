@@ -134,6 +134,13 @@
       "when": 1796349269914,
       "tag": "0018_guard_customer_booking_write",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796356317354,
+      "tag": "0019_server_side_booking_voucher_validation",
+      "breakpoints": true
     }
   ]
 }
