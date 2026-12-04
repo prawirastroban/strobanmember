@@ -148,6 +148,13 @@
       "when": 1796356785104,
       "tag": "0020_mark_used_vouchers",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796357448921,
+      "tag": "0021_legacy_android_promo_claim_lookup",
+      "breakpoints": true
     }
   ]
 }
