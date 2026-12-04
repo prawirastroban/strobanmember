@@ -37,7 +37,6 @@ import PageAuditPanel from "@/components/admin/PageAuditPanel";
 import SystemManagementHub from "@/components/admin/system/SystemManagementHub";
 import SPKDomainDashboard from "@/pages/spk/admin/SPKDomainDashboard";
 import SPKAllList from "@/pages/spk/admin/SPKAllList";
-import SPKNewPage from "@/pages/spk/admin/SPKNewPage";
 import SPKWorkflowViewer from "@/pages/spk/admin/SPKWorkflowViewer";
 import SPKConfigurationPage from "@/pages/spk/admin/SPKConfigurationPage";
 import SPKReportsPage from "@/pages/spk/admin/SPKReportsPage";
@@ -202,7 +201,7 @@ const Admin = () => {
       {/* ── SPK / Work Order domain ── */}
       <Route path="spk" element={<AdminLayout title="SPK / Work Order" description="Pusat kendali SPK — Queue, Templates, Workflow, Analytics"><SPKDomainDashboard /></AdminLayout>} />
       <Route path="spk/queue" element={<Navigate to="/dashboard/spk/all" replace />} />
-      <Route path="spk/new" element={<NoMekanikGuard><AdminLayout title="Buat SPK Baru" description="Intake SPK via Canvas + Runtime"><SPKNewPage /></AdminLayout></NoMekanikGuard>} />
+      <Route path="spk/new" element={<NoMekanikGuard><Navigate to="/spk/new" replace /></NoMekanikGuard>} />
       <Route path="spk/all" element={<AdminLayout title="All SPK" description="Daftar seluruh SPK dengan filter" actions={<SpkAllListActions />}><SPKAllList /></AdminLayout>} />
       <Route path="spk/workflow" element={<OwnerOnly><AdminLayout title="Workflow" description="Definisi transisi status SPK"><SPKWorkflowViewer /></AdminLayout></OwnerOnly>} />
       <Route path="spk/configuration" element={<OwnerOnly><AdminLayout title="Configuration" description="Role profiles, approval, numbering, automation"><SPKConfigurationPage /></AdminLayout></OwnerOnly>} />
@@ -217,7 +216,6 @@ const Admin = () => {
 
       {/* Legacy redirects for old routes */}
       <Route path="payments" element={<Navigate to="/dashboard/keuangan/payment" replace />} />
-      <Route path="reports" element={<Navigate to="/dashboard/keuangan/report" replace />} />
       <Route path="keuangan" element={<Navigate to="/dashboard/keuangan/report" replace />} />
 
 

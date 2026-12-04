@@ -275,8 +275,8 @@ const AdminDashboard = () => {
         <DrillCard icon={CheckCircle2} label="Completed Today" value={completedToday} href="/dashboard/history?tab=bookings&date_preset=today&booking_status=completed" />
         <DrillCard icon={Clock} label="Pending" value={pendingAll} href="/dashboard/history?tab=bookings&booking_status=pending" />
         <DrillCard icon={Users} label="Customers" value={customerCount} trend={newCustomers7d} trendLabel="new (7d)" href="/dashboard/customers" />
-        <DrillCard icon={Car} label="Vehicles" value={vehicleInsights.total} trend={recentVehicles} trendLabel="new (7d)" href="/dashboard/vehicles" reason="Detail kendaraan tersedia via Customer" />
-        {isStaff && <DrillCard icon={Gift} label="Active Promos" value={activePromos} href="/dashboard/promos" />}
+        <DrillCard icon={Car} label="Vehicles" value={vehicleInsights.total} trend={recentVehicles} trendLabel="new (7d)" href="/dashboard/customers" />
+        {isStaff && <DrillCard icon={Gift} label="Active Promos" value={activePromos} href="/dashboard/marketing/promos" />}
         <DrillCard icon={UserCheck} label="Unverified Users" value={unverifiedCount} accent={unverifiedCount > 0} href="/dashboard/customers?verified=false" />
         {isStaff && <DrillCard icon={DollarSign} label="Payment Revenue" value={`Rp ${paymentStats.revenue.toLocaleString("id-ID")}`} accent href="/dashboard/history?tab=payments&payment_status=success" />}
         {isStaff && <DrillCard icon={CreditCard} label="Pending Payments" value={paymentStats.pending} accent={paymentStats.pending > 0} href="/dashboard/history?tab=payments&payment_status=pending" />}

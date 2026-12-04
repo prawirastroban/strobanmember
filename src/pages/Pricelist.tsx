@@ -31,7 +31,7 @@ const greeting = () => {
   return h < 11 ? "Selamat Pagi" : h < 15 ? "Selamat Siang" : h < 18 ? "Selamat Sore" : "Selamat Malam";
 };
 
-const CATEGORIES = [
+const CATEGORIES: Array<{ id: Cat; label: string; icon: typeof Disc3 }> = [
   { id: "ban", label: "Ban", icon: Disc3 },
   { id: "oli", label: "Oli", icon: Droplet },
   { id: "sparepart", label: "Spareparts", icon: Cog },
@@ -238,7 +238,6 @@ const PricelistPage = () => {
   const categoryLabel = category === "promo" ? "Promo" : category === "jasa_ban" ? "Jasa Ban" : category === "jasa" ? "Jasa" : category === "oli" ? "Oli" : category === "sparepart" ? "Sparepart" : "Ban";
   const [importOpen, setImportOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [soon, setSoon] = useState<string | null>(null);
   const restoredRef = useRef<string | null>(null);
 
   const { data: profile } = useQuery({
@@ -410,10 +409,7 @@ const PricelistPage = () => {
 
       <nav className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-0.5 rounded-full border border-border/60 bg-card/80 p-1 shadow-xl backdrop-blur-xl lg:bottom-6">
         {CATEGORIES.map(({ id, label, icon: Icon }) => (
-          <Button variant="ghost" key={id} onClick={() => {
-              if (id === "ban" || id === "oli" || id === "sparepart" || id === "jasa" || id === "promo") { setCategory(id); setSoon(null); window.scrollTo({ top: 0 }); }
-              else setSoon(label);
-            }} aria-label={label} aria-pressed={id === category || (id === "jasa" && isJasa(category))}
+          <Button variant="ghost" key={id} onClick={() => { setCategory(id); window.scrollTo({ top: 0 }); }} aria-label={label} aria-pressed={id === category || (id === "jasa" && isJasa(category))}
             className={cn("min-h-[40px] min-w-[40px] h-auto flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5",
               id === category || (id === "jasa" && isJasa(category)) ? "bg-primary text-primary-foreground shadow hover:bg-primary hover:text-primary-foreground" : "text-muted-foreground hover:bg-muted")}>
             <Icon className="!h-3.5 !w-3.5 shrink-0" />
@@ -421,12 +417,6 @@ const PricelistPage = () => {
           </Button>
         ))}
       </nav>
-      {soon && (
-        <div className="fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 rounded-full bg-foreground px-4 py-2 text-xs text-background lg:bottom-20" onAnimationEnd={() => setSoon(null)}>
-          Pricelist {soon} segera hadir
-          <button className="ml-2 underline" onClick={() => setSoon(null)}>OK</button>
-        </div>
-      )}
 
       <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
         <SheetContent side="bottom" className="max-h-[85dvh] overflow-auto rounded-t-3xl pb-[calc(1rem+env(safe-area-inset-bottom))]">

@@ -357,18 +357,6 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
     },
   },
 
-  // ===== PURCHASING (placeholder) =====
-  {
-    id: "purchasing-placeholder",
-    category: "purchasing",
-    title: "Pembelian (Coming Soon)",
-    description: "Modul pembelian & supplier sedang dalam persiapan",
-    columns: [
-      { key: "info", label: "Info" },
-    ],
-    load: async () => [],
-  },
-
   // ===== ADOPSI PLATFORM =====
   {
     id: "adoption-booking-source-performance",

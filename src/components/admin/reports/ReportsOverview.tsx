@@ -52,7 +52,9 @@ export default function ReportsOverview() {
   const { templates } = useReportTemplates();
   const [q, setQ] = useState("");
 
-  const visible = CATEGORIES.filter((c) => !c.sensitive || canManageFinancial);
+  const visible = CATEGORIES.filter(
+    (c) => (!c.sensitive || canManageFinancial) && reportsByCategory(c.id).length > 0,
+  );
 
   // Primary categories (ordered) — guarantee navigation works.
   const primary = PRIMARY_ORDER

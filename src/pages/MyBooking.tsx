@@ -927,7 +927,7 @@ function PaymentMethodPicker({
     <div className="space-y-2">
       <p className="text-[12px] font-semibold text-foreground/80 px-1">Pilih Metode Pembayaran</p>
       <div className="grid gap-2">
-        {opts.map((o) => {
+        {opts.filter((o) => !(o.key === "qris" && qrisAvailable === false)).map((o) => {
           const Icon = o.icon;
           const isSaving = saving === o.key;
           const disabledByAvail = o.key === "qris" && qrisAvailable === false;
