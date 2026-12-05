@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -76,7 +76,24 @@ const CustomerList = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlFilter = searchParams.get("filter") ?? (searchParams.get("verified") === "false" ? "unverified" : "all");
+  const [filter, setFilter] = useState(urlFilter);
+
+  useEffect(() => {
+    setFilter(["all", "verified", "unverified", "with_vehicle", "no_vehicle"].includes(urlFilter) ? urlFilter : "all");
+  }, [urlFilter]);
+
+  const changeFilter = (value: string) => {
+    setFilter(value);
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.delete("verified");
+      if (value === "all") next.delete("filter");
+      else next.set("filter", value);
+      return next;
+    });
+  };
   const [phoneVerifFilter, setPhoneVerifFilter] = useState<"all" | "verified" | "unverified">("all");
   const [presenceFilter, setPresenceFilter] = useState<"all" | "online" | "offline">("all");
   const [roleFilter, setRoleFilter] = useState<"all" | AppRole | "staff_or_admin">("all");
@@ -465,19 +482,19 @@ const CustomerList = () => {
         <CardContent>
           {(() => {
             const resetAll = () => {
-              setSearch(""); setFilter("all"); setPhoneVerifFilter("all"); setPresenceFilter("all");
+              setSearch(""); changeFilter("all"); setPhoneVerifFilter("all"); setPresenceFilter("all");
               setRoleFilter("all"); setBranchFilter("all"); setTimeline({ preset: "this_year" });
             };
             const quickChips: QuickChip[] = [
               { key: "all", label: "Semua", active: roleFilter === "all" && filter === "all", onClick: resetAll },
-              { key: "unverified", label: "⚠️ Belum Verif", active: filter === "unverified", onClick: () => setFilter(filter === "unverified" ? "all" : "unverified"), count: unverifiedCount },
+              { key: "unverified", label: "⚠️ Belum Verif", active: filter === "unverified", onClick: () => changeFilter(filter === "unverified" ? "all" : "unverified"), count: unverifiedCount },
               { key: "online", label: "🟢 Online", active: presenceFilter === "online", onClick: () => setPresenceFilter(presenceFilter === "online" ? "all" : "online") },
-              { key: "with_vehicle", label: "🚗 Punya Kendaraan", active: filter === "with_vehicle", onClick: () => setFilter(filter === "with_vehicle" ? "all" : "with_vehicle") },
+              { key: "with_vehicle", label: "🚗 Punya Kendaraan", active: filter === "with_vehicle", onClick: () => changeFilter(filter === "with_vehicle" ? "all" : "with_vehicle") },
               { key: "customer", label: "Customer", active: roleFilter === "customer", onClick: () => setRoleFilter(roleFilter === "customer" ? "all" : "customer") },
               { key: "staff", label: "Staff", active: roleFilter === "staff", onClick: () => setRoleFilter(roleFilter === "staff" ? "all" : "staff") },
             ];
             const activeChips: ActiveChip[] = [];
-            if (filter !== "all") activeChips.push({ key: "f", label: `Verifikasi: ${filter}`, onRemove: () => setFilter("all") });
+            if (filter !== "all") activeChips.push({ key: "f", label: `Verifikasi: ${filter}`, onRemove: () => changeFilter("all") });
             if (phoneVerifFilter !== "all") activeChips.push({ key: "wa", label: `WA: ${phoneVerifFilter}`, onRemove: () => setPhoneVerifFilter("all") });
             if (presenceFilter !== "all") activeChips.push({ key: "p", label: `Presence: ${presenceFilter}`, onRemove: () => setPresenceFilter("all") });
             if (roleFilter !== "all") activeChips.push({ key: "r", label: `Role: ${roleFilter}`, onRemove: () => setRoleFilter("all") });
@@ -500,7 +517,7 @@ const CustomerList = () => {
                   badge: activeChips.length,
                   timeline: { value: timeline, onChange: setTimeline },
                   dropdowns: [
-                    { key: "verif", label: "Verifikasi", value: filter, onChange: setFilter, options: [
+                    { key: "verif", label: "Verifikasi", value: filter, onChange: changeFilter, options: [
                       { label: "Semua", value: "all" },
                       { label: "Terverifikasi", value: "verified" },
                       { label: "Belum Verif", value: "unverified" },

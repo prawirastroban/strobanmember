@@ -18,6 +18,7 @@ import {
   Area, AreaChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid,
 } from "recharts";
 import { format, subDays, formatDistanceToNow } from "date-fns";
+import { id } from "date-fns/locale";
 import StaffQuickBookingDialog from "./StaffQuickBookingDialog";
 import { QuickAccessGrid, NeedAttention } from "./DashboardHomeBlocks";
 import DrillCard from "./drill/DrillCard";
@@ -69,7 +70,7 @@ const KPICard = ({
             <span className={isUp ? "text-emerald-400 font-semibold" : "text-red-400 font-semibold"}>
               {isUp ? "+" : ""}{trend}
             </span>
-            <span className="text-muted-foreground">{trendLabel || "vs yesterday"}</span>
+            <span className="text-muted-foreground">{trendLabel || "dibanding kemarin"}</span>
           </div>
         )}
       </CardContent>
@@ -79,11 +80,11 @@ const KPICard = ({
 
 // ── Status config ──────────────────────────────────────────────────────────
 const statusConfig: Record<string, { label: string; color: string; bar: string }> = {
-  pending:     { label: "Pending",     color: "bg-amber-500/20 text-amber-400",     bar: "bg-amber-500" },
-  confirmed:   { label: "Confirmed",   color: "bg-blue-500/20 text-blue-400",       bar: "bg-blue-500" },
-  in_progress: { label: "In Progress", color: "bg-orange-500/20 text-orange-400",   bar: "bg-orange-500" },
-  completed:   { label: "Completed",   color: "bg-emerald-500/20 text-emerald-400", bar: "bg-emerald-500" },
-  cancelled:   { label: "Cancelled",   color: "bg-red-500/20 text-red-400",         bar: "bg-red-500" },
+  pending:     { label: "Menunggu",     color: "bg-amber-500/20 text-amber-400",     bar: "bg-amber-500" },
+  confirmed:   { label: "Dikonfirmasi",   color: "bg-blue-500/20 text-blue-400",       bar: "bg-blue-500" },
+  in_progress: { label: "Dikerjakan", color: "bg-orange-500/20 text-orange-400",   bar: "bg-orange-500" },
+  completed:   { label: "Selesai",   color: "bg-emerald-500/20 text-emerald-400", bar: "bg-emerald-500" },
+  cancelled:   { label: "Dibatalkan",   color: "bg-red-500/20 text-red-400",         bar: "bg-red-500" },
 };
 
 // ── Activity icon map ──────────────────────────────────────────────────────
@@ -248,15 +249,15 @@ const AdminDashboard = () => {
       {/* ── Quick Actions ─────────────────────────────────────────────── */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-xl font-bold">Welcome back</h2>
-          <p className="text-sm text-muted-foreground">Here's what's happening today</p>
+          <h2 className="text-xl font-bold">Selamat Datang</h2>
+          <p className="text-sm text-muted-foreground">Ringkasan aktivitas hari ini</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           <Button size="sm" onClick={() => setShowQuickBooking(true)} className="gap-1.5">
-            <Plus className="h-4 w-4" /> Create Booking
+            <Plus className="h-4 w-4" /> Buat Booking
           </Button>
           <Button size="sm" variant="outline" onClick={() => navigate("/dashboard/customers")} className="gap-1.5">
-            <Users className="h-4 w-4" /> Customers
+            <Users className="h-4 w-4" /> Pelanggan
           </Button>
         </div>
       </div>
@@ -267,19 +268,19 @@ const AdminDashboard = () => {
 
       {/* ── KPI Cards ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-        <DrillCard icon={CalendarCheck} label="Bookings Today" value={todayBookings.length} trend={todayBookings.length - yesterdayBookings.length} accent href="/dashboard/history?tab=bookings&date_preset=today" />
-        <DrillCard icon={CalendarCheck} label="Bookings This Week" value={weekBookings.length} href="/dashboard/history?tab=bookings&date_preset=this_week" />
+        <DrillCard icon={CalendarCheck} label="Booking Hari Ini" value={todayBookings.length} trend={todayBookings.length - yesterdayBookings.length} accent href="/dashboard/history?tab=bookings&date_preset=today" />
+        <DrillCard icon={CalendarCheck} label="Booking Minggu Ini" value={weekBookings.length} href="/dashboard/history?tab=bookings&date_preset=this_week" />
         {isStaff && (
-          <DrillCard icon={TrendingUp} label="Revenue Today" value={`Rp ${todayRevenue.toLocaleString("id-ID")}`} trend={todayRevenue - yesterdayRevenue} trendLabel="vs yesterday" href="/dashboard/history?tab=payments&date_preset=today&payment_status=success" />
+          <DrillCard icon={TrendingUp} label="Pendapatan Hari Ini" value={`Rp ${todayRevenue.toLocaleString("id-ID")}`} trend={todayRevenue - yesterdayRevenue} trendLabel="dibanding kemarin" href="/dashboard/history?tab=payments&date_preset=today&payment_status=success" />
         )}
-        <DrillCard icon={CheckCircle2} label="Completed Today" value={completedToday} href="/dashboard/history?tab=bookings&date_preset=today&booking_status=completed" />
-        <DrillCard icon={Clock} label="Pending" value={pendingAll} href="/dashboard/history?tab=bookings&booking_status=pending" />
-        <DrillCard icon={Users} label="Customers" value={customerCount} trend={newCustomers7d} trendLabel="new (7d)" href="/dashboard/customers" />
-        <DrillCard icon={Car} label="Vehicles" value={vehicleInsights.total} trend={recentVehicles} trendLabel="new (7d)" href="/dashboard/customers" />
-        {isStaff && <DrillCard icon={Gift} label="Active Promos" value={activePromos} href="/dashboard/marketing/promos" />}
-        <DrillCard icon={UserCheck} label="Unverified Users" value={unverifiedCount} accent={unverifiedCount > 0} href="/dashboard/customers?verified=false" />
-        {isStaff && <DrillCard icon={DollarSign} label="Payment Revenue" value={`Rp ${paymentStats.revenue.toLocaleString("id-ID")}`} accent href="/dashboard/history?tab=payments&payment_status=success" />}
-        {isStaff && <DrillCard icon={CreditCard} label="Pending Payments" value={paymentStats.pending} accent={paymentStats.pending > 0} href="/dashboard/history?tab=payments&payment_status=pending" />}
+        <DrillCard icon={CheckCircle2} label="Selesai Hari Ini" value={completedToday} href="/dashboard/history?tab=bookings&date_preset=today&booking_status=completed" />
+        <DrillCard icon={Clock} label="Menunggu" value={pendingAll} href="/dashboard/history?tab=bookings&booking_status=pending" />
+        <DrillCard icon={Users} label="Pelanggan" value={customerCount} trend={newCustomers7d} trendLabel="baru (7 hari)" href="/dashboard/customers" />
+        <DrillCard icon={Car} label="Kendaraan" value={vehicleInsights.total} trend={recentVehicles} trendLabel="baru (7 hari)" href="/dashboard/customers" />
+        {isStaff && <DrillCard icon={Gift} label="Promo Aktif" value={activePromos} href="/dashboard/marketing/promos" />}
+        <DrillCard icon={UserCheck} label="Pelanggan Belum Verifikasi" value={unverifiedCount} accent={unverifiedCount > 0} href="/dashboard/customers?filter=unverified" />
+        {isStaff && <DrillCard icon={DollarSign} label="Pendapatan Pembayaran" value={`Rp ${paymentStats.revenue.toLocaleString("id-ID")}`} accent href="/dashboard/history?tab=payments&payment_status=success" />}
+        {isStaff && <DrillCard icon={CreditCard} label="Pembayaran Menunggu" value={paymentStats.pending} accent={paymentStats.pending > 0} href="/dashboard/history?tab=payments&payment_status=pending" />}
       </div>
 
       {/* ── Main Grid ─────────────────────────────────────────────────── */}
@@ -290,7 +291,7 @@ const AdminDashboard = () => {
             <GlassCard>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-primary" /> Revenue (Last 7 Days)
+                  <Activity className="h-4 w-4 text-primary" /> Pendapatan (7 Hari Terakhir)
                 </CardTitle>
               </CardHeader>
               <CardContent className="pb-4">
@@ -309,7 +310,7 @@ const AdminDashboard = () => {
                       <Tooltip
                         contentStyle={{ background: "hsl(220,14%,12%)", border: "1px solid hsl(220,12%,22%)", borderRadius: 12, fontSize: 12 }}
                         labelStyle={{ color: "hsl(220,10%,94%)" }}
-                        formatter={(value: number) => [`Rp ${value.toLocaleString("id-ID")}`, "Revenue"]}
+                        formatter={(value: number) => [`Rp ${value.toLocaleString("id-ID")}`, "Pendapatan"]}
                       />
                       <Area type="monotone" dataKey="revenue" stroke="hsl(0,100%,50%)" strokeWidth={2.5} fill="url(#revGrad)" />
                     </AreaChart>
@@ -323,7 +324,7 @@ const AdminDashboard = () => {
           <GlassCard>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <CircleDot className="h-4 w-4 text-primary" /> Booking Status Overview
+                <CircleDot className="h-4 w-4 text-primary" /> Ringkasan Status Booking
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -350,16 +351,16 @@ const AdminDashboard = () => {
             </CardContent>
           </GlassCard>
 
-          {/* Top Services */}
+          {/* Layanan Terpopuler */}
           <GlassCard>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Wrench className="h-4 w-4 text-primary" /> Top Services
+                <Wrench className="h-4 w-4 text-primary" /> Layanan Terpopuler
               </CardTitle>
             </CardHeader>
             <CardContent>
               {topServices.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-6">No booking data yet</p>
+                <p className="text-sm text-muted-foreground text-center py-6">Belum ada data booking</p>
               ) : (
                 <div className="space-y-3">
                   {topServices.map((s, i) => (
@@ -378,17 +379,17 @@ const AdminDashboard = () => {
           </GlassCard>
         </div>
 
-        {/* ── Right: Activity Feed + Vehicle Insights ────────────────── */}
+        {/* ── Right: Activity Feed + Ringkasan Kendaraan ────────────────── */}
         <div className="space-y-4">
           {/* Real-time Activity Feed (from activity_logs) */}
           <GlassCard>
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-primary" /> Recent Activity
+                  <Activity className="h-4 w-4 text-primary" /> Aktivitas Terkini
                 </CardTitle>
                 <Button size="sm" variant="ghost" className="text-xs h-7" onClick={() => navigate("/dashboard/history")}>
-                  View All →
+                  Lihat Semua →
                 </Button>
               </div>
             </CardHeader>
@@ -396,7 +397,7 @@ const AdminDashboard = () => {
               {activityLogs.length === 0 ? (
                 <div className="text-center py-10 space-y-2">
                   <CalendarCheck className="h-10 w-10 mx-auto text-muted-foreground/30" />
-                  <p className="text-sm text-muted-foreground">No activity yet</p>
+                  <p className="text-sm text-muted-foreground">Belum ada aktivitas</p>
                 </div>
               ) : (
                 <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
@@ -411,10 +412,10 @@ const AdminDashboard = () => {
                         <div className="flex-1 min-w-0">
                           <p className="text-xs leading-snug">{log.description}</p>
                           <p className="text-[10px] text-muted-foreground mt-0.5">
-                            {formatDistanceToNow(new Date(log.created_at), { addSuffix: true })}
+                            {formatDistanceToNow(new Date(log.created_at), { addSuffix: true, locale: id })}
                           </p>
                         </div>
-                        <Badge variant="outline" className="text-[9px] shrink-0">{log.type}</Badge>
+                        <Badge variant="outline" className="text-[9px] shrink-0">{({ booking: "Booking", inventory: "Stok", marketing: "Pemasaran", vehicle: "Kendaraan", customer: "Pelanggan", payment: "Pembayaran" } as Record<string, string>)[log.type] || log.type}</Badge>
                       </div>
                     );
                   })}
@@ -423,51 +424,51 @@ const AdminDashboard = () => {
             </CardContent>
           </GlassCard>
 
-          {/* Vehicle Insights */}
+          {/* Ringkasan Kendaraan */}
           <GlassCard>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Car className="h-4 w-4 text-primary" /> Vehicle Insights
+                <Car className="h-4 w-4 text-primary" /> Ringkasan Kendaraan
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Total Vehicles</span>
+                  <span className="text-xs text-muted-foreground">Total Kendaraan</span>
                   <span className="text-sm font-bold">{vehicleInsights.total}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Car className="h-3 w-3" /> Top Brand</span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Car className="h-3 w-3" /> Merek Terpopuler</span>
                   <Badge variant="secondary" className="text-xs">{vehicleInsights.topBrand}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Disc3 className="h-3 w-3" /> Top Tire Size</span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Disc3 className="h-3 w-3" /> Ukuran Ban Terpopuler</span>
                   <Badge variant="secondary" className="text-xs">{vehicleInsights.topTire}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Truck className="h-3 w-3" /> Added (7d)</span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Truck className="h-3 w-3" /> Ditambahkan (7 hari)</span>
                   <Badge variant="secondary" className="text-xs">{recentVehicles}</Badge>
                 </div>
               </div>
             </CardContent>
           </GlassCard>
 
-          {/* Module Summary (staff only) */}
+          {/* Ringkasan Modul (staff only) */}
           {isStaff && (
             <GlassCard>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-primary" /> Module Summary
+                  <ShieldAlert className="h-4 w-4 text-primary" /> Ringkasan Modul
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Gift className="h-3 w-3" /> Active Promos</span>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1.5"><Gift className="h-3 w-3" /> Promo Aktif</span>
                     <span className="text-sm font-bold">{activePromos}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground flex items-center gap-1.5"><XCircle className="h-3 w-3" /> Expired Promos</span>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1.5"><XCircle className="h-3 w-3" /> Promo Kedaluwarsa</span>
                     <span className="text-sm font-bold">{inactivePromos}</span>
                   </div>
                 </div>

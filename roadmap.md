@@ -1,7 +1,8 @@
 # Dashboard: satu judul utama
 # Beranda dan dashboard: Opsi A lalu B
 - [x] Opsi A: pencarian diteruskan dan tetap ada setelah muat ulang, tab voucher langsung aktif, serta tombol servis desktop membuka booking; diuji pada 390/820/1280 tanpa error aplikasi.
-- [ ] Opsi B: rapikan tautan Perlu Perhatian dan bahasa ringkasan dashboard (menunggu persetujuan terpisah).
+- [x] Opsi B: rapikan tautan Perlu Perhatian, sinkronkan filter pelanggan dengan URL, dan terjemahkan ringkasan dashboard; build OK.
+- [ ] Opsi B: tuntaskan verifikasi navigasi HP/tablet/desktop; pengujian berhenti karena halaman HP tidak menampilkan panel ringkasan yang ditunggu. Dashboard desktop berhasil dibuka dengan akun pengguna; saldo/jumlah belum verifikasi adalah 0, sehingga baris perhatian pelanggan tidak muncul. Tidak ada perbaikan tambahan tanpa persetujuan.
 
 # Detail Customer: penyesuaian poin loyalitas
 - [x] Tambahkan saldo, riwayat poin dan dialog tambah/kurang dengan alasan menggunakan fungsi yang sudah tersedia.

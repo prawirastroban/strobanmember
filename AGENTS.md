@@ -16,3 +16,5 @@
 - Customer-detail loyalty adjustments use the existing `adjust_loyalty_points` RPC with signed amounts and the authenticated actor; refresh balance/history after success to preserve atomic accounting and server-side authorization.
 - Home search links carry category and `q` into the catalog; initialize and refresh catalog search from `q` so direct links and in-app navigation retain the query.
 - Loyalty tabs are controlled by router URL state through the shared tab resolver, with legacy voucher hashes supported, so navigation and browser history cannot leave a stale active tab.
+
+- Customer verification filters synchronize with URL parameters and preserve unrelated query parameters, so dashboard deep links and browser history retain the selected list.

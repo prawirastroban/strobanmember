@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useDashboardBadges } from "@/hooks/useDashboardBadges";
 import {
-  Clock, AlertTriangle, Bug, MessageSquareWarning,
+  Clock, AlertTriangle, Bug,
   Megaphone, UserCheck, CalendarClock,
 } from "lucide-react";
 import { trackMenuClick, useTopMenus } from "@/hooks/useMenuUsage";
@@ -23,7 +23,7 @@ export const QuickAccessGrid = () => {
   return (
     <section className="space-y-3">
       <h3 className="text-[13px] font-semibold tracking-wide text-foreground/90 uppercase">
-        Quick Access · Sering Dipakai
+        Akses Cepat · Sering Dipakai
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
         {tiles.map((t) => {
@@ -98,7 +98,6 @@ export const NeedAttention = ({
 }: NeedAttentionProps = {}) => {
   const navigate = useNavigate();
   const { isStaff } = useUserRole();
-  const { counts } = useDashboardBadges();
   const [lateBookings, setLateBookings] = useState(0);
   const [openBugs, setOpenBugs] = useState(0);
 
@@ -133,11 +132,10 @@ export const NeedAttention = ({
   }, [isStaff]);
 
   const allRows: AttentionRow[] = [
-    { icon: CalendarClock,        label: "Pending booking menunggu konfirmasi", count: pendingBookings,    url: "/dashboard/bookings",            tone: "amber" as const },
-    ...(isStaff ? [{ icon: Megaphone, label: "Promo tidak aktif / expired",     count: inactivePromos,     url: "/dashboard/rewards",             tone: "orange" as const }] : []),
-    { icon: UserCheck,            label: "User baru menunggu verifikasi", count: unverifiedUsers,     url: "/dashboard/user-verification",   tone: "blue" as const },
+    { icon: CalendarClock,        label: "Booking menunggu konfirmasi", count: pendingBookings,    url: "/dashboard/bookings",            tone: "amber" as const },
+    ...(isStaff ? [{ icon: Megaphone, label: "Promo tidak aktif / kedaluwarsa",     count: inactivePromos,     url: "/dashboard/marketing/promos",             tone: "orange" as const }] : []),
+    { icon: UserCheck,            label: "Pelanggan menunggu verifikasi", count: unverifiedUsers,     url: "/dashboard/customers?filter=unverified",   tone: "blue" as const },
     { icon: Clock,                label: "Booking terlambat konfirmasi", count: lateBookings,           url: "/dashboard/bookings",            tone: "amber" as const },
-    { icon: MessageSquareWarning, label: "Keluhan kendaraan baru",       count: counts.newComplaints,   url: "/dashboard/complaints",          tone: "red" as const },
     { icon: Bug,                  label: "Bug kritikal",                 count: openBugs,               url: "/dashboard/feedback",            tone: "red" as const },
   ];
   const rows = allRows.filter(r => r.count > 0);
