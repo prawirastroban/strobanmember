@@ -60,7 +60,10 @@ const HomeCatalogSearch = () => {
   }, [items, q]);
 
   const open = (h: Hit) => {
-    navigate(h.kind === "ban" ? "/katalog?category=ban" : `/katalog${h.category ? `?category=${encodeURIComponent(h.category)}` : ""}`);
+    const params = new URLSearchParams({ q: q.trim() });
+    if (h.kind === "ban") params.set("category", "tires");
+    else if (h.category) params.set("category", h.category);
+    navigate(`/katalog?${params.toString()}`);
   };
 
   return (

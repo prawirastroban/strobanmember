@@ -1,4 +1,8 @@
 # Dashboard: satu judul utama
+# Beranda dan dashboard: Opsi A lalu B
+- [x] Opsi A: pencarian diteruskan dan tetap ada setelah muat ulang, tab voucher langsung aktif, serta tombol servis desktop membuka booking; diuji pada 390/820/1280 tanpa error aplikasi.
+- [ ] Opsi B: rapikan tautan Perlu Perhatian dan bahasa ringkasan dashboard (menunggu persetujuan terpisah).
+
 # Detail Customer: penyesuaian poin loyalitas
 - [x] Tambahkan saldo, riwayat poin dan dialog tambah/kurang dengan alasan menggunakan fungsi yang sudah tersedia.
 - [x] Tiga tes aturan lolos; tambah/kurang satu poin diuji melalui akun sendiri dan saldo dikembalikan ke 34 poin (riwayat audit pengujian tetap tersimpan). HP/tablet/desktop tidak melebar, satu h1, tanpa error aplikasi; cashback dan poin otomatis tidak diubah.

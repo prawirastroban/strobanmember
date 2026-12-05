@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone, Wrench, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import heroImage from "@/assets/hero-bengkel.jpg";
 import { buildWhatsAppUrl, handleWhatsAppNavigation } from "@/lib/whatsapp";
@@ -38,7 +39,22 @@ const Hero = () => {
             Selesai &lt; 1 Jam • Teknisi Profesional • Harga Transparan
           </p>
 
-          {!user && (
+          {user ? (
+            <div className="mt-4 flex flex-col sm:flex-row gap-3">
+              <Button size="lg" asChild className="w-full sm:w-auto h-12 font-bold">
+                <Link to="/booking">
+                  <Wrench className="mr-2 h-5 w-5" />
+                  Pesan Servis Sekarang
+                </Link>
+              </Button>
+              <Button size="lg" asChild variant="outline" className="w-full sm:w-auto h-12 font-bold border-primary-foreground/60 bg-background/10 text-primary-foreground hover:bg-background/20 hover:text-primary-foreground">
+                <Link to="/katalog">
+                  <Search className="mr-2 h-5 w-5" />
+                  Lihat Katalog
+                </Link>
+              </Button>
+            </div>
+          ) : (
             <>
 
 

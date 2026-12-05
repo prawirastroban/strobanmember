@@ -96,7 +96,11 @@ const Katalog = () => {
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("all");
-  const [search, setSearch] = useState("");
+  const urlQuery = searchParams.get("q") ?? "";
+  const [search, setSearch] = useState(urlQuery);
+  useEffect(() => {
+    setSearch(urlQuery);
+  }, [urlQuery]);
   const [infoService, setInfoService] = useState<ServiceRow | null>(null);
 
   // Mode ban: pencarian pintar merk / ukuran / rim
