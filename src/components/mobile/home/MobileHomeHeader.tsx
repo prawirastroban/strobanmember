@@ -51,7 +51,7 @@ const MobileHomeHeader = () => {
           </div>
           <div className="h-8 w-px bg-border" aria-hidden />
           <button
-            onClick={() => (user ? navigate("/loyalty#vouchers") : openLoginDialog("/loyalty#vouchers"))}
+            onClick={() => (user ? navigate("/loyalty?tab=vouchers") : openLoginDialog("/loyalty?tab=vouchers"))}
             className="flex flex-col items-start min-w-[56px] min-h-[44px] justify-center"
             aria-label="Voucher saya"
           >

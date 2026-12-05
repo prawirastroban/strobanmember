@@ -5,8 +5,20 @@ import MyVouchers from "@/components/MyVouchers";
 import CashbackBalanceCard from "@/components/CashbackBalanceCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Gift, Ticket, Wallet } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { loyaltyTabFromUrl } from "@/lib/loyaltyTab";
 
 const Loyalty = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeTab = loyaltyTabFromUrl(location.search, location.hash);
+
+  const changeTab = (tab: string) => {
+    const params = new URLSearchParams(location.search);
+    params.set("tab", tab);
+    navigate({ pathname: location.pathname, search: `?${params.toString()}`, hash: "" });
+  };
+
   return (
     <div className="min-h-screen bg-background pb-20 md:pb-0 home-canvas app-glass-page web-glass">
       <Navbar />
@@ -18,7 +30,7 @@ const Loyalty = () => {
           </p>
         </div>
 
-        <Tabs defaultValue={typeof window !== "undefined" && window.location.hash.startsWith("#voucher") ? "vouchers" : "loyalty"} className="w-full">
+        <Tabs value={activeTab} onValueChange={changeTab} className="w-full">
           <TabsList className="grid grid-cols-4 w-full">
             <TabsTrigger value="loyalty" className="gap-1.5 text-xs">
               <Sparkles className="h-3.5 w-3.5" /> Poin
