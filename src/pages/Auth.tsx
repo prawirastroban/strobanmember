@@ -22,6 +22,7 @@ import { useBranding } from "@/hooks/useBranding";
 import Turnstile from "@/components/Turnstile";
 import { phoneToEmail, normalizePhoneDigits } from "@/lib/phoneEmail";
 import { friendlyAuthError } from "@/lib/authErrors";
+import NativeLoginScreen from "@/components/auth/NativeLoginScreen";
 
 async function resolvePostLoginPath(userId: string, fallback: string): Promise<string> {
   try {
@@ -94,6 +95,8 @@ const Auth = () => {
   const [signupFullName, setSignupFullName] = useState("");
   const [signupPhone, setSignupPhone] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  // App Android: tampilkan form email lama hanya kalau user pilih "Masuk pakai email".
+  const [showEmailForm, setShowEmailForm] = useState(false);
   const [signupReferralCode, setSignupReferralCode] = useState("");
   const [referralPrefilled, setReferralPrefilled] = useState(false);
   const [loginCaptchaToken, setLoginCaptchaToken] = useState("");
@@ -491,9 +494,22 @@ const Auth = () => {
     // re-enable the button so the user isn't stuck on a spinner.
     setTimeout(() => setIsGoogleLoading(false), 8000);
   };
+  if (isNative() && !showEmailForm) {
+    return (
+      <NativeLoginScreen
+        logo={logoLight}
+        brandName={brandName}
+        googleLoading={isGoogleLoading}
+        onGoogle={handleGoogleSignIn}
+        onEmail={() => setShowEmailForm(true)}
+      />
+    );
+  }
+
   return <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 p-4">
       <button
         onClick={() => {
+          if (isNative()) return setShowEmailForm(false);
           if (window.history.length > 1) navigate(-1);
           else navigate("/", { replace: true });
         }}

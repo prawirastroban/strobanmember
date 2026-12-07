@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useOverlayQueue } from "@/contexts/OverlayQueueContext";
 import { useOnboarding, ONBOARDING_TOTAL_STEPS } from "@/hooks/useOnboarding";
 import { friendlyDbError } from "@/lib/supabaseErrorMessage";
+import { isNative } from "@/lib/platform";
 
 import StepWelcome from "./StepWelcome";
 import StepWhatsApp from "./StepWhatsApp";
@@ -62,7 +63,8 @@ export default function OnboardingWizard() {
 
 
   const skip = SKIP_PREFIXES.some((p) => location.pathname.startsWith(p));
-  const wants = shouldShow && !skip;
+  // App Android memakai NativeCompleteProfile (data wajib), bukan wizard ini.
+  const wants = shouldShow && !skip && !isNative();
   const open = wants && isActive("onboarding");
 
   useEffect(() => {

@@ -37,6 +37,8 @@ import SEOMeta from "@/components/SEOMeta";
 import GAPageviewTracker from "@/components/GAPageviewTracker";
 import WhatsAppRequiredGate from "@/components/WhatsAppRequiredGate";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
+import NativeCompleteProfile from "@/components/onboarding/NativeCompleteProfile";
+import NativeLoginGate from "@/components/auth/NativeLoginGate";
 import AndroidBackHandler from "@/components/AndroidBackHandler";
 import NativeAuthBridge from "@/components/NativeAuthBridge";
 import Index from "./pages/Index";
@@ -214,6 +216,8 @@ const App = () => (
           <GAPageviewTracker />
           <WhatsAppRequiredGate />
           <OnboardingWizard />
+          <NativeLoginGate />
+          <NativeCompleteProfile />
           <AndroidBackHandler />
           <NativeAuthBridge />
           <SwipeBackProvider>

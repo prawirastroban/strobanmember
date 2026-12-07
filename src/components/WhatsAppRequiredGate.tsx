@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useOverlayQueue } from "@/contexts/OverlayQueueContext";
 import { friendlyDbError } from "@/lib/supabaseErrorMessage";
+import { isNative } from "@/lib/platform";
 
 
 // Paths where the gate must never appear (auth flows, public review pages, etc.)
@@ -47,7 +48,8 @@ export default function WhatsAppRequiredGate() {
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const skip = SKIP_PREFIXES.some((p) => location.pathname.startsWith(p));
-  const shouldShow = !!user && !loading && isMissing && !skip && !dismissed;
+  // App Android: nomor WA diverifikasi di NativeCompleteProfile.
+  const shouldShow = !!user && !loading && isMissing && !skip && !dismissed && !isNative();
   const open = shouldShow && isActive("wa");
 
   // Request slot when we want to show, release otherwise.
