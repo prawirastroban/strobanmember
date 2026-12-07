@@ -494,7 +494,8 @@ const Auth = () => {
     // re-enable the button so the user isn't stuck on a spinner.
     setTimeout(() => setIsGoogleLoading(false), 8000);
   };
-  if (isNative() && !showEmailForm) {
+  const useMobileLogin = isNative() || (typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
+  if (useMobileLogin && !showEmailForm) {
     return (
       <NativeLoginScreen
         logo={logoLight}
@@ -509,7 +510,7 @@ const Auth = () => {
   return <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 p-4">
       <button
         onClick={() => {
-          if (isNative()) return setShowEmailForm(false);
+          if (useMobileLogin) return setShowEmailForm(false);
           if (window.history.length > 1) navigate(-1);
           else navigate("/", { replace: true });
         }}

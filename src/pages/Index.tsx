@@ -17,10 +17,12 @@ import PromoPopupManager from "@/components/PromoPopupManager";
 
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { Navigate } from "react-router-dom";
 
 const Index = () => { 
   const { t } = useLanguage();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const isPhone = typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
   const [showKonsultasi, setShowKonsultasi] = useState(false);
 
   // Searchbar "Apa masalah mobil anda ?" mem-broadcast event ini.
@@ -29,6 +31,9 @@ const Index = () => {
     window.addEventListener("toggle-konsultasi", handler);
     return () => window.removeEventListener("toggle-konsultasi", handler);
   }, []);
+
+  // HP: belum masuk langsung ke layar Masuk (keputusan Pram, 7 Des 2026).
+  if (isPhone && !loading && !user) return <Navigate to="/auth" replace />;
 
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0 web-glass">
