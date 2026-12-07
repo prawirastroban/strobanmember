@@ -2,29 +2,38 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
 import { useOverlayQueue } from "@/contexts/OverlayQueueContext";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { isNative } from "@/lib/platform";
 
 /**
  * Minimal GDPR-style cookie consent banner.
  * On "Setuju" → sets localStorage + loads GA4 immediately.
  * On "Tolak"  → stores denial, GA4 is never loaded.
+ *
+ * Not shown on phones (mobile viewport or the native app shell): there the
+ * device itself asks for permissions, so a web banner would only cover the
+ * screen.
  */
 export default function CookieConsentBanner() {
   const [needsConsent, setNeedsConsent] = useState(false);
   const { request, release, isActive } = useOverlayQueue();
+  const isMobile = useIsMobile();
+  const skipOnDevice = isMobile || isNative();
 
   useEffect(() => {
+    if (skipOnDevice) return;
     const v = localStorage.getItem("cookie_consent");
     if (!v) setNeedsConsent(true);
-  }, []);
+  }, [skipOnDevice]);
 
   useEffect(() => {
-    if (needsConsent) {
+    if (needsConsent && !skipOnDevice) {
       request("cookie");
       return () => release("cookie");
     }
-  }, [needsConsent, request, release]);
+  }, [needsConsent, skipOnDevice, request, release]);
 
-  const show = needsConsent && isActive("cookie");
+  const show = needsConsent && !skipOnDevice && isActive("cookie");
 
   const accept = () => {
     localStorage.setItem("cookie_consent", "granted");
