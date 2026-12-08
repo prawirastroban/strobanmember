@@ -266,7 +266,7 @@ const Profile = () => {
               </div>
 
               <div className="flex-1 min-w-0 pr-1">
-                <h1 className="text-[16px] font-medium text-foreground leading-tight truncate">
+                <h1 className="text-[1rem] font-medium text-foreground leading-tight truncate">
                   {fullName || t.common.member}
                 </h1>
                 <p className="text-[12px] text-muted-foreground truncate">{user?.email}</p>
@@ -280,7 +280,7 @@ const Profile = () => {
 
               <div className="shrink-0 border-l border-border/60 pl-3 text-center">
                 <p className="text-[10px] font-normal text-muted-foreground leading-tight">Poin</p>
-                <p className="text-[20px] font-medium text-primary leading-none mt-0.5 tabular-nums">
+                <p className="text-[1.25rem] font-medium text-primary leading-none mt-0.5 tabular-nums">
                   {points}
                   <span className="text-[11px] align-top ml-0.5">pt</span>
                 </p>
@@ -316,7 +316,7 @@ const Profile = () => {
                 >
                   <Icon className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
                   <div className="flex-1 min-w-0">
-                    <p className="font-normal text-[14px] truncate">{label}</p>
+                    <p className="font-normal text-[0.875rem] truncate">{label}</p>
                     {note && <p className="text-[11px] text-muted-foreground truncate">{note}</p>}
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -328,7 +328,7 @@ const Profile = () => {
 
         <Button
           onClick={() => setLogoutOpen(true)}
-          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-medium text-[14px] hover:brightness-110"
+          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-medium text-[0.875rem] hover:brightness-110"
         >
           <LogOut className="h-4 w-4 mr-2" /> Logout
         </Button>
@@ -339,7 +339,7 @@ const Profile = () => {
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="rounded-3xl max-w-md p-0 overflow-hidden border-border/60">
           <DialogHeader className="px-6 pt-6 pb-2 text-center sm:text-center">
-            <DialogTitle className="text-[18px] font-semibold tracking-tight">{t.profile.accountDetails}</DialogTitle>
+            <DialogTitle className="text-[1.125rem] font-semibold tracking-tight">{t.profile.accountDetails}</DialogTitle>
             <DialogDescription className="text-[12px] text-muted-foreground">
               {t.profile.emailCantChange}
             </DialogDescription>
@@ -383,7 +383,7 @@ const Profile = () => {
                 </p>
               )}
             </div>
-            <Button onClick={handleSave} disabled={saving} className="w-full h-11 rounded-full font-semibold text-[14px] mt-2">
+            <Button onClick={handleSave} disabled={saving} className="w-full h-11 rounded-full font-semibold text-[0.875rem] mt-2">
               {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               {t.common.save}
             </Button>

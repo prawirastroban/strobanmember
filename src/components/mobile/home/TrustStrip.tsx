@@ -85,7 +85,7 @@ const TrustStrip = () => {
 
   return (
     <section className="lg:hidden mt-5 mb-5 px-4" aria-labelledby="reco-title">
-      <h2 id="reco-title" className="text-[14px] font-semibold tracking-tight text-foreground">Rekomendasi untuk kendaraanmu</h2>
+      <h2 id="reco-title" className="text-[0.875rem] font-semibold tracking-tight text-foreground">Rekomendasi untuk kendaraanmu</h2>
 
       <div className="relative mt-2.5 flex items-center gap-3 overflow-hidden rounded-2xl border border-border/40 bg-card/60 px-3 py-2 backdrop-blur-2xl shadow-[0_10px_30px_-18px_hsl(var(--foreground)/0.25),inset_0_1px_2px_hsl(var(--background)/0.6)]">
         
@@ -160,7 +160,7 @@ const TrustStrip = () => {
               <button key={v.id} onClick={() => { setVehId(v.id); localStorage.setItem(VEH_KEY, v.id); setSheet(false); }}
                 className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl border border-border/60 bg-card p-3 text-left">
                 <Car className="h-5 w-5 text-primary" />
-                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{v.brand} {v.model}{v.year ? ` ${v.year}` : ""} · {v.license_plate}</span>
+                <span className="min-w-0 flex-1 truncate text-[0.875rem] font-semibold">{v.brand} {v.model}{v.year ? ` ${v.year}` : ""} · {v.license_plate}</span>
                 {vehicle?.id === v.id && <Check className="h-4 w-4 text-primary" />}
               </button>
             ))}

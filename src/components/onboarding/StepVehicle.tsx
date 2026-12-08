@@ -24,7 +24,7 @@ export default function StepVehicle({ value, onChange }: Props) {
           <Car className="h-5 w-5 text-primary" />
         </span>
         <div>
-          <h3 className="text-[17px] font-semibold tracking-tight">Data kendaraan Anda</h3>
+          <h3 className="text-[1.0625rem] font-semibold tracking-tight">Data kendaraan Anda</h3>
           <p className="text-[12.5px] text-muted-foreground mt-0.5">
             Agar rekomendasi servis, harga ban, dan riwayat perawatan lebih akurat.
           </p>

@@ -15,7 +15,7 @@ export default function StepWhatsApp({ value, onChange }: Props) {
           <MessageCircle className="h-5 w-5 text-[#25D366]" />
         </span>
         <div>
-          <h3 className="text-[17px] font-semibold tracking-tight">Nomor WhatsApp Anda</h3>
+          <h3 className="text-[1.0625rem] font-semibold tracking-tight">Nomor WhatsApp Anda</h3>
           <p className="text-[12.5px] text-muted-foreground mt-0.5">
             Dipakai untuk konfirmasi booking, reminder servis, dan reset password.
           </p>

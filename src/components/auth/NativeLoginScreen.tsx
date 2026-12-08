@@ -103,9 +103,9 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
   );
 
   const redButton =
-    "relative h-14 w-full rounded-full bg-[#D60000] text-[16px] font-semibold text-white shadow-[0_12px_24px_rgba(214,0,0,0.28)] transition-colors hover:bg-[#B80000] active:scale-[0.99] disabled:opacity-60";
+    "relative h-14 w-full rounded-full bg-[#D60000] text-[1rem] font-semibold text-white shadow-[0_12px_24px_rgba(214,0,0,0.28)] transition-colors hover:bg-[#B80000] active:scale-[0.99] disabled:opacity-60";
   const linkBtn = "py-1 text-[13px] font-medium text-[#4B515C] underline underline-offset-[3px]";
-  const title = "text-[20px] font-bold tracking-[-0.01em]";
+  const title = "text-[1.25rem] font-bold tracking-[-0.01em]";
 
   return (
     <div className="relative mx-auto min-h-[100dvh] max-w-md overflow-hidden bg-white text-[#1A1D23]">
@@ -130,7 +130,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
           <form onSubmit={sendCode} className="flex flex-col">
             <label className="flex h-[54px] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-[18px] shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
               <MessageCircle className="h-5 w-5 text-[#5C6370]" aria-hidden="true" />
-              <span className="text-[16px] font-semibold">+62</span>
+              <span className="text-[1rem] font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[#D5D8DD]" aria-hidden="true" />
               <input
                 type="tel"
@@ -141,7 +141,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
                 maxLength={14}
-                className="min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[#8A9099]"
+                className="min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
               />
             </label>
             <label className="mt-3 flex items-start gap-2 px-1 text-[12.5px] leading-[1.5] text-[#4B515C]">
@@ -178,7 +178,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
           <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl bg-white/85 p-1 backdrop-blur-md">
             <div>
               <p className={title}>Masukkan kode</p>
-              <p className="mt-1 text-[14px] text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp {masked}.</p>
+              <p className="mt-1 text-[0.875rem] text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp {masked}.</p>
             </div>
             <input
               type="text"
@@ -188,7 +188,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
               autoFocus
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              className="h-[54px] w-full rounded-full border border-black/[0.08] bg-white text-center text-[22px] font-bold tracking-[0.5em] shadow-[0_8px_24px_rgba(26,29,35,0.08)] outline-none"
+              className="h-[54px] w-full rounded-full border border-black/[0.08] bg-white text-center text-[1.375rem] font-bold tracking-[0.5em] shadow-[0_8px_24px_rgba(26,29,35,0.08)] outline-none"
             />
             <button type="submit" disabled={loading || code.length !== 6} className={`mt-1 ${redButton}`}>
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Masuk"}
@@ -212,7 +212,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         {step === "other" && (
           <div className="flex flex-col gap-3 rounded-3xl bg-white/85 p-1 backdrop-blur-md" role="status">
             <p className={title}>Akun Anda sudah ada</p>
-            <p className="text-[14px] leading-relaxed text-[#4B515C]">
+            <p className="text-[0.875rem] leading-relaxed text-[#4B515C]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[#1A1D23]">{maskedEmail}</b> : "lain"}.
               Masuk lewat Google supaya riwayat servis dan poin Anda tetap ada.
             </p>

@@ -358,7 +358,7 @@ const MyBooking = () => {
                 <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
                   Status Booking
                 </p>
-                <h1 className="text-[22px] sm:text-2xl font-semibold tracking-tight leading-tight">
+                <h1 className="text-[1.375rem] sm:text-2xl font-semibold tracking-tight leading-tight">
                   {booking.service_name}
                 </h1>
                 <p className="text-[13px] text-muted-foreground">
@@ -467,7 +467,7 @@ const MyBooking = () => {
                 )}
                 <div className="pt-2 mt-2 border-t border-border/40 flex items-baseline justify-between">
                   <span className="text-[13px] text-muted-foreground">Total Tagihan</span>
-                  <span className="text-[22px] font-semibold tracking-tight tabular-nums">
+                  <span className="text-[1.375rem] font-semibold tracking-tight tabular-nums">
                     {formatIDR(Number(booking.service_price) + estimasiTotal)}
                   </span>
                 </div>
@@ -475,7 +475,7 @@ const MyBooking = () => {
             ) : (
               <div className="p-6 flex items-baseline justify-between">
                 <span className="text-[13px] text-muted-foreground">Total Tagihan</span>
-                <span className="text-[22px] font-semibold tracking-tight tabular-nums">
+                <span className="text-[1.375rem] font-semibold tracking-tight tabular-nums">
                   {formatIDR(booking.service_price)}
                 </span>
               </div>
@@ -693,7 +693,7 @@ const MyBooking = () => {
           <div className="rounded-3xl border border-border/40 bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
             <DetailRow icon={Car} label="Kendaraan">
               <div className="text-right">
-                <p className="text-[14px] font-medium leading-tight">{booking.car_type || "—"}</p>
+                <p className="text-[0.875rem] font-medium leading-tight">{booking.car_type || "—"}</p>
                 {booking.car_plate_number && (
                   <p className="text-[11px] font-mono uppercase text-muted-foreground mt-0.5">
                     {booking.car_plate_number}
@@ -702,10 +702,10 @@ const MyBooking = () => {
               </div>
             </DetailRow>
             <DetailRow icon={MapPin} label="Cabang">
-              <span className="text-[14px] font-medium capitalize">{booking.branch || "—"}</span>
+              <span className="text-[0.875rem] font-medium capitalize">{booking.branch || "—"}</span>
             </DetailRow>
             <DetailRow icon={Clock} label="Jadwal">
-              <span className="text-[14px] font-medium">
+              <span className="text-[0.875rem] font-medium">
                 {formatDateID(booking.booking_date)} · {booking.booking_time}
               </span>
             </DetailRow>

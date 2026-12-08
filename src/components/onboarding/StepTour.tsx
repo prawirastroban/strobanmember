@@ -12,7 +12,7 @@ export default function StepTour() {
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-[17px] font-semibold tracking-tight">Kenalan dengan fiturnya</h3>
+        <h3 className="text-[1.0625rem] font-semibold tracking-tight">Kenalan dengan fiturnya</h3>
         <p className="text-[12.5px] text-muted-foreground mt-0.5">
           Semua ada di menu bawah aplikasi.
         </p>

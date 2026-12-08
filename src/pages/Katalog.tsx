@@ -322,7 +322,7 @@ const Katalog = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari layanan..."
-                className="min-w-0 flex-1 bg-transparent text-[16px] scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[1rem] scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none"
                 aria-label="Cari layanan"
                 enterKeyHint="search"
               />
@@ -443,7 +443,7 @@ const Katalog = () => {
                   <div className="flex-1 min-w-0 flex flex-col px-3 py-2">
                     <div className="flex items-start gap-2">
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[14px] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+                        <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
                           {s.name}
                         </h3>
                       </div>
@@ -480,7 +480,7 @@ const Katalog = () => {
 
                     <div className="mt-auto pt-2 flex items-end justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-[15px] font-semibold text-primary leading-none truncate tabular-nums">
+                        <p className="text-[0.9375rem] font-semibold text-primary leading-none truncate tabular-nums">
                           {formatIDR(s.price)}
                         </p>
                         <div className="mt-1 flex items-center gap-2">

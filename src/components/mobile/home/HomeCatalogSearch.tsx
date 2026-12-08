@@ -76,7 +76,7 @@ const HomeCatalogSearch = () => {
           onFocus={() => void load()}
           placeholder="Mau cari apa? (ban, oli, servis…)"
           aria-label="Cari ban, oli, atau servis"
-          className="min-w-0 flex-1 bg-transparent text-[16px] scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!shadow-none"
+          className="min-w-0 flex-1 bg-transparent text-[1rem] scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!shadow-none"
           enterKeyHint="search"
         />
         {q && (

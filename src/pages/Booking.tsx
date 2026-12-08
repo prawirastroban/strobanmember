@@ -1148,7 +1148,7 @@ const Booking = () => {
                 <Wrench className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
-                <DialogTitle className="text-[16px] font-bold leading-tight">
+                <DialogTitle className="text-[1rem] font-bold leading-tight">
                   {infoService?.name}
                 </DialogTitle>
                 <DialogDescription className="text-[11px] capitalize mt-0.5">

@@ -42,9 +42,9 @@ const MobileHomeHeader = () => {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] text-muted-foreground leading-tight">Selamat datang</p>
             {user ? (
-              <p className="text-[14px] font-semibold text-foreground truncate leading-snug">{name}</p>
+              <p className="text-[0.875rem] font-semibold text-foreground truncate leading-snug">{name}</p>
             ) : (
-              <button onClick={() => openLoginDialog()} className="text-[14px] font-semibold text-primary inline-flex items-center gap-0.5 min-h-[28px]">
+              <button onClick={() => openLoginDialog()} className="text-[0.875rem] font-semibold text-primary inline-flex items-center gap-0.5 min-h-[28px]">
                 Masuk / Daftar <ChevronRight className="h-3.5 w-3.5" />
               </button>
             )}

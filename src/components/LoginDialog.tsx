@@ -272,7 +272,7 @@ const LoginDialog = () => {
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-sm max-h-[90vh] overflow-y-auto compact-form p-4">
         <DialogHeader className="space-y-1">
-          <DialogTitle className="text-[15px] font-semibold tracking-tight">{t.auth.title}</DialogTitle>
+          <DialogTitle className="text-[0.9375rem] font-semibold tracking-tight">{t.auth.title}</DialogTitle>
           <DialogDescription className="text-[11px] text-center text-muted-foreground line-clamp-2">
             {t.auth.subtitle}
           </DialogDescription>

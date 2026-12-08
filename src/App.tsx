@@ -39,6 +39,7 @@ import WhatsAppRequiredGate from "@/components/WhatsAppRequiredGate";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 import NativeCompleteProfile from "@/components/onboarding/NativeCompleteProfile";
 import NativeLoginGate from "@/components/auth/NativeLoginGate";
+import MergedAccountGuard from "@/components/auth/MergedAccountGuard";
 import AndroidBackHandler from "@/components/AndroidBackHandler";
 import NativeAuthBridge from "@/components/NativeAuthBridge";
 import Index from "./pages/Index";
@@ -217,6 +218,7 @@ const App = () => (
           <WhatsAppRequiredGate />
           <OnboardingWizard />
           <NativeLoginGate />
+          <MergedAccountGuard />
           <NativeCompleteProfile />
           <AndroidBackHandler />
           <NativeAuthBridge />

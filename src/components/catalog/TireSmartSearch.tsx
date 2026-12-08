@@ -74,7 +74,7 @@ const TireSmartSearch = ({
                   onChange(s);
                   setOpen(false);
                 }}
-                className="w-full flex items-center gap-2 px-3.5 min-h-11 text-left text-[15px] text-popover-foreground border-b border-border/60 last:border-0 hover:bg-muted active:bg-muted transition-colors"
+                className="w-full flex items-center gap-2 px-3.5 min-h-11 text-left text-[0.9375rem] text-popover-foreground border-b border-border/60 last:border-0 hover:bg-muted active:bg-muted transition-colors"
               >
                 <Search className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <span className="truncate">{s}</span>

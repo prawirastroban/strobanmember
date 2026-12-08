@@ -10,7 +10,7 @@ const ITEMS = [
 /** Keunggulan Stroban — kartu kaca ringkas. */
 const HowToBook = () => (
   <section className="lg:hidden mb-6 px-4" aria-labelledby="why-stroban-title">
-    <h2 id="why-stroban-title" className="text-[14px] font-semibold tracking-tight text-foreground">
+    <h2 id="why-stroban-title" className="text-[0.875rem] font-semibold tracking-tight text-foreground">
       Kenapa Stroban?
     </h2>
     <div className="mt-2.5 grid grid-cols-2 gap-2.5">

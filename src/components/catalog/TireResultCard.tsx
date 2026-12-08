@@ -43,7 +43,7 @@ const TireResultCard = ({ tire, onOpen }: TireResultCardProps) => (
           <Badge className="mb-1 bg-primary text-primary-foreground text-[11px] uppercase tracking-wide">
             Ban
           </Badge>
-          <h3 className="text-[14px] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+          <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
             {tire.brand} {tire.type}
           </h3>
         </div>

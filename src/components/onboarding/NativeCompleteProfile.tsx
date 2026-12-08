@@ -16,7 +16,7 @@ const STAFF_ROLES = ["admin", "staff", "admin_cabang", "mekanik", "head_mekanik"
 type Status = { name: string; phone: string; phoneOk: boolean; vehicles: number };
 
 const inputCls =
-  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-3.5 text-[16px] text-[#1A1D23] outline-none placeholder:text-[#8A9099] focus:ring-2 focus:ring-[#D60000]/30";
+  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-3.5 text-[1rem] text-[#1A1D23] outline-none placeholder:text-[#8A9099] focus:ring-2 focus:ring-[#D60000]/30";
 const labelCls = "block text-[13px] font-semibold text-[#4B515C]";
 
 /**
@@ -166,10 +166,10 @@ export default function NativeCompleteProfile() {
       <form onSubmit={save} className="mx-auto flex max-w-md flex-col gap-4 px-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 id="lengkapi-title" className="text-[30px] font-extrabold leading-tight tracking-tight">
+            <h1 id="lengkapi-title" className="text-[1.875rem] font-extrabold leading-tight tracking-tight">
               Lengkapi data kamu
             </h1>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#4B515C]">
+            <p className="mt-1.5 text-[0.875rem] leading-relaxed text-[#4B515C]">
               Sekali isi, dipakai untuk booking, SPK, dan rekomendasi servis.
             </p>
           </div>
@@ -199,7 +199,7 @@ export default function NativeCompleteProfile() {
           <span className={labelCls}>Nomor WhatsApp</span>
           {status.phoneOk ? (
             <div className="mt-1 flex h-12 items-center justify-between rounded-2xl bg-[#F4F5F7] px-3.5">
-              <span className="text-[16px]">{status.phone}</span>
+              <span className="text-[1rem]">{status.phone}</span>
               <span className="flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2.5 py-1 text-[12px] font-semibold text-[#1E6B34]">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" /> Terverifikasi
               </span>
@@ -208,7 +208,7 @@ export default function NativeCompleteProfile() {
             <div className="mt-1 flex flex-col gap-2">
               <div className="flex gap-2">
                 <label className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-2xl bg-[#F4F5F7] px-3.5">
-                  <span className="text-[16px] font-semibold">+62</span>
+                  <span className="text-[1rem] font-semibold">+62</span>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -220,14 +220,14 @@ export default function NativeCompleteProfile() {
                       setCodeSent(false);
                     }}
                     maxLength={14}
-                    className="min-w-0 flex-1 bg-transparent text-[16px] outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-[1rem] outline-none"
                   />
                 </label>
                 <button
                   type="button"
                   onClick={sendCode}
                   disabled={busy !== "" || cooldown > 0}
-                  className="h-12 shrink-0 rounded-2xl bg-[#1A1D23] px-4 text-[14px] font-semibold text-white disabled:opacity-50"
+                  className="h-12 shrink-0 rounded-2xl bg-[#1A1D23] px-4 text-[0.875rem] font-semibold text-white disabled:opacity-50"
                 >
                   {busy === "send" ? <Loader2 className="h-4 w-4 animate-spin" /> : cooldown > 0 ? `${cooldown}s` : codeSent ? "Kirim ulang" : "Kirim kode"}
                 </button>
@@ -242,13 +242,13 @@ export default function NativeCompleteProfile() {
                     placeholder="Kode 6 angka"
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    className="h-12 min-w-0 flex-1 rounded-2xl bg-[#F4F5F7] px-3.5 text-[18px] font-semibold tracking-[0.3em] outline-none"
+                    className="h-12 min-w-0 flex-1 rounded-2xl bg-[#F4F5F7] px-3.5 text-[1.125rem] font-semibold tracking-[0.3em] outline-none"
                   />
                   <button
                     type="button"
                     onClick={linkPhone}
                     disabled={busy !== "" || code.length !== 6}
-                    className="h-12 shrink-0 rounded-2xl bg-[#D60000] px-4 text-[14px] font-semibold text-white disabled:opacity-50"
+                    className="h-12 shrink-0 rounded-2xl bg-[#D60000] px-4 text-[0.875rem] font-semibold text-white disabled:opacity-50"
                   >
                     {busy === "link" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verifikasi"}
                   </button>
@@ -260,7 +260,7 @@ export default function NativeCompleteProfile() {
 
         {needVehicle && (
           <>
-            <p className="mt-1 text-[18px] font-extrabold">Mobil kamu</p>
+            <p className="mt-1 text-[1.125rem] font-extrabold">Mobil kamu</p>
             <div className="grid grid-cols-2 gap-3">
               <label className={labelCls}>
                 Merek
@@ -295,7 +295,7 @@ export default function NativeCompleteProfile() {
         <button
           type="submit"
           disabled={busy !== ""}
-          className="mt-1 h-[60px] w-full rounded-full bg-[#D60000] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
+          className="mt-1 h-[60px] w-full rounded-full bg-[#D60000] text-[1rem] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
         >
           {busy === "save" ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Simpan & mulai"}
         </button>

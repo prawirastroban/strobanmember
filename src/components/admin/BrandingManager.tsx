@@ -332,7 +332,7 @@ const BrandingManager = () => {
                 </div>
               </div>
             </div>
-            <h3 className="mt-3 text-[18px] leading-snug text-[#8a64d6] dark:text-[#a78bfa] font-medium truncate">
+            <h3 className="mt-3 text-[1.125rem] leading-snug text-[#8a64d6] dark:text-[#a78bfa] font-medium truncate">
               {previewTitle}
             </h3>
             <p className="text-[13px] text-muted-foreground leading-snug line-clamp-2 mt-1">

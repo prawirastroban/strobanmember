@@ -125,7 +125,7 @@ export default function WhatsAppRequiredGate() {
           <div className="mx-auto h-12 w-12 rounded-full bg-[#25D366]/15 flex items-center justify-center mb-2">
             <MessageCircle className="h-6 w-6 text-[#25D366]" />
           </div>
-          <DialogTitle className="text-[18px] font-semibold tracking-tight">
+          <DialogTitle className="text-[1.125rem] font-semibold tracking-tight">
             Lengkapi nomor WhatsApp Anda
           </DialogTitle>
           <DialogDescription className="text-[12.5px] text-muted-foreground">
@@ -168,7 +168,7 @@ export default function WhatsAppRequiredGate() {
           <Button
             onClick={handleSave}
             disabled={saving || signingOut}
-            className="w-full h-11 rounded-full font-semibold text-[14px] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
+            className="w-full h-11 rounded-full font-semibold text-[0.875rem] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {saveError ? "Coba lagi" : "Simpan & Lanjutkan"}

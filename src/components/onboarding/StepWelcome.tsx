@@ -11,7 +11,7 @@ export default function StepWelcome({ name }: { name?: string | null }) {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-[19px] font-semibold tracking-tight">
+        <h3 className="text-[1.1875rem] font-semibold tracking-tight">
           Halo{name ? `, ${name.split(" ")[0]}` : ""} 👋
         </h3>
         <p className="text-[13px] text-muted-foreground mt-1">
