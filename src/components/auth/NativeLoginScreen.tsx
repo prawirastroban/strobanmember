@@ -186,8 +186,8 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 {Array.from({ length: 6 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`flex h-[2.75rem] items-center justify-center rounded-xl border bg-white text-[1.25rem] font-bold leading-none ${
-                      i === Math.min(code.length, 5) ? "border-[#1A1D23]/40" : "border-[#E5E7EB]"
+                    className={`flex h-[2.75rem] items-center justify-center rounded-xl text-[1.25rem] font-bold leading-none transition-colors ${
+                      i === Math.min(code.length, 5) ? "bg-[#E3E5E9]" : "bg-[#F1F2F4]"
                     }`}
                   >
                     {code[i] ?? ""}
