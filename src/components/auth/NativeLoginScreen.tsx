@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Loader2, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { callPhoneOtp, toPhone62 } from "@/lib/phoneOtp";
 import heroMasuk from "@/assets/hero-masuk.webp";
@@ -10,7 +10,8 @@ interface Props {
   brandName?: string;
   googleLoading: boolean;
   onGoogle: () => void;
-  onEmail: () => void;
+  /** Tidak dipakai lagi: login email dihapus dari layar ini (8 Des 2026). */
+  onEmail?: () => void;
 }
 
 function GoogleIcon() {
@@ -29,7 +30,7 @@ function GoogleIcon() {
  * Pilihan utama: OTP WhatsApp dan Google. Email + password hanya link kecil.
  * Tampilan: mockup "Masuk · Montserrat (final)" (8 Des 2026), aturan di shared/aturan-desain-ui.md.
  */
-export default function NativeLoginScreen({ logo, brandName, googleLoading, onGoogle, onEmail }: Props) {
+export default function NativeLoginScreen({ logo, brandName, googleLoading, onGoogle }: Props) {
   const { toast } = useToast();
   const [step, setStep] = useState<"phone" | "code" | "other">("phone");
   const [phoneInput, setPhoneInput] = useState("");
@@ -90,16 +91,13 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
     window.location.href = res.action_link;
   };
 
-  // Tombol masuk lain: squircle putih, ikon saja (label untuk pembaca layar).
+  // Tombol masuk lain: squircle putih, hanya Google (login email dihapus, keputusan Pram 8 Des).
   const squircle =
     "flex h-14 w-14 items-center justify-center rounded-2xl border border-[#EEF0F2] bg-white text-[#1A1D23] shadow-[0_6px_16px_rgba(26,29,35,0.08)] transition-transform active:scale-95 disabled:opacity-60";
   const otherLogins = (
     <div className="flex justify-center gap-4">
       <button type="button" onClick={onGoogle} disabled={googleLoading} aria-label="Masuk dengan Google" className={squircle}>
         {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <GoogleIcon />}
-      </button>
-      <button type="button" onClick={onEmail} aria-label="Masuk pakai email" className={squircle}>
-        <Mail className="h-[22px] w-[22px]" strokeWidth={1.9} aria-hidden="true" />
       </button>
     </div>
   );
@@ -216,7 +214,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             <p className={title}>Akun Anda sudah ada</p>
             <p className="text-[14px] leading-relaxed text-[#4B515C]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[#1A1D23]">{maskedEmail}</b> : "lain"}.
-              Masuk lewat Google atau email supaya riwayat servis dan poin Anda tetap ada.
+              Masuk lewat Google supaya riwayat servis dan poin Anda tetap ada.
             </p>
             <div className="mt-2">{otherLogins}</div>
             <button type="button" onClick={() => setStep("phone")} className={`self-center ${linkBtn}`}>

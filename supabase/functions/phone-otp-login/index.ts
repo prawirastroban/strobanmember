@@ -56,6 +56,58 @@ async function sendWa(phone: string, message: string) {
   }
 }
 
+function phoneVariants(phone: string): string[] {
+  return [phone, `+${phone}`, `0${phone.slice(2)}`, phone.slice(2)];
+}
+
+const isPhoneEmail = (email: string | undefined | null) => {
+  const e = (email || "").toLowerCase();
+  return e.endsWith(`@${PHONE_EMAIL_DOMAIN}`) || e.endsWith(`@${LEGACY_DOMAIN}`);
+};
+
+function maskEmail(email: string): string {
+  const [name, domain] = email.split("@");
+  if (!domain) return email;
+  return name.slice(0, 2) + "***@" + domain;
+}
+
+// Cek kode OTP terbaru untuk nomor ini. Kalau benar, kode ditandai terpakai.
+async function checkOtp(
+  supabase: any,
+  phone: string,
+  code: string,
+): Promise<{ ok: true } | { ok: false; error: string; status: number }> {
+  const { data: row } = await supabase
+    .from("phone_otp_codes")
+    .select("*")
+    .eq("phone", phone)
+    .is("consumed_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (!row) return { ok: false, error: "Kode tidak ditemukan atau sudah dipakai", status: 400 };
+  if (new Date(row.expires_at).getTime() < Date.now()) {
+    return { ok: false, error: "Kode sudah kedaluwarsa. Minta kode baru.", status: 400 };
+  }
+  if ((row.attempts ?? 0) >= MAX_ATTEMPTS) {
+    return { ok: false, error: "Terlalu banyak percobaan. Minta kode baru.", status: 429 };
+  }
+  const candidate = await sha256Hex(code + ":" + phone);
+  if (candidate !== row.code_hash) {
+    await supabase
+      .from("phone_otp_codes")
+      .update({ attempts: (row.attempts ?? 0) + 1 })
+      .eq("id", row.id);
+    return { ok: false, error: "Kode OTP salah", status: 400 };
+  }
+  await supabase
+    .from("phone_otp_codes")
+    .update({ consumed_at: new Date().toISOString() })
+    .eq("id", row.id);
+  return { ok: true };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -122,37 +174,8 @@ Deno.serve(async (req) => {
       const code = String(body?.code || "").replace(/\D/g, "");
       if (!phone || code.length !== 6) return json({ error: "Input tidak valid" }, 400);
 
-      const { data: row } = await supabase
-        .from("phone_otp_codes")
-        .select("*")
-        .eq("phone", phone)
-        .is("consumed_at", null)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (!row) return json({ error: "Kode tidak ditemukan atau sudah dipakai" }, 400);
-      if (new Date(row.expires_at).getTime() < Date.now()) {
-        return json({ error: "Kode sudah kedaluwarsa. Minta kode baru." }, 400);
-      }
-      if ((row.attempts ?? 0) >= MAX_ATTEMPTS) {
-        return json({ error: "Terlalu banyak percobaan. Minta kode baru." }, 429);
-      }
-
-      const candidate = await sha256Hex(code + ":" + phone);
-      if (candidate !== row.code_hash) {
-        await supabase
-          .from("phone_otp_codes")
-          .update({ attempts: (row.attempts ?? 0) + 1 })
-          .eq("id", row.id);
-        return json({ error: "Kode OTP salah" }, 400);
-      }
-
-      // Mark consumed
-      await supabase
-        .from("phone_otp_codes")
-        .update({ consumed_at: new Date().toISOString() })
-        .eq("id", row.id);
+      const otp = await checkOtp(supabase, phone, code);
+      if (!otp.ok) return json({ error: otp.error }, otp.status);
 
       // Find or create user
       const newEmail = `${phone}@${PHONE_EMAIL_DOMAIN}`;
@@ -163,8 +186,7 @@ Deno.serve(async (req) => {
       };
       // Targeted lookup: profile by phone → auth user by id.
       const findUser = async (): Promise<any | null> => {
-        const variants = [phone, `+${phone}`, phone.startsWith("62") ? `0${phone.slice(2)}` : phone];
-        const { data: profs } = await supabase.from("profiles").select("id").in("phone", variants).limit(10);
+        const { data: profs } = await supabase.from("profiles").select("id").in("phone", phoneVariants(phone)).limit(10);
         for (const p of profs || []) {
           const { data } = await supabase.auth.admin.getUserById(p.id);
           if (data?.user && matches(data.user)) return data.user;
@@ -180,6 +202,36 @@ Deno.serve(async (req) => {
         return null;
       };
       let user: any = await findUser();
+
+      if (!user) {
+        // Nomor ini tersimpan di akun yang masuk lewat Google/email (nomornya
+        // dulu diketik tanpa OTP). Jangan bikin akun dobel dan jangan langsung
+        // masuk ke akun itu: arahkan user masuk lewat Google/email.
+        const { data: others } = await supabase
+          .from("profiles")
+          .select("id")
+          .in("phone", phoneVariants(phone))
+          .limit(10);
+        let emailAccount: any = null;
+        for (const p of others || []) {
+          const { data } = await supabase.auth.admin.getUserById(p.id);
+          const u = data?.user;
+          if (!u?.email || isPhoneEmail(u.email)) continue;
+          const providers: string[] = (u.app_metadata as any)?.providers ?? [];
+          if (providers.includes("google")) {
+            // Akun Google: arahkan masuk lewat Google (jangan bikin akun dobel).
+            return json({
+              error: "Nomor ini sudah terhubung ke akun Google. Silakan masuk lewat Google.",
+              code: "USE_OTHER_LOGIN",
+              masked_email: maskEmail(u.email),
+            }, 409);
+          }
+          emailAccount ??= u;
+        }
+        // Akun lama email + kata sandi: login email sudah dihapus dari app
+        // (keputusan Pram 8 Des), jadi OTP WA yang benar masuk ke akun itu.
+        if (emailAccount) user = emailAccount;
+      }
 
       if (!user) {
         const tempPassword = crypto.randomUUID().replace(/-/g, "") + "Aa1!";
@@ -211,6 +263,13 @@ Deno.serve(async (req) => {
         }
       }
 
+      // Login OTP berhasil = nomor terbukti milik user ini.
+      await supabase
+        .from("profiles")
+        .update({ phone_verified: true, phone_verified_at: new Date().toISOString() })
+        .eq("id", user.id)
+        .eq("phone_verified", false);
+
       // Generate magic link for session bootstrap
       const siteUrl = Deno.env.get("SITE_URL") || "https://www.bengkelstroban.com";
       const { data: linkData, error: linkErr } = await supabase.auth.admin.generateLink({
@@ -223,6 +282,47 @@ Deno.serve(async (req) => {
       }
 
       return json({ ok: true, action_link: linkData.properties.action_link });
+    }
+
+    // -------- LINK: verifikasi nomor untuk user yang sudah login (mis. Google) --------
+    if (action === "link") {
+      const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+      const { data: authData } = await supabase.auth.getUser(token);
+      const me = authData?.user;
+      if (!me) return json({ error: "Sesi tidak valid. Silakan masuk lagi." }, 401);
+
+      const phone = normalizePhone(String(body?.phone || ""));
+      const code = String(body?.code || "").replace(/\D/g, "");
+      if (!phone || code.length !== 6) return json({ error: "Input tidak valid" }, 400);
+
+      const otp = await checkOtp(supabase, phone, code);
+      if (!otp.ok) return json({ error: otp.error }, otp.status);
+
+      // Nomor sudah dipakai akun lain → jangan dobel, arahkan masuk lewat WA.
+      const { data: taken } = await supabase
+        .from("profiles")
+        .select("id")
+        .in("phone", phoneVariants(phone))
+        .neq("id", me.id)
+        .limit(1);
+      if (taken && taken.length > 0) {
+        return json({
+          error: "Nomor ini sudah dipakai akun lain. Keluar lalu masuk lewat WhatsApp dengan nomor ini.",
+          code: "PHONE_TAKEN",
+        }, 409);
+      }
+
+      const { error: upErr } = await supabase
+        .from("profiles")
+        .update({
+          phone,
+          phone_verified: true,
+          phone_verified_at: new Date().toISOString(),
+        })
+        .eq("id", me.id);
+      if (upErr) return json({ error: "Gagal menyimpan nomor. Coba lagi." }, 500);
+
+      return json({ ok: true, phone });
     }
 
     return json({ error: "Action tidak dikenal" }, 400);

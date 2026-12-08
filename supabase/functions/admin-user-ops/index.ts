@@ -186,11 +186,16 @@ Deno.serve(async (req) => {
       const emailIn = emailRaw || `${waPhone}@phone.bengkelstroban.com`;
 
       // Detect duplicate by phone (existing profile with same phone)
-      const { data: phoneProfile } = await supabaseAdmin
+      // Nomor di profil tersimpan dalam berbagai format (62…, +62…, 0…, 8…).
+      // Cek semua format supaya akun yang sudah ada (mis. akun Google) dipakai
+      // lagi, bukan dibuatkan akun baru. Ambil yang paling lama kalau ada >1.
+      const { data: phoneMatches } = await supabaseAdmin
         .from("profiles")
         .select("id, full_name")
-        .eq("phone", waPhone)
-        .maybeSingle();
+        .in("phone", [waPhone, `+${waPhone}`, `0${waPhone.slice(2)}`, waPhone.slice(2)])
+        .order("created_at", { ascending: true })
+        .limit(1);
+      const phoneProfile = phoneMatches?.[0] ?? null;
 
       // Fast path: if the phone already exists, reuse that profile without
       // scanning auth users. This keeps Quick Booking responsive for repeat
@@ -228,12 +233,14 @@ Deno.serve(async (req) => {
       }
 
       // Upsert profile (trigger may have already created one)
+      // Akun lama yang dipakai ulang: jangan timpa nama yang sudah ada dan
+      // jangan ubah sumber akunnya (mis. "google") jadi "staff_created".
       const { error: profileUpsertError } = await supabaseAdmin.from("profiles").upsert({
         id: targetId,
-        full_name: fullName,
+        full_name: reusedExisting && phoneProfile?.full_name?.trim() ? phoneProfile.full_name : fullName,
         phone: waPhone,
         is_verified: true,
-        acquisition_source: "staff_created",
+        ...(reusedExisting ? {} : { acquisition_source: "staff_created" }),
       }, { onConflict: "id" });
       if (profileUpsertError) {
         return new Response(JSON.stringify({ error: `Gagal menyimpan profil: ${profileUpsertError.message}` }), {
