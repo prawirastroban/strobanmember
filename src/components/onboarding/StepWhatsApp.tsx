@@ -24,7 +24,7 @@ export default function StepWhatsApp({ value, onChange }: Props) {
 
       <div>
         <Label htmlFor="onb-phone" className="text-[11px] text-muted-foreground">
-          Nomor WhatsApp aktif <span className="text-[#ff2b2b] font-semibold">• Wajib</span>
+          Nomor WhatsApp aktif <span className="text-[#D60000] font-semibold">• Wajib</span>
         </Label>
         <div className="flex mt-1">
           <div className="flex items-center justify-center px-3 border border-r-0 rounded-l-xl bg-muted text-muted-foreground text-sm">

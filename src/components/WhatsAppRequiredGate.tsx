@@ -151,7 +151,7 @@ export default function WhatsAppRequiredGate() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                 maxLength={13}
-                className="rounded-l-none rounded-r-xl h-11 text-sm ring-2 ring-[#ff2b2b]/40 focus-visible:ring-[#ff2b2b]"
+                className="rounded-l-none rounded-r-xl h-11 text-sm ring-2 ring-[#D60000]/40 focus-visible:ring-[#D60000]"
               />
             </div>
             <p className="text-[10.5px] text-muted-foreground mt-1.5">
@@ -168,7 +168,7 @@ export default function WhatsAppRequiredGate() {
           <Button
             onClick={handleSave}
             disabled={saving || signingOut}
-            className="w-full h-11 rounded-full font-semibold text-[14px] bg-[#ff2b2b] hover:bg-[#ff2b2b]/90 text-white shadow-[0_0_14px_rgba(255,43,43,0.4)]"
+            className="w-full h-11 rounded-full font-semibold text-[14px] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {saveError ? "Coba lagi" : "Simpan & Lanjutkan"}

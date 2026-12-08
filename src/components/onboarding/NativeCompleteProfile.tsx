@@ -16,7 +16,7 @@ const STAFF_ROLES = ["admin", "staff", "admin_cabang", "mekanik", "head_mekanik"
 type Status = { name: string; phone: string; phoneOk: boolean; vehicles: number };
 
 const inputCls =
-  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-3.5 text-[16px] text-[#1A1D23] outline-none placeholder:text-[#8A9099] focus:ring-2 focus:ring-[#E01B1B]/30";
+  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-3.5 text-[16px] text-[#1A1D23] outline-none placeholder:text-[#8A9099] focus:ring-2 focus:ring-[#D60000]/30";
 const labelCls = "block text-[13px] font-semibold text-[#4B515C]";
 
 /**
@@ -248,7 +248,7 @@ export default function NativeCompleteProfile() {
                     type="button"
                     onClick={linkPhone}
                     disabled={busy !== "" || code.length !== 6}
-                    className="h-12 shrink-0 rounded-2xl bg-[#E01B1B] px-4 text-[14px] font-semibold text-white disabled:opacity-50"
+                    className="h-12 shrink-0 rounded-2xl bg-[#D60000] px-4 text-[14px] font-semibold text-white disabled:opacity-50"
                   >
                     {busy === "link" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verifikasi"}
                   </button>
@@ -287,7 +287,7 @@ export default function NativeCompleteProfile() {
         )}
 
         {error && (
-          <div role="alert" className="rounded-2xl border border-[#E01B1B]/30 bg-[#FDECEC] px-3.5 py-2.5 text-[13px] text-[#B31414]">
+          <div role="alert" className="rounded-2xl border border-[#D60000]/30 bg-[#FDECEC] px-3.5 py-2.5 text-[13px] text-[#B80000]">
             {error}
           </div>
         )}
@@ -295,7 +295,7 @@ export default function NativeCompleteProfile() {
         <button
           type="submit"
           disabled={busy !== ""}
-          className="mt-1 h-[60px] w-full rounded-full bg-[#E01B1B] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(224,27,27,0.3)] disabled:opacity-60"
+          className="mt-1 h-[60px] w-full rounded-full bg-[#D60000] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
         >
           {busy === "save" ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Simpan & mulai"}
         </button>

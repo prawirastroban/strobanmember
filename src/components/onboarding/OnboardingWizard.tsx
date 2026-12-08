@@ -181,7 +181,7 @@ export default function OnboardingWizard() {
                 <span
                   key={i}
                   className={`h-1.5 flex-1 rounded-full transition-colors ${
-                    i <= current ? "bg-[#ff2b2b]" : "bg-muted"
+                    i <= current ? "bg-[#D60000]" : "bg-muted"
                   }`}
                 />
               ))}
@@ -211,7 +211,7 @@ export default function OnboardingWizard() {
           <Button
             onClick={handleNext}
             disabled={saving}
-            className="w-full h-11 rounded-full font-semibold text-[14px] bg-[#ff2b2b] hover:bg-[#ff2b2b]/90 text-white shadow-[0_0_14px_rgba(255,43,43,0.4)]"
+            className="w-full h-11 rounded-full font-semibold text-[14px] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {saveError ? "Coba lagi" : current === 0 ? "Mulai" : current === 3 ? "Mulai pakai aplikasi" : "Lanjut"}

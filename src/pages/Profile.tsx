@@ -361,7 +361,7 @@ const Profile = () => {
               <Label htmlFor="phone" className="text-[11px] text-muted-foreground flex items-center gap-1.5">
                 <Phone className="h-3 w-3" /> {t.profile.phoneLabel}
                 {(!phone || phone.trim().length < 8) && (
-                  <span className="ml-1 text-[10px] font-semibold text-[#ff2b2b]">• Wajib diisi</span>
+                  <span className="ml-1 text-[10px] font-semibold text-[#D60000]">• Wajib diisi</span>
                 )}
               </Label>
               <Input
@@ -373,7 +373,7 @@ const Profile = () => {
                 maxLength={20}
                 className={`rounded-xl h-11 mt-1 text-sm ${
                   !phone || phone.trim().length < 8
-                    ? "ring-2 ring-[#ff2b2b]/60 focus-visible:ring-[#ff2b2b] shadow-[0_0_14px_rgba(255,43,43,0.35)]"
+                    ? "ring-2 ring-[#D60000]/60 focus-visible:ring-[#D60000] shadow-[0_0_14px_rgba(214,0,0,0.35)]"
                     : ""
                 }`}
               />

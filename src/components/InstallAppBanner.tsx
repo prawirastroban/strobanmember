@@ -147,7 +147,7 @@ const InstallAppBanner = () => {
         className="fixed z-40 left-0 right-0 bottom-16 md:bottom-4 md:left-auto md:right-4 md:w-[340px] px-3 md:px-0 animate-in slide-in-from-bottom-4 fade-in duration-300"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
-        <div className="relative rounded-2xl border border-primary/30 bg-background/85 backdrop-blur-xl shadow-[0_8px_32px_rgba(255,43,43,0.25)] p-3 flex items-center gap-3 overflow-hidden">
+        <div className="relative rounded-2xl border border-primary/30 bg-background/85 backdrop-blur-xl shadow-[0_8px_32px_rgba(214,0,0,0.25)] p-3 flex items-center gap-3 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
           <img
             src={logoLight}
@@ -162,7 +162,7 @@ const InstallAppBanner = () => {
           </div>
           <button
             onClick={handleInstall}
-            className="relative shrink-0 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground text-xs font-semibold px-3 py-2 shadow-[0_0_16px_rgba(255,43,43,0.5)] hover:scale-[1.03] transition-transform"
+            className="relative shrink-0 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground text-xs font-semibold px-3 py-2 shadow-[0_0_16px_rgba(214,0,0,0.5)] hover:scale-[1.03] transition-transform"
           >
             <Download className="h-3.5 w-3.5" />
             {ctaLabel}

@@ -54,13 +54,13 @@ type ServiceRow = {
 // Visual defaults per kategori (gradient + warna). Label kategori diambil dari
 // tabel `service_categories` via useServiceCategories hook (single source of truth).
 const CATEGORY_STYLE: Record<string, { gradient: [string, string]; color: string; description: string }> = {
-  tires:       { gradient: ["#FF4B4B", "#D63030"], color: "#E53935", description: "Ganti ban, spooring, balancing, & rotasi." },
+  tires:       { gradient: ["#D60000", "#D60000"], color: "#D60000", description: "Ganti ban, spooring, balancing, & rotasi." },
   maintenance: { gradient: ["#FF7A45", "#E64A19"], color: "#E64A19", description: "Servis berkala, ganti oli, dan perawatan mesin." },
   ac:          { gradient: ["#FF5C8A", "#D81B60"], color: "#D81B60", description: "Servis & isi ulang freon AC." },
   electrical:  { gradient: ["#FF6B6B", "#C2185B"], color: "#C2185B", description: "Aki, kabel, lampu, & sistem kelistrikan." },
-  body:        { gradient: ["#FF5252", "#B71C1C"], color: "#B71C1C", description: "Cuci, poles, & detailing eksterior." },
+  body:        { gradient: ["#FF5252", "#B80000"], color: "#B80000", description: "Cuci, poles, & detailing eksterior." },
 };
-const DEFAULT_STYLE = { gradient: ["#FF4B4B", "#D63030"] as [string, string], color: "#E53935", description: "Layanan lainnya." };
+const DEFAULT_STYLE = { gradient: ["#D60000", "#D60000"] as [string, string], color: "#D60000", description: "Layanan lainnya." };
 
 // Convert hex (#RRGGBB) to rgba string with given alpha. Used so the
 // "tinted" background works on BOTH light and dark themes — instead of
