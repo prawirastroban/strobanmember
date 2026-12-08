@@ -1019,7 +1019,7 @@ All colors MUST be HSL.
   /* Primary brand button — subtle inner-glow border */
   button[class*="bg-[#D60000]"],
   a[class*="bg-[#D60000]"] {
-    border: 1px solid rgba(255, 80, 80, 0.32);
+    border: 1px solid rgba(214, 0, 0, 0.32);
   }
 
   /* ---- Inputs / Textareas / Select triggers ---- */
@@ -1102,7 +1102,7 @@ All colors MUST be HSL.
   /* Default (dark) styles — neon red glow */
   .btn-primary-light {
     background: linear-gradient(180deg, #D60000 0%, #D60000 100%);
-    border: 1px solid rgba(255, 80, 80, 0.65);
+    border: 1px solid rgba(214, 0, 0, 0.65);
     border-radius: 13px;
     padding: 13px 24px;
     min-height: 44px;
@@ -1359,7 +1359,7 @@ html, body {
   [role="switch"][data-state="checked"] {
     background-color: #D60000 !important;
     box-shadow: 0 0 10px rgba(214,0,0, 0.45);
-    border-color: rgba(255, 80, 80, 0.65);
+    border-color: rgba(214, 0, 0, 0.65);
   }
   .light [role="switch"],
   [data-theme="light"] [role="switch"] {

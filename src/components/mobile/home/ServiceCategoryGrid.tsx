@@ -58,7 +58,7 @@ const CATEGORY_STYLE: Record<string, { gradient: [string, string]; color: string
   maintenance: { gradient: ["#FF7A45", "#E64A19"], color: "#E64A19", description: "Servis berkala, ganti oli, dan perawatan mesin." },
   ac:          { gradient: ["#FF5C8A", "#D81B60"], color: "#D81B60", description: "Servis & isi ulang freon AC." },
   electrical:  { gradient: ["#FF6B6B", "#C2185B"], color: "#C2185B", description: "Aki, kabel, lampu, & sistem kelistrikan." },
-  body:        { gradient: ["#FF5252", "#B80000"], color: "#B80000", description: "Cuci, poles, & detailing eksterior." },
+  body:        { gradient: ["#D60000", "#B80000"], color: "#B80000", description: "Cuci, poles, & detailing eksterior." },
 };
 const DEFAULT_STYLE = { gradient: ["#D60000", "#D60000"] as [string, string], color: "#D60000", description: "Layanan lainnya." };
 
