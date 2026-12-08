@@ -181,7 +181,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
               <p className="mt-1 text-[0.875rem] leading-snug text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[#1A1D23]">{masked}</b>.</p>
             </div>
             {/* 6 kotak angka; satu input transparan di atasnya supaya tempel/isi otomatis SMS tetap jalan. */}
-            <div className="field-wrap relative rounded-2xl border border-transparent">
+            <div className="relative rounded-2xl">
               <div className="grid grid-cols-6 gap-2" aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <span
