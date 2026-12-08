@@ -26,7 +26,7 @@ interface BookingRow {
 const fmtRp = (n: number) =>
   "Rp " + (n || 0).toLocaleString("id-ID", { maximumFractionDigits: 0 });
 
-const BRANCH_COLORS = ["#E53935", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899"];
+const BRANCH_COLORS = ["#D60000", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899"];
 
 interface CRMAnalyticsProps {
   /** ISO start datetime override (e.g. from a shared filter bar). */

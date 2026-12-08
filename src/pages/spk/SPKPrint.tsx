@@ -22,7 +22,7 @@ import {
   type EstimasiDisplay,
 } from "@/lib/spk/spkDisplayMap";
 
-const BRAND = "#ff2b2b";
+const BRAND = "#D60000";
 
 // A4 geometry — the document is authored at a fixed 794px width (=210mm @96dpi)
 // and never reflows, so screen preview, browser print and the exported PDF are
@@ -720,11 +720,11 @@ function EstimasiCard({ est }: { est: EstimasiDisplay }) {
   const fmt = (n: number) => `Rp ${new Intl.NumberFormat("id-ID").format(Math.max(0, n))}`;
   const urgLabel = (u: "ok" | "bad" | "—") =>
     u === "ok" ? { text: "OK", bg: "#FEF3C7", fg: "#92400E" }
-    : u === "bad" ? { text: "BAD", bg: "#FEE2E2", fg: "#991B1B" }
+    : u === "bad" ? { text: "BAD", bg: "#FEE2E2", fg: "#B80000" }
     : { text: "—", bg: "#F1F5F9", fg: "#64748B" };
   const apvLabel = (a: "yes" | "no" | "—") =>
     a === "yes" ? { text: "Setuju", bg: "#DCFCE7", fg: "#166534" }
-    : a === "no" ? { text: "Tolak", bg: "#FEE2E2", fg: "#991B1B" }
+    : a === "no" ? { text: "Tolak", bg: "#FEE2E2", fg: "#B80000" }
     : { text: "—", bg: "#F1F5F9", fg: "#64748B" };
 
   return (
@@ -801,7 +801,7 @@ function EstimasiCard({ est }: { est: EstimasiDisplay }) {
 }
 
 // ── Gaya mengikuti SPK_Stroban_1-3.html ──
-const HTML_RED = "#E53935";
+const HTML_RED = "#D60000";
 const MONO = "Montserrat, system-ui, sans-serif";
 const CARD: React.CSSProperties = { background: "#f9fafb", border: "1px solid #e4e7ed", borderRadius: 5, overflow: "hidden" };
 const LBL: React.CSSProperties = { fontSize: 9.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: "#9299aa" };
@@ -829,7 +829,7 @@ function DotRow({ item }: { item: { label: string; value: string } }) {
 const BOX: Record<StatusToken, { bg: string; fg: string; ch: string }> = {
   ok: { bg: "#f0faf3", fg: "#15803d", ch: "G" },
   warn: { bg: "#fffbeb", fg: "#b45309", ch: "!" },
-  not: { bg: "#fee2e2", fg: "#b71c1c", ch: "R" },
+  not: { bg: "#fee2e2", fg: "#B80000", ch: "R" },
   na: { bg: "#f1f3f6", fg: "#9299aa", ch: "—" },
   empty: { bg: "#f1f3f6", fg: "#9299aa", ch: "—" },
 };
@@ -871,7 +871,7 @@ function DiagTable({ groups }: { groups: Array<{ title: string; items: DisplayIt
   );
 }
 
-const TONE = { red: "#E53935", orange: "#ea580c", blue: "#1d6fc7", teal: "#0f766e", dark: "#0f1117", purple: "#7c3aed", green: "#15803d" };
+const TONE = { red: "#D60000", orange: "#ea580c", blue: "#1d6fc7", teal: "#0f766e", dark: "#0f1117", purple: "#7c3aed", green: "#15803d" };
 const ROW_TINT: Record<StatusToken, string> = { ok: "#f6fcf8", warn: "#fffbeb", not: "#fef2f2", na: "#fff", empty: "#fff" };
 
 /** Rapikan ISO datetime & durasi rusak dari data lama. */
@@ -892,7 +892,7 @@ function DiagSummary({ groups }: { groups: Array<{ items: DisplayItem[] }> }) {
   const cells = [
     { label: "Good", n: cnt("ok"), bg: "#f0faf3", fg: "#15803d" },
     { label: "Attention", n: cnt("warn"), bg: "#fffbeb", fg: "#b45309" },
-    { label: "Replace", n: cnt("not"), bg: "#fee2e2", fg: "#b71c1c" },
+    { label: "Replace", n: cnt("not"), bg: "#fee2e2", fg: "#B80000" },
     { label: "Belum dicek", n: all.length - cnt("ok") - cnt("warn") - cnt("not"), bg: "#f1f3f6", fg: "#52596a" },
   ];
   return (

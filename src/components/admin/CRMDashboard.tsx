@@ -510,7 +510,7 @@ const CRMDashboard = () => {
                   }}
                   formatter={(v: any) => [`${v} min`, "Avg"]}
                 />
-                <Bar dataKey="minutes" fill="#E53935" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="minutes" fill="#D60000" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

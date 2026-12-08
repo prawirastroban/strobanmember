@@ -377,7 +377,7 @@ export function buildSpkDisplay(dataObj: any): SpkDisplay {
 export const STATUS_PALETTE: Record<StatusToken, { bg: string; fg: string; border: string; label: string }> = {
   ok:    { bg: "#DCFCE7", fg: "#166534", border: "#86EFAC", label: "OK" },
   warn:  { bg: "#FEF3C7", fg: "#92400E", border: "#FCD34D", label: "Perhatian" },
-  not:   { bg: "#FEE2E2", fg: "#991B1B", border: "#FCA5A5", label: "Perlu Perhatian" },
+  not:   { bg: "#FEE2E2", fg: "#B80000", border: "#FCA5A5", label: "Perlu Perhatian" },
   na:    { bg: "#F1F5F9", fg: "#475569", border: "#CBD5E1", label: "N/A" },
   empty: { bg: "#FFFFFF", fg: "#94A3B8", border: "#E2E8F0", label: "—" },
 };

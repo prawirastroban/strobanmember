@@ -974,7 +974,7 @@ const ServiceManager = () => {
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
-                        value={form.home_color || "#E53935"}
+                        value={form.home_color || "#D60000"}
                         onChange={(e) => setForm({ ...form, home_color: e.target.value })}
                         className="h-9 w-10 rounded border border-border bg-transparent cursor-pointer"
                         aria-label="Pilih warna tile"
@@ -982,7 +982,7 @@ const ServiceManager = () => {
                       <Input
                         value={form.home_color}
                         onChange={(e) => setForm({ ...form, home_color: e.target.value })}
-                        placeholder="#E53935 (kosong = default)"
+                        placeholder="#D60000 (kosong = default)"
                         className="text-xs"
                       />
                     </div>
@@ -1130,7 +1130,7 @@ const ServiceManager = () => {
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
-                        value={form.thumbnail_bg || "#E53935"}
+                        value={form.thumbnail_bg || "#D60000"}
                         onChange={(e) => setForm({ ...form, thumbnail_bg: e.target.value })}
                         className="h-9 w-10 rounded border border-border bg-transparent cursor-pointer"
                         aria-label="Pilih warna latar thumbnail"
@@ -1138,7 +1138,7 @@ const ServiceManager = () => {
                       <Input
                         value={form.thumbnail_bg}
                         onChange={(e) => setForm({ ...form, thumbnail_bg: e.target.value })}
-                        placeholder="#E53935 (kosong = default)"
+                        placeholder="#D60000 (kosong = default)"
                         className="text-xs"
                       />
                     </div>
@@ -1450,7 +1450,7 @@ function SortableServiceCard({
       </div>
 
       <div className="flex items-center justify-between gap-2 text-xs mb-2">
-        <span className="font-mono font-medium text-[#E53935]">
+        <span className="font-mono font-medium text-[#D60000]">
           {formatPrice(s.price)}
         </span>
         <span className="text-muted-foreground">{s.duration} min</span>

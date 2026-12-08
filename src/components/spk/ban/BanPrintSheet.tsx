@@ -10,7 +10,7 @@ import {
   type BanTyre,
 } from "@/lib/spk/banForm";
 
-const BRAND = "#E53935";
+const BRAND = "#D60000";
 const LINE = "#e4e7ed";
 const TEAL = "#0f766e";
 const BLUE = "#1d6fc7";
@@ -116,7 +116,7 @@ export function BanPrintSheet({ spk, branch }: { spk: any; branch: any }) {
           <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: "#9299aa" }}>Work Order Ban</p>
           <p style={{ fontFamily: "Montserrat, system-ui, sans-serif", fontSize: 13, fontWeight: 600 }}>{spk.spk_number}</p>
           <p style={{ fontSize: 10.5, color: "#52596a" }}>{ban.tanggal ? new Date(ban.tanggal).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : date.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })}</p>
-          <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded" style={{ background: "#fee2e2", color: "#b71c1c" }}>{spk.status}</span>
+          <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded" style={{ background: "#fee2e2", color: "#B80000" }}>{spk.status}</span>
         </div>
       </div>
 

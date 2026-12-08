@@ -21,7 +21,7 @@ const CATEGORY_LABEL: Record<PaymentCategory, string> = {
   warranty: "Warranty / Claim", manual: "Manual Adjustment",
 };
 
-const COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#a855f7", "#ec4899", "#06b6d4", "#ef4444", "#64748b"];
+const COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#a855f7", "#ec4899", "#06b6d4", "#D60000", "#64748b"];
 
 // --- Tiny reusable KPI card ---
 const KpiCard = ({ icon: Icon, label, value, sub, tone = "primary", href }: { icon: any; label: string; value: string; sub?: string; tone?: string; href?: string }) => {

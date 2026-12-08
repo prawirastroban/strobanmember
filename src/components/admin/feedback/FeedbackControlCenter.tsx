@@ -222,7 +222,7 @@ const FeedbackControlCenter = () => {
           {TABS.map((t) => {
             const Icon = t.icon;
             return (
-              <TabsTrigger key={t.value} value={t.value} className="flex-shrink-0 gap-2 data-[state=active]:bg-[#ff2b2b]/15 data-[state=active]:text-[#ff2b2b]">
+              <TabsTrigger key={t.value} value={t.value} className="flex-shrink-0 gap-2 data-[state=active]:bg-[#D60000]/15 data-[state=active]:text-[#D60000]">
                 <Icon className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{t.label}</span>
                 <span className="sm:hidden text-xs">{t.label.split(" ")[0]}</span>
@@ -393,7 +393,7 @@ const Info = ({ label, value }: { label: string; value: string }) => (
 );
 
 const KpiCard = ({ label, value, accent, glow }: { label: string; value: number; accent: string; glow?: boolean }) => (
-  <div className={`relative rounded-xl border bg-gradient-to-br ${accent} p-4 ${glow ? "shadow-[0_0_24px_-8px_rgba(255,43,43,0.6)]" : ""}`}>
+  <div className={`relative rounded-xl border bg-gradient-to-br ${accent} p-4 ${glow ? "shadow-[0_0_24px_-8px_rgba(214,0,0,0.6)]" : ""}`}>
     <div className="text-xs text-muted-foreground">{label}</div>
     <div className="text-3xl font-bold tabular-nums mt-1">{value}</div>
   </div>
@@ -406,7 +406,7 @@ const ReportRow = ({ item, onOpen, onResolve, canResolve, onBooking, onPayment, 
 }) => {
   const meta = PRIORITY_META[item.priority];
   return (
-    <Card className="hover:shadow-md transition-all border-l-4" style={{ borderLeftColor: item.priority === "kritis" ? "#ff2b2b" : item.priority === "tinggi" ? "#f59e0b" : item.priority === "sedang" ? "#eab308" : "hsl(var(--border))" }}>
+    <Card className="hover:shadow-md transition-all border-l-4" style={{ borderLeftColor: item.priority === "kritis" ? "#D60000" : item.priority === "tinggi" ? "#f59e0b" : item.priority === "sedang" ? "#eab308" : "hsl(var(--border))" }}>
       <CardContent className="p-3 sm:p-4">
         <div className="flex items-start gap-3">
           <div className="flex-1 min-w-0">

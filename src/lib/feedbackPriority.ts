@@ -1,7 +1,7 @@
 export type Priority = "kritis" | "tinggi" | "sedang" | "rendah";
 
 export const PRIORITY_META: Record<Priority, { label: string; className: string; rank: number }> = {
-  kritis: { label: "KRITIS", className: "bg-red-500/15 text-red-400 border-red-500/40 shadow-[0_0_12px_-2px_rgba(255,43,43,0.55)]", rank: 4 },
+  kritis: { label: "KRITIS", className: "bg-red-500/15 text-red-400 border-red-500/40 shadow-[0_0_12px_-2px_rgba(214,0,0,0.55)]", rank: 4 },
   tinggi: { label: "TINGGI", className: "bg-amber-500/15 text-amber-400 border-amber-500/40", rank: 3 },
   sedang: { label: "SEDANG", className: "bg-yellow-500/10 text-yellow-300 border-yellow-500/30", rank: 2 },
   rendah: { label: "RENDAH", className: "bg-muted/30 text-muted-foreground border-border", rank: 1 },
