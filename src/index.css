@@ -17,25 +17,25 @@ All colors MUST be HSL.
     --popover: 220 14% 12%;
     --popover-foreground: 220 10% 94%;
 
-    --primary: 0 95% 55%;
+    --primary: 0 100% 42%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 0 100% 65%;
+    --primary-glow: 0 100% 42%;
 
-    --secondary: 0 80% 45%;
+    --secondary: 0 100% 36%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 220 12% 16%;
     --muted-foreground: 220 8% 55%;
 
-    --accent: 0 90% 50%;
+    --accent: 0 100% 42%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 100% 42%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 220 12% 22%;
     --input: 220 12% 22%;
-    --ring: 0 95% 55%;
+    --ring: 0 100% 42%;
 
     --radius: 0.75rem;
 
@@ -51,12 +51,12 @@ All colors MUST be HSL.
 
     --sidebar-background: 220 15% 10%;
     --sidebar-foreground: 220 10% 90%;
-    --sidebar-primary: 0 100% 50%;
+    --sidebar-primary: 0 100% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 220 12% 16%;
     --sidebar-accent-foreground: 220 10% 90%;
     --sidebar-border: 220 12% 20%;
-    --sidebar-ring: 0 100% 50%;
+    --sidebar-ring: 0 100% 42%;
     --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
     --font-serif: Montserrat, ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
 
@@ -105,25 +105,25 @@ All colors MUST be HSL.
     --popover: 220 14% 9%;
     --popover-foreground: 220 10% 96%;
 
-    --primary: 0 95% 55%;
+    --primary: 0 100% 42%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 0 100% 65%;
+    --primary-glow: 0 100% 42%;
 
-    --secondary: 0 80% 45%;
+    --secondary: 0 100% 36%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 220 12% 14%;
     --muted-foreground: 220 8% 55%;
 
-    --accent: 0 90% 50%;
+    --accent: 0 100% 42%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 63% 45%;
+    --destructive: 0 100% 42%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 220 12% 17%;
     --input: 220 12% 17%;
-    --ring: 0 95% 55%;
+    --ring: 0 100% 42%;
 
     --gradient-hero: linear-gradient(135deg, hsl(0 95% 50%) 0%, hsl(0 100% 65%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(220 14% 9%) 0%, hsl(220 14% 12%) 100%);
@@ -133,12 +133,12 @@ All colors MUST be HSL.
     --shadow-medium: 0 4px 16px -4px hsl(0 0% 0% / 0.5);
     --sidebar-background: 220 15% 7%;
     --sidebar-foreground: 220 10% 92%;
-    --sidebar-primary: 0 100% 50%;
+    --sidebar-primary: 0 100% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 220 12% 12%;
     --sidebar-accent-foreground: 220 10% 92%;
     --sidebar-border: 220 12% 15%;
-    --sidebar-ring: 0 100% 50%;
+    --sidebar-ring: 0 100% 42%;
     --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
     --font-serif: Montserrat, ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
   }

@@ -36,6 +36,10 @@ export default {
   			'tap': '44px',
   		},
   		colors: {
+			// Merah Stroban seragam (keputusan Pram, 8 Des 2026): merah solid = #D60000, gelap/hover = #B80000.
+			// Warna muda (50–300) tetap untuk latar lembut; 900/950 tetap untuk mode gelap.
+			red: { 400: '#D60000', 500: '#D60000', 600: '#D60000', 700: '#B80000', 800: '#B80000' },
+			rose: { 400: '#D60000', 500: '#D60000', 600: '#D60000', 700: '#B80000', 800: '#B80000' },
   			success: { DEFAULT: 'hsl(var(--success))', foreground: 'hsl(var(--success-foreground))' },
   			warning: { DEFAULT: 'hsl(var(--warning))', foreground: 'hsl(var(--warning-foreground))' },
   			border: 'hsl(var(--border))',
