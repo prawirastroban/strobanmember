@@ -366,7 +366,7 @@ export default function SPKPrint() {
         {spk.spk_type === "ban" ? (
           <BanPrintSheet spk={spk} branch={branch} />
         ) : (<>
-        <div className="spk-html-scope p-5 flex flex-col gap-1.5" style={{ fontFamily: "Inter, system-ui, sans-serif", fontSize: 12.5, lineHeight: 1.45, color: "#0f1117" }}>
+        <div className="spk-html-scope p-5 flex flex-col gap-1.5" style={{ fontFamily: "Montserrat, system-ui, sans-serif", fontSize: 12.5, lineHeight: 1.45, color: "#0f1117" }}>
           {/* Header */}
           <div data-pdf-block className="flex items-start justify-between gap-3 pb-2.5" style={{ borderBottom: `3px solid ${HTML_RED}` }}>
             <div className="min-w-0 flex-1">
@@ -802,7 +802,7 @@ function EstimasiCard({ est }: { est: EstimasiDisplay }) {
 
 // ── Gaya mengikuti SPK_Stroban_1-3.html ──
 const HTML_RED = "#E53935";
-const MONO = "'JetBrains Mono', ui-monospace, monospace";
+const MONO = "Montserrat, system-ui, sans-serif";
 const CARD: React.CSSProperties = { background: "#f9fafb", border: "1px solid #e4e7ed", borderRadius: 5, overflow: "hidden" };
 const LBL: React.CSSProperties = { fontSize: 9.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: "#9299aa" };
 const NOTE_BOX: React.CSSProperties = { border: "1px dashed #d0d5df", borderRadius: 5, padding: "6px 8px", minHeight: 36, fontSize: 11.5, color: "#52596a", background: "#fff" };

@@ -105,7 +105,7 @@ export function BanPrintSheet({ spk, branch }: { spk: any; branch: any }) {
   const customer = t(d.customer_name);
 
   return (
-    <div className="space-y-2 p-5" style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0f1117" }}>
+    <div className="space-y-2 p-5" style={{ fontFamily: "Montserrat, system-ui, sans-serif", color: "#0f1117" }}>
       <div data-pdf-block className="flex items-start justify-between gap-3 pb-2.5" style={{ borderBottom: `3px solid ${BRAND}` }}>
         <div>
           <h2 style={{ color: BRAND, fontSize: 22, fontWeight: 800, letterSpacing: "-.5px", lineHeight: 1 }}>STROBAN</h2>
@@ -114,7 +114,7 @@ export function BanPrintSheet({ spk, branch }: { spk: any; branch: any }) {
         </div>
         <div className="text-right whitespace-nowrap">
           <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: "#9299aa" }}>Work Order Ban</p>
-          <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, fontWeight: 600 }}>{spk.spk_number}</p>
+          <p style={{ fontFamily: "Montserrat, system-ui, sans-serif", fontSize: 13, fontWeight: 600 }}>{spk.spk_number}</p>
           <p style={{ fontSize: 10.5, color: "#52596a" }}>{ban.tanggal ? new Date(ban.tanggal).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : date.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })}</p>
           <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded" style={{ background: "#fee2e2", color: "#b71c1c" }}>{spk.status}</span>
         </div>

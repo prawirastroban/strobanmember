@@ -172,7 +172,7 @@ export default {
   		},
   		fontFamily: {
   			sans: [
-  				'Poppins',
+  				'Montserrat',
   				'ui-sans-serif',
   				'system-ui',
   				'sans-serif',
@@ -182,7 +182,7 @@ export default {
   				'Noto Color Emoji'
   			],
   			serif: [
-  				'Lora',
+  				'Montserrat',
   				'ui-serif',
   				'Georgia',
   				'Cambria',
@@ -190,16 +190,7 @@ export default {
   				'Times',
   				'serif'
   			],
-  			mono: [
-  				'ui-monospace',
-  				'SFMono-Regular',
-  				'Menlo',
-  				'Monaco',
-  				'Consolas',
-  				'Liberation Mono',
-  				'Courier New',
-  				'monospace'
-  			]
+mono: ['Montserrat', 'system-ui', 'sans-serif']
   		}
   	}
   },
