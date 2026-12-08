@@ -111,7 +111,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         <h1 className="mt-8 text-[36px] leading-[1.08] font-extrabold tracking-tight">
           Masuk ke
           <br />
-          akun <span className="text-[#E01B1B]">Stroban</span>
+          akun <span className="text-[#D60000]">Stroban</span>
         </h1>
         <p className="mt-3 max-w-[260px] text-[15px] leading-relaxed text-[#4B515C]">
           Booking servis, pantau mobil di bengkel, kumpulkan poin.
@@ -144,7 +144,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 type="checkbox"
                 checked={agree}
                 onChange={(e) => setAgree(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#E01B1B]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#D60000]"
               />
               <span>
                 Saya setuju dengan{" "}
@@ -157,7 +157,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             <button
               type="submit"
               disabled={loading}
-              className="relative h-[60px] w-full rounded-full bg-[#E01B1B] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(224,27,27,0.3)] active:scale-[0.99] disabled:opacity-70"
+              className="relative h-[60px] w-full rounded-full bg-[#D60000] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] active:scale-[0.99] disabled:opacity-70"
             >
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Kirim kode WhatsApp"}
               <span className="absolute right-1.5 top-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-white/20" aria-hidden="true">
@@ -196,7 +196,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             <button
               type="submit"
               disabled={loading || code.length !== 6}
-              className="h-[60px] w-full rounded-full bg-[#E01B1B] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(224,27,27,0.3)] disabled:opacity-60"
+              className="h-[60px] w-full rounded-full bg-[#D60000] text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
             >
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Masuk"}
             </button>

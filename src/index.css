@@ -720,14 +720,14 @@ All colors MUST be HSL.
 .shine-rainbow {
   background-image: linear-gradient(
     45deg,
-    #ff0040 0%,
+    #D60000 0%,
     #ff8a00 14%,
     #ffe600 28%,
     #00e676 42%,
     #00b8ff 57%,
     #7c4dff 71%,
     #ff00d4 85%,
-    #ff0040 100%
+    #D60000 100%
   );
   background-size: 200% 200%;
   background-position: 0% 100%;
@@ -753,14 +753,14 @@ All colors MUST be HSL.
 .shine-rainbow-line {
   background-image: linear-gradient(
     45deg,
-    #ff0040 0%,
+    #D60000 0%,
     #ff8a00 14%,
     #ffe600 28%,
     #00e676 42%,
     #00b8ff 57%,
     #7c4dff 71%,
     #ff00d4 85%,
-    #ff0040 100%
+    #D60000 100%
   );
   background-size: 200% 200%;
   background-position: 0% 100%;
@@ -853,8 +853,8 @@ All colors MUST be HSL.
   .status-chip--cancelled,
   .status-chip--failed,
   .status-chip--error {
-    background: rgba(255, 59, 48, 0.14);
-    border-color: rgba(255, 59, 48, 0.2);
+    background: rgba(214,0,0, 0.14);
+    border-color: rgba(214,0,0, 0.2);
     color: rgba(255, 100, 90, 0.95);
   }
   .status-chip--in-progress,
@@ -877,7 +877,7 @@ All colors MUST be HSL.
     left: -80px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(255, 43, 43, 0.10) 0%, transparent 65%);
+    background: radial-gradient(circle, rgba(214,0,0, 0.10) 0%, transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
@@ -904,7 +904,7 @@ All colors MUST be HSL.
 
   /* Apple-style buttons (opt-in via class) */
   .btn-apple-primary {
-    background: #ff2b2b;
+    background: #D60000;
     color: #fff;
     border: none;
     border-radius: 14px;
@@ -934,7 +934,7 @@ All colors MUST be HSL.
   .btn-apple-ghost {
     background: transparent;
     border: none;
-    color: #ff2b2b;
+    color: #D60000;
     font-size: 15px;
     font-weight: 500;
     padding: 0;
@@ -942,9 +942,9 @@ All colors MUST be HSL.
   .btn-apple-ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   .btn-apple-destructive {
-    background: rgba(255, 59, 48, 0.14);
+    background: rgba(214,0,0, 0.14);
     color: rgba(255, 100, 90, 0.95);
-    border: 1px solid rgba(255, 59, 48, 0.22);
+    border: 1px solid rgba(214,0,0, 0.22);
     border-radius: 14px;
     padding: 13px 24px;
     min-height: 44px;
@@ -1007,18 +1007,18 @@ All colors MUST be HSL.
 
   /* Ghost variant (no bg) — give it an edge so it doesn't look like floating text */
   .ui-btn-ghost,
-  button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#ff2b2b]"]) {
+  button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#D60000]"]) {
     border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.05);
   }
-  button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#ff2b2b]"]):hover {
+  button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#D60000]"]):hover {
     border-color: rgba(255, 255, 255, 0.32);
     background: rgba(255, 255, 255, 0.10);
   }
 
   /* Primary brand button — subtle inner-glow border */
-  button[class*="bg-[#ff2b2b]"],
-  a[class*="bg-[#ff2b2b]"] {
+  button[class*="bg-[#D60000]"],
+  a[class*="bg-[#D60000]"] {
     border: 1px solid rgba(255, 80, 80, 0.32);
   }
 
@@ -1035,9 +1035,9 @@ All colors MUST be HSL.
   textarea.border-input:focus-visible,
   [role="combobox"].border-input:focus-visible,
   button.border-input:focus-visible {
-    border-color: rgba(255, 43, 43, 0.65) !important;
+    border-color: rgba(214,0,0, 0.65) !important;
     background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 0 3px rgba(255, 43, 43, 0.12);
+    box-shadow: 0 0 0 3px rgba(214,0,0, 0.12);
     outline: none;
   }
   input.border-input:disabled,
@@ -1101,7 +1101,7 @@ All colors MUST be HSL.
 @layer components {
   /* Default (dark) styles — neon red glow */
   .btn-primary-light {
-    background: linear-gradient(180deg, #ff3535 0%, #cc1a1a 100%);
+    background: linear-gradient(180deg, #D60000 0%, #D60000 100%);
     border: 1px solid rgba(255, 80, 80, 0.65);
     border-radius: 13px;
     padding: 13px 24px;
@@ -1115,21 +1115,21 @@ All colors MUST be HSL.
     cursor: pointer;
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
     box-shadow:
-      0 0 20px rgba(255, 43, 43, 0.60),
-      0 0 8px rgba(255, 43, 43, 0.35),
-      0 0 2px rgba(255, 43, 43, 0.5),
+      0 0 20px rgba(214,0,0, 0.60),
+      0 0 8px rgba(214,0,0, 0.35),
+      0 0 2px rgba(214,0,0, 0.5),
       inset 0 1px 0 rgba(255, 160, 160, 0.22);
   }
   .btn-primary-light:active {
     transform: scale(0.97);
     box-shadow:
-      0 0 12px rgba(255, 43, 43, 0.45),
-      0 0 4px rgba(255, 43, 43, 0.25);
+      0 0 12px rgba(214,0,0, 0.45),
+      0 0 4px rgba(214,0,0, 0.25);
   }
 
   .btn-secondary-light {
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 43, 43, 0.38);
+    border: 1px solid rgba(214,0,0, 0.38);
     border-radius: 13px;
     padding: 13px 24px;
     min-height: 44px;
@@ -1142,14 +1142,14 @@ All colors MUST be HSL.
     cursor: pointer;
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
     box-shadow:
-      0 0 12px rgba(255, 43, 43, 0.20),
-      0 0 4px rgba(255, 43, 43, 0.12);
+      0 0 12px rgba(214,0,0, 0.20),
+      0 0 4px rgba(214,0,0, 0.12);
   }
   .btn-secondary-light:active { transform: scale(0.97); }
 
   .btn-ghost-light {
     background: transparent;
-    border: 1px solid rgba(255, 43, 43, 0.30);
+    border: 1px solid rgba(214,0,0, 0.30);
     border-radius: 13px;
     padding: 13px 24px;
     min-height: 44px;
@@ -1161,27 +1161,27 @@ All colors MUST be HSL.
     cursor: pointer;
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
     box-shadow:
-      0 0 10px rgba(255, 43, 43, 0.14),
-      0 0 3px rgba(255, 43, 43, 0.08);
+      0 0 10px rgba(214,0,0, 0.14),
+      0 0 3px rgba(214,0,0, 0.08);
   }
   .btn-ghost-light:active { transform: scale(0.97); }
 
   /* Light-mode overrides (project uses `.light` class) */
   .light .btn-primary-light,
   [data-theme="light"] .btn-primary-light {
-    background: #ff2b2b;
-    border: 1px solid rgba(255, 43, 43, 0.45);
+    background: #D60000;
+    border: 1px solid rgba(214,0,0, 0.45);
     color: #ffffff;
     box-shadow:
-      0 4px 16px rgba(255, 43, 43, 0.38),
-      0 2px 6px rgba(255, 43, 43, 0.22),
+      0 4px 16px rgba(214,0,0, 0.38),
+      0 2px 6px rgba(214,0,0, 0.22),
       0 1px 2px rgba(0, 0, 0, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   .light .btn-primary-light:active,
   [data-theme="light"] .btn-primary-light:active {
     box-shadow:
-      0 2px 8px rgba(255, 43, 43, 0.28),
+      0 2px 8px rgba(214,0,0, 0.28),
       0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
@@ -1204,19 +1204,19 @@ All colors MUST be HSL.
   [data-theme="light"] .btn-ghost-light {
     background: rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.10);
-    color: #ff2b2b;
+    color: #D60000;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   }
 
   /* Card system */
   .card-light {
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 43, 43, 0.18);
+    border: 1px solid rgba(214,0,0, 0.18);
     border-radius: 20px;
     padding: 20px;
     box-shadow:
-      0 0 24px rgba(255, 43, 43, 0.12),
-      0 0 6px rgba(255, 43, 43, 0.07);
+      0 0 24px rgba(214,0,0, 0.12),
+      0 0 6px rgba(214,0,0, 0.07);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     transition: box-shadow 200ms ease;
@@ -1233,18 +1233,18 @@ All colors MUST be HSL.
   }
 
   /* Apply dual-mode shadows to shadcn Button variants automatically */
-  button.bg-\[\#ff2b2b\] {
+  button.bg-\[\#D60000\] {
     box-shadow:
-      0 0 20px rgba(255, 43, 43, 0.55),
-      0 0 8px rgba(255, 43, 43, 0.30),
+      0 0 20px rgba(214,0,0, 0.55),
+      0 0 8px rgba(214,0,0, 0.30),
       inset 0 1px 0 rgba(255, 160, 160, 0.20);
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
   }
-  .light button.bg-\[\#ff2b2b\],
-  [data-theme="light"] button.bg-\[\#ff2b2b\] {
+  .light button.bg-\[\#D60000\],
+  [data-theme="light"] button.bg-\[\#D60000\] {
     box-shadow:
-      0 4px 16px rgba(255, 43, 43, 0.38),
-      0 2px 6px rgba(255, 43, 43, 0.22),
+      0 4px 16px rgba(214,0,0, 0.38),
+      0 2px 6px rgba(214,0,0, 0.22),
       0 1px 2px rgba(0, 0, 0, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
@@ -1281,8 +1281,8 @@ html, body {
   button.bg-destructive,
   [data-variant="destructive"] {
     box-shadow:
-      0 0 20px rgba(255, 43, 43, 0.55),
-      0 0 8px rgba(255, 43, 43, 0.30),
+      0 0 20px rgba(214,0,0, 0.55),
+      0 0 8px rgba(214,0,0, 0.30),
       inset 0 1px 0 rgba(255, 160, 160, 0.20);
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
   }
@@ -1291,8 +1291,8 @@ html, body {
   .light [data-variant="destructive"],
   [data-theme="light"] [data-variant="destructive"] {
     box-shadow:
-      0 4px 16px rgba(255, 43, 43, 0.38),
-      0 2px 6px rgba(255, 43, 43, 0.22),
+      0 4px 16px rgba(214,0,0, 0.38),
+      0 2px 6px rgba(214,0,0, 0.22),
       0 1px 2px rgba(0, 0, 0, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
@@ -1300,16 +1300,16 @@ html, body {
   /* Auto-apply soft shadow to shadcn default Button (bg-primary) */
   button:where(.bg-primary) {
     box-shadow:
-      0 0 16px rgba(255, 43, 43, 0.45),
-      0 0 6px rgba(255, 43, 43, 0.25),
+      0 0 16px rgba(214,0,0, 0.45),
+      0 0 6px rgba(214,0,0, 0.25),
       inset 0 1px 0 rgba(255, 160, 160, 0.18);
     transition: box-shadow 200ms ease, transform 150ms ease, background 150ms ease;
   }
   .light button:where(.bg-primary),
   [data-theme="light"] button:where(.bg-primary) {
     box-shadow:
-      0 4px 14px rgba(255, 43, 43, 0.32),
-      0 2px 5px rgba(255, 43, 43, 0.18),
+      0 4px 14px rgba(214,0,0, 0.32),
+      0 2px 5px rgba(214,0,0, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 
@@ -1352,13 +1352,13 @@ html, body {
 @layer components {
   /* shadcn Switch root */
   [role="switch"] {
-    border: 1px solid rgba(255, 43, 43, 0.30);
-    box-shadow: 0 0 6px rgba(255, 43, 43, 0.20);
+    border: 1px solid rgba(214,0,0, 0.30);
+    box-shadow: 0 0 6px rgba(214,0,0, 0.20);
     transition: box-shadow 200ms ease, background 150ms ease, border-color 150ms ease;
   }
   [role="switch"][data-state="checked"] {
-    background-color: #ff2b2b !important;
-    box-shadow: 0 0 10px rgba(255, 43, 43, 0.45);
+    background-color: #D60000 !important;
+    box-shadow: 0 0 10px rgba(214,0,0, 0.45);
     border-color: rgba(255, 80, 80, 0.65);
   }
   .light [role="switch"],
@@ -1368,8 +1368,8 @@ html, body {
   }
   .light [role="switch"][data-state="checked"],
   [data-theme="light"] [role="switch"][data-state="checked"] {
-    background-color: #ff2b2b !important;
-    box-shadow: 0 2px 6px rgba(255, 43, 43, 0.30);
+    background-color: #D60000 !important;
+    box-shadow: 0 2px 6px rgba(214,0,0, 0.30);
   }
 }
 
@@ -1759,7 +1759,7 @@ html, body {
 .data-card .card-bottom-left {
   font-size: 11px;
   font-weight: 600;
-  color: #E53935;
+  color: #D60000;
   min-width: 0;
   flex: 1;
 }
@@ -1781,9 +1781,9 @@ html, body {
   white-space: nowrap;
 }
 .data-card .action-btn-danger {
-  border-color: rgba(229,57,53,0.35);
-  background: rgba(229,57,53,0.08);
-  color: #E53935;
+  border-color: rgba(214,0,0,0.35);
+  background: rgba(214,0,0,0.08);
+  color: #D60000;
 }
 .data-card .action-btn-success {
   border-color: rgba(46,125,50,0.35);
@@ -1803,7 +1803,7 @@ html, body {
 }
 .pill-green  { background: rgba(52,199,89,0.15);  border-color: rgba(52,199,89,0.3);  color: #4ade80; }
 .pill-amber  { background: rgba(255,196,0,0.15);  border-color: rgba(255,196,0,0.3);  color: #fbbf24; }
-.pill-red    { background: rgba(255,59,48,0.15);  border-color: rgba(255,59,48,0.3);  color: #f87171; }
+.pill-red    { background: rgba(214,0,0,0.15);  border-color: rgba(214,0,0,0.3);  color: #f87171; }
 .pill-blue   { background: rgba(10,132,255,0.15); border-color: rgba(10,132,255,0.3); color: #60a5fa; }
 .pill-gray   { background: hsl(var(--muted));     border-color: hsl(var(--border));   color: hsl(var(--muted-foreground)); }
 
@@ -1833,9 +1833,9 @@ html, body {
   min-height: 28px;
 }
 .filter-chip.active {
-  background: rgba(229,57,53,0.12);
-  border-color: rgba(229,57,53,0.4);
-  color: #E53935;
+  background: rgba(214,0,0,0.12);
+  border-color: rgba(214,0,0,0.4);
+  color: #D60000;
 }
 
 /* Refresh icon button */

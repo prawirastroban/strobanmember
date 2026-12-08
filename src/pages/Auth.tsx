@@ -723,7 +723,7 @@ const Auth = () => {
                   <div className="space-y-2">
                     <Label htmlFor="signup-phone-email" className="flex items-center gap-1.5">
                       {t.auth.phoneIndonesia}
-                      <span className="text-[10px] font-semibold text-[#ff2b2b]">• Wajib</span>
+                      <span className="text-[10px] font-semibold text-[#D60000]">• Wajib</span>
                     </Label>
                     <div className="flex">
                       <div className="flex items-center justify-center px-3 border border-r-0 rounded-l-md bg-muted text-muted-foreground text-sm">+62</div>
