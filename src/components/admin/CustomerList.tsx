@@ -60,7 +60,36 @@ interface CustomerRow {
   role: AppRole;
   created_at?: string;
   assigned_branch: string | null;
+  /** Cara masuk yang dipakai akun ini (alur baru: hanya WA OTP & Google). */
+  login: ("wa" | "google")[];
+  /** Email asli (Google/email lama). Null untuk akun WA (email sintetis 62…@phone…). */
+  real_email: string | null;
+  /** Data lengkap = nama + nomor WA terverifikasi + minimal 1 kendaraan (sama dengan syarat lengkapi profil di app). */
+  data_complete: boolean;
 }
+
+const isPhoneEmail = (email: string) => /@phone\.(bengkelstroban\.com|local)$/i.test(email);
+
+/** Badge "Masuk lewat": WA dan/atau Google. */
+const LoginBadges = ({ login }: { login: ("wa" | "google")[] }) => (
+  <div className="flex items-center gap-1 flex-wrap">
+    {login.includes("wa") && (
+      <Badge variant="outline" className="h-5 px-1.5 py-0 text-[10px] gap-1 border-emerald-500/40 text-emerald-700 bg-emerald-50">
+        <Phone className="h-2.5 w-2.5" /> WhatsApp
+      </Badge>
+    )}
+    {login.includes("google") && (
+      <Badge variant="outline" className="h-5 px-1.5 py-0 text-[10px] gap-1 border-sky-500/40 text-sky-700 bg-sky-50">
+        <Mail className="h-2.5 w-2.5" /> Google
+      </Badge>
+    )}
+    {login.length === 0 && (
+      <Badge variant="outline" className="h-5 px-1.5 py-0 text-[10px] border-amber-500/40 text-amber-700 bg-amber-50">
+        Email lama
+      </Badge>
+    )}
+  </div>
+);
 
 const ROLE_META: Record<AppRole, { label: string; icon: typeof Shield; variant: "default" | "secondary" | "destructive" }> = {
   staff: { label: "Staff (Owner)", icon: Shield, variant: "destructive" },
@@ -81,7 +110,7 @@ const CustomerList = () => {
   const [filter, setFilter] = useState(urlFilter);
 
   useEffect(() => {
-    setFilter(["all", "verified", "unverified", "with_vehicle", "no_vehicle"].includes(urlFilter) ? urlFilter : "all");
+    setFilter(["all", "verified", "unverified", "incomplete", "complete", "with_vehicle", "no_vehicle"].includes(urlFilter) ? urlFilter : "all");
   }, [urlFilter]);
 
   const changeFilter = (value: string) => {
@@ -123,7 +152,7 @@ const CustomerList = () => {
     setIsLoading(true);
     try {
       const [profilesRes, vehiclesRes, bookingsRes, rolesRes] = await Promise.all([
-        fetchAllRows((from, to) => supabase.from("profiles").select("id, full_name, phone, customer_id, is_verified, phone_verified, created_at, assigned_branch").order("created_at", { ascending: false }).order("id").range(from, to)),
+        fetchAllRows((from, to) => supabase.from("profiles").select("id, full_name, phone, customer_id, is_verified, phone_verified, created_at, assigned_branch, merged_into").order("created_at", { ascending: false }).order("id").range(from, to)),
         fetchAllRows((from, to) => supabase.from("vehicles").select("user_id").order("id").range(from, to)),
         fetchAllRows((from, to) => supabase.from("bookings").select("user_id, customer_email").order("id").range(from, to)),
         fetchAllRows((from, to) => supabase.from("user_roles").select("user_id, role").order("user_id").range(from, to)),
@@ -135,6 +164,7 @@ const CustomerList = () => {
       if (rolesRes.error) throw rolesRes.error;
 
       const emailMap = new Map<string, string>();
+      const providerMap = new Map<string, string[]>();
       // Primary source: auth.users (covers users registered via email even without bookings)
       try {
         const emailsRes = await invokeAdminUserOps<any>({ action: "list_emails" });
@@ -142,6 +172,8 @@ const CustomerList = () => {
         if (emails) {
           Object.entries(emails).forEach(([uid, em]) => emailMap.set(uid, em));
         }
+        const providers = emailsRes?.providers as Record<string, string[]> | undefined;
+        if (providers) Object.entries(providers).forEach(([uid, pv]) => providerMap.set(uid, pv || []));
       } catch (_e) {
         // Non-fatal — fall back to booking emails only
       }
@@ -166,19 +198,35 @@ const CustomerList = () => {
         }
       });
 
-      const rows: CustomerRow[] = (profilesRes.data || []).map((p) => ({
-        id: p.id,
-        full_name: p.full_name,
-        phone: p.phone,
-        customer_id: p.customer_id,
-        email: emailMap.get(p.id) || "—",
-        vehicle_count: vehicleCountMap.get(p.id) || 0,
-        is_verified: p.is_verified,
-        phone_verified: (p as any).phone_verified ?? false,
-        role: roleMap.get(p.id) || "customer",
-        created_at: (p as any).created_at,
-        assigned_branch: (p as any).assigned_branch ?? null,
-      }));
+      // Akun yang sudah digabung ke akun lain tidak ditampilkan (datanya sudah pindah).
+      const rows: CustomerRow[] = (profilesRes.data || [])
+        .filter((p) => !(p as any).merged_into)
+        .map((p) => {
+          const email = emailMap.get(p.id) || "—";
+          const phoneAcct = isPhoneEmail(email);
+          const login: ("wa" | "google")[] = [];
+          // Akun WA (email sintetis) = nomornya sudah lolos OTP saat daftar.
+          const waVerified = phoneAcct || !!(p as any).phone_verified;
+          if (waVerified) login.push("wa");
+          if ((providerMap.get(p.id) || []).includes("google")) login.push("google");
+          const vehicles = vehicleCountMap.get(p.id) || 0;
+          return {
+            id: p.id,
+            full_name: p.full_name,
+            phone: p.phone,
+            customer_id: p.customer_id,
+            email,
+            real_email: phoneAcct || email === "—" ? null : email,
+            vehicle_count: vehicles,
+            is_verified: p.is_verified,
+            phone_verified: waVerified,
+            role: roleMap.get(p.id) || "customer",
+            created_at: (p as any).created_at,
+            assigned_branch: (p as any).assigned_branch ?? null,
+            login,
+            data_complete: !!p.full_name?.trim() && waVerified && vehicles > 0,
+          };
+        });
 
       setCustomers(rows);
     } catch (err: any) {
@@ -324,7 +372,7 @@ const CustomerList = () => {
       const matchesSearch =
         !q ||
         (c.full_name?.toLowerCase().includes(q) ?? false) ||
-        c.email.toLowerCase().includes(q) ||
+        (c.real_email?.toLowerCase().includes(q) ?? false) ||
         (c.customer_id?.toLowerCase().includes(q) ?? false) ||
         (c.phone?.toLowerCase().includes(q) ?? false);
       if (!matchesSearch) return false;
@@ -334,6 +382,8 @@ const CustomerList = () => {
       if (filter === "no_vehicle" && c.vehicle_count !== 0) return false;
       if (filter === "unverified" && c.is_verified) return false;
       if (filter === "verified" && !c.is_verified) return false;
+      if (filter === "incomplete" && c.data_complete) return false;
+      if (filter === "complete" && !c.data_complete) return false;
 
       // Phone WA verification
       if (phoneVerifFilter === "verified" && !c.phone_verified) return false;
@@ -373,6 +423,7 @@ const CustomerList = () => {
   }, [branches]);
 
   const unverifiedCount = customers.filter((c) => !c.is_verified).length;
+  const incompleteCount = customers.filter((c) => c.role === "customer" && !c.data_complete).length;
 
   // Reusable action menu (used by both desktop table & mobile cards)
   const renderActionMenu = (c: CustomerRow) => (
@@ -460,7 +511,8 @@ const CustomerList = () => {
             <div>
               <CardDescription>
                 Customers, vehicles, verification & roles • {customers.length} total
-                {unverifiedCount > 0 && ` • ${unverifiedCount} unverified`}
+                {incompleteCount > 0 && ` • ${incompleteCount} data belum lengkap`}
+                {unverifiedCount > 0 && ` • ${unverifiedCount} belum diverifikasi CS`}
               </CardDescription>
             </div>
             <Badge variant={isStaff ? "default" : "secondary"} className="gap-1">
@@ -487,7 +539,8 @@ const CustomerList = () => {
             };
             const quickChips: QuickChip[] = [
               { key: "all", label: "Semua", active: roleFilter === "all" && filter === "all", onClick: resetAll },
-              { key: "unverified", label: "⚠️ Belum Verif", active: filter === "unverified", onClick: () => changeFilter(filter === "unverified" ? "all" : "unverified"), count: unverifiedCount },
+              { key: "incomplete", label: "⚠️ Data Belum Lengkap", active: filter === "incomplete", onClick: () => changeFilter(filter === "incomplete" ? "all" : "incomplete"), count: incompleteCount },
+              { key: "unverified", label: "Belum Verif CS", active: filter === "unverified", onClick: () => changeFilter(filter === "unverified" ? "all" : "unverified"), count: unverifiedCount },
               { key: "online", label: "🟢 Online", active: presenceFilter === "online", onClick: () => setPresenceFilter(presenceFilter === "online" ? "all" : "online") },
               { key: "with_vehicle", label: "🚗 Punya Kendaraan", active: filter === "with_vehicle", onClick: () => changeFilter(filter === "with_vehicle" ? "all" : "with_vehicle") },
               { key: "customer", label: "Customer", active: roleFilter === "customer", onClick: () => setRoleFilter(roleFilter === "customer" ? "all" : "customer") },
@@ -502,7 +555,7 @@ const CustomerList = () => {
             const isActive = activeChips.length > 0 || !!debouncedSearch || timeline.preset !== "this_year";
             return (
               <FilterBarV2
-                search={{ placeholder: "Cari nama, email, ID, telepon...", value: search, onChange: setSearch }}
+                search={{ placeholder: "Cari nama, nomor WA, ID, email Google...", value: search, onChange: setSearch }}
                 quickChips={quickChips}
                 activeChips={activeChips}
                 resultCount={filtered.length}
@@ -517,10 +570,12 @@ const CustomerList = () => {
                   badge: activeChips.length,
                   timeline: { value: timeline, onChange: setTimeline },
                   dropdowns: [
-                    { key: "verif", label: "Verifikasi", value: filter, onChange: changeFilter, options: [
+                    { key: "verif", label: "Status Akun", value: filter, onChange: changeFilter, options: [
                       { label: "Semua", value: "all" },
-                      { label: "Terverifikasi", value: "verified" },
-                      { label: "Belum Verif", value: "unverified" },
+                      { label: "Data Lengkap", value: "complete" },
+                      { label: "Data Belum Lengkap", value: "incomplete" },
+                      { label: "Diverifikasi CS", value: "verified" },
+                      { label: "Belum Verif CS", value: "unverified" },
                       { label: "Punya Kendaraan", value: "with_vehicle" },
                       { label: "Tanpa Kendaraan", value: "no_vehicle" },
                     ]},
@@ -550,10 +605,10 @@ const CustomerList = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead>Customer</TableHead>
-                  <TableHead>Kontak</TableHead>
+                  <TableHead>Masuk lewat</TableHead>
                   <TableHead>Kendaraan</TableHead>
                   <TableHead>Role</TableHead>
-                  <TableHead>Verifikasi</TableHead>
+                  <TableHead>Status</TableHead>
                   <TableHead className="text-right">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
@@ -574,7 +629,7 @@ const CustomerList = () => {
                   filtered.map((c) => {
                     const RoleIcon = ROLE_META[c.role].icon;
                     return (
-                      <TableRow key={c.id} className={!c.is_verified ? "bg-destructive/5" : ""}>
+                      <TableRow key={c.id} className={c.role === "customer" && !c.data_complete ? "bg-amber-50/60" : ""}>
                         <TableCell className="font-medium">
                           <div className="flex items-center gap-1.5">
                             <span
@@ -593,23 +648,9 @@ const CustomerList = () => {
                           )}
                         </TableCell>
                         <TableCell>
-                          <p className="text-sm">{c.email}</p>
-                          {c.phone ? (
-                            <div className="flex items-center gap-1.5 mt-0.5">
-                              <p className="text-xs text-muted-foreground">{c.phone}</p>
-                              {c.phone_verified ? (
-                                <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/30 gap-1 px-1.5 py-0 text-[10px] h-4">
-                                  <UserCheck className="h-2.5 w-2.5" /> Verified
-                                </Badge>
-                              ) : (
-                                <Badge variant="outline" className="border-destructive/40 text-destructive gap-1 px-1.5 py-0 text-[10px] h-4">
-                                  Unverified
-                                </Badge>
-                              )}
-                            </div>
-                          ) : (
-                            <p className="text-xs text-muted-foreground">—</p>
-                          )}
+                          <LoginBadges login={c.login} />
+                          <p className="text-xs text-muted-foreground mt-1">{c.phone || "Nomor WA belum ada"}</p>
+                          {c.real_email && <p className="text-xs text-muted-foreground truncate max-w-[14rem]">{c.real_email}</p>}
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-1">
@@ -633,15 +674,18 @@ const CustomerList = () => {
                           </div>
                         </TableCell>
                         <TableCell>
-                          {c.is_verified ? (
-                            <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/30 gap-1">
-                              <UserCheck className="h-3 w-3" /> Verified
-                            </Badge>
-                          ) : (
-                            <Badge variant="destructive" className="animate-pulse">
-                              Unverified
-                            </Badge>
-                          )}
+                          <div className="flex flex-col gap-1 items-start">
+                            {c.data_complete ? (
+                              <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/30 gap-1">
+                                <UserCheck className="h-3 w-3" /> Data lengkap
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline" className="border-amber-500/50 text-amber-700 bg-amber-50">
+                                {`Kurang: ${[!c.full_name?.trim() && "nama", !c.phone_verified && "WA", c.vehicle_count === 0 && "kendaraan"].filter(Boolean).join(", ")}`}
+                              </Badge>
+                            )}
+                            {!c.is_verified && <span className="text-[10px] text-muted-foreground">Belum diverifikasi CS</span>}
+                          </div>
                         </TableCell>
                         <TableCell className="text-right">
                           {renderActionMenu(c)}
@@ -670,7 +714,7 @@ const CustomerList = () => {
                 return (
                   <div
                     key={c.id}
-                    className={`rounded-lg border p-3 ${!c.is_verified ? "bg-destructive/5 border-destructive/20" : "bg-card"}`}
+                    className={`rounded-lg border p-3 ${c.role === "customer" && !c.data_complete ? "bg-amber-50/60 border-amber-500/20" : "bg-card"}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
@@ -685,14 +729,17 @@ const CustomerList = () => {
                     </div>
 
                     <div className="mt-2 space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
-                        <Mail className="h-3 w-3 shrink-0" />
-                        <span className="truncate">{c.email}</span>
-                      </div>
+                      <LoginBadges login={c.login} />
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
                         <Phone className="h-3 w-3 shrink-0" />
-                        <span className="truncate">{c.phone || "—"}</span>
+                        <span className="truncate">{c.phone || "Nomor WA belum ada"}</span>
                       </div>
+                      {c.real_email && (
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
+                          <Mail className="h-3 w-3 shrink-0" />
+                          <span className="truncate">{c.real_email}</span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
@@ -710,13 +757,13 @@ const CustomerList = () => {
                             : "Cabang belum diset"}
                         </Badge>
                       )}
-                      {c.is_verified ? (
+                      {c.data_complete ? (
                         <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/30 gap-1 text-[10px] py-0 h-5">
-                          <UserCheck className="h-3 w-3" /> Verified
+                          <UserCheck className="h-3 w-3" /> Data lengkap
                         </Badge>
                       ) : (
-                        <Badge variant="destructive" className="text-[10px] py-0 h-5">
-                          Unverified
+                        <Badge variant="outline" className="border-amber-500/50 text-amber-700 bg-amber-50 text-[10px] py-0 h-5">
+                          Data belum lengkap
                         </Badge>
                       )}
                       <Badge variant="outline" className="gap-1 text-[10px] py-0 h-5">

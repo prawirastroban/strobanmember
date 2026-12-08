@@ -177,21 +177,59 @@ Deno.serve(async (req) => {
       const otp = await checkOtp(supabase, phone, code);
       if (!otp.ok) return json({ error: otp.error }, otp.status);
 
-      // Find or create user
+      // Cari akun: semua profil aktif (belum digabung) yang nomornya sama,
+      // apa pun cara daftarnya (WA, Google, email lama). Pilih yang datanya
+      // paling banyak (booking + SPK + kendaraan); kalau seri, akun non-WA
+      // (Google/email) lalu yang paling lama. Keputusan Pram 8 Des: OTP WA
+      // yang benar langsung masuk ke akun Google yang nomornya sama.
       const newEmail = `${phone}@${PHONE_EMAIL_DOMAIN}`;
       const legacyEmail = `${phone}@${LEGACY_DOMAIN}`;
       const matches = (u: any) => {
         const e = (u?.email || "").toLowerCase();
         return e === newEmail || e === legacyEmail;
       };
-      // Targeted lookup: profile by phone → auth user by id.
+      const countRows = async (table: string, col: string, id: string) => {
+        const { count } = await supabase.from(table).select("id", { count: "exact", head: true }).eq(col, id);
+        return count ?? 0;
+      };
       const findUser = async (): Promise<any | null> => {
-        const { data: profs } = await supabase.from("profiles").select("id").in("phone", phoneVariants(phone)).limit(10);
+        const { data: profs } = await supabase
+          .from("profiles")
+          .select("id, created_at")
+          .in("phone", phoneVariants(phone))
+          .is("merged_into", null)
+          .limit(10);
+        const cands: { user: any; score: number; created: string; phoneAcct: boolean }[] = [];
         for (const p of profs || []) {
           const { data } = await supabase.auth.admin.getUserById(p.id);
-          if (data?.user && matches(data.user)) return data.user;
+          const u = data?.user;
+          if (!u?.email) continue;
+          const score = (await countRows("bookings", "user_id", u.id))
+            + (await countRows("spk_orders", "customer_id", u.id))
+            + (await countRows("vehicles", "user_id", u.id));
+          cands.push({ user: u, score, created: String(p.created_at ?? ""), phoneAcct: isPhoneEmail(u.email) });
         }
-        // Fallback: page through all users (no 1000-user cap).
+        if (cands.length) {
+          cands.sort((a, b) =>
+            b.score - a.score
+            || Number(a.phoneAcct) - Number(b.phoneAcct)
+            || a.created.localeCompare(b.created));
+          const best = cands[0];
+          // Akun WA kosong (tanpa data) yang kalah = akun dobel buatan alur lama:
+          // tandai digabung ke akun terpilih supaya tidak muncul lagi.
+          for (const c of cands.slice(1)) {
+            if (!c.phoneAcct || c.score > 0) continue;
+            const { data: lost } = await supabase.from("profiles").select("phone").eq("id", c.user.id).maybeSingle();
+            await supabase.from("account_merges").insert({
+              primary_id: best.user.id, secondary_id: c.user.id, phone, old_phone: lost?.phone ?? null,
+            });
+            await supabase.from("profiles")
+              .update({ merged_into: best.user.id, merged_at: new Date().toISOString() })
+              .eq("id", c.user.id);
+          }
+          return best.user;
+        }
+        // Cadangan: akun WA yang profilnya belum punya nomor.
         for (let page = 1; page <= 100; page++) {
           const { data: list, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
           if (error) break;
@@ -202,36 +240,6 @@ Deno.serve(async (req) => {
         return null;
       };
       let user: any = await findUser();
-
-      if (!user) {
-        // Nomor ini tersimpan di akun yang masuk lewat Google/email (nomornya
-        // dulu diketik tanpa OTP). Jangan bikin akun dobel dan jangan langsung
-        // masuk ke akun itu: arahkan user masuk lewat Google/email.
-        const { data: others } = await supabase
-          .from("profiles")
-          .select("id")
-          .in("phone", phoneVariants(phone))
-          .limit(10);
-        let emailAccount: any = null;
-        for (const p of others || []) {
-          const { data } = await supabase.auth.admin.getUserById(p.id);
-          const u = data?.user;
-          if (!u?.email || isPhoneEmail(u.email)) continue;
-          const providers: string[] = (u.app_metadata as any)?.providers ?? [];
-          if (providers.includes("google")) {
-            // Akun Google: arahkan masuk lewat Google (jangan bikin akun dobel).
-            return json({
-              error: "Nomor ini sudah terhubung ke akun Google. Silakan masuk lewat Google.",
-              code: "USE_OTHER_LOGIN",
-              masked_email: maskEmail(u.email),
-            }, 409);
-          }
-          emailAccount ??= u;
-        }
-        // Akun lama email + kata sandi: login email sudah dihapus dari app
-        // (keputusan Pram 8 Des), jadi OTP WA yang benar masuk ke akun itu.
-        if (emailAccount) user = emailAccount;
-      }
 
       if (!user) {
         const tempPassword = crypto.randomUUID().replace(/-/g, "") + "Aa1!";
@@ -298,18 +306,33 @@ Deno.serve(async (req) => {
       const otp = await checkOtp(supabase, phone, code);
       if (!otp.ok) return json({ error: otp.error }, otp.status);
 
-      // Nomor sudah dipakai akun lain → jangan dobel, arahkan masuk lewat WA.
-      const { data: taken } = await supabase
+      // Nomor sudah dipakai akun lain (belum digabung)?
+      // - akun WA kosong (tanpa booking/SPK/kendaraan) → gabungkan ke akun ini.
+      // - akun yang punya data → tolak, biar CS yang menggabungkan.
+      const { data: holders } = await supabase
         .from("profiles")
-        .select("id")
+        .select("id, phone")
         .in("phone", phoneVariants(phone))
+        .is("merged_into", null)
         .neq("id", me.id)
-        .limit(1);
-      if (taken && taken.length > 0) {
-        return json({
-          error: "Nomor ini sudah dipakai akun lain. Keluar lalu masuk lewat WhatsApp dengan nomor ini.",
-          code: "PHONE_TAKEN",
-        }, 409);
+        .limit(10);
+      for (const h of holders || []) {
+        const { data: hu } = await supabase.auth.admin.getUserById(h.id);
+        const cnt = async (t: string, c: string) =>
+          (await supabase.from(t).select("id", { count: "exact", head: true }).eq(c, h.id)).count ?? 0;
+        const score = (await cnt("bookings", "user_id")) + (await cnt("spk_orders", "customer_id")) + (await cnt("vehicles", "user_id"));
+        if (!isPhoneEmail(hu?.user?.email || "") || score > 0) {
+          return json({
+            error: "Nomor ini sudah dipakai akun lain yang punya data. Hubungi CS untuk menggabungkan akun.",
+            code: "PHONE_TAKEN",
+          }, 409);
+        }
+      }
+      for (const h of holders || []) {
+        await supabase.from("account_merges").insert({ primary_id: me.id, secondary_id: h.id, phone, old_phone: h.phone ?? null });
+        await supabase.from("profiles")
+          .update({ merged_into: me.id, merged_at: new Date().toISOString() })
+          .eq("id", h.id);
       }
 
       const { error: upErr } = await supabase

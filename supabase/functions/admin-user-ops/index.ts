@@ -349,6 +349,8 @@ Deno.serve(async (req) => {
     if (action === "list_emails") {
       // Returns map of userId -> email for all auth users (paginated)
       const all: Record<string, string> = {};
+      // Cara masuk per user (google / email) untuk kolom "Masuk lewat" di Customer Management.
+      const providers: Record<string, string[]> = {};
       let page = 1;
       const perPage = 1000;
       // Fetch up to 5 pages (5000 users) — sufficient for app scale
@@ -358,11 +360,12 @@ Deno.serve(async (req) => {
         const users = (data?.users || []) as any[];
         for (const u of users) {
           if (u?.id && u?.email) all[u.id] = u.email;
+          if (u?.id) providers[u.id] = (u.app_metadata?.providers as string[] | undefined) ?? [];
         }
         if (users.length < perPage) break;
         page++;
       }
-      return new Response(JSON.stringify({ success: true, emails: all }), {
+      return new Response(JSON.stringify({ success: true, emails: all, providers }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

@@ -33,7 +33,7 @@ export function useDashboardBadges() {
           .from("payments")
           .select("id, payment_status, bookings!inner(status)")
           .eq("payment_status", "pending"),
-        supabase.from("profiles").select("*", { count: "exact", head: true }).eq("is_verified", false),
+        supabase.from("profiles").select("*", { count: "exact", head: true }).eq("is_verified", false).is("merged_into", null),
         supabase.from("promos").select("id, is_active, expires_at"),
       ]);
 

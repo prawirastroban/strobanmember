@@ -130,7 +130,7 @@ const AdminDashboard = () => {
         supabase.from("rewards").select("id", { count: "exact", head: true }).eq("is_active", false),
         supabase.from("activity_logs").select("id,type,description,user_id,created_at")
           .order("created_at", { ascending: false }).limit(20),
-        supabase.from("profiles").select("id", { count: "exact", head: true }).eq("is_verified", false),
+        supabase.from("profiles").select("id", { count: "exact", head: true }).eq("is_verified", false).is("merged_into", null),
         supabase.from("payments").select("amount,payment_status").gte("created_at", thirtyDaysAgo),
       ]);
 
