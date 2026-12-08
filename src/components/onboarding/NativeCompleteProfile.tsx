@@ -16,7 +16,7 @@ const STAFF_ROLES = ["admin", "staff", "admin_cabang", "mekanik", "head_mekanik"
 type Status = { name: string; phone: string; phoneOk: boolean; vehicles: number };
 
 const inputCls =
-  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-4 text-[1rem] text-[#1A1D23] outline-none placeholder:text-[#8A9099] focus:ring-2 focus:ring-[#D60000]/30";
+  "mt-1 h-12 w-full rounded-2xl bg-[#F4F5F7] px-4 text-[1rem] text-[#1A1D23] outline-none placeholder:text-[#8A9099] input-plain focus:bg-white focus:ring-1 focus:ring-black/15";
 const labelCls = "block text-[13px] font-semibold text-[#4B515C]";
 
 /**
@@ -207,7 +207,7 @@ export default function NativeCompleteProfile() {
           ) : (
             <div className="mt-1 flex flex-col gap-2">
               <div className="flex gap-2">
-                <label className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-2xl bg-[#F4F5F7] px-4">
+                <label className="field-wrap flex h-12 min-w-0 flex-1 items-center gap-2 rounded-2xl border border-transparent bg-[#F4F5F7] px-4">
                   <span className="text-[1rem] font-semibold">+62</span>
                   <input
                     type="tel"
@@ -220,7 +220,7 @@ export default function NativeCompleteProfile() {
                       setCodeSent(false);
                     }}
                     maxLength={14}
-                    className="min-w-0 flex-1 bg-transparent text-[1rem] outline-none"
+                    className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] outline-none"
                   />
                 </label>
                 <button
@@ -242,7 +242,7 @@ export default function NativeCompleteProfile() {
                     placeholder="Kode 6 angka"
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    className="h-12 min-w-0 flex-1 rounded-2xl bg-[#F4F5F7] px-4 text-center text-[1.125rem] font-semibold tracking-[0.3em] outline-none"
+                    className="input-plain h-12 min-w-0 flex-1 rounded-2xl bg-[#F4F5F7] px-4 text-center text-[1.125rem] font-semibold tracking-[0.3em] outline-none"
                   />
                   <button
                     type="button"
@@ -295,7 +295,7 @@ export default function NativeCompleteProfile() {
         <button
           type="submit"
           disabled={busy !== ""}
-          className="mt-1 h-14 w-full rounded-full bg-[#D60000] text-[1rem] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
+          className="mt-1 h-[3.125rem] w-full rounded-full bg-[#D60000] text-[1rem] font-bold text-white shadow-[0_10px_24px_rgba(214,0,0,0.3)] disabled:opacity-60"
         >
           {busy === "save" ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Simpan & mulai"}
         </button>

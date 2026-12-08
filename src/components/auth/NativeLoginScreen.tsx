@@ -93,7 +93,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
 
   // Tombol masuk lain: squircle putih, hanya Google (login email dihapus, keputusan Pram 8 Des).
   const squircle =
-    "flex h-14 w-14 items-center justify-center rounded-2xl border border-[#EEF0F2] bg-white text-[#1A1D23] shadow-[0_6px_16px_rgba(26,29,35,0.08)] transition-transform active:scale-95 disabled:opacity-60";
+    "flex h-[3.125rem] w-[3.125rem] items-center justify-center rounded-2xl border border-[#EEF0F2] bg-white text-[#1A1D23] shadow-[0_6px_16px_rgba(26,29,35,0.08)] transition-transform active:scale-95 disabled:opacity-60";
   const otherLogins = (
     <div className="flex justify-center gap-4">
       <button type="button" onClick={onGoogle} disabled={googleLoading} aria-label="Masuk dengan Google" className={squircle}>
@@ -103,7 +103,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
   );
 
   const redButton =
-    "relative h-14 w-full rounded-full bg-[#D60000] text-[1rem] font-semibold text-white shadow-[0_12px_24px_rgba(214,0,0,0.28)] transition-colors hover:bg-[#B80000] active:scale-[0.99] disabled:opacity-60";
+    "relative h-[3.125rem] w-full rounded-full bg-[#D60000] text-[1rem] font-semibold text-white shadow-[0_12px_24px_rgba(214,0,0,0.28)] transition-colors hover:bg-[#B80000] active:scale-[0.99] disabled:opacity-60";
   const linkBtn = "py-1 text-[13px] font-medium text-[#4B515C] underline underline-offset-[3px]";
   const title = "text-[1.25rem] font-bold tracking-[-0.01em]";
 
@@ -128,7 +128,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       >
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="flex h-[3.375rem] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-[1.125rem] shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
+            <label className="field-wrap flex h-[3.125rem] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
               <MessageCircle className="h-5 w-5 text-[#5C6370]" aria-hidden="true" />
               <span className="text-[1rem] font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[#D5D8DD]" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
                 maxLength={14}
-                className="min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
+                className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
               />
             </label>
             <label className="mt-3 flex items-start gap-2 px-1 text-[12.5px] leading-[1.5] text-[#4B515C]">
@@ -161,7 +161,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             </label>
             <button type="submit" disabled={loading} className={`mt-4 ${redButton}`}>
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Kirim kode WhatsApp"}
-              <span className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-white/20" aria-hidden="true">
+              <span className="absolute right-1 top-1 flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-full bg-white/20" aria-hidden="true">
                 <ArrowRight className="h-5 w-5" strokeWidth={2.4} />
               </span>
             </button>
@@ -175,19 +175,19 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "code" && (
-          <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
+          <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
             <div>
               <p className={title}>Masukkan kode</p>
               <p className="mt-1 text-[0.875rem] leading-snug text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[#1A1D23]">{masked}</b>.</p>
             </div>
             {/* 6 kotak angka; satu input transparan di atasnya supaya tempel/isi otomatis SMS tetap jalan. */}
-            <div className="relative">
+            <div className="field-wrap relative rounded-2xl border border-transparent">
               <div className="grid grid-cols-6 gap-2" aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`flex h-[3.25rem] items-center justify-center rounded-2xl border bg-white text-[1.375rem] font-bold leading-none ${
-                      i === Math.min(code.length, 5) ? "border-[#D60000] ring-2 ring-[#D60000]/15" : "border-[#E5E7EB]"
+                    className={`flex h-[2.75rem] items-center justify-center rounded-xl border bg-white text-[1.25rem] font-bold leading-none ${
+                      i === Math.min(code.length, 5) ? "border-[#1A1D23]/40" : "border-[#E5E7EB]"
                     }`}
                   >
                     {code[i] ?? ""}
@@ -203,7 +203,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 maxLength={6}
-                className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
+                className="input-plain absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
               />
             </div>
             <button type="submit" disabled={loading || code.length !== 6} className={redButton}>
@@ -226,7 +226,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "other" && (
-          <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md" role="status">
+          <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md" role="status">
             <p className={title}>Akun Anda sudah ada</p>
             <p className="text-[0.875rem] leading-relaxed text-[#4B515C]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[#1A1D23]">{maskedEmail}</b> : "lain"}.

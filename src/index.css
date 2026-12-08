@@ -359,6 +359,17 @@ All colors MUST be HSL.
     outline: none;
   }
 
+  /* Input di dalam bungkus (pil/kotak): fokus tanpa garis merah; bungkusnya yang menandai
+     fokus dengan garis abu tipis (aturan Pram 8 Des 2026, shared/aturan-desain-ui.md 5c). */
+  input.input-plain:focus, input.input-plain:focus-visible,
+  textarea.input-plain:focus, textarea.input-plain:focus-visible {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .field-wrap:focus-within {
+    border-color: rgba(26, 29, 35, 0.28) !important;
+  }
+
   /* Focus-visible — clean glow outline */
   *:focus-visible {
     outline: 2px solid hsl(var(--primary) / 0.5);
