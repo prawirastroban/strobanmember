@@ -48,6 +48,67 @@ export type Database = {
         }
         Relationships: []
       }
+      account_merge_rows: {
+        Row: {
+          col: string
+          merge_id: number
+          row_id: string
+          tbl: string
+        }
+        ComputedFields: never
+        Insert: {
+          col: string
+          merge_id: number
+          row_id: string
+          tbl: string
+        }
+        Update: {
+          col?: string
+          merge_id?: number
+          row_id?: string
+          tbl?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_merge_rows_merge_id_fkey"
+            columns: ["merge_id"]
+            isOneToOne: false
+            referencedRelation: "account_merges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      account_merges: {
+        Row: {
+          id: number
+          loyalty_points_moved: number
+          merged_at: string
+          old_phone: string | null
+          phone: string | null
+          primary_id: string
+          secondary_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          loyalty_points_moved?: number
+          merged_at?: string
+          old_phone?: string | null
+          phone?: string | null
+          primary_id: string
+          secondary_id: string
+        }
+        Update: {
+          id?: number
+          loyalty_points_moved?: number
+          merged_at?: string
+          old_phone?: string | null
+          phone?: string | null
+          primary_id?: string
+          secondary_id?: string
+        }
+        Relationships: []
+      }
       activity_logs: {
         Row: {
           created_at: string
@@ -1523,6 +1584,8 @@ export type Database = {
           id: string
           is_flagged: boolean
           is_verified: boolean
+          merged_at: string | null
+          merged_into: string | null
           onboarding_completed_at: string | null
           onboarding_step: number
           payout_bank_account: string | null
@@ -1551,6 +1614,8 @@ export type Database = {
           id: string
           is_flagged?: boolean
           is_verified?: boolean
+          merged_at?: string | null
+          merged_into?: string | null
           onboarding_completed_at?: string | null
           onboarding_step?: number
           payout_bank_account?: string | null
@@ -1578,6 +1643,8 @@ export type Database = {
           id?: string
           is_flagged?: boolean
           is_verified?: boolean
+          merged_at?: string | null
+          merged_into?: string | null
           onboarding_completed_at?: string | null
           onboarding_step?: number
           payout_bank_account?: string | null
@@ -4073,6 +4140,7 @@ export type Database = {
         Args: { _id: string; _proof_url?: string }
         Returns: Json
       }
+      norm_phone: { Args: { p: string }; Returns: string }
       redeem_referral_code: {
         Args: { _booking_id: string; _code: string }
         Returns: Json
