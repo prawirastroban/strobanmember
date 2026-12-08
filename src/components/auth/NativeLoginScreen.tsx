@@ -128,7 +128,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       >
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="flex h-[54px] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-[18px] shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
+            <label className="flex h-[3.375rem] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-[1.125rem] shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
               <MessageCircle className="h-5 w-5 text-[#5C6370]" aria-hidden="true" />
               <span className="text-[1rem] font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[#D5D8DD]" aria-hidden="true" />
@@ -175,25 +175,41 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "code" && (
-          <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl bg-white/85 p-1 backdrop-blur-md">
+          <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
             <div>
               <p className={title}>Masukkan kode</p>
-              <p className="mt-1 text-[0.875rem] text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp {masked}.</p>
+              <p className="mt-1 text-[0.875rem] leading-snug text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[#1A1D23]">{masked}</b>.</p>
             </div>
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              aria-label="Kode OTP"
-              autoFocus
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              className="h-[54px] w-full rounded-full border border-black/[0.08] bg-white text-center text-[1.375rem] font-bold tracking-[0.5em] shadow-[0_8px_24px_rgba(26,29,35,0.08)] outline-none"
-            />
-            <button type="submit" disabled={loading || code.length !== 6} className={`mt-1 ${redButton}`}>
+            {/* 6 kotak angka; satu input transparan di atasnya supaya tempel/isi otomatis SMS tetap jalan. */}
+            <div className="relative">
+              <div className="grid grid-cols-6 gap-2" aria-hidden="true">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={`flex h-[3.25rem] items-center justify-center rounded-2xl border bg-white text-[1.375rem] font-bold leading-none ${
+                      i === Math.min(code.length, 5) ? "border-[#D60000] ring-2 ring-[#D60000]/15" : "border-[#E5E7EB]"
+                    }`}
+                  >
+                    {code[i] ?? ""}
+                  </span>
+                ))}
+              </div>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                aria-label="Kode OTP 6 angka"
+                autoFocus
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                maxLength={6}
+                className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
+              />
+            </div>
+            <button type="submit" disabled={loading || code.length !== 6} className={redButton}>
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Masuk"}
             </button>
-            <div className="flex justify-between">
+            <div className="flex items-center justify-between">
               <button type="button" onClick={() => setStep("phone")} className={linkBtn}>
                 Ganti nomor
               </button>
@@ -210,13 +226,13 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "other" && (
-          <div className="flex flex-col gap-3 rounded-3xl bg-white/85 p-1 backdrop-blur-md" role="status">
+          <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-5 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md" role="status">
             <p className={title}>Akun Anda sudah ada</p>
             <p className="text-[0.875rem] leading-relaxed text-[#4B515C]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[#1A1D23]">{maskedEmail}</b> : "lain"}.
               Masuk lewat Google supaya riwayat servis dan poin Anda tetap ada.
             </p>
-            <div className="mt-2">{otherLogins}</div>
+            <div className="mt-1">{otherLogins}</div>
             <button type="button" onClick={() => setStep("phone")} className={`self-center ${linkBtn}`}>
               Pakai nomor lain
             </button>
