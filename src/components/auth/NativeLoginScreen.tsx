@@ -14,15 +14,6 @@ interface Props {
   onEmail?: () => void;
 }
 
-/** Tampilan nomor: digit dikelompokkan 3-4-4 agar 11-12 digit mengisi penuh kotak. */
-function formatPhoneDisplay(digits: string): string {
-  const d = digits.replace(/\D/g, "").slice(0, 13);
-  if (d.length <= 3) return d;
-  if (d.length <= 7) return `${d.slice(0, 3)} ${d.slice(3)}`;
-  if (d.length <= 11) return `${d.slice(0, 3)} ${d.slice(3, 7)} ${d.slice(7)}`;
-  return `${d.slice(0, 3)} ${d.slice(3, 7)} ${d.slice(7, 11)} ${d.slice(11)}`;
-}
-
 function GoogleIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -148,10 +139,10 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 autoComplete="tel-national"
                 aria-label="Nomor WhatsApp"
                 placeholder="812 3456 7890"
-                value={formatPhoneDisplay(phoneInput)}
+                value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
-                maxLength={17}
-                className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] font-medium tabular-nums outline-none placeholder:text-[#8A9099]"
+                maxLength={14}
+                className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
               />
             </label>
             <label className="mt-3 flex items-start gap-2 px-1 text-[12.5px] leading-[1.5] text-[#4B515C]">
