@@ -1,6 +1,6 @@
-# Aturan kunci Stroban Member (Lovable + Copilot) — v1, 9 Des 2026
+# Aturan kunci Stroban Member (Lovable + Copilot) — v1.1, 9 Des 2026
 
-Aplikasi bengkel mobil Stroban: web + Android (satu kode React/Vite/Tailwind/shadcn + Supabase + Capacitor). Pemilik keputusan: Pram. Aturan ini WAJIB diikuti setiap perubahan. Kalau permintaan bertentangan dengan aturan ini, tanyakan dulu, jangan pilih sendiri.
+Aplikasi bengkel Stroban: web + Android (satu kode React/Vite/Tailwind/shadcn + Supabase + Capacitor). Pemilik keputusan: Pram. Aturan ini WAJIB diikuti setiap perubahan. Kalau permintaan bertentangan dengan aturan ini, tanyakan dulu, jangan pilih sendiri.
 
 ## A. Jangan disentuh tanpa perintah eksplisit
 - Login & akun: `supabase/functions/phone-otp-login`, `supabase/functions/admin-user-ops`, `src/components/auth/*` (NativeLoginScreen, LegalSheet, MergedAccountGuard), `src/lib/phoneOtp*`. Login hanya WhatsApp OTP + Google. Jangan tambah login email.
@@ -37,10 +37,26 @@ Bar bawah 5 item: Beranda · Katalog · Booking (tengah, merah) · Servis · Aku
 - Beranda (login), urutan: header sapaan + lonceng + cari → Kartu Servis Berjalan (kalau ada booking/SPK aktif; ketuk = detail) ATAU Kartu Kendaraan (plat, servis terakhir, servis berikutnya dari next_service_date, tombol "Booking servis") → 4 aksi cepat (Booking, Riwayat, Cek harga, Chat bengkel/WA) → kategori layanan (4 + Semua) → promo (hanya kalau aktif) → Poin & voucher (hanya kalau >0).
 - Dibuang dari Beranda login: HowToBook, TrustStrip, WhyChooseUs, StatsBanner, Testimonial statis, AccountChecklistCard (diganti wajib Lengkapi Profil saat login), Footer penuh (pindah ke Akun › Bantuan).
 - Servis (ganti nama "Pesanan"): tab Berjalan / Riwayat; kartu: tanggal, cabang, plat, ringkas item, total, status. Detail Servis = SATU halaman (timeline status, rincian item & harga, nota, tombol "Booking lagi"). Halaman detail lama (BookingStatus, service/completed, invoice, my-booking/:id, spk/:id/track untuk pelanggan) dialihkan ke sini.
-- Booking: 3 langkah di satu halaman: 1) Kendaraan + layanan (prefill), 2) Cabang + tanggal + jam (prefill terdekat/terakhir), 3) Ringkasan + harga + voucher terbaik otomatis → "Booking". Dari Katalog: "Booking layanan ini" membuka Booking dengan layanan terpilih.
-- Katalog: cari + filter kategori + kartu produk/layanan → detail → "Booking layanan ini".
-- Akun: profil, Kendaraan saya, Poin & Voucher (gabungan loyalty + cashback + voucher + tukar reward bila ada), Pengingat servis (toggle), Cabang & kontak, Bantuan (WA CS, FAQ, Kritik & saran, Syarat, Privasi), Keluar.
+- Booking: 3 langkah di satu halaman: 1) Kendaraan + layanan (prefill, termasuk isi keranjang), 2) Cabang + tanggal + jam (prefill terdekat/terakhir), 3) Ringkasan + harga + voucher terbaik otomatis → "Booking". Dari Katalog: "Booking layanan ini" membuka Booking dengan layanan terpilih.
+- Katalog: cari + filter kategori + kartu produk/layanan → detail. Setiap kartu & detail punya 3 aksi: ♥ Favorit, Simpan ke keranjang, Bagikan (lihat D2). Tombol merah di detail: "Booking layanan ini".
+- Akun: profil + badge tier, Kendaraan saya, Favorit, Poin & Voucher (gabungan loyalty + cashback + voucher + tukar reward bila ada), Pengingat servis (toggle), Cabang & kontak, Bantuan (WA CS, FAQ, Kritik & saran, Syarat, Privasi), Keluar.
 - Tamu (web desktop/link): hero + alasan pilih Stroban (tanpa klaim palsu) + ulasan asli + "Masuk/Daftar". HP tamu langsung ke halaman Masuk.
+
+## D1. Loyalty tier: Silver · Gold · Diamond
+- Tier ditentukan dari POIN YANG DIDAPAT (bukan saldo) dalam 12 bulan terakhir, jadi menukar poin tidak menurunkan tier. Semua member mulai di Silver.
+- Batas poin, warna, dan daftar benefit tiap tier disimpan di database (tabel pengaturan tier, diubah owner di Pengaturan › Promo & loyalty). Benefit kosong → bagiannya disembunyikan.
+- Tier dihitung di server (fungsi/view database), BUKAN di kode tampilan. Hapus perhitungan tier yang ditulis mati di `Profile.tsx` (Basic/Silver 500/Gold 2000).
+- Turun tier hanya dievaluasi sebulan sekali; naik tier langsung.
+- Tampilan: badge tier di header Akun dan di kartu Poin beranda; progress bar "X poin lagi ke Gold"; halaman tier berisi benefit tiap tier. Warna badge: Silver `#8A9099`, Gold `#B8892B`, Diamond `#2563EB` (hanya untuk badge/progress, bukan tombol).
+- Poin juga didapat dari SPK yang selesai (transaksi nyata), bukan hanya booking app. Aturan konversi poin diatur di Pengaturan.
+
+## D2. Favorit, keranjang, bagikan (Katalog)
+- Favorit (♥): ikon hati di kartu dan detail produk; tersimpan di database per akun (tabel favorit: user, jenis produk, id produk, unik). Tamu yang menekan ♥ → popup login, lalu otomatis tersimpan. Daftar di Akun › Favorit.
+- Keranjang: tetap ada. Isi keranjang disimpan di database per akun (bukan hanya localStorage) supaya sama di HP dan web; tamu boleh localStorage lalu digabung saat login. Dari keranjang → "Booking" (isi langsung masuk langkah 1).
+- Bagikan: pakai `navigator.share` di HP/Android; cadangan: salin link + tombol WhatsApp. Link = URL kanonis produk `https://www.bengkelstroban.com/katalog/<nama>-<uuid>` + `?utm_source=share&utm_medium=<whatsapp|copy|native>`. Untuk iklan Meta pakai `utm_source=meta&utm_medium=paid`.
+- Pratinjau link (WA/FB/IG/Meta Ads) WAJIB dari HTML server; crawler Meta tidak menjalankan JavaScript (Helmet saja tidak cukup). Setiap produk: og:title, og:description, og:image (foto produk 1200×630, cadangan og-image.png), og:url kanonis, og:type product, product:price:amount + currency IDR.
+- Produk aktif masuk sitemap.xml (dibuat otomatis dari database). Produk nonaktif: noindex.
+- Meta Ads: siapkan feed katalog produk (CSV/XML dari database) untuk Commerce Manager dan event Meta Pixel ViewContent, AddToWishlist, AddToCart, Schedule (booking) — hanya setelah izin cookie diterima.
 
 ## E. Dashboard internal (target)
 - Halaman awal sesuai peran: mekanik → antrean SPK saya; admin_cabang → SPK cabang hari ini; staff/CS → Booking masuk; admin/owner → Ringkasan hari ini.
