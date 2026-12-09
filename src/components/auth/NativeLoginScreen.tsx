@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { callPhoneOtp, toPhone62 } from "@/lib/phoneOtp";
 import heroMasuk from "@/assets/hero-masuk.webp";
+import LegalSheet, { type LegalSheetSlug } from "./LegalSheet";
 
 interface Props {
   logo?: string;
@@ -47,6 +47,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
   const [masked, setMasked] = useState("");
   const [maskedEmail, setMaskedEmail] = useState("");
   const [agree, setAgree] = useState(true);
+  const [legal, setLegal] = useState<LegalSheetSlug | null>(null);
   const [loading, setLoading] = useState(false);
   const [cooldown, setCooldown] = useState(0);
 
@@ -162,9 +163,9 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
               />
               <span>
                 Saya setuju dengan{" "}
-                <Link to="/legal/terms" className="font-semibold text-[#1A1D23]">Syarat &amp; Ketentuan</Link>{" "}
+                <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("terms"); }} className="font-semibold text-[#1A1D23] underline decoration-[#1A1D23]/25 underline-offset-2">Syarat &amp; Ketentuan</button>{" "}
                 dan{" "}
-                <Link to="/legal/privacy" className="font-semibold text-[#1A1D23]">Kebijakan Privasi</Link>{" "}
+                <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("privacy"); }} className="font-semibold text-[#1A1D23] underline decoration-[#1A1D23]/25 underline-offset-2">Kebijakan Privasi</button>{" "}
                 Stroban.
               </span>
             </label>
@@ -248,6 +249,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
           </div>
         )}
       </div>
+      <LegalSheet slug={legal} onClose={() => setLegal(null)} onAgree={() => setAgree(true)} />
     </div>
   );
 }
