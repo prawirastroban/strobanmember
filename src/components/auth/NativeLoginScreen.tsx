@@ -14,6 +14,15 @@ interface Props {
   onEmail?: () => void;
 }
 
+/** Tampilan nomor: digit dikelompokkan 3-4-4 agar 11-12 digit mengisi penuh kotak. */
+function formatPhoneDisplay(digits: string): string {
+  const d = digits.replace(/\D/g, "").slice(0, 13);
+  if (d.length <= 3) return d;
+  if (d.length <= 7) return `${d.slice(0, 3)} ${d.slice(3)}`;
+  if (d.length <= 11) return `${d.slice(0, 3)} ${d.slice(3, 7)} ${d.slice(7)}`;
+  return `${d.slice(0, 3)} ${d.slice(3, 7)} ${d.slice(7, 11)} ${d.slice(11)}`;
+}
+
 function GoogleIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -128,7 +137,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       >
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="field-wrap flex h-[3.125rem] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
+            <label className="field-wrap mx-auto flex h-[3.125rem] w-full max-w-[20rem] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/85 px-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
               <MessageCircle className="h-5 w-5 text-[#5C6370]" aria-hidden="true" />
               <span className="text-[1rem] font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[#D5D8DD]" aria-hidden="true" />
@@ -138,10 +147,10 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 autoComplete="tel-national"
                 aria-label="Nomor WhatsApp"
                 placeholder="812 3456 7890"
-                value={phoneInput}
+                value={formatPhoneDisplay(phoneInput)}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
                 maxLength={14}
-                className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
+                className="input-plain min-w-0 flex-1 bg-transparent text-center text-[1.0625rem] font-semibold tracking-wide tabular-nums outline-none placeholder:text-[#8A9099]"
               />
             </label>
             <label className="mt-3 flex items-start gap-2 px-1 text-[12.5px] leading-[1.5] text-[#4B515C]">
