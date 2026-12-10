@@ -15,7 +15,9 @@ export type PhoneOtpResult = {
  * termasuk saat status 4xx (mis. 409 USE_OTHER_LOGIN / PHONE_TAKEN).
  */
 export async function callPhoneOtp(body: Record<string, unknown>): Promise<PhoneOtpResult> {
-  const { data, error } = await supabase.functions.invoke("phone-otp-login", { body });
+  const { data, error } = await supabase.functions.invoke("phone-otp-login", {
+    body: { ...body, origin: window.location.origin },
+  });
   if (!error) return (data ?? {}) as PhoneOtpResult;
   const ctx = (error as { context?: Response }).context;
   if (ctx && typeof ctx.json === "function") {

@@ -217,7 +217,7 @@ const Auth = () => {
     const phone = `62${digits}`;
     setOtpLoginLoading(true);
     const { data, error } = await supabase.functions.invoke("phone-otp-login", {
-      body: { action: "verify", phone, code: otpLoginCode },
+      body: { action: "verify", phone, code: otpLoginCode, origin: window.location.origin },
     });
     setOtpLoginLoading(false);
     if (error || (data as any)?.error) {
