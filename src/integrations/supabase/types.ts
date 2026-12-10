@@ -1135,6 +1135,28 @@ export type Database = {
         }
         Relationships: []
       }
+      loyalty_tier_status: {
+        Row: {
+          current_tier: string
+          last_downgrade_evaluated_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       loyalty_transactions: {
         Row: {
           created_at: string
@@ -4043,6 +4065,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      get_my_loyalty_tier: { Args: Record<PropertyKey, never>; Returns: Json }
       get_public_booking_by_token: {
         Args: { _token: string }
         Returns: {
