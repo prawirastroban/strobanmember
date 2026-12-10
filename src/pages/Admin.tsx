@@ -10,6 +10,7 @@ import CustomerDetail from "@/components/admin/CustomerDetail";
 import ServiceManager from "@/components/admin/ServiceManager";
 import LoyaltyPointsManager from "@/components/admin/LoyaltyPointsManager";
 import LoyaltyHowToEarnEditor from "@/components/admin/LoyaltyHowToEarnEditor";
+import LoyaltyTierSettings from "@/components/admin/LoyaltyTierSettings";
 import RewardsManager from "@/components/admin/RewardsManager";
 import PromosManager from "@/components/admin/PromosManager";
 import PromoPopupManager from "@/components/admin/PromoPopupManager";
@@ -131,7 +132,7 @@ const Admin = () => {
       <Route path="marketing" element={<OwnerOnly><AdminLayout title="Marketing" description="Marketing & Catalog Hub"><Lz><MarketingOverview /></Lz></AdminLayout></OwnerOnly>} />
       <Route path="marketing/services" element={<OwnerOnly><AdminLayout title="Services" description="Manage service catalog"><ServiceManager /></AdminLayout></OwnerOnly>} />
       <Route path="marketing/promos" element={<OwnerOnly><AdminLayout title="Promo & Voucher" description="Kelola promo yang tampil di halaman /promo"><PromosManager /></AdminLayout></OwnerOnly>} />
-      <Route path="marketing/loyalty" element={<OwnerOnly><AdminLayout title="Loyalty Program" description="Manage loyalty points"><Lz><><LoyaltyAnalytics /><LoyaltyHowToEarnEditor /><LoyaltyPointsManager /></></Lz></AdminLayout></OwnerOnly>} />
+      <Route path="marketing/loyalty" element={<OwnerOnly><AdminLayout title="Poin & Tingkatan" description="Atur ambang, warna, dan manfaat member"><Lz><><LoyaltyTierSettings /><LoyaltyAnalytics /><LoyaltyHowToEarnEditor /><LoyaltyPointsManager /></></Lz></AdminLayout></OwnerOnly>} />
       <Route path="marketing/cashback-rules" element={<OwnerOnly><AdminLayout title="Aturan Saldo Cashback" description="Atur layanan & batas pemakaian saldo cashback pelanggan"><Lz><CashbackRulesManager /></Lz></AdminLayout></OwnerOnly>} />
 
       <Route path="marketing/rewards" element={<OwnerOnly><AdminLayout title="Rewards" description="Manage reward catalog"><RewardsManager /></AdminLayout></OwnerOnly>} />

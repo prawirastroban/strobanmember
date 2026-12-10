@@ -23,11 +23,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useNavigate } from "react-router-dom";
 import { openWhatsApp } from "@/lib/whatsapp";
+import { useLoyaltyTier } from "@/hooks/useLoyaltyTier";
 
 
 const Profile = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
+  const { data: loyaltyData, loading: loyaltyLoading, error: loyaltyError, retry: retryLoyalty } = useLoyaltyTier();
   const { toast } = useToast();
   const { t } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -40,7 +42,6 @@ const Profile = () => {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [referralCode, setReferralCode] = useState<string | null>(null);
   const [isVerified, setIsVerified] = useState(false);
-  const [points, setPoints] = useState(0);
   const [editOpen, setEditOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -93,19 +94,6 @@ const Profile = () => {
       setLoading(false);
     };
     fetchProfile();
-  }, [user]);
-
-  useEffect(() => {
-    const fetchPoints = async () => {
-      if (!user) return;
-      const { data } = await supabase
-        .from("loyalty_points")
-        .select("total_points")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      setPoints(data?.total_points || 0);
-    };
-    fetchPoints();
   }, [user]);
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -181,8 +169,6 @@ const Profile = () => {
     if (fullName) return fullName.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
     return user?.email?.slice(0, 2).toUpperCase() || "U";
   };
-
-  const memberTier = points >= 2000 ? "Gold Member" : points >= 500 ? "Silver Member" : "Basic Member";
 
   const menuGroups: {
     title: string;
@@ -280,15 +266,53 @@ const Profile = () => {
 
               <div className="shrink-0 border-l border-border/60 pl-3 text-center">
                 <p className="text-[10px] font-normal text-muted-foreground leading-tight">Poin</p>
-                <p className="text-[1.25rem] font-medium text-primary leading-none mt-0.5 tabular-nums">
-                  {points}
-                  <span className="text-[11px] align-top ml-0.5">pt</span>
-                </p>
-                <span className="mt-1.5 inline-block px-2 py-0.5 rounded-md bg-muted text-muted-foreground text-[10px] font-normal whitespace-nowrap">
-                  {memberTier}
-                </span>
+                {loyaltyLoading ? (
+                  <div className="mx-auto mt-2 h-4 w-10 animate-pulse rounded bg-muted" />
+                ) : loyaltyError || !loyaltyData ? (
+                  <button
+                    type="button"
+                    onClick={retryLoyalty}
+                    className="mt-2 min-h-11 rounded-full px-2 text-[10px] font-medium text-destructive"
+                    aria-label="Poin gagal dimuat, coba lagi"
+                  >
+                    Coba lagi
+                  </button>
+                ) : (
+                  <>
+                    <p className="mt-0.5 text-[1.25rem] font-medium leading-none text-primary tabular-nums">
+                      {loyaltyData.balance}
+                      <span className="ml-0.5 align-top text-[11px]">pt</span>
+                    </p>
+                    <span
+                      className="mt-1.5 inline-flex h-6 items-center whitespace-nowrap rounded-full px-2 text-[10px] font-semibold text-white"
+                      style={{ backgroundColor: loyaltyData.tier.color }}
+                    >
+                      {loyaltyData.tier.tierName}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
+            {loyaltyData && !loyaltyError && loyaltyData.tier.nextTierName && (
+              <div className="mt-3 border-t border-border/60 pt-2">
+                <p className="truncate text-[11px] text-muted-foreground" title={`${new Intl.NumberFormat("id-ID").format(loyaltyData.tier.pointsToNext ?? 0)} poin lagi ke ${loyaltyData.tier.nextTierName}`}>
+                  {new Intl.NumberFormat("id-ID").format(loyaltyData.tier.pointsToNext ?? 0)} poin lagi ke {loyaltyData.tier.nextTierName}
+                </p>
+                <div
+                  className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted"
+                  role="progressbar"
+                  aria-label={`Progres ke ${loyaltyData.tier.nextTierName}`}
+                  aria-valuenow={loyaltyData.tier.progressPercent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div
+                    className="h-full rounded-full"
+                    style={{ width: `${loyaltyData.tier.progressPercent}%`, backgroundColor: loyaltyData.tier.color }}
+                  />
+                </div>
+              </div>
+            )}
           </CardContent>
 
           <button

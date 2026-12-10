@@ -620,8 +620,8 @@ const RedemptionCodeInput = ({
 
   const formatDiscount = (r: RedemptionData) =>
     r.discount_type === "percentage"
-      ? `${r.discount_value}% off`
-      : `Rp ${r.discount_value.toLocaleString("id-ID")} off`;
+      ? `${r.discount_value}% potongan`
+      : `Potongan Rp ${r.discount_value.toLocaleString("id-ID")}`;
 
   return (
     <Card className="shadow-lg">
@@ -649,14 +649,14 @@ const RedemptionCodeInput = ({
                     )}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Code: {appliedRedemption.redemption_code} •{" "}
+                    Kode: {appliedRedemption.redemption_code} •{" "}
                     {appliedRedemption.discount_type === "percentage"
                       ? appliedRedemption.reward_mode === "cashback"
                         ? ` Cashback ${appliedRedemption.discount_value}% ke saldo`
-                        : ` ${appliedRedemption.discount_value}% off`
+                        : ` ${appliedRedemption.discount_value}% potongan`
                       : appliedRedemption.reward_mode === "cashback"
                         ? ` Cashback Rp ${Number(appliedRedemption.discount_value).toLocaleString("id-ID")} ke saldo`
-                        : ` Rp ${Number(appliedRedemption.discount_value).toLocaleString("id-ID")} off`}
+                        : ` Potongan Rp ${Number(appliedRedemption.discount_value).toLocaleString("id-ID")}`}
                   </p>
                   {appliedRedemption.reward_mode === "cashback" && (
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -821,7 +821,7 @@ const RedemptionCodeInput = ({
                 <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                 <Input
                   id="redemptionCode"
-                  placeholder="Punya kode? Tempel di sini"
+                  placeholder="Masukkan kode"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   className="pl-9 uppercase"

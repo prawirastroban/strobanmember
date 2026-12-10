@@ -280,10 +280,21 @@ Deno.serve(async (req) => {
 
       // Generate magic link for session bootstrap
       const siteUrl = Deno.env.get("SITE_URL") || "https://www.bengkelstroban.com";
+      // Kembali ke origin pemanggil hanya bila cocok persis dengan allowlist; selain itu ke SITE_URL.
+      const reqOrigin = String(body?.origin || req.headers.get("origin") || "");
+      const ALLOWED_ORIGINS = new Set([
+        "https://bengkelstroban.com",
+        "https://www.bengkelstroban.com",
+        "https://strobanmember.lovable.app",
+        "http://127.0.0.1:8081",
+        "http://localhost:8081",
+      ]);
+      const LOVABLE_PREVIEW = /^https:\/\/(id-preview[a-z0-9-]*--b619a7db-c469-4218-9af2-5982392d5c82\.lovable\.app|b619a7db-c469-4218-9af2-5982392d5c82\.lovableproject\.com)$/;
+      const baseUrl = ALLOWED_ORIGINS.has(reqOrigin) || LOVABLE_PREVIEW.test(reqOrigin) ? reqOrigin : siteUrl;
       const { data: linkData, error: linkErr } = await supabase.auth.admin.generateLink({
         type: "magiclink",
         email: user.email!,
-        options: { redirectTo: `${siteUrl}/auth/callback` },
+        options: { redirectTo: `${baseUrl}/auth/callback` },
       });
       if (linkErr || !linkData?.properties?.action_link) {
         return json({ error: linkErr?.message || "Gagal membuat sesi" }, 500);

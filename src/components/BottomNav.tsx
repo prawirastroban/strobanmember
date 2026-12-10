@@ -1,8 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
-import { Home, User, MapPin, ClipboardList, LayoutGrid } from "lucide-react";
+import { CalendarCheck, Home, User, ClipboardList, LayoutGrid } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
-import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/utils";
 
 const BottomNav = () => {
@@ -10,7 +9,6 @@ const BottomNav = () => {
   const location = useLocation();
   const { user } = useAuth();
   const { openLoginDialog } = useLoginDialog();
-  const { t } = useLanguage();
 
   const goTo = (path: string) => {
     if (location.pathname === path) {
@@ -29,12 +27,13 @@ const BottomNav = () => {
     goTo(path);
   };
 
-  // Hide on auth / reset-password / dashboard pages, the booking wizard, and checkout (each has its own sticky action bar)
+  // Hide on pages with their own focused flow or sticky action bar.
   if (
     ["/auth", "/reset-password"].includes(location.pathname) ||
     location.pathname.startsWith("/dashboard") ||
     location.pathname === "/booking" ||
     location.pathname.startsWith("/booking/") ||
+    location.pathname.startsWith("/katalog/") ||
     location.pathname === "/spk" ||
     location.pathname.startsWith("/spk/")
   ) return null;
@@ -48,14 +47,6 @@ const BottomNav = () => {
       onClick: () => goTo("/"),
     },
     {
-      label: "Pesanan",
-      icon: ClipboardList,
-      path: "/pesanan",
-      active: location.pathname === "/pesanan",
-      onClick: () => goToAuthAware("/pesanan"),
-      shine: false,
-    },
-    {
       label: "Katalog",
       icon: LayoutGrid,
       path: "/katalog",
@@ -63,11 +54,19 @@ const BottomNav = () => {
       onClick: () => goTo("/katalog"),
     },
     {
-      label: "Cabang",
-      icon: MapPin,
-      path: "/cabang",
-      active: location.pathname === "/cabang",
-      onClick: () => goTo("/cabang"),
+      label: "Booking",
+      icon: CalendarCheck,
+      path: "/booking",
+      active: location.pathname === "/booking",
+      onClick: () => goToAuthAware("/booking"),
+    },
+    {
+      label: "Servis",
+      icon: ClipboardList,
+      path: "/pesanan",
+      active: location.pathname === "/pesanan",
+      onClick: () => goToAuthAware("/pesanan"),
+      shine: false,
     },
     {
       label: "Akun",
@@ -80,32 +79,10 @@ const BottomNav = () => {
 
   return (
     <nav
-      className="lg-dock fixed left-3 right-3 z-50 md:hidden overflow-hidden rounded-full"
-      style={{ bottom: "max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px))" }}
+      className="fixed left-6 right-6 z-50 md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
+      style={{ bottom: "max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px))" }}
     >
-            {/* Shared SVG gradient for the rainbow icon stroke (Lucide icons inherit currentColor by default — overriding stroke with this gradient makes the icon match the text). */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <defs>
-          <linearGradient id="rainbow-stroke" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D60000">
-              <animate attributeName="stop-color"
-                values="#D60000;#ff8a00;#ffe600;#00e676;#00b8ff;#7c4dff;#ff00d4;#D60000"
-                dur="3.2s" repeatCount="indefinite" />
-            </stop>
-            <stop offset="50%" stopColor="#00e676">
-              <animate attributeName="stop-color"
-                values="#00e676;#00b8ff;#7c4dff;#ff00d4;#D60000;#ff8a00;#ffe600;#00e676"
-                dur="3.2s" repeatCount="indefinite" />
-            </stop>
-            <stop offset="100%" stopColor="#7c4dff">
-              <animate attributeName="stop-color"
-                values="#7c4dff;#ff00d4;#D60000;#ff8a00;#ffe600;#00e676;#00b8ff;#7c4dff"
-                dur="3.2s" repeatCount="indefinite" />
-            </stop>
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="relative flex items-center justify-around h-16 px-1.5 gap-1">
+      <div className="relative flex h-[68px] items-center justify-around px-2">
         {tabs.map((tab) => (
           <button
             key={tab.path}
@@ -114,26 +91,14 @@ const BottomNav = () => {
             aria-label={tab.label}
             aria-current={tab.active ? "page" : undefined}
             className={cn(
-              "relative flex flex-col items-center justify-center gap-1 flex-1 h-[52px] min-w-0 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none",
+              "relative flex items-center justify-center gap-1.5 flex-1 h-12 min-w-0 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transform-none",
               tab.active
-                ? "lg-lens text-primary"
-                : "text-muted-foreground hover:text-foreground"
+                ? "max-w-[112px] flex-[1.35] bg-[#D60000] px-2 text-white"
+                : "text-white/75 hover:text-white"
             )}
           >
-            <span className="relative">
-              <tab.icon
-                className={cn("h-5 w-5", tab.shine && "shine-rainbow-icon")}
-                {...(tab.shine ? { stroke: "url(#rainbow-stroke)" } : {})}
-              />
-            </span>
-            <span
-              className={cn(
-                "text-[11px] leading-none text-center", tab.active ? "font-bold" : "font-semibold",
-                tab.shine && "shine-rainbow"
-              )}
-            >
-              {tab.label}
-            </span>
+            <tab.icon className="h-5 w-5 shrink-0" strokeWidth={2} />
+            {tab.active && <span className="text-[12px] font-semibold">{tab.label}</span>}
           </button>
         ))}
       </div>

@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import {
-  ArrowRight, Check, Clock, Loader2, Search, ShieldAlert,
+  ArrowLeft, ArrowRight, Check, Clock, Loader2, Search, ShieldAlert,
   Wrench, Car, CalendarDays, Tag, Plus, Info,
   ChevronDown, HelpCircle, Receipt, StickyNote, X,
 } from "lucide-react";
@@ -32,7 +32,7 @@ import { useUserVerification } from "@/hooks/useUserVerification";
 import { filterFutureSlots, isSameLocalDay, TIME_TICK_MS } from "@/lib/timeSlots";
 import { cn } from "@/lib/utils";
 import { fetchBranchesWithGeo, type BranchGeo } from "@/lib/geoUtils";
-import { useSlotAvailability } from "@/hooks/useSlotAvailability";
+import { findNextAvailableSlot, useSlotAvailability } from "@/hooks/useSlotAvailability";
 import { useBookingServices, type BookingService } from "@/hooks/useBookingServices";
 import { useCart } from "@/contexts/CartContext";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
@@ -63,9 +63,26 @@ interface RedemptionData {
 const TIME_SLOTS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
 const DEFAULT_BRANCH = "bandung";
+const SERVICE_CATEGORY_LABELS: Record<string, string> = {
+  maintenance: "Servis",
+  tires: "Ban",
+  electrical: "Kelistrikan",
+  ac: "AC",
+  body: "Bodi",
+  engine: "Mesin",
+  detailing: "Perawatan bodi",
+  "paket-ganti-oli": "Ganti oli",
+  "promo-spesial": "Promo",
+  "flash-sale": "Promo",
+  spooring: "Spooring",
+};
+
+const formatServiceCategory = (category: string) =>
+  SERVICE_CATEGORY_LABELS[category.toLowerCase()] ??
+  category.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 const formatIDR = (n: number) => {
-  if (!n || n <= 0) return "FREE";
+  if (!n || n <= 0) return "Gratis";
   return new Intl.NumberFormat("id-ID", {
     style: "currency", currency: "IDR", minimumFractionDigits: 0,
   }).format(n);
@@ -131,19 +148,73 @@ const Booking = () => {
   );
   const [customerNotes, setCustomerNotes] = useState<string>("");
   const [pickup, setPickup] = useState<PickupValue>(buildInitialPickupValue());
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [findingNextSlot, setFindingNextSlot] = useState(false);
+  const [branchPreferenceReady, setBranchPreferenceReady] = useState(false);
+  const branchSelectionTouched = useRef(false);
 
   // Branches dari DB (sinkron dengan /dashboard/branches)
   const [branchList, setBranchList] = useState<BranchGeo[]>([]);
   useEffect(() => {
-    fetchBranchesWithGeo().then((rows) => {
-      setBranchList(rows);
-      // Pastikan selectedBranchId valid; kalau tidak, fallback ke pertama.
-      if (rows.length && !rows.some((b) => b.slug === selectedBranchId)) {
-        setSelectedBranchId(rows[0].slug);
+    let active = true;
+    const loadBranchesAndPreference = async () => {
+      try {
+        const rows = await fetchBranchesWithGeo();
+        let lastBookedBranch: BranchGeo | undefined;
+        if (user?.id && !preBranch) {
+          const { data, error } = await supabase
+            .from("bookings")
+            .select("branch")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false })
+            .limit(20);
+          if (error) {
+            console.error("Failed to load last booking branch", error);
+            toast.error("Cabang terakhir belum dapat dimuat. Silakan pilih cabang.");
+          } else {
+            lastBookedBranch = (data ?? [])
+              .map((booking) => {
+                const normalized = booking.branch?.trim().toLowerCase();
+                return rows.find(
+                  (branch) =>
+                    branch.slug.toLowerCase() === normalized ||
+                    branch.name.toLowerCase() === normalized,
+                );
+              })
+              .find((branch): branch is BranchGeo => !!branch);
+          }
+        }
+        if (!active) return;
+
+        setBranchList(rows);
+        const normalizedPreBranch = preBranch?.trim().toLowerCase();
+        const requestedBranch = rows.find(
+          (branch) =>
+            branch.slug.toLowerCase() === normalizedPreBranch ||
+            branch.name.toLowerCase() === normalizedPreBranch,
+        );
+        const preferredBranch =
+          requestedBranch ??
+          lastBookedBranch ??
+          rows.find((branch) => branch.slug === DEFAULT_BRANCH) ??
+          rows[0];
+        if (preferredBranch && !branchSelectionTouched.current) {
+          setSelectedBranchId(preferredBranch.slug);
+        }
+      } catch (error) {
+        if (!active) return;
+        console.error("Failed to load booking branches", error);
+        toast.error("Cabang belum dapat dimuat. Silakan pilih lagi.");
+      } finally {
+        if (active) setBranchPreferenceReady(true);
       }
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    };
+
+    void loadBranchesAndPreference();
+    return () => {
+      active = false;
+    };
+  }, [user?.id, preBranch]);
 
   // ───────── UI ─────────
   const [searchQuery, setSearchQuery] = useState("");
@@ -308,11 +379,39 @@ const Booking = () => {
   );
 
   // Capacity per branch+date (realtime)
-  const { slots: slotInfo } = useSlotAvailability(
+  const { slots: slotInfo, loading: slotLoading, error: slotError, refresh: refreshSlotAvailability } = useSlotAvailability(
     selectedBranchId ?? null,
     selectedDate ?? null,
     TIME_SLOTS
   );
+
+  useEffect(() => {
+    if (preDate || preTime || selectedDate || selectedTime || !selectedBranchId || !branchPreferenceReady) return;
+    let active = true;
+    setFindingNextSlot(true);
+    void findNextAvailableSlot(selectedBranchId, TIME_SLOTS)
+      .then((slot) => {
+        if (!active) return;
+        if (!slot) {
+          toast.info("Jadwal terdekat belum tersedia. Silakan pilih tanggal lain.");
+          return;
+        }
+        const [year, month, day] = slot.date.split("-").map(Number);
+        setSelectedDate(new Date(year, month - 1, day));
+        setSelectedTime(slot.time);
+      })
+      .catch(() => {
+        if (active) toast.error("Jadwal terdekat belum dapat dimuat. Pilih tanggal secara manual.");
+      })
+      .finally(() => {
+        if (active) setFindingNextSlot(false);
+      });
+
+    return () => {
+      active = false;
+      setFindingNextSlot(false);
+    };
+  }, [preDate, preTime, selectedBranchId, selectedDate, selectedTime, branchPreferenceReady]);
 
   // Drop selectedTime if it falls out of available list
   useEffect(() => {
@@ -331,10 +430,17 @@ const Booking = () => {
 
   const hasService = selectedServices.length > 0;
   const hasVehicle = !!carType.trim() && !!carPlate.trim();
-  const hasSchedule = !!selectedDate && !!selectedTime;
-  const hasBranch = !!selectedBranchId;
+  const hasSchedule = !!selectedDate
+    && !!selectedTime
+    && !slotLoading
+    && !slotError
+    && availableSlots.includes(selectedTime)
+    && slotInfo[selectedTime]?.status === "available";
+  const hasBranch = !!selectedBranchId && branchPreferenceReady;
   const hasPickupOK = pickup.serviceLocation === "workshop" || pickup.isValid;
   const isComplete = hasService && hasVehicle && hasSchedule && hasBranch && hasPickupOK;
+  const canContinueStepOne = hasService && hasVehicle && !vehiclesLoading;
+  const canContinueStepTwo = hasSchedule && hasBranch && hasPickupOK;
   const pickupTotalFee = pickup.pickupFee + pickup.returnFee;
 
   const selectedBranch = useMemo(
@@ -349,10 +455,18 @@ const Booking = () => {
     [vehicles, selectedVehicleId]
   );
 
+  const moveToStep = (nextStep: 1 | 2 | 3) => {
+    setStep(nextStep);
+    if (nextStep === 2) setOpenSchedule(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // ───────── Auto-collapse when each section is satisfied ─────────
   // Catatan: services tidak ikut auto-collapse — selalu tampil.
   useEffect(() => { if (hasVehicle) setOpenVehicle(false); }, [hasVehicle]);
-  useEffect(() => { if (hasSchedule) setOpenSchedule(false); }, [hasSchedule]);
+  useEffect(() => {
+    if (hasSchedule && step !== 2) setOpenSchedule(false);
+  }, [hasSchedule, step]);
   useEffect(() => { if (hasBranch && preBranch) setOpenBranch(false); }, [hasBranch, preBranch]);
 
   // ───────── Helpers ─────────
@@ -508,8 +622,9 @@ const Booking = () => {
 
   // ───────── Render ─────────
   return (
-    <div className="min-h-screen bg-background flex flex-col pb-32 web-glass">
-      <Navbar />
+    <div className="min-h-screen bg-[#F2F3F5] flex flex-col pb-32">
+      <Navbar redHeader={false} hideMobileHeader />
+      <div aria-hidden className="h-[env(safe-area-inset-top)] lg:hidden" />
 
       {isVerified === false && (
         <div className="container mx-auto px-4 pt-3">
@@ -524,13 +639,50 @@ const Booking = () => {
 
       <main
         className={cn(
-          "container mx-auto px-4 py-4 md:py-6 grid grid-cols-1 gap-2 transition-all",
+          "container mx-auto px-5 py-4 md:py-6 grid grid-cols-1 gap-2 transition-all",
           openServices ? "lg:grid-cols-3 lg:gap-6" : "lg:grid-cols-1 lg:max-w-2xl"
         )}
       >
         <h1 className="sr-only">Booking Servis Bengkel Mobil Stroban</h1>
+        <div className="mb-1 rounded-[24px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)] lg:hidden">
+          <div className="flex items-center gap-3">
+            {step === 1 ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Kembali ke beranda"
+                onClick={() => navigate("/")}
+                className="h-11 w-11 shrink-0 rounded-2xl bg-[#F1F2F4] text-[#1A1D23] hover:bg-[#E3E5E9]"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            ) : (
+              <span aria-hidden className="h-11 w-11 shrink-0" />
+            )}
+            <h2 className="text-[1.25rem] font-bold text-[#1A1D23]">Booking servis</h2>
+          </div>
+          <div
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#F1F2F4]"
+            role="progressbar"
+            aria-label="Progres booking"
+            aria-valuemin={1}
+            aria-valuemax={3}
+            aria-valuenow={step}
+          >
+            <span
+              className="block h-full rounded-full bg-[#D60000] transition-[width]"
+              style={{ width: `${(step / 3) * 100}%` }}
+            />
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[12px] font-medium text-[#4B515C]">
+            <span className={cn("whitespace-nowrap", step === 1 && "text-[#1A1D23]")}>Layanan</span>
+            <span className={cn("whitespace-nowrap", step === 2 && "text-[#1A1D23]")}>Jadwal</span>
+            <span className={cn("whitespace-nowrap", step === 3 && "text-[#1A1D23]")}>Ringkasan</span>
+          </div>
+        </div>
         {/* ───────── Left: Services ───────── */}
-        <section className={cn(openServices ? "space-y-3 lg:col-span-2" : "")}>
+        <section className={cn(openServices ? "space-y-3 lg:col-span-2" : "", step !== 1 && "hidden lg:block")}>
           {openServices && (
           <div className="rounded-2xl border border-border/70 bg-card p-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
             {selectedServiceIds.length > 0 && !showFullCatalog ? (
@@ -546,9 +698,9 @@ const Booking = () => {
                     <div
                       key={s.id}
                       data-service-id={s.id}
-                      className="relative flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3"
+                      className="relative flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3"
                     >
-                      <div className="h-9 w-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                      <div className="h-9 w-9 rounded-xl bg-[#1A1D23] text-white flex items-center justify-center shrink-0">
                         <span className="text-[12px] font-bold">{idx + 1}</span>
                       </div>
                       <div className="min-w-0 flex-1">
@@ -556,17 +708,19 @@ const Booking = () => {
                           {s.name}
                         </h3>
                         <div className="flex items-center gap-2 mt-1 text-[11px] text-muted-foreground">
-                          <span className="flex items-center gap-0.5">
-                            <Clock className="h-3 w-3" /> {s.duration} mnt
-                          </span>
+                          {s.duration > 0 && (
+                            <span className="flex items-center gap-1 text-[12px]">
+                              <Clock className="h-3 w-3" /> {s.duration} menit
+                            </span>
+                          )}
                           <span>•</span>
-                          <span className="font-medium text-primary">{formatIDR(s.price)}</span>
+                          <span className="font-medium text-[#1A1D23]">{formatIDR(s.price)}</span>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleService(s.id)}
-                        className="shrink-0 h-8 w-8 rounded-full bg-background/80 hover:bg-destructive/10 hover:text-destructive text-muted-foreground flex items-center justify-center transition-colors"
+                        className="shrink-0 h-8 w-8 rounded-full bg-[#F1F2F4] hover:bg-destructive/10 hover:text-destructive text-muted-foreground flex items-center justify-center transition-colors"
                         aria-label={`Hapus ${s.name}`}
                       >
                         <X className="h-4 w-4" />
@@ -586,15 +740,15 @@ const Booking = () => {
             ) : (
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row gap-2">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <label className="field-wrap relative flex h-[3.125rem] flex-1 items-center rounded-full bg-[#F1F2F4] px-4">
+                    <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Cari layanan…"
-                      className="pl-9 h-9 rounded-full bg-card border-0"
+                      className="input-plain h-full border-0 bg-transparent pl-7 text-[1rem] focus-visible:ring-0"
                     />
-                  </div>
+                  </label>
                   <ScrollHintRow className="flex gap-1.5 overflow-x-auto scrollbar-hide">
                     {categories.map((cat) => (
                       <button
@@ -604,11 +758,11 @@ const Booking = () => {
                         className={cn(
                           "px-3 h-9 rounded-full text-xs font-medium whitespace-nowrap capitalize transition-all flex-shrink-0",
                           selectedCategory === cat
-                            ? "bg-primary text-primary-foreground shadow-[0_2px_6px_-2px_hsl(var(--primary)/0.5)]"
-                            : "bg-muted/60 text-muted-foreground"
+                            ? "bg-[#1A1D23] text-white"
+                            : "bg-[#F1F2F4] text-muted-foreground"
                         )}
                       >
-                        {cat === "all" ? "Semua" : cat}
+                        {cat === "all" ? "Semua" : formatServiceCategory(cat)}
                       </button>
                     ))}
                   </ScrollHintRow>
@@ -618,10 +772,10 @@ const Booking = () => {
                   <button
                     type="button"
                     onClick={() => setShowFullCatalog(false)}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-border/70 bg-muted/30 hover:bg-muted/50 py-2 text-[12px] font-medium text-muted-foreground transition-colors"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-border/70 bg-[#F1F2F4] hover:bg-[#E3E5E9] py-2 text-[12px] font-medium text-muted-foreground transition-colors"
                   >
                     <Check className="h-3.5 w-3.5" />
-                    Tampilkan yang dipilih saja
+                    Lihat pilihan
                   </button>
                 )}
 
@@ -643,22 +797,22 @@ const Booking = () => {
                           className={cn(
                             "relative rounded-2xl border bg-card transition-all overflow-hidden shrink-0 w-[160px] snap-start md:w-auto",
                             isSel
-                              ? "border-primary shadow-[0_4px_14px_-4px_hsl(var(--primary)/0.45)] bg-primary/5"
+                              ? "border-[#1A1D23] bg-[#F1F2F4]"
                               : "border-border/70"
                           )}
                         >
                           {/* Marketing badge "POPULER" only — custom badge text dihilangkan */}
                           {s.is_popular && (
                             <div className="absolute top-1.5 left-1.5 z-10">
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500 text-white shadow-sm">
-                                POPULER
+                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white text-[#D60000] shadow-sm">
+                                Populer
                               </span>
                             </div>
                           )}
                           <button
                             type="button"
                             onClick={(e) => { e.stopPropagation(); setInfoService(s); }}
-                            className="absolute top-1.5 right-1.5 h-7 w-7 rounded-full bg-background/70 backdrop-blur flex items-center justify-center text-muted-foreground active:scale-90 transition z-10"
+                            className="absolute top-1.5 right-1.5 h-7 w-7 rounded-full bg-white flex items-center justify-center text-muted-foreground active:scale-90 transition z-10"
                             aria-label="Info layanan"
                           >
                             <Info className="h-3.5 w-3.5" />
@@ -670,7 +824,7 @@ const Booking = () => {
                           >
                             <div className={cn(
                               "h-9 w-9 rounded-xl flex items-center justify-center mb-2 transition-colors",
-                              isSel ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                              isSel ? "bg-[#1A1D23] text-white" : "bg-[#F1F2F4] text-[#1A1D23]"
                             )}>
                               {isSel ? (
                                 <span className="text-[12px] font-bold">{idx + 1}</span>
@@ -678,18 +832,23 @@ const Booking = () => {
                                 <Wrench className="h-4 w-4" />
                               )}
                             </div>
-                            <h3 className="font-semibold text-[13px] leading-tight line-clamp-2 mb-1.5 pr-6 min-h-[32px]">
+                            <h3
+                              title={s.name}
+                              className="font-semibold text-[13px] leading-tight line-clamp-1 mb-1.5 pr-6 min-h-[1rem]"
+                            >
                               {s.name}
                             </h3>
-                            <div className="flex items-center gap-1 text-[10px] text-muted-foreground mb-1.5">
-                              <Clock className="h-3 w-3" /> {s.duration} mnt
-                            </div>
+                            {s.duration > 0 && (
+                              <div className="flex items-center gap-1 text-[12px] text-muted-foreground mb-1.5">
+                                <Clock className="h-3 w-3" /> {s.duration} menit
+                              </div>
+                            )}
                             <div className="flex items-center justify-between pt-1.5 border-t border-border/50">
-                              <span className="text-[13px] font-bold text-primary truncate">
+                              <span className="text-[13px] font-bold text-[#1A1D23] truncate">
                                 {formatIDR(s.price)}
                               </span>
                               {isSel && (
-                                <span className="h-5 w-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0">
+                                <span className="h-5 w-5 rounded-full bg-[#1A1D23] text-white flex items-center justify-center flex-shrink-0">
                                   <Check className="h-3 w-3" />
                                 </span>
                               )}
@@ -714,6 +873,7 @@ const Booking = () => {
           )}
         >
           {/* Vehicle */}
+          <div className={cn(step !== 1 && "hidden lg:block")}>
           {hasVehicle && selectedVehicle && (
             <CollapsedRow
               icon={Car}
@@ -793,8 +953,24 @@ const Booking = () => {
             )}
           </div>
           )}
+          </div>
 
           {/* Schedule */}
+          <div className={cn("space-y-3", step !== 2 && "hidden lg:block")}>
+          {/* Lokasi Servis + pemilihan cabang */}
+          <PickupLocationSection
+            value={pickup}
+            onChange={setPickup}
+            selectedBranchSlug={selectedBranchId}
+            onSelectBranchSlug={(slug) => {
+              if (slug !== selectedBranchId) {
+                branchSelectionTouched.current = true;
+                setSelectedBranchId(slug);
+                setOpenBranch(false);
+              }
+            }}
+          />
+
           {hasSchedule && selectedDate && selectedTime && (
             <CollapsedRow
               icon={CalendarDays}
@@ -823,7 +999,7 @@ const Booking = () => {
                     className={cn(
                       "shrink-0 w-14 py-2 rounded-xl border text-center transition-all",
                       active
-                        ? "bg-primary text-primary-foreground border-primary shadow-[0_3px_10px_-3px_hsl(var(--primary)/0.55)]"
+                        ? "booking-selection-solid bg-[#1A1D23] text-white border-[#1A1D23]"
                         : "bg-card border-border/60 active:scale-95"
                     )}
                   >
@@ -848,7 +1024,18 @@ const Booking = () => {
                     <span className="text-[10px] text-primary">+30 mnt dari sekarang</span>
                   )}
                 </div>
-                {availableSlots.length === 0 ? (
+                {slotError ? (
+                  <div className="py-3 text-center">
+                    <p className="text-xs text-muted-foreground">{slotError}</p>
+                    <button
+                      type="button"
+                      onClick={() => void refreshSlotAvailability()}
+                      className="mt-2 min-h-11 px-4 text-xs font-semibold text-foreground"
+                    >
+                      Coba lagi
+                    </button>
+                  </div>
+                ) : availableSlots.length === 0 ? (
                   <p className="text-xs text-muted-foreground py-3 text-center">
                     Slot habis untuk hari ini. Pilih tanggal lain.
                   </p>
@@ -874,7 +1061,7 @@ const Booking = () => {
                             "h-12 rounded-xl border text-[12px] font-semibold transition-all flex flex-col items-center justify-center gap-0.5",
                             disabled && "opacity-50 cursor-not-allowed line-through",
                             !disabled && selectedTime === slot
-                              ? "bg-primary text-primary-foreground border-primary shadow-[0_2px_8px_-2px_hsl(var(--primary)/0.5)]"
+                              ? "booking-selection-solid bg-[#1A1D23] text-white border-[#1A1D23]"
                               : !disabled && "bg-card border-border/60 active:scale-95"
                           )}
                         >
@@ -897,30 +1084,52 @@ const Booking = () => {
           </div>
           )}
 
-          {/* Lokasi Servis + pemilihan cabang (terpadu, sinkron DB /dashboard/branches) */}
-          <PickupLocationSection
-            value={pickup}
-            onChange={setPickup}
-            selectedBranchSlug={selectedBranchId}
-            onSelectBranchSlug={(slug) => {
-              if (slug !== selectedBranchId) {
-                setSelectedBranchId(slug);
-                setOpenBranch(false);
-              }
-            }}
-          />
+          </div>
+
+          <div className={cn("space-y-3", step !== 3 && "hidden lg:block")}>
+          <div className="rounded-[24px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)] lg:hidden">
+            <h3 className="text-[1rem] font-bold text-[#1A1D23]">Ringkasan booking</h3>
+            <dl className="mt-3 space-y-2 text-[0.875rem]">
+              <div className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-[#4B515C]">Layanan</dt>
+                <dd className="min-w-0 text-right font-semibold text-[#1A1D23]">
+                  {selectedServices.map((service) => service.name).join(", ") || "Belum dipilih"}
+                </dd>
+              </div>
+              <div className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-[#4B515C]">Kendaraan</dt>
+                <dd className="min-w-0 text-right font-semibold text-[#1A1D23]">
+                  {carType || "Belum dipilih"}{carPlate ? ` · ${carPlate}` : ""}
+                </dd>
+              </div>
+              <div className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-[#4B515C]">Cabang</dt>
+                <dd className="min-w-0 text-right font-semibold text-[#1A1D23]">{selectedBranch.name}</dd>
+              </div>
+              <div className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-[#4B515C]">Jadwal</dt>
+                <dd className="min-w-0 text-right font-semibold text-[#1A1D23]">
+                  {selectedDate && selectedTime
+                    ? `${format(selectedDate, "EEEE, d MMMM", { locale: idLocale })} · ${selectedTime}`
+                    : "Belum dipilih"}
+                </dd>
+              </div>
+            </dl>
+            {appliedRedemption && (
+              <p className="mt-3 rounded-2xl bg-[#F1F2F4] px-3 py-2 text-[0.875rem] text-[#1A1D23]">
+                Voucher terpilih: <span className="font-semibold">{appliedRedemption.reward_name}</span>
+              </p>
+            )}
+          </div>
 
           {/* Catatan / Keluhan */}
           <div className="rounded-2xl border border-border/70 bg-card p-3 space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
             <SectionHeader icon={StickyNote} title="Catatan / Keluhan" />
-            <p className="text-[11px] text-muted-foreground -mt-1">
-              Sampaikan keluhan kendaraan atau permintaan khusus agar teknisi siap saat Anda tiba.
-            </p>
             <Textarea
               value={customerNotes}
               onChange={(e) => setCustomerNotes(e.target.value.slice(0, 500))}
-              placeholder="Contoh: AC kurang dingin, ada suara dari roda depan, mohon cek rem..."
-              className="min-h-[84px] resize-none text-[13px] rounded-xl bg-muted/30 border-border/60"
+              placeholder="Contoh: AC kurang dingin"
+              className="min-h-[84px] resize-none text-[13px] rounded-xl bg-[#F1F2F4] border-border/60"
             />
             <div className="flex justify-end">
               <span className="text-[10px] text-muted-foreground tabular-nums">
@@ -1002,7 +1211,7 @@ const Booking = () => {
                     Estimasi Durasi
                   </span>
                   <span className="text-foreground tabular-nums">
-                    {totalDuration} mnt
+                    {totalDuration > 0 ? `${totalDuration} menit` : "Ditentukan bengkel"}
                   </span>
                 </div>
 
@@ -1050,7 +1259,7 @@ const Booking = () => {
 
                 {pickup.serviceLocation === "pickup" && pickup.pickupFee > 0 && (
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Biaya Pick-up</span>
+                    <span className="text-muted-foreground">Biaya penjemputan</span>
                     <span className="text-foreground font-medium tabular-nums">
                       {formatIDR(pickup.pickupFee)}
                     </span>
@@ -1099,17 +1308,18 @@ const Booking = () => {
                     {selectedServices.length} layanan
                   </p>
                 </div>
-                <span className="text-2xl font-bold text-primary leading-none tabular-nums">
+                <span className="text-2xl font-bold text-[#1A1D23] leading-none tabular-nums">
                   {formatIDR(Math.max(0, priceInfo.final + pickupTotalFee - cashbackToUse))}
                 </span>
               </div>
             </div>
           )}
+          </div>
         </aside>
       </main>
 
       {/* Sticky bottom bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-t border-border safe-area-bottom">
+      <div className="fixed bottom-0 left-0 right-0 z-40 hidden bg-background border-t border-border safe-area-bottom lg:block">
         <div className="container mx-auto px-3 py-3">
           {!isComplete ? (
             <div className="flex items-center gap-2">
@@ -1138,6 +1348,63 @@ const Booking = () => {
           )}
         </div>
       </div>
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E5E7EB] bg-white px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-4px_16px_rgba(26,29,35,0.08)] lg:hidden">
+        <div className="mx-auto flex max-w-lg items-center gap-3">
+          {step > 1 && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => moveToStep(step === 3 ? 2 : 1)}
+              className="h-[3.125rem] shrink-0 rounded-full border-[#DADDE2] px-5 text-[#1A1D23]"
+            >
+              Kembali
+            </Button>
+          )}
+          {step === 1 && (
+            <Button
+              type="button"
+              onClick={() => moveToStep(2)}
+              disabled={!canContinueStepOne}
+              className="h-[3.125rem] w-full rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+            >
+              Lanjut pilih jadwal <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          )}
+          {step === 2 && (
+            <Button
+              type="button"
+              onClick={() => moveToStep(3)}
+              disabled={!canContinueStepTwo}
+              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+            >
+              Lanjut ringkasan <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          )}
+          {step === 3 && (
+            <Button
+              type="button"
+              onClick={() => void submitBooking()}
+              disabled={!isComplete || isSubmitting || isVerified === false}
+              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+            >
+              {isSubmitting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <>Booking <Check className="ml-2 h-4 w-4" /></>
+              )}
+            </Button>
+          )}
+        </div>
+        {step === 2 && (!branchPreferenceReady || findingNextSlot || slotLoading) && (
+          <p className="mx-auto mt-2 max-w-lg text-center text-[12px] text-[#4B515C]" aria-live="polite">
+            {!branchPreferenceReady
+              ? "Menyiapkan cabang terakhir…"
+              : findingNextSlot
+                ? "Mencari jadwal terdekat…"
+                : "Memeriksa ketersediaan jadwal…"}
+          </p>
+        )}
+      </div>
 
       {/* Service info popup */}
       <Dialog open={!!infoService} onOpenChange={(o) => !o && setInfoService(null)}>
@@ -1164,10 +1431,10 @@ const Booking = () => {
               </p>
             )}
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-muted/50 p-3">
+              <div className="rounded-xl bg-[#F1F2F4] p-3">
                 <p className="text-[10px] uppercase tracking-wide text-muted-foreground leading-none">Durasi</p>
                 <p className="text-sm font-bold mt-1.5 flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5" /> {infoService?.duration} mnt
+                  <Clock className="h-3.5 w-3.5" /> {infoService?.duration ? `${infoService.duration} menit` : "Ditentukan bengkel"}
                 </p>
               </div>
               <div className="rounded-xl bg-primary/10 p-3">

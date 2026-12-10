@@ -201,8 +201,8 @@ export default function PickupLocationSection({
     } catch (err: any) {
       const msg =
         err?.code === 1
-          ? "Izin lokasi ditolak. Aktifkan di pengaturan browser, atau tempel link Google Maps."
-          : "Gagal mendapatkan lokasi. Coba tempel link Google Maps.";
+          ? "Izin lokasi ditolak. Coba tautan Maps."
+          : "Lokasi gagal dideteksi. Coba lagi.";
       toast.error(msg);
     } finally {
       setGpsLoading(false);
@@ -227,14 +227,10 @@ export default function PickupLocationSection({
         setLinkInput("");
         return;
       }
-      toast.error(
-        "Link tidak dapat dibaca. Pastikan link diambil dari tombol Share Google Maps, atau tempel format -6.95,107.61",
-      );
+      toast.error("Tautan Maps tidak terbaca. Coba lagi.");
       return;
     }
-    toast.error(
-      "Link tidak dikenali. Buka Google Maps → Tap titik lokasi → Bagikan → Salin link, atau tempel format: -6.95,107.61",
-    );
+    toast.error("Tautan Maps tidak dikenali.");
   };
 
   // Auto-resolve saat user paste link Maps
@@ -286,6 +282,9 @@ export default function PickupLocationSection({
   const overLimit = isPickup && !!value.distanceKm && !isNaN(dist) && dist > settings.max_distance_km;
   const hasCoords = typeof value.lat === "number" && typeof value.lng === "number";
   const activeBranch = branches.find((b) => b.slug === selectedBranchSlug);
+  const pickupFeeLabel = settings.fee_mode === "per_km"
+    ? `Rp ${(settings.pickup_per_km_fee || 0).toLocaleString("id-ID")}/km • maks. ${settings.max_distance_km} km`
+    : `${formatIDR(settings.base_fee)} • maks. ${settings.max_distance_km} km`;
 
   return (
     <div className={cn("rounded-2xl border border-border/70 bg-card p-3 space-y-3", compact && "p-3")}>
@@ -293,11 +292,8 @@ export default function PickupLocationSection({
         <span className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
           <MapPin className="h-3.5 w-3.5" />
         </span>
-        <div className="flex-1">
+        <div>
           <p className="text-[13px] font-semibold leading-none">Lokasi Servis</p>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
-            Pilih datang ke bengkel atau dijemput dari lokasi Anda
-          </p>
         </div>
       </div>
 
@@ -307,36 +303,33 @@ export default function PickupLocationSection({
           type="button"
           onClick={() => update({ serviceLocation: "workshop" })}
           className={cn(
-            "rounded-xl border p-3 text-left transition-all flex items-start gap-2",
+            "rounded-xl border p-3 text-left transition-all grid grid-cols-[16px_minmax(0,1fr)] gap-x-2 gap-y-1",
             !isPickup
-              ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-              : "border-border/60 hover:border-border bg-muted/20"
+              ? "border-[#1A1D23] bg-[#F1F2F4]"
+              : "border-border/60 hover:border-border bg-white"
           )}
         >
-          <Building2 className={cn("h-4 w-4 shrink-0 mt-0.5", !isPickup ? "text-primary" : "text-muted-foreground")} />
-          <span className="min-w-0">
-            <span className="block text-[13px] font-semibold">Datang ke Bengkel</span>
-            <span className="block text-[10.5px] text-muted-foreground leading-snug">Tanpa biaya tambahan</span>
-          </span>
+          <Building2 className={cn("h-4 w-4 shrink-0 mt-0.5", !isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
+          <span className="whitespace-nowrap text-[13px] font-semibold">Ke bengkel</span>
+          <span className="col-span-2 whitespace-nowrap text-[10px] text-muted-foreground leading-snug">Gratis</span>
         </button>
         <button
           type="button"
           onClick={() => update({ serviceLocation: "pickup" })}
           className={cn(
-            "rounded-xl border p-3 text-left transition-all flex items-start gap-2",
+            "rounded-xl border p-3 text-left transition-all grid grid-cols-[16px_minmax(0,1fr)] gap-x-2 gap-y-1",
             isPickup
-              ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-              : "border-border/60 hover:border-border bg-muted/20"
+              ? "border-[#1A1D23] bg-[#F1F2F4]"
+              : "border-border/60 hover:border-border bg-white"
           )}
         >
-          <Truck className={cn("h-4 w-4 shrink-0 mt-0.5", isPickup ? "text-primary" : "text-muted-foreground")} />
-          <span className="min-w-0">
-            <span className="block text-[13px] font-semibold">Pick-up Service</span>
-            <span className="block text-[10.5px] text-muted-foreground leading-snug">
-              {settings.fee_mode === "per_km"
-                ? `Rp ${(settings.pickup_per_km_fee || 0).toLocaleString("id-ID")}/km • max ${settings.max_distance_km} km`
-                : `${formatIDR(settings.base_fee)} • max ${settings.max_distance_km} km`}
-            </span>
+          <Truck className={cn("h-4 w-4 shrink-0 mt-0.5", isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
+          <span className="whitespace-nowrap text-[13px] font-semibold">Jemput</span>
+          <span
+            title={pickupFeeLabel}
+            className="col-span-2 min-w-0 truncate whitespace-nowrap text-[10px] text-muted-foreground leading-snug"
+          >
+            {pickupFeeLabel}
           </span>
         </button>
       </div>
@@ -434,17 +427,12 @@ export default function PickupLocationSection({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
                   <p className="text-[12.5px] font-semibold leading-tight">
-                    {activeBranch?.name ?? "Cabang akan ditentukan otomatis"}
+                    {activeBranch?.name ?? "Cabang otomatis"}
                   </p>
                   <span className="inline-flex items-center gap-0.5 text-[9.5px] px-1.5 py-0.5 rounded-full bg-primary/15 text-primary font-semibold">
-                    <Lock className="h-2.5 w-2.5" /> AUTO
+                    <Lock className="h-2.5 w-2.5" /> OTOMATIS
                   </span>
                 </div>
-                <p className="text-[10.5px] text-muted-foreground mt-0.5 leading-snug">
-                  {hasCoords
-                    ? "Cabang dipilih otomatis berdasarkan lokasi terdekat."
-                    : "Tentukan lokasi (GPS / link Maps) — cabang terdekat akan dipilih otomatis."}
-                </p>
               </div>
             </div>
           )}
@@ -456,14 +444,14 @@ export default function PickupLocationSection({
                 type="button"
                 onClick={handleGps}
                 disabled={gpsLoading}
-                className="w-full h-11 gap-2 rounded-xl bg-primary text-primary-foreground"
+                className="w-full h-[3.125rem] gap-2 rounded-full bg-[#1A1D23] text-white hover:bg-[#111318]"
               >
                 {gpsLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <Crosshair className="h-4 w-4" />
                 )}
-                {gpsLoading ? "Mendeteksi lokasi..." : "Pakai Lokasi Saya (GPS)"}
+                {gpsLoading ? "Mendeteksi lokasi..." : "Pakai lokasi"}
               </Button>
               <div className="relative flex items-center">
                 <span className="flex-1 border-t border-border/60" />
@@ -492,7 +480,7 @@ export default function PickupLocationSection({
                 </Button>
               </div>
               <p className="text-[10.5px] text-muted-foreground leading-snug px-0.5">
-                Tempel link Google Maps (format pendek <code className="text-[10px]">maps.app.goo.gl/...</code> didukung). Akan otomatis diproses saat ditempel.
+                Tempel tautan Maps.
               </p>
             </div>
           ) : (
@@ -538,7 +526,7 @@ export default function PickupLocationSection({
           <div>
             <label className="text-[11px] font-medium text-muted-foreground">
               {hasCoords
-                ? "Patokan / detail tambahan (opsional)"
+                ? "Patokan (opsional)"
                 : "Alamat lengkap penjemputan"}
             </label>
             <Textarea
@@ -546,10 +534,10 @@ export default function PickupLocationSection({
               onChange={(e) => update({ address: e.target.value.slice(0, 500) })}
               placeholder={
                 hasCoords
-                  ? "Patokan: depan Indomaret, pagar hitam, dst."
-                  : "Contoh: Jl. Merdeka No. 12, RT 03/04, Sukajadi, Bandung — patokan: depan Indomaret"
+                  ? "Contoh: depan Indomaret"
+                  : "Contoh: Jl. Merdeka No. 12"
               }
-              className="mt-1 min-h-[60px] resize-none text-[13px] rounded-xl bg-muted/30 border-border/60"
+              className="mt-1 min-h-[60px] resize-none text-[13px] rounded-xl bg-[#F1F2F4] border-border/60"
             />
           </div>
 
@@ -565,7 +553,7 @@ export default function PickupLocationSection({
                     onClick={() => setManualKm(true)}
                     className="text-[10px] text-primary hover:underline"
                   >
-                    edit
+                    Ubah
                   </button>
                 )}
               </div>
@@ -581,7 +569,7 @@ export default function PickupLocationSection({
                 className={cn(
                   "mt-1 h-10 rounded-xl text-[13px]",
                   overLimit && "border-destructive",
-                  hasCoords && !manualKm && "bg-muted/40 cursor-default",
+                  hasCoords && !manualKm && "bg-[#F1F2F4] cursor-default",
                 )}
               />
             </div>
@@ -593,7 +581,7 @@ export default function PickupLocationSection({
                 className="h-4 w-4 accent-primary"
               />
               <span className="text-[12px] text-foreground leading-tight">
-                Antar pulang setelah selesai
+                Antar pulang
                 <span className="block text-[10px] text-muted-foreground">
                   {settings.fee_mode === "per_km"
                     ? `+Rp ${(settings.return_per_km_fee || 0).toLocaleString("id-ID")}/km`
@@ -608,16 +596,18 @@ export default function PickupLocationSection({
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <p className="font-semibold leading-tight">
-                  Lokasi {dist} km — di luar jangkauan pick-up.
+                  Jarak {dist} km melebihi batas.
                 </p>
-                <p className="text-[11px] leading-snug opacity-90">
-                  Maksimum {settings.max_distance_km} km dari {value.nearestBranchName ?? "cabang terdekat"}.
-                  Silakan pilih lokasi lain atau pilih “Datang ke Bengkel”.
+                <p
+                  className="truncate text-[11px] leading-snug opacity-90"
+                  title={`Maks. ${settings.max_distance_km} km dari ${value.nearestBranchName ?? "cabang terdekat"}`}
+                >
+                  Maks. {settings.max_distance_km} km dari {value.nearestBranchName ?? "cabang terdekat"}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="rounded-xl bg-muted/40 border border-border/40 p-2.5 text-[12px] space-y-1">
+            <div className="rounded-xl bg-[#F1F2F4] border border-border/40 p-2.5 text-[12px] space-y-1">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
                   Biaya jemput

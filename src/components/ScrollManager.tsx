@@ -75,7 +75,8 @@ const ScrollManager = () => {
 
     const doScroll = () => {
       if (hash) {
-        const el = document.querySelector(hash);
+        const targetId = hash.startsWith("#") ? hash.slice(1) : "";
+        const el = targetId ? document.getElementById(targetId) : null;
         if (el) {
           const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
           window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });

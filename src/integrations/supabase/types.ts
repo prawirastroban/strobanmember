@@ -1166,6 +1166,28 @@ export type Database = {
         }
         Relationships: []
       }
+      loyalty_tier_status: {
+        Row: {
+          current_tier: string
+          last_downgrade_evaluated_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       manual_payment_accounts: {
         Row: {
           account_holder: string
@@ -3928,6 +3950,10 @@ export type Database = {
           _user_id: string
         }
         Returns: number
+      }
+      get_my_loyalty_tier: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       admin_adjust_cashback: {
         Args: {

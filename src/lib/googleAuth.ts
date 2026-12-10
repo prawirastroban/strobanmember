@@ -36,6 +36,15 @@ export async function signInWithGoogle(opts?: { redirectPath?: string | null }):
     return { redirected: true };
   }
 
+  // Preview lokal tidak punya broker /~oauth; kembali langsung ke origin lokal yang diizinkan.
+  if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/auth/callback` },
+    });
+    return error ? { redirected: false, error: error as Error } : { redirected: true };
+  }
+
   const result = await lovable.auth.signInWithOAuth("google", {
     redirect_uri: window.location.origin,
   });
