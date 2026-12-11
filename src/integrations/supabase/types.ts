@@ -881,6 +881,92 @@ export type Database = {
           },
         ]
       }
+      catalog_reviews: {
+        Row: {
+          booking_id: string
+          created_at: string
+          id: string
+          is_published: boolean
+          rating: number
+          review_text: string | null
+          reviewer_name: string | null
+          service_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating: number
+          review_text?: string | null
+          reviewer_name?: string | null
+          service_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating?: number
+          review_text?: string | null
+          reviewer_name?: string | null
+          service_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "catalog_reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "catalog_reviews_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          item_kind: string
+          qty: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          item_kind: string
+          qty?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          item_kind?: string
+          qty?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       customer_complaints: {
         Row: {
           admin_note: string | null
@@ -924,6 +1010,31 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      customer_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          item_kind: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          item_kind: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          item_kind?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1130,6 +1241,28 @@ export type Database = {
           created_at?: string
           id?: string
           total_points?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      loyalty_tier_status: {
+        Row: {
+          current_tier: string
+          last_downgrade_evaluated_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_tier?: string
+          last_downgrade_evaluated_at?: string
           updated_at?: string
           user_id?: string
         }
@@ -4069,6 +4202,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      get_my_loyalty_tier: { Args: Record<PropertyKey, never>; Returns: Json }
       get_public_booking_by_token: {
         Args: { _token: string }
         Returns: {
@@ -4265,6 +4399,15 @@ export type Database = {
           _sender_name: string
           _transfer_amount: number
           _transfer_date: string
+        }
+        Returns: Json
+      }
+      submit_catalog_review: {
+        Args: {
+          _booking_id: string
+          _rating: number
+          _review_text?: string
+          _service_id: string
         }
         Returns: Json
       }

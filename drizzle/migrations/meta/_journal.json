@@ -183,6 +183,27 @@
       "when": 1796712703800,
       "tag": "0025_0025_merge_duplicate_customers",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796885253053,
+      "tag": "0026_20261210090000_add_server_calculated_loyalty_tiers",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796954427163,
+      "tag": "0027_create_catalog_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796967807859,
+      "tag": "0028_create_customer_favorites_and_cart_items",
+      "breakpoints": true
     }
   ]
 }
