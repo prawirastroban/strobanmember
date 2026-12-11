@@ -234,7 +234,7 @@ const MobileHomeHeader = () => {
               <span className="block truncate text-[0.9375rem] font-semibold text-[#1A1D23]">{vehicleName}</span>
             </span>
           </button>
-          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] bg-[#F1F2F4] text-[#1A1D23] shadow-[0_2px_8px_rgba(26,29,35,0.06)] transition-transform active:scale-95">
+          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[46px] w-[46px] shrink-0 translate-y-1 items-center justify-center rounded-[14px] bg-[#D60000] text-white shadow-[0_3px_10px_rgba(214,0,0,0.30)] transition-transform active:scale-95">
             <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
           </button>
         </div>
