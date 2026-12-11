@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { LayoutDashboard, LogOut, Menu, Moon, ReceiptText } from "lucide-react";
+import { Home, LayoutDashboard, LogOut, Menu, Moon, ReceiptText } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -58,6 +58,14 @@ const MobileNav = () => {
             <SheetTitle>Menu internal</SheetTitle>
           </SheetHeader>
           <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-6">
+            <Button
+              variant="ghost"
+              className="h-11 justify-start gap-3 rounded-xl px-3"
+              onClick={() => { setOpen(false); navigate("/"); }}
+            >
+              <Home className="h-4 w-4" />
+              Beranda
+            </Button>
             <Button
               variant="ghost"
               className="h-11 justify-start gap-3 rounded-xl px-3"
