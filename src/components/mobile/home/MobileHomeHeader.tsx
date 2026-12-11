@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CalendarDays, CarFront, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, CarFront, ChevronRight, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import NotificationBell from "@/components/NotificationBell";
@@ -234,8 +234,8 @@ const MobileHomeHeader = () => {
               <span className="block truncate text-[0.9375rem] font-semibold text-[#1A1D23]">{vehicleName}</span>
             </span>
           </button>
-          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#D60000] text-white shadow-[0_8px_20px_rgba(214,0,0,0.18)]">
-            <ChevronRight className="h-5 w-5" strokeWidth={2} />
+          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] bg-[#F1F2F4] text-[#1A1D23] shadow-[0_2px_8px_rgba(26,29,35,0.06)] transition-transform active:scale-95">
+            <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
           </button>
         </div>
       </div>
