@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
-import { Search, Clock, ArrowRight, Info, ShoppingCart, Car, ShieldCheck, Check } from "lucide-react";
+import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
 import ServiceMediaSlideshow, {
   type MediaItem,
 } from "@/components/catalog/ServiceMediaSlideshow";
@@ -16,10 +16,12 @@ import TireSmartSearch from "@/components/catalog/TireSmartSearch";
 import TireResultCard, { type CatalogTire } from "@/components/catalog/TireResultCard";
 import { matchTire, parseTireQuery, parseTireSize } from "@/lib/tireSearch";
 import { useCart } from "@/contexts/CartContext";
+import { useFavorite, type FavoriteItem } from "@/contexts/FavoriteContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 import { toast } from "sonner";
 import { useServiceCategories } from "@/hooks/useServiceCategories";
 import { catalogProductPath } from "@/lib/catalogProductUrl";
+import { shareProduct } from "@/lib/share";
 
 interface ServiceRow {
   id: string;
@@ -85,6 +87,7 @@ const Katalog = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const cart = useCart();
   const { openCart } = useCartDialog();
+  const { favorites, has: favHas, toggle } = useFavorite();
 
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -265,6 +268,14 @@ const Katalog = () => {
     openCart();
   };
 
+  const handleToggleFavorite = (s: ServiceRow) => {
+    toggle({ id: s.id, name: s.name, kind: "service" });
+  };
+
+  const handleShare = (s: ServiceRow) => {
+    void shareProduct({ path: catalogProductPath(s.id, s.name), name: s.name, description: s.description });
+  };
+
   return (
     <div className="min-h-screen bg-background pb-24 home-canvas app-glass-page web-glass">
       <Navbar redHeader />
@@ -419,24 +430,9 @@ const Katalog = () => {
 
                   {/* Body */}
                   <div className="flex-1 min-w-0 flex flex-col px-3 py-2">
-                    <div className="flex items-start gap-2">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
-                          {s.name}
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(catalogProductPath(s.id, s.name));
-                        }}
-                        aria-label={`Lihat detail ${s.name}`}
-                        className="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full border border-border text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                      >
-                        <Info className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                    <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+                      {s.name}
+                    </h3>
 
                     {/* Kriteria kendaraan & garansi */}
                     {(s.vehicle_criteria || s.warranty_info) && (
@@ -461,49 +457,63 @@ const Katalog = () => {
                         <p className="text-[0.9375rem] font-semibold text-primary leading-none truncate tabular-nums">
                           {formatIDR(s.price)}
                         </p>
-                        <div className="mt-1 flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                        {s.duration > 0 && (
+                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                             <Clock className="h-3 w-3" />
-                            {s.duration} Menit
+                            {s.duration} mnt
                           </span>
-                          {s.description && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                navigate(catalogProductPath(s.id, s.name));
-                              }}
-                              className="inline-flex items-center gap-0.5 text-[11px] font-normal text-primary hover:underline"
-                              aria-label={`Lihat deskripsi ${s.name}`}
-                            >
-                              Detail <ArrowRight className="h-3 w-3" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAddToCart(s);
-                        }}
-                        aria-label={
-                          inCart
-                            ? `${s.name} sudah di pesanan`
-                            : `Tambahkan ${s.name} ke pesanan`
-                        }
-                        className={`shrink-0 h-9 w-9 rounded-xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-all ${
-                          inCart
-                            ? "bg-emerald-600 text-white"
-                            : "bg-primary text-primary-foreground hover:brightness-110"
-                        }`}
-                      >
-                        {inCart ? (
-                          <Check className="h-4 w-4" />
-                        ) : (
-                          <ShoppingCart className="h-4 w-4" />
                         )}
-                      </button>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleFavorite(s);
+                          }}
+                          aria-label={
+                            favHas(s.id)
+                              ? `${s.name} sudah di favorit`
+                              : `Tambahkan ${s.name} ke favorit`
+                          }
+                          aria-pressed={favHas(s.id)}
+                          className={`h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
+                            favHas(s.id) ? "border-[#D60000] text-[#D60000]" : "text-[#1A1D23]"
+                          }`}
+                        >
+                          <Heart className={`h-4 w-4 ${favHas(s.id) ? "fill-current" : ""}`} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAddToCart(s);
+                          }}
+                          aria-label={
+                            inCart
+                              ? `${s.name} sudah di pesanan`
+                              : `Tambahkan ${s.name} ke pesanan`
+                          }
+                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                        >
+                          {inCart ? (
+                            <Check className="h-4 w-4 fill-current" />
+                          ) : (
+                            <ShoppingCart className="h-4 w-4" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleShare(s);
+                          }}
+                          aria-label={`Bagikan ${s.name}`}
+                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                        >
+                          <Share2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>

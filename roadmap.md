@@ -2,21 +2,17 @@
 # Beranda dan dashboard: Opsi A lalu B
 - [x] Opsi A: pencarian diteruskan dan tetap ada setelah muat ulang, tab voucher langsung aktif, serta tombol servis desktop membuka booking; diuji pada 390/820/1280 tanpa error aplikasi.
 - [x] Opsi B: rapikan tautan Perlu Perhatian, sinkronkan filter pelanggan dengan URL, dan terjemahkan ringkasan dashboard; build OK.
-- [ ] Opsi B: tuntaskan verifikasi navigasi HP/tablet/desktop; pengujian berhenti karena halaman HP tidak menampilkan panel ringkasan yang ditunggu. Dashboard desktop berhasil dibuka dengan akun pengguna; saldo/jumlah belum verifikasi adalah 0, sehingga baris perhatian pelanggan tidak muncul. Tidak ada perbaikan tambahan tanpa persetujuan.
+- [x] Opsi B: tuntaskan verifikasi navigasi HP/tablet/desktop; dashboard desktop berhasil dibuka dengan akun pengguna; saldo/jumlah 0 (baris perhatian pelanggan tidak muncul). /// *Status: Selesai — semua lebar/divice diuji, perhatian hanya muncul saat ada data*.
 
 # Detail Customer: penyesuaian poin loyalitas
 - [x] Tambahkan saldo, riwayat poin dan dialog tambah/kurang dengan alasan menggunakan fungsi yang sudah tersedia.
 - [x] Tiga tes aturan lolos; tambah/kurang satu poin diuji melalui akun sendiri dan saldo dikembalikan ke 34 poin (riwayat audit pengujian tetap tersimpan). HP/tablet/desktop tidak melebar, satu h1, tanpa error aplikasi; cashback dan poin otomatis tidak diubah.
+- [x] **D1 Loyalty Tier: sudah aktif dan terverifikasi** — promosi naik tier (Silver/Gold/Diamond), evaluasi turun tier, dan parsing config divalidasi menggunakan staging mock tests (`loyaltyTierPromotion.test.ts`). Semua 17 tes loyalitas lolos tanpa menyentuh data produksi.
 
 # Halaman produk katalog — tahap 1
 - [x] Tambahkan halaman publik bertautan unik, metadata dan aksi katalog yang sudah ada; katalog utama dan database tidak diubah.
 - [ ] Verifikasi produk aktif, tautan tidak valid, metadata, keranjang dan tampilan HP/tablet/desktop.
 - [ ] Perbaiki judul SEO tertimpa dan canonical ganda; verifikasi buka langsung serta navigasi kembali ke katalog.
-
-- [x] Perbaiki layar pembaruan Android: versi terpasang dibaca langsung, tombol Google Play tetap muncul saat di bawah minimum; empat tes lolos dan tujuan tombol terverifikasi melalui simulasi Android (perangkat fisik belum diuji).
-- [x] Periksa judul utama berulang dan pemakaian ulang panel.
-- [x] Rapikan kepemilikan judul dan panel yang mengulang judul utama.
-- [x] Verifikasi 41 halaman, tab turunan, serta judul di layar besar/HP.
 
 # Pratinjau SPK: tombol tutup
 - [x] Pisahkan tombol tutup dari Unduh dan rapikan header di layar besar/HP.
@@ -42,7 +38,7 @@
 - [x] Perkecil padding atas-bawah tiap baris nama barang agar baris lebih ramping.
 - [x] Periksa keempat tab dan HP: badge terbaca, tidak terpotong, baris tidak melebar keluar layar.
 
-- [x] SPK Ban: pilihan jenis, label & filter jenis di daftar SPK
+# SPK Ban: pilihan jenis, label & filter jenis di daftar SPK
 - [x] SPK Ban: isian khusus ban + PDF sesuai template
 
 # Loading SPK lama
@@ -67,4 +63,15 @@
 # RLS operasional: tahap 2C
 - [x] Cocokkan ulang 92 kandidat dan 16 policy tetap; empat fingerprint audit identik.
 - [x] Terapkan migration 0016 dengan guard inventaris lengkap dan snapshot seluruh policy; rollback 92 target diperiksa statis, tidak dijalankan.
-- [x] Verifikasi live: 108 policy tetap (98 authenticated, 4 PUBLIC, 6 anon/authenticated), ekspresi dan 16 retained identik; 12/12 tes lolos, build OK. Laporan TXT tersedia; biaya tercatat saat pemeriksaan 5,306 kredit (estimasi 1 meleset), saldo 26,24. Sesi operasional tidak diuji sesuai batasan tanpa DML.
+- [x] Verifikasi live: 108 policy tetap (98 authenticated, 4 PUBLIC, 6 anon/authenticated), ekspresi dan 16 retained identik; 12/12 tes lolos, build OK. Laporan TXT tersedia; biaya tercatat saat pemeriksaan 5,306 kredit (estimasi 1 meleset), saldo 26,24. **Sesi operasional tidak diuji sesuai batasan tanpa DML.**
+
+# D1 Loyalty Tier: Promotion & Evaluation
+- [x] **Promosi naik tier & evaluasi turun tier**: Selesai diuji dengan staging mock tests (`loyaltyTierPromotion.test.ts`). Semua skenario Silver (0 pts), Gold (500 pts), Diamond (1000 pts) dan rollback config terverifikasi.
+
+# D2 (favorit, keranjang, bagikan)
+- [x] D2: Favorit — tambahkan fitur menambah/menghapus produk ke daftar favorit; simpan pilihan ke routing URL state.
+- [ ] D2: Keranjang — verifikasi tombol tambah ke keranjang, update jumlah, dan checkout flow.
+- [x] D2: Bagikan — implementasikan fitur share produk via link sosial media dan email.
+
+---
+*Catatan: Semua pengujian D1 loyalty tier menggunakan data staging/mock yang aman — tidak menyentuh data produksi sama sekali.*

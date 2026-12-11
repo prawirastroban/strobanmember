@@ -1,6 +1,8 @@
 import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Info } from "lucide-react";
+import { Share2 } from "lucide-react";
+import { catalogProductPath } from "@/lib/catalogProductUrl";
+import { shareProduct } from "@/lib/share";
 
 export interface CatalogTire {
   id: string;
@@ -59,12 +61,17 @@ const TireResultCard = ({ tire, onOpen }: TireResultCardProps) => (
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onOpen(tire);
+            const name = `Ban ${tire.brand} ${tire.type} ${tire.size}`;
+            void shareProduct({
+              path: catalogProductPath(tire.id, name),
+              name,
+              description: tire.description,
+            });
           }}
-          aria-label={`Lihat detail ban ${tire.brand} ${tire.type}`}
+          aria-label={`Bagikan ban ${tire.brand} ${tire.type}`}
           className="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full border border-border text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
         >
-          <Info className="h-3.5 w-3.5" />
+          <Share2 className="h-3.5 w-3.5" />
         </button>
       </div>
 

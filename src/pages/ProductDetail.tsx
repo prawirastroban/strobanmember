@@ -16,17 +16,20 @@ import {
   ShoppingCart,
   Star,
   Wrench,
+  Heart,
 } from "lucide-react";
-import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import { useCart } from "@/contexts/CartContext";
+import { useFavorite, type FavoriteItem } from "@/contexts/FavoriteContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 import Navbar from "@/components/Navbar";
 import ServiceMediaSlideshow, { type MediaItem } from "@/components/catalog/ServiceMediaSlideshow";
 import { catalogProductId, catalogProductPath } from "@/lib/catalogProductUrl";
 import { openWhatsApp } from "@/lib/whatsapp";
+import { shareProduct } from "@/lib/share";
+import CatalogReviews from "@/components/catalog/CatalogReviews";
 
 const SITE = "https://www.bengkelstroban.com";
 const VEHICLE_KEY = "stroban_reco_vehicle";
@@ -81,6 +84,7 @@ const ProductDetail = () => {
   const { openLoginDialog } = useLoginDialog();
   const cart = useCart();
   const { openCart } = useCartDialog();
+  const { favorites, has: favHas, toggle } = useFavorite();
   const [selectedMediaIndex, setSelectedMediaIndex] = useState(0);
   const [showAllMedia, setShowAllMedia] = useState(false);
   const query = useQuery({
@@ -218,38 +222,7 @@ const ProductDetail = () => {
     else navigate(destination);
   };
 
-  const share = async () => {
-    const nativeUrl = new URL(path, SITE);
-    nativeUrl.searchParams.set("utm_source", "share");
-    nativeUrl.searchParams.set("utm_medium", "native");
-    const whatsappUrl = new URL(path, SITE);
-    whatsappUrl.searchParams.set("utm_source", "share");
-    whatsappUrl.searchParams.set("utm_medium", "whatsapp");
-    const shareOnWhatsApp = () => openWhatsApp({ text: `${name}\n${whatsappUrl.toString()}` });
-
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: name, text: description, url: nativeUrl.toString() });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-      }
-    }
-
-    const copyUrl = new URL(path, SITE);
-    copyUrl.searchParams.set("utm_source", "share");
-    copyUrl.searchParams.set("utm_medium", "copy");
-    try {
-      await navigator.clipboard.writeText(copyUrl.toString());
-      toast.success("Link produk disalin", {
-        action: { label: "Bagikan WA", onClick: shareOnWhatsApp },
-      });
-    } catch {
-      toast.error("Link produk belum bisa disalin", {
-        action: { label: "Bagikan WA", onClick: shareOnWhatsApp },
-      });
-    }
-  };
+  const share = () => shareProduct({ path, name, description });
 
   const pageUrl = `${SITE}${path}`;
   const image = service?.image_url ?? tire?.image_url ?? `${SITE}/og-image.png`;
@@ -351,7 +324,7 @@ const ProductDetail = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => void share()}
+                    onClick={share}
                     aria-label="Bagikan produk"
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#1A1D23] backdrop-blur"
                   >
@@ -503,14 +476,29 @@ const ProductDetail = () => {
               ) : null}
 
               {service && (
-                <button
-                  type="button"
-                  onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin konsultasi ${name}. ${pageUrl}` })}
-                  className="flex min-h-[3.125rem] w-full items-center justify-center gap-2 rounded-full border border-[#DADDE2] bg-white px-4 text-[0.9375rem] font-semibold text-[#1A1D23]"
-                >
-                  <MessageCircle className="h-5 w-5" /> Konsultasi WhatsApp
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin konsultasi ${name}. ${pageUrl}` })}
+                    className="flex min-h-[3.125rem] flex-1 items-center justify-center gap-2 rounded-full border border-[#DADDE2] bg-white px-4 text-[0.9375rem] font-semibold text-[#1A1D23]"
+                  >
+                    <MessageCircle className="h-5 w-5" /> Konsultasi WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggle({ id: service.id, name: service.name, kind: "service" })}
+                    aria-pressed={favHas(service.id)}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#DADDE2] transition-colors ${
+                      favHas(service.id) ? "bg-[#D60000] text-white border-[#D60000]" : "bg-white border-[#D60000] text-[#1A1D23]"
+                    }`}
+                    aria-label={favHas(service.id) ? "Hapus dari favorit" : "Tambahkan ke favorit"}
+                  >
+                    <Heart className="h-5 w-5 fill-current" />
+                  </button>
+                </div>
               )}
+
+              {service && <CatalogReviews serviceId={service.id} serviceName={service.name} />}
             </div>
           </article>
         )}
