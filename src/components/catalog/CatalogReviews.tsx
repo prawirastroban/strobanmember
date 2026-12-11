@@ -10,10 +10,8 @@ interface ReviewRow {
   id: string;
   rating: number;
   review_text: string | null;
-  display_name: string;
+  reviewer_name: string | null;
   created_at: string;
-  booking_id: string;
-  user_id: string;
 }
 
 const Stars = ({ value, onPick }: { value: number; onPick?: (v: number) => void }) => (
@@ -49,8 +47,9 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
     queryFn: async () => {
       const { data, error } = await supabase
         .from("catalog_reviews" as never)
-        .select("id, rating, review_text, display_name, created_at, booking_id, user_id")
+        .select("id, rating, review_text, reviewer_name, created_at")
         .eq("service_id", serviceId)
+        .eq("is_published", true)
         .order("created_at", { ascending: false })
         .limit(50)
         .abortSignal(AbortSignal.timeout(10000));
@@ -69,6 +68,7 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
         .select("id, service_status, status, created_at")
         .eq("user_id", user.id)
         .contains("service_ids", [serviceId])
+        .eq("service_status", "completed")
         .order("created_at", { ascending: false })
         .limit(20)
         .abortSignal(AbortSignal.timeout(10000));
@@ -77,12 +77,25 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
     },
   });
 
+  const myReviewsQuery = useQuery({
+    queryKey: ["catalog-review-mine", user?.id, serviceId],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      if (!user?.id) return [];
+      const { data, error } = await supabase
+        .from("catalog_reviews" as never)
+        .select("booking_id")
+        .eq("user_id", user.id)
+        .eq("service_id", serviceId)
+        .abortSignal(AbortSignal.timeout(10000));
+      if (error) throw error;
+      return (data ?? []) as { booking_id: string }[];
+    },
+  });
+
   const reviews = reviewsQuery.data ?? [];
-  const myBookingIds = new Set(reviews.filter((r) => r.user_id === user?.id).map((r) => r.booking_id));
-  const reviewable = (bookingsQuery.data ?? []).find(
-    (b) =>
-      (b.service_status === "completed" || b.status === "completed") && !myBookingIds.has(b.id),
-  );
+  const reviewedBookingIds = new Set((myReviewsQuery.data ?? []).map((r) => r.booking_id));
+  const reviewable = (bookingsQuery.data ?? []).find((b) => !reviewedBookingIds.has(b.id));
   const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
 
   const submit = async () => {
@@ -132,7 +145,7 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
         {reviews.map((r) => (
           <li key={r.id} className="border-t border-[#EEF0F3] pt-3 first:border-t-0 first:pt-0">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[0.875rem] font-semibold text-[#1A1D23]">{r.display_name}</p>
+              <p className="text-[0.875rem] font-semibold text-[#1A1D23]">{r.reviewer_name}</p>
               <span className="text-[12px] text-[#8A9099]">{dateLabel(r.created_at)}</span>
             </div>
             <div className="mt-1">
