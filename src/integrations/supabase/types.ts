@@ -881,6 +881,61 @@ export type Database = {
           },
         ]
       }
+      catalog_reviews: {
+        Row: {
+          booking_id: string
+          created_at: string
+          id: string
+          is_published: boolean
+          rating: number
+          review_text: string | null
+          reviewer_name: string | null
+          service_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating: number
+          review_text?: string | null
+          reviewer_name?: string | null
+          service_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating?: number
+          review_text?: string | null
+          reviewer_name?: string | null
+          service_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "catalog_reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "catalog_reviews_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_complaints: {
         Row: {
           admin_note: string | null
@@ -4262,6 +4317,15 @@ export type Database = {
           _sender_name: string
           _transfer_amount: number
           _transfer_date: string
+        }
+        Returns: Json
+      }
+      submit_catalog_review: {
+        Args: {
+          _booking_id: string
+          _rating: number
+          _review_text?: string
+          _service_id: string
         }
         Returns: Json
       }

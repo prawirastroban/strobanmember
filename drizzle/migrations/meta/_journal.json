@@ -190,6 +190,13 @@
       "when": 1796885253053,
       "tag": "0026_20261210090000_add_server_calculated_loyalty_tiers",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796954427163,
+      "tag": "0027_create_catalog_reviews",
+      "breakpoints": true
     }
   ]
 }
