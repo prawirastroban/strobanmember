@@ -18,3 +18,4 @@
 - Loyalty tabs are controlled by router URL state through the shared tab resolver, with legacy voucher hashes supported, so navigation and browser history cannot leave a stale active tab.
 
 - Customer verification filters synchronize with URL parameters and preserve unrelated query parameters, so dashboard deep links and browser history retain the selected list.
+- Account favorites and cart items are user-owned database rows with owner-only writes and combined owner/staff reads; cart rows store no prices so booking pricing remains server-calculated.

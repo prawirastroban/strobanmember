@@ -936,6 +936,37 @@ export type Database = {
           },
         ]
       }
+      customer_cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          item_kind: string
+          qty: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          item_kind: string
+          qty?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          item_kind?: string
+          qty?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       customer_complaints: {
         Row: {
           admin_note: string | null
@@ -979,6 +1010,31 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      customer_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          item_kind: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          item_kind: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          item_kind?: string
+          user_id?: string
         }
         Relationships: []
       }
