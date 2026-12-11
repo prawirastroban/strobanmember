@@ -2438,7 +2438,7 @@ html body .home-solid.home-solid, html body .web-glass .home-solid.home-solid, h
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   box-shadow: 0 10px 26px -14px hsl(0 0% 0% / 0.3) !important;
 }
-html body label.home-solid.home-solid { border-color: transparent !important; }
+html body label.home-solid.home-solid { border: 0 !important; box-shadow: none !important; }
 
 /* ===== Liquid Glass v3.1 (satin clay + specular rim) ===== */
 :root{--lg-font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
