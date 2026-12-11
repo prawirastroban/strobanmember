@@ -497,7 +497,7 @@ const Katalog = () => {
                           className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
                         >
                           {inCart ? (
-                            <Check className="h-4 w-4 fill-current" />
+                            <Check className="h-4 w-4" />
                           ) : (
                             <ShoppingCart className="h-4 w-4" />
                           )}

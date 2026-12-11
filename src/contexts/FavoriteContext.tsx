@@ -113,7 +113,7 @@ export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
       const parsed = urlFavorites.map((id: string) => ({
         id,
         name: "",
-        kind: "service",
+        kind: "service" as const,
       }));
       setFavoritesState(parsed);
     }
@@ -132,6 +132,7 @@ export const useFavorite = (): FavoriteContextValue => {
       remove: () => {},
       toggle: () => {},
       setFavorites: () => {},
+      syncWithURL: () => {},
     };
   }
   return ctx;

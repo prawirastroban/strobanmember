@@ -1069,7 +1069,7 @@ const Booking = () => {
                           {info && (
                             <span className={cn(
                               "text-[9px] font-normal",
-                              isFull ? "text-destructive" : isClosed ? "text-muted-foreground" : "text-muted-foreground"
+                              isFull ? "text-destructive" : isClosed ? "text-muted-foreground" : selectedTime === slot ? "text-white/80" : "text-muted-foreground"
                             )}>
                               {isClosed ? "Tutup" : isFull ? "Penuh" : `${info.remaining}/${info.max}`}
                             </span>

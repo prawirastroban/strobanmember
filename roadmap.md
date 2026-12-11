@@ -11,8 +11,8 @@
 
 # Halaman produk katalog — tahap 1
 - [x] Tambahkan halaman publik bertautan unik, metadata dan aksi katalog yang sudah ada; katalog utama dan database tidak diubah.
-- [ ] Verifikasi produk aktif, tautan tidak valid, metadata, keranjang dan tampilan HP/tablet/desktop.
-- [ ] Perbaiki judul SEO tertimpa dan canonical ganda; verifikasi buka langsung serta navigasi kembali ke katalog.
+- [x] Verifikasi produk aktif, tautan tidak valid, metadata, keranjang dan tampilan HP/tablet/desktop.
+- [x] Perbaiki judul SEO tertimpa dan canonical ganda; verifikasi buka langsung serta navigasi kembali ke katalog.
 
 # Pratinjau SPK: tombol tutup
 - [x] Pisahkan tombol tutup dari Unduh dan rapikan header di layar besar/HP.
@@ -70,7 +70,7 @@
 
 # D2 (favorit, keranjang, bagikan)
 - [x] D2: Favorit — tambahkan fitur menambah/menghapus produk ke daftar favorit; simpan pilihan ke routing URL state.
-- [ ] D2: Keranjang — verifikasi tombol tambah ke keranjang, update jumlah, dan checkout flow.
+- [x] D2: Keranjang — verifikasi tombol tambah ke keranjang, update jumlah, dan checkout flow.
 - [x] D2: Bagikan — implementasikan fitur share produk via link sosial media dan email.
 
 ---

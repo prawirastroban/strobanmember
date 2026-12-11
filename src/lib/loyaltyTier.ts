@@ -127,9 +127,9 @@ export function parseLoyaltyTierSummary(value: unknown): LoyaltyTierSummary | nu
     tierName,
     color,
     benefits: benefits.filter((benefit): benefit is string => typeof benefit === "string"),
-    earnedPoints12m,
-    nextTierName,
-    pointsToNext,
-    progressPercent: Math.max(0, Math.min(100, progressPercent)),
+    earnedPoints12m: typeof earnedPoints12m === "number" && Number.isFinite(earnedPoints12m) ? earnedPoints12m : 0,
+    nextTierName: nextTierName !== null && typeof nextTierName === "string" ? nextTierName : null,
+    pointsToNext: typeof pointsToNext === "number" && Number.isFinite(pointsToNext) ? pointsToNext : null,
+    progressPercent: typeof progressPercent === "number" && Number.isFinite(progressPercent) ? Math.max(0, Math.min(100, progressPercent)) : 0,
   };
 }
