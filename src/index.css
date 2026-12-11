@@ -2438,7 +2438,7 @@ html body .home-solid.home-solid, html body .web-glass .home-solid.home-solid, h
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   box-shadow: 0 10px 26px -14px hsl(0 0% 0% / 0.3) !important;
 }
-html body label.home-solid.home-solid { border-color: transparent !important; }
+html body label.home-solid.home-solid { border: 0 !important; box-shadow: none !important; }
 
 /* ===== Liquid Glass v3.1 (satin clay + specular rim) ===== */
 :root{--lg-font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
@@ -2480,7 +2480,7 @@ html body label.home-solid.home-solid { border-color: transparent !important; }
 /* ===== Liquid Glass v3.1 — satin cards & tiles (global) ===== */
 .app-glass-page :is(article, .rounded-2xl.border, [class*="rounded-[20px]"].border),
 .app-glass-page :is(.rounded-2xl, .rounded-xl, .rounded-lg, [class*="rounded-[20px]"], [class*="rounded-[22px]"]):is(.border, .bg-card, [class*="bg-card"]):not(button):not(.home-red-bg):not(.home-solid),
-.web-glass :is(.rounded-2xl, .rounded-xl):is(.border, .bg-card):not(.home-solid):not(.bg-primary),
+.web-glass :is(.rounded-2xl, .rounded-xl):is(.border, .bg-card):not(.home-solid):not(.bg-primary):not(.booking-selection-solid),
 .glisses-tile {
   background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(245,248,252,.62)) !important;
   -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
@@ -2489,7 +2489,7 @@ html body label.home-solid.home-solid { border-color: transparent !important; }
 }
 .dark .app-glass-page :is(article, .rounded-2xl.border, [class*="rounded-[20px]"].border),
 .dark .app-glass-page :is(.rounded-2xl, .rounded-xl, .rounded-lg, [class*="rounded-[20px]"], [class*="rounded-[22px]"]):is(.border, .bg-card, [class*="bg-card"]):not(button):not(.home-red-bg):not(.home-solid),
-.dark .web-glass :is(.rounded-2xl, .rounded-xl):is(.border, .bg-card):not(.home-solid):not(.bg-primary),
+.dark .web-glass :is(.rounded-2xl, .rounded-xl):is(.border, .bg-card):not(.home-solid):not(.bg-primary):not(.booking-selection-solid),
 .dark .glisses-tile {
   background: linear-gradient(180deg, rgba(36,39,48,.72), rgba(18,20,26,.82)) !important;
   border-color: rgba(255,255,255,.13) !important; border-top: 1.5px solid rgba(255,255,255,.4) !important; border-bottom-color: rgba(0,0,0,.4) !important;

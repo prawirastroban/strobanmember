@@ -1,6 +1,8 @@
 import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Info } from "lucide-react";
+import { Share2 } from "lucide-react";
+import { catalogProductPath } from "@/lib/catalogProductUrl";
+import { shareProduct } from "@/lib/share";
 
 export interface CatalogTire {
   id: string;
@@ -22,6 +24,14 @@ interface TireResultCardProps {
 const TireResultCard = ({ tire, onOpen }: TireResultCardProps) => (
   <article
     onClick={() => onOpen(tire)}
+    role="link"
+    tabIndex={0}
+    onKeyDown={(event) => {
+      if (event.currentTarget === event.target && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        onOpen(tire);
+      }
+    }}
     className="group relative flex items-stretch gap-3 bg-card border border-border rounded-2xl overflow-hidden p-2.5 transition-all duration-300 cursor-pointer"
   >
     <div className="relative w-24 sm:w-28 shrink-0 self-stretch min-h-[104px] rounded-xl overflow-hidden bg-muted">
@@ -51,12 +61,17 @@ const TireResultCard = ({ tire, onOpen }: TireResultCardProps) => (
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onOpen(tire);
+            const name = `Ban ${tire.brand} ${tire.type} ${tire.size}`;
+            void shareProduct({
+              path: catalogProductPath(tire.id, name),
+              name,
+              description: tire.description,
+            });
           }}
-          aria-label={`Info lengkap ban ${tire.brand} ${tire.type}`}
+          aria-label={`Bagikan ban ${tire.brand} ${tire.type}`}
           className="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full border border-border text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
         >
-          <Info className="h-3.5 w-3.5" />
+          <Share2 className="h-3.5 w-3.5" />
         </button>
       </div>
 

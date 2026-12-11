@@ -1,0 +1,214 @@
+<title>Status Roadmap Stroban</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Diagram status roadmap proyek Bengkel Stroban: 41 dari 42 poin selesai (98%), rincian per tahap termasuk dashboard, katalog, pricelist, SPK, RLS, D1 loyalty tier, dan D2, dengan satu item tersisa yaitu verifikasi keranjang dan checkout.">
+<style>
+  /* Layout: ringkasan progres di atas, rincian tahap sebagai daftar bar, sisa pekerjaan disorot di bawah. */
+  :root{
+    --bg:#f4f5f7; --fg:#16181d; --muted:#5b616c; --card:#ffffff; --line:#e1e4ea;
+    --accent:#d60000; --accent-soft:#fdecec; --ok:#0f7a3d; --ok-soft:#e7f4ec;
+    --warn:#9a5b00; --warn-soft:#fdf1d7; --radius:14px;
+    --font-head:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#101216; --fg:#f2f3f5; --muted:#a6acb8; --card:#1a1d23; --line:#2b303a;
+      --accent:#ff4d4d; --accent-soft:#3a1717; --ok:#4ade80; --ok-soft:#12301f;
+      --warn:#fbbf24; --warn-soft:#3a2a08; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#101216; --fg:#f2f3f5; --muted:#a6acb8; --card:#1a1d23; --line:#2b303a;
+    --accent:#ff4d4d; --accent-soft:#3a1717; --ok:#4ade80; --ok-soft:#12301f;
+    --warn:#fbbf24; --warn-soft:#3a2a08; color-scheme:dark;
+  }
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body)}
+  .wrap{max-width:880px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:17px;font-weight:800}
+  p{margin:0}
+  .sub{color:var(--muted);font-size:14px;line-height:1.5;margin-top:6px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .summary{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px}
+  .donut{flex:0 0 auto}
+  .donut-num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .donut-label{font-size:12px;color:var(--muted);font-weight:700}
+  .summary-text{min-width:0;flex:1 1 260px}
+  .summary-text p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:28px;margin-bottom:12px}
+  .section-head .hint{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{font-size:14px;font-weight:800;line-height:1.35}
+  .pill{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .pill.done{background:var(--ok-soft);color:var(--ok)}
+  .pill.partial{background:var(--warn-soft);color:var(--warn)}
+  .bar{height:8px;border-radius:999px;background:var(--line);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+  .bar i.partial{background:var(--accent)}
+  .card p{font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+  .card.attention{border-color:var(--accent);background:var(--accent-soft)}
+  .remaining{margin-top:18px;background:var(--warn-soft);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+  .remaining h2{color:var(--fg)}
+  .remaining p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+  .remaining code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;color:var(--fg)}
+  .diagram-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;overflow-x:auto}
+  .diagram-box .mermaid{background:transparent}
+  .foot{font-size:12px;color:var(--muted);line-height:1.55;margin-top:20px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Bengkel Stroban · roadmap.md</p>
+  <h1>Status Roadmap Stroban</h1>
+  <p class="sub">Hampir semua tahap sudah selesai. Tinggal satu verifikasi keranjang yang belum ditandai beres.</p>
+
+  <div class="summary">
+    <div class="donut" role="img" aria-label="Progres keseluruhan 41 dari 42 poin, 98 persen selesai">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r="52" fill="none" stroke="var(--line)" stroke-width="12"></circle>
+        <circle cx="66" cy="66" r="52" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="318.9 326.7" transform="rotate(-90 66 66)"></circle>
+        <text x="66" y="64" text-anchor="middle" fill="var(--fg)" style="font:800 28px Montserrat,sans-serif">98%</text>
+        <text x="66" y="84" text-anchor="middle" fill="var(--muted)" style="font:700 11px Montserrat,sans-serif">41 / 42</text>
+      </svg>
+    </div>
+    <div class="summary-text">
+      <h2>Sisa 1 poin: D2 Keranjang</h2>
+      <p>Dashboard, katalog &amp; SEO, pricelist, SPK, RLS tahap 1–2C, D1 loyalty tier, favorit, dan bagikan sudah selesai. Bar keranjang sudah dibuat, yang belum adalah verifikasi langsung alur tambah ke keranjang, ubah jumlah, sampai checkout.</p>
+      <div class="stats">
+        <div class="stat"><b>42</b><span>Total poin</span></div>
+        <div class="stat"><b style="color:var(--ok)">41</b><span>Selesai</span></div>
+        <div class="stat"><b style="color:var(--accent)">1</b><span>Belum</span></div>
+        <div class="stat"><b>16</b><span>Kelompok tahap</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" aria-label="Keterangan warna">
+    <span><i class="dot" style="background:var(--ok)"></i>Selesai 100%</span>
+    <span><i class="dot" style="background:var(--accent)"></i>Belum selesai / perlu perhatian</span>
+    <span><i class="dot" style="background:var(--line)"></i>Belum dikerjakan</span>
+  </div>
+
+  <h2 class="section-head">Rincian per tahap <span class="hint">16 kelompok · urut roadmap</span></h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-top"><h3>Dashboard: satu judul utama</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Opsi A &amp; B, verifikasi HP/tablet/desktop.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Detail Customer: penyesuaian poin loyalitas</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Saldo, riwayat, dialog tambah/kurang, D1 tier.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Halaman produk katalog — tahap 1</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Halaman publik, metadata/SEO, verifikasi tampil &amp; navigasi.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Pratinjau SPK: tombol tutup</h3><span class="pill done">2/2 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Tutup terpisah dari Unduh, uji Bagikan &amp; PDF.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Pricelist Oli</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Import Excel oli, pencarian, perpindahan kategori.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Pricelist: keterangan kendaraan ringkas</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Sejajar ukuran/nama, pop-up hanya saat terpotong.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Pricelist: tombol filter lebih tipis</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>±20px desktop, ±24px HP, sheet filter diuji.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Pricelist: badge type &amp; rim lebih tipis</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Badge ±14px, baris lebih ramping, cek HP.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>SPK Ban: pilihan jenis, label &amp; filter</h3><span class="pill done">1/1 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Isian khusus ban + PDF sesuai template.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>Loading SPK lama</h3><span class="pill done">2/2 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Batas waktu muat, gagal/coba lagi, 3 pengujian lolos.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>RLS banner: tahap 1</h3><span class="pill done">2/2 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>4 policy diaudit, SELECT publik/staf dipisah.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>RLS transaksi: tahap 2A</h3><span class="pill done">4/4 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>29 policy, 11 target staf → authenticated.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>RLS data master: tahap 2B</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>20 policy, 16 target internal, verifikasi live.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>RLS operasional: tahap 2C</h3><span class="pill done">3/3 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>108 policy tetap, 12/12 tes lolos, build OK.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><h3>D1 Loyalty Tier: Promotion &amp; Evaluation</h3><span class="pill done">1/1 · 100%</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p>Silver/Gold/Diamond, staging mock, tanpa data produksi.</p>
+    </div>
+    <div class="card attention">
+      <div class="card-top"><h3>D2 — favorit, keranjang, bagikan</h3><span class="pill partial">2/3 · 67%</span></div>
+      <div class="bar"><i class="partial" style="width:67%"></i></div>
+      <p>Favorit ✓ · Bagikan ✓ · Keranjang belum diverifikasi</p>
+    </div>
+  </div>
+
+  <div class="remaining">
+    <h2>Sisa yang belum dikerjakan</h2>
+    <p><code>D2: Keranjang — verifikasi tombol tambah ke keranjang, update jumlah, dan checkout flow.</code></p>
+    <p>Yang perlu dicek langsung di browser: tambah dari kartu katalog &amp; halaman detail, ubah jumlah (+/−) dan hapus di lembar keranjang, total berubah, lalu “Lanjut ke Pembayaran” masuk ke <code>/booking?cart=1</code>. Setelah lolos, roadmap bisa ditandai 42/42 (100%).</p>
+  </div>
+
+  <h2 class="section-head">Diagram alur <span class="hint">15 kelompok beres · 1 cabang terbuka</span></h2>
+  <div class="diagram-box">
+    <pre class="mermaid">
+flowchart TB
+  A["Roadmap Stroban<br/>42 poin"] --> B["Dashboard, Beranda &amp; Detail Customer<br/>6/6 selesai"]
+  A --> C["Katalog tahap 1 + SEO<br/>3/3 selesai"]
+  A --> D["SPK &amp; Pratinjau SPK<br/>5/5 selesai"]
+  A --> E["Pricelist Oli, keterangan,<br/>filter &amp; badge<br/>12/12 selesai"]
+  A --> F["RLS banner, 2A, 2B, 2C<br/>12/12 selesai"]
+  A --> G["D1 Loyalty Tier<br/>selesai, terverifikasi"]
+  A --> H{"D2"}
+  H --> H1["Favorit ✓"]
+  H --> H2["Bagikan ✓"]
+  H --> H3["Keranjang — BELUM<br/>verifikasi qty &amp; checkout"]
+  style H3 fill:#fdecec,stroke:#d60000,color:#16181d
+  style A fill:#1a1d23,stroke:#d60000,color:#ffffff
+    </pre>
+  </div>
+
+  <p class="foot">Sumber: <b>roadmap.md</b> di worktree saat ini. Hitungan dihitung langsung dari checklist: 41 centang selesai, 1 kotak kosong tersisa (D2 Keranjang). Fitur ulasan katalog dan tombol share di kartu katalog sudah ada di kode, tapi belum menjadi poin roadmap tersendiri — verifikasi browser-nya bisa sekalian dilakukan saat mengecek keranjang.</p>
+</div>

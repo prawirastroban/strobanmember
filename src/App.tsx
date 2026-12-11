@@ -15,6 +15,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import { LoginDialogProvider } from "@/contexts/LoginDialogContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CartProvider } from "@/contexts/CartContext";
+import { FavoriteProvider } from "@/contexts/FavoriteContext";
 import { CartDialogProvider } from "@/contexts/CartDialogContext";
 import CartSheetDialog from "@/components/cart/CartSheetDialog";
 import { OverlayQueueProvider } from "@/contexts/OverlayQueueContext";
@@ -192,6 +193,7 @@ const App = () => (
     <AuthProvider>
       <LoginDialogProvider>
       <CartProvider>
+      <FavoriteProvider>
       <CartDialogProvider>
       <OverlayQueueProvider>
       <VersionCheckProvider>
@@ -428,6 +430,7 @@ const App = () => (
       </VersionCheckProvider>
       </OverlayQueueProvider>
       </CartDialogProvider>
+      </FavoriteProvider>
       </CartProvider>
       </LoginDialogProvider>
     </AuthProvider>

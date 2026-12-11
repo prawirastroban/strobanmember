@@ -7,6 +7,8 @@ Sumber: mockup "Gaya referensi Pinterest" (PBeranda, PDetail) di canvas desain P
 
 ## Dasar
 - Latar layar pelanggan: abu terang `#F2F3F5` (bukan putih). Kartu: putih.
+- Samakan permukaan: kartu `#FFFFFF`, kontrol netral `#F1F2F4` (aktif `#E3E5E9`). Hindari putih/abu semi-transparan atau gradien; efek kaca hanya pada komponen yang secara eksplisit ditentukan referensi UI.
+- Copy UI dibuat sesingkat mungkin. Tombol, navigasi, chip, label langkah, dan judul kartu maksimal 3 kata serta satu baris pada lebar 360 px. Teks bantu maksimal 6 kata dan hanya bila perlu; ringkas atau hapus jika tidak muat. Jangan kecilkan font melewati batas, potong kata, atau biarkan teks meluber. Dua baris hanya untuk judul hero/detail yang memang disetujui referensi; data dinamis panjang boleh ellipsis satu baris jika nilai lengkap tetap bisa diakses.
 - Radius: kartu besar 24px · kartu kecil/strip 18px · kartu produk 22px · thumbnail 14px · tombol/chip bulat penuh.
 - Bayangan lembut saja: kartu besar `0 10px 30px rgba(26,29,35,0.08)`, kartu kecil `0 2px 8px rgba(26,29,35,0.06)`. Tanpa garis tepi kecuali chip tidak aktif (`#DADDE2`).
 - Gelap aksen: `#1A1D23` (chip aktif, avatar, tombol panah sekunder, tile "Semua", badge durasi).

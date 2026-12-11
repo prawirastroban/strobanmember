@@ -15,7 +15,15 @@ import { useBranding } from "@/hooks/useBranding";
 import { useCart } from "@/contexts/CartContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 
-const Navbar = ({ homeHero = false, redHeader = true }: { homeHero?: boolean; redHeader?: boolean }) => {
+const Navbar = ({
+  homeHero = false,
+  redHeader = true,
+  hideMobileHeader = false,
+}: {
+  homeHero?: boolean;
+  redHeader?: boolean;
+  hideMobileHeader?: boolean;
+}) => {
   homeHero = homeHero || redHeader;
   const { user } = useAuth();
   const { logoLight, brandName } = useBranding();
@@ -45,11 +53,11 @@ const Navbar = ({ homeHero = false, redHeader = true }: { homeHero?: boolean; re
     {/* Spacer to offset fixed navbar height (incl. safe-area for notch/status bar on Android edge-to-edge) */}
     <div
       aria-hidden
-      className={homeHero ? "max-lg:bg-primary" : ""}
+      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? "max-lg:bg-primary" : ""}`}
       style={{ height: "calc(3.5rem + env(safe-area-inset-top))" }}
     />
     <nav
-      className={`fixed max-lg:absolute top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
+      className={`${hideMobileHeader ? "hidden lg:flex" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
         scrolled
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"

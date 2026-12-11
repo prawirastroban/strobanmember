@@ -12,6 +12,7 @@ Aplikasi bengkel Stroban: web + Android (satu kode React/Vite/Tailwind/shadcn + 
 - Font hanya Montserrat. Ketebalan 400/500/600/700 (800 hanya judul hero).
 - Ukuran dasar fluid (`html` clamp 14.5–16px). Ukuran ≥14px pakai rem; <14px px. Teks isi min 12px, label min 10px.
 - Merah hanya `#D60000` (hover/tekan `#B80000`). Teks `#1A1D23`, teks kedua `#4B515C`, garis `#E5E7EB`, latar putih, isi abu `#F1F2F4`.
+- Warna permukaan harus seragam: kanvas `#F2F3F5`, kartu `#FFFFFF`, kontrol netral `#F1F2F4` (aktif `#E3E5E9`). Hindari variasi putih/abu semi-transparan atau gradien pada permukaan; efek kaca hanya pada komponen yang secara eksplisit ditentukan referensi UI.
 - Spacing hanya 4·8·12·16·20·24·32. Dalam komponen 8, antar elemen 12, antar kelompok 16, antar section 20–24, padding layar 20 (16 di <360px), padding kartu 16.
 - Tombol & input: tinggi `h-[3.125rem]`, `rounded-full`, padding kiri-kanan 16px. Input selebar tombol di bawahnya. Tombol ikon: squircle 3.125rem `rounded-2xl`.
 - Badge tinggi 24, chip 32, jarak antar badge/chip 8.
@@ -31,6 +32,8 @@ Aplikasi bengkel Stroban: web + Android (satu kode React/Vite/Tailwind/shadcn + 
 8. Tidak ada tutorial/onboarding slide/"cara booking". Kalau butuh penjelasan, ubah desainnya.
 9. Konfirmasi hanya untuk aksi yang tidak bisa dibatalkan; lainnya langsung + toast "Urungkan".
 10. Popup promo maksimal 1x per promo per pengguna. Notifikasi pelanggan hanya transaksi (booking dikonfirmasi, servis mulai/selesai/siap diambil, pengingat servis, poin masuk) + maks 1 promo/minggu.
+11. Dalam satu halaman, jangan tampilkan aksi/fitur yang sama lebih dari sekali (misalnya tombol "Kembali" di header dan bar bawah). Pilih satu lokasi kontrol; pada alur bertahap, tampilkan aksi sesuai langkah agar kontrol yang sama tidak muncul bersamaan.
+12. Hindari kesan "AI slop": pakai kata sesedikit mungkin, buang kalimat generik dan informasi berulang. Tombol, navigasi, chip, label langkah, dan judul kartu maksimal 3 kata serta satu baris pada lebar 360 px. Teks bantu hanya jika perlu, maksimal 6 kata; ringkas atau hapus jika tidak muat. Jangan mengecilkan font di bawah batas, memotong kata, atau membiarkan teks meluber. Pengecualian dua baris hanya untuk judul hero/detail yang memang ditentukan referensi UI; teks dinamis panjang boleh ellipsis satu baris bila nilai lengkap tetap bisa diakses.
 
 ## D. Struktur app pelanggan (target)
 Bar navigasi bawah mengambang (pil gelap, item aktif = pil merah berlabel): Beranda · Katalog · Booking · Servis · Akun. Menu ☰ di header HANYA untuk peran selain customer, isinya Pricelist, Dashboard, Mode gelap, Keluar.

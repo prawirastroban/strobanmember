@@ -3,22 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useContentSync } from "@/hooks/useContentSync";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/contexts/AuthContext";
-import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import Navbar from "@/components/Navbar";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
-import { ScrollHintRow, ScrollHintColumn } from "@/components/ui/scroll-hint-row";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-} from "@/components/ui/sheet";
-import { Search, Clock, ArrowRight, Info, Star, Tag, ShoppingCart, Car, ShieldCheck, MessageCircle } from "lucide-react";
-import { Plus, Check } from "lucide-react";
+import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
+import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
 import ServiceMediaSlideshow, {
   type MediaItem,
 } from "@/components/catalog/ServiceMediaSlideshow";
@@ -27,11 +15,13 @@ import { ratioToNumber } from "@/lib/serviceThumbnail";
 import TireSmartSearch from "@/components/catalog/TireSmartSearch";
 import TireResultCard, { type CatalogTire } from "@/components/catalog/TireResultCard";
 import { matchTire, parseTireQuery, parseTireSize } from "@/lib/tireSearch";
-import { openWhatsApp } from "@/lib/whatsapp";
 import { useCart } from "@/contexts/CartContext";
+import { useFavorite, type FavoriteItem } from "@/contexts/FavoriteContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 import { toast } from "sonner";
 import { useServiceCategories } from "@/hooks/useServiceCategories";
+import { catalogProductPath } from "@/lib/catalogProductUrl";
+import { shareProduct } from "@/lib/share";
 
 interface ServiceRow {
   id: string;
@@ -65,9 +55,9 @@ const CATEGORY_LABELS: Record<string, string> = {
   tires: "Ban",
   electrical: "Kelistrikan",
   ac: "AC",
-  body: "Body",
+  body: "Bodi",
   engine: "Mesin",
-  detailing: "Detailing",
+  detailing: "Perawatan bodi",
   "paket-ganti-oli": "Oli",
   "promo-spesial": "Promo",
   "tune-up": "Tune Up",
@@ -84,14 +74,20 @@ const formatIDR = (n: number) => {
     maximumFractionDigits: 0,
   }).format(n);
 };
+const formatServiceBadge = (badge: string) =>
+  ({
+    "most value": "Paling hemat",
+    "best value": "Paling hemat",
+    "best seller": "Terlaris",
+    "flash sale": "Promo",
+  })[badge.toLowerCase()] ?? badge;
 
 const Katalog = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user } = useAuth();
-  const { openLoginDialog } = useLoginDialog();
   const cart = useCart();
   const { openCart } = useCartDialog();
+  const { favorites, has: favHas, toggle } = useFavorite();
 
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -101,15 +97,12 @@ const Katalog = () => {
   useEffect(() => {
     setSearch(urlQuery);
   }, [urlQuery]);
-  const [infoService, setInfoService] = useState<ServiceRow | null>(null);
-
   // Mode ban: pencarian pintar merk / ukuran / rim
   const isTireMode = activeCategory === "tires";
   const [tires, setTires] = useState<CatalogTire[]>([]);
   const [tiresLoading, setTiresLoading] = useState(false);
   const [tireBrand, setTireBrand] = useState<string | null>(null);
   const [tireRim, setTireRim] = useState<number | null>(null);
-  const [tireDetail, setTireDetail] = useState<CatalogTire | null>(null);
 
   useEffect(() => {
     const meta =
@@ -261,26 +254,6 @@ const Katalog = () => {
 
   const visibleServices = isTireMode ? tireServices : filtered;
 
-  const handleBook = (s: ServiceRow) => {
-    // Selalu pakai PK `services.id` agar cocok dengan lookup di form booking
-    // (useBookingServices). `booking_service_id` adalah alias internal dan tidak
-    // selalu sama dengan `id` di hook tersebut.
-    // Tambahkan ke cart juga agar layanan ini ikut tersinkron.
-    cart.addItem({
-      id: s.id,
-      name: s.name,
-      price: s.price,
-      duration: s.duration,
-      category: s.category,
-    });
-    const path = `/booking?service=${encodeURIComponent(s.id)}&cart=1`;
-    if (!user) {
-      openLoginDialog(path);
-      return;
-    }
-    navigate(path);
-  };
-
   const handleAddToCart = (s: ServiceRow) => {
     if (!cart.has(s.id)) {
       cart.addItem({
@@ -293,6 +266,14 @@ const Katalog = () => {
     }
     // Alur: pilih layanan → popup keranjang → booking/checkout
     openCart();
+  };
+
+  const handleToggleFavorite = (s: ServiceRow) => {
+    toggle({ id: s.id, name: s.name, kind: "service" });
+  };
+
+  const handleShare = (s: ServiceRow) => {
+    void shareProduct({ path: catalogProductPath(s.id, s.name), name: s.name, description: s.description });
   };
 
   return (
@@ -405,7 +386,15 @@ const Katalog = () => {
                     )}px`,
                   }}
                   className="group relative flex items-stretch bg-card border rounded-2xl overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99] cursor-pointer"
-                  onClick={() => setInfoService(s)}
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => navigate(catalogProductPath(s.id, s.name))}
+                  onKeyDown={(event) => {
+                    if (event.currentTarget === event.target && (event.key === "Enter" || event.key === " ")) {
+                      event.preventDefault();
+                      navigate(catalogProductPath(s.id, s.name));
+                    }
+                  }}
                 >
                   {/* Media block */}
                   <div
@@ -433,7 +422,7 @@ const Katalog = () => {
                     </div>
                     {s.badge && (
                       <span className="absolute top-1.5 left-1.5 z-10 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 shadow-sm">
-                        {s.badge}
+                        {formatServiceBadge(s.badge)}
                       </span>
                     )}
                     <div className="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-card/80 to-transparent" />
@@ -441,24 +430,9 @@ const Katalog = () => {
 
                   {/* Body */}
                   <div className="flex-1 min-w-0 flex flex-col px-3 py-2">
-                    <div className="flex items-start gap-2">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
-                          {s.name}
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setInfoService(s);
-                        }}
-                        aria-label={`Info lebih lengkap untuk ${s.name}`}
-                        className="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full border border-border text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                      >
-                        <Info className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                    <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+                      {s.name}
+                    </h3>
 
                     {/* Kriteria kendaraan & garansi */}
                     {(s.vehicle_criteria || s.warranty_info) && (
@@ -483,49 +457,63 @@ const Katalog = () => {
                         <p className="text-[0.9375rem] font-semibold text-primary leading-none truncate tabular-nums">
                           {formatIDR(s.price)}
                         </p>
-                        <div className="mt-1 flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                        {s.duration > 0 && (
+                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                             <Clock className="h-3 w-3" />
-                            {s.duration} Menit
+                            {s.duration} mnt
                           </span>
-                          {s.description && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setInfoService(s);
-                              }}
-                              className="inline-flex items-center gap-0.5 text-[11px] font-normal text-primary hover:underline"
-                              aria-label={`Lihat deskripsi ${s.name}`}
-                            >
-                              Desc <ArrowRight className="h-3 w-3" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAddToCart(s);
-                        }}
-                        aria-label={
-                          inCart
-                            ? `${s.name} sudah di pesanan`
-                            : `Tambahkan ${s.name} ke pesanan`
-                        }
-                        className={`shrink-0 h-9 w-9 rounded-xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-all ${
-                          inCart
-                            ? "bg-emerald-600 text-white"
-                            : "bg-primary text-primary-foreground hover:brightness-110"
-                        }`}
-                      >
-                        {inCart ? (
-                          <Check className="h-4 w-4" />
-                        ) : (
-                          <ShoppingCart className="h-4 w-4" />
                         )}
-                      </button>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleFavorite(s);
+                          }}
+                          aria-label={
+                            favHas(s.id)
+                              ? `${s.name} sudah di favorit`
+                              : `Tambahkan ${s.name} ke favorit`
+                          }
+                          aria-pressed={favHas(s.id)}
+                          className={`h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
+                            favHas(s.id) ? "border-[#D60000] text-[#D60000]" : "text-[#1A1D23]"
+                          }`}
+                        >
+                          <Heart className={`h-4 w-4 ${favHas(s.id) ? "fill-current" : ""}`} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAddToCart(s);
+                          }}
+                          aria-label={
+                            inCart
+                              ? `${s.name} sudah di pesanan`
+                              : `Tambahkan ${s.name} ke pesanan`
+                          }
+                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                        >
+                          {inCart ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <ShoppingCart className="h-4 w-4" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleShare(s);
+                          }}
+                          aria-label={`Bagikan ${s.name}`}
+                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                        >
+                          <Share2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -542,7 +530,13 @@ const Katalog = () => {
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 animate-fade-in">
                 {tireResults.map((t) => (
-                  <TireResultCard key={t.id} tire={t} onOpen={setTireDetail} />
+                  <TireResultCard
+                    key={t.id}
+                    tire={t}
+                    onOpen={(item) =>
+                      navigate(catalogProductPath(item.id, `Ban ${item.brand} ${item.type} ${item.size}`))
+                    }
+                  />
                 ))}
               </div>
             </section>
@@ -559,240 +553,6 @@ const Katalog = () => {
         )}
       </main>
 
-      {/* Detail sheet — bottom sheet with rounded top */}
-      <Sheet open={!!infoService} onOpenChange={(o) => !o && setInfoService(null)}>
-        <SheetContent hideClose side="bottom" className="glass-sheet w-full sm:max-w-md sm:left-1/2 sm:-translate-x-1/2 p-0 overflow-hidden gap-0 rounded-t-3xl border-0">
-          {infoService && (
-            <div className="flex min-h-0 max-h-[85dvh] flex-col overflow-hidden">
-              <div className="min-h-0 flex-1 overflow-y-auto" data-sheet-scroll>
-              {/* Media slideshow header */}
-              <div className="relative w-full aspect-[16/10] bg-transparent">
-                <ServiceMediaSlideshow
-                  media={(infoService.media_urls as MediaItem[]) || []}
-                  fallbackImage={infoService.image_url}
-                  alt={infoService.name}
-                  rounded=""
-                  intervalMs={4000}
-                />
-                {infoService.badge && (
-                  <Badge className="absolute top-3 left-3 z-20 bg-primary text-primary-foreground text-[11px] uppercase tracking-wide shadow-md">
-                    {infoService.badge}
-                  </Badge>
-                )}
-              </div>
-
-              <div className="glass-detail-body">
-              <SheetHeader className="px-4 pt-3 pb-2 text-left space-y-0.5">
-                <SheetTitle className="text-base font-semibold tracking-tight text-foreground">
-                  {infoService.name}
-                </SheetTitle>
-                <SheetDescription className="text-xs text-muted-foreground capitalize">
-                  Kategori{" "}
-                  {CATEGORY_LABELS[infoService.category] ?? infoService.category}
-                </SheetDescription>
-              </SheetHeader>
-
-              {/* Stats row */}
-              <div className="px-4 pb-2 grid grid-cols-3 gap-1.5">
-                <div className="glass-chip rounded-xl px-1.5 py-1.5 text-center">
-                  <Tag className="h-3.5 w-3.5 text-primary mx-auto mb-0.5" />
-                  <p className="text-[10px] text-muted-foreground">Harga</p>
-                  <p className="text-xs font-medium text-primary">
-                    {formatIDR(infoService.price)}
-                  </p>
-                </div>
-                <div className="glass-chip rounded-xl px-1.5 py-1.5 text-center">
-                  <Clock className="h-3.5 w-3.5 text-primary mx-auto mb-0.5" />
-                  <p className="text-[10px] text-muted-foreground">Durasi</p>
-                  <p className="text-xs font-medium text-foreground">
-                    {infoService.duration} mnt
-                  </p>
-                </div>
-                <div className="glass-chip rounded-xl px-1.5 py-1.5 text-center">
-                  <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500 mx-auto mb-0.5" />
-                  <p className="text-[10px] text-muted-foreground">Rating</p>
-                  <p className="text-xs font-medium text-foreground">
-                    {infoService.rating.toFixed(1)}
-                    {infoService.reviews > 0 && (
-                      <span className="text-[11px] text-muted-foreground font-normal">
-                        {" "}
-                        ({infoService.reviews})
-                      </span>
-                    )}
-                  </p>
-                </div>
-              </div>
-
-              {/* Kriteria & garansi */}
-              {(infoService.vehicle_criteria || infoService.warranty_info) && (
-                <div className="px-4 pb-2 flex flex-wrap gap-1.5">
-                  {infoService.vehicle_criteria && (
-                    <div className="glass-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 max-w-full">
-                      <Car className="h-4 w-4 text-primary shrink-0" />
-                      <div className="min-w-0">
-                        
-                        <p className="text-[11px] text-foreground truncate">
-                          {infoService.vehicle_criteria}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                  {infoService.warranty_info && (
-                    <div className="glass-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 max-w-full">
-                      <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                      <div className="min-w-0">
-                        
-                        <p className="text-[11px] text-foreground truncate">
-                          {infoService.warranty_info}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Description */}
-              {infoService.description && (
-                <div className="px-4 pb-4">
-                  <h4 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">
-                    Deskripsi Layanan
-                  </h4>
-                  <ScrollHintColumn
-                    className="max-h-[180px] overflow-y-auto pr-1"
-                    wrapperClassName="rounded-lg"
-                  >
-                    <p className="text-[13px] text-foreground/85 leading-relaxed whitespace-pre-line">
-                      {infoService.description}
-                    </p>
-                  </ScrollHintColumn>
-                </div>
-              )}
-              </div>
-              </div>
-
-              {/* Sticky footer */}
-              <div className="grid flex-shrink-0 grid-cols-2 gap-2 glass-detail-body px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    const svc = infoService;
-                    handleAddToCart(svc);
-                    setInfoService(null);
-                  }}
-                  disabled={cart.has(infoService.id)}
-                  className="glass-chip h-10 w-full min-w-0 gap-1.5 rounded-full px-2 text-xs font-medium"
-                >
-                  {cart.has(infoService.id) ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">Ditambahkan</span>
-                    </>
-                  ) : (
-                    <>
-                      <Plus className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">Tambah</span>
-                    </>
-                  )}
-                </Button>
-                <Button
-                  onClick={() => {
-                    const svc = infoService;
-                    setInfoService(null);
-                    handleBook(svc);
-                  }}
-                  className="h-10 w-full min-w-0 gap-1.5 rounded-full px-2 text-xs font-semibold"
-                >
-                  <span className="truncate">Booking</span> <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                </Button>
-              </div>
-            </div>
-          )}
-        </SheetContent>
-      </Sheet>
-
-      {/* Detail ban */}
-      <Sheet open={!!tireDetail} onOpenChange={(o) => !o && setTireDetail(null)}>
-        <SheetContent hideClose side="bottom" className="glass-sheet w-full sm:max-w-md sm:left-1/2 sm:-translate-x-1/2 p-0 overflow-hidden gap-0 rounded-t-3xl border-0">
-          {tireDetail && (
-            <div className="flex min-h-0 max-h-[85dvh] flex-col overflow-hidden">
-              <div className="min-h-0 flex-1 overflow-y-auto" data-sheet-scroll>
-              <div className="relative w-full aspect-[16/10] bg-muted">
-                <img
-                  src={tireDetail.image_url || "/placeholder.svg"}
-                  alt={`Ban ${tireDetail.brand} ${tireDetail.type} ${tireDetail.size}`}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/placeholder.svg";
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="glass-detail-body">
-              <SheetHeader className="px-4 pt-3 pb-2 text-left space-y-0.5">
-                <SheetTitle className="text-base font-semibold tracking-tight text-foreground">
-                  {tireDetail.brand} — {tireDetail.type}
-                </SheetTitle>
-                <SheetDescription className="text-xs text-muted-foreground">
-                  Detail ban, ukuran, dan kompatibilitas kendaraan.
-                </SheetDescription>
-              </SheetHeader>
-
-              <div className="px-4 pb-3 flex flex-wrap gap-2">
-                <Badge className="bg-primary/10 text-primary border-primary/20">
-                  {tireDetail.brand}
-                </Badge>
-                <Badge variant="secondary">{tireDetail.category}</Badge>
-                <Badge variant="outline" className="font-mono border-primary/30 text-primary">
-                  {tireDetail.size}
-                </Badge>
-              </div>
-
-              {tireDetail.description && (
-                <div className="px-4 pb-3">
-                  <ScrollHintColumn
-                    className="max-h-[160px] overflow-y-auto pr-1"
-                    wrapperClassName="rounded-lg"
-                  >
-                    <p className="text-[13px] text-foreground/85 leading-relaxed whitespace-pre-line">
-                      {tireDetail.description}
-                    </p>
-                  </ScrollHintColumn>
-                </div>
-              )}
-
-              {tireDetail.oem_compatibility.length > 0 && (
-                <div className="px-4 pb-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                    <Car className="h-3.5 w-3.5 text-primary" /> Kompatibilitas OEM
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {tireDetail.oem_compatibility.map((car, i) => (
-                      <Badge key={i} variant="outline" className="text-[11px] border-border/60">
-                        {car}
-                      </Badge>
-                    ))}
-                  </div>
-              </div>
-              )}
-              </div>
-              </div>
-
-              <div className="glass-detail-body flex-shrink-0 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                <Button
-                  className="h-10 w-full gap-2 rounded-full text-xs font-semibold"
-                  onClick={() =>
-                    openWhatsApp({
-                      phone: "628973700800",
-                      text: `Halo, saya mau tanya stok ban ${tireDetail.brand} ${tireDetail.type} ukuran ${tireDetail.size}.`,
-                    })
-                  }
-                >
-                  <MessageCircle className="h-4 w-4" /> Konsultasi & Cek Stok
-                </Button>
-              </div>
-            </div>
-          )}
-        </SheetContent>
-      </Sheet>
     </div>
   );
 };
