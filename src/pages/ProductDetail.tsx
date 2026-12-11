@@ -14,7 +14,6 @@ import {
   Share2,
   ShieldCheck,
   ShoppingCart,
-  Star,
   Wrench,
   Heart,
 } from "lucide-react";
@@ -360,14 +359,7 @@ const ProductDetail = () => {
                     </p>
                   )}
                 </div>
-                <div className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3 text-white">
-                  {service && service.reviews > 0 ? (
-                    <span className="inline-flex min-h-8 items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <Star className="h-4 w-4 fill-[#B8892B] text-[#B8892B]" />
-                      {service.rating.toFixed(1)}
-                      <span className="font-normal text-white/75">({service.reviews} ulasan)</span>
-                    </span>
-                  ) : <span />}
+                <div className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-end gap-3 text-white">
                   {service && service.duration > 0 && (
                     <span className="inline-flex min-h-8 items-center gap-2 rounded-full bg-[#1A1D23] px-3 text-[0.875rem] font-semibold">
                       <Clock className="h-4 w-4" /> ± {service.duration} menit
