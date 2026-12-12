@@ -9,7 +9,6 @@ import MobileHomeHeader from "@/components/mobile/home/MobileHomeHeader";
 import PromoCarousel from "@/components/mobile/PromoCarousel";
 import ServiceCategoryGrid from "@/components/mobile/home/ServiceCategoryGrid";
 import AccountChecklistCard from "@/components/mobile/home/AccountChecklistCard";
-import TrustStrip from "@/components/mobile/home/TrustStrip";
 import HowToBook from "@/components/mobile/home/HowToBook";
 import PushNotificationManager from "@/components/PushNotificationManager";
 import Footer from "@/components/Footer";
@@ -51,7 +50,6 @@ const Index = () => {
         <div className="home-glass-sheet">
           <PromoCarousel />
           {user && <AccountChecklistCard />}
-          <TrustStrip />
           <HowToBook />
           <Testimonials />
           <Footer embedded />
