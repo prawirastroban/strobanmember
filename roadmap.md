@@ -86,7 +86,3 @@
 - [x] Pulihkan lima berkas Beranda dari e97298ae; katalog favorit, bagikan/SEO, Booking, Login dan database tidak disentuh.
 - [x] Setelah masuk: Beranda diuji pada 393/820/1280, tanpa pelebaran halaman atau pageerror; Oli membuka kategori katalog dan Booking terbuka. 17 tes katalog/favorit/keranjang lolos; build OK. Lima berkas identik e97298ae.
 - Batas verifikasi: e97298ae belum terbukti sebagai commit publish terakhir; CSS/global nav tidak dipulihkan. Tablet masih menunjukkan gambar kategori berdekatan dengan label. Biaya aktual tidak dapat dijamin 1 kredit; tidak mengklaim identik 100% dengan live publish.
-
-# Beranda HP: section terpilih dan jarak compact
-- [x] Lepas rekomendasi kendaraan dari Beranda dan header Promo Spesial/Lihat semua; rapatkan kartu sambutan, kategori dan promo tanpa mengubah navigasi.
-- [x] Setelah masuk: diperiksa pada 390/393/820/1280, bagian terpilih tidak tampil dan halaman tidak melebar; jarak header-kategori 8px dan kategori-banner sekitar 8px. Klik banner membuka Promo, Oli membuka kategori katalog; tanpa pageerror, build OK. Tampilan tablet masih memiliki gambar Ban berdekatan dengan label seperti sebelum perubahan; ukuran gambar tidak diubah.

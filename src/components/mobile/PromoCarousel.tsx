@@ -37,7 +37,11 @@ const PromoCarousel = () => {
   };
 
   return (
-    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-2 pb-2">
+    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-3 pb-2">
+      <div className="relative flex items-center justify-between px-1 mb-1.5">
+        <h2 className="text-[0.875rem] font-bold text-foreground">Promo Spesial</h2>
+        <button onClick={() => navigate("/promo")} className="text-[12px] font-semibold text-primary min-h-[32px] px-1">Lihat semua</button>
+      </div>
       <div ref={ref} onScroll={onScroll} className="relative flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-2xl promo-track">
         {SLIDES.map((s, i) => (
           <button
