@@ -115,10 +115,13 @@ const HomeRecommendations = () => {
 
   return (
     <section className="mb-5 mt-5 px-5 lg:hidden" aria-labelledby="home-recommendations-title">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="home-recommendations-title" className="min-w-0 text-[1.25rem] font-extrabold tracking-tight text-[#1A1D23]">
-          {title}
-        </h2>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#85857F]">Rekomendasi</span>
+          <h2 id="home-recommendations-title" className="mt-0.5 block min-w-0 text-[1.15rem] font-bold tracking-[-0.03em] text-[#1A1D23]">
+            {title}
+          </h2>
+        </div>
         <button
           type="button"
           onClick={() => navigate("/katalog")}
@@ -138,7 +141,7 @@ const HomeRecommendations = () => {
             className={`min-h-10 shrink-0 rounded-full px-4 text-[0.875rem] font-semibold ${
               sortMode === option.key
                 ? "bg-[#1A1D23] text-white"
-                : "border border-[#DADDE2] bg-white text-[#4B515C]"
+                : "bg-[#F1F2F4] text-[#5C6370]"
             }`}
           >
             {option.label}
@@ -149,7 +152,7 @@ const HomeRecommendations = () => {
       {user && (
         <div className="mt-3 flex min-h-11 items-center gap-2">
           <Car className="h-5 w-5 shrink-0 text-[#5C6370]" aria-hidden />
-          <p className="min-w-0 flex-1 truncate text-[0.875rem] font-medium text-[#4B515C]">
+          <p className="min-w-0 flex-1 truncate text-[0.875rem] font-medium text-[#5C6370]">
             {vehicle ? `${vehicle.brand} ${vehicle.model}${vehicle.year ? ` ${vehicle.year}` : ""}` : "Kendaraan belum dipilih"}
           </p>
           <button
@@ -165,7 +168,7 @@ const HomeRecommendations = () => {
       {loading ? (
         <div className="-mx-5 mt-3 flex gap-3 overflow-hidden px-5">
           {[0, 1].map((item) => (
-            <div key={item} className="h-[260px] w-[240px] shrink-0 animate-pulse rounded-[22px] bg-[#F1F2F4]" />
+            <div key={item} className="h-[260px] w-[240px] shrink-0 animate-pulse rounded-[24px] bg-[#F1F2F4]" />
           ))}
         </div>
       ) : error ? (
@@ -182,7 +185,7 @@ const HomeRecommendations = () => {
               type="button"
               key={service.id}
               onClick={() => navigate(catalogProductPath(service.id, service.name))}
-              className="w-[240px] shrink-0 overflow-hidden rounded-[22px] bg-white text-left shadow-[0_2px_8px_rgba(26,29,35,0.06)]"
+              className="w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white text-left shadow-[0_2px_8px_rgba(26,29,35,0.06)]"
             >
               <span className="relative block h-[136px] overflow-hidden bg-[#F1F2F4]">
                 {service.image_url ? (
