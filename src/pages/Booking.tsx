@@ -742,11 +742,13 @@ const Booking = () => {
                 <div className="flex flex-col sm:flex-row gap-2">
                   <label className="field-wrap relative flex h-[3.125rem] flex-1 items-center rounded-full bg-[#F1F2F4] px-4">
                     <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
+                    <input
+                      type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Cari layanan…"
-                      className="input-plain h-full border-0 bg-transparent pl-7 text-[1rem] focus-visible:ring-0"
+                      aria-label="Cari layanan"
+                      className="input-plain flex h-full w-full min-w-0 rounded-md border-0 bg-transparent py-2 pl-7 pr-3 text-[1rem] placeholder:text-muted-foreground focus-visible:ring-0"
                     />
                   </label>
                   <ScrollHintRow className="flex gap-1.5 overflow-x-auto scrollbar-hide">
