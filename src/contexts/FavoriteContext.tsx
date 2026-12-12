@@ -109,27 +109,31 @@ export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
   const has = useCallback((id: string) => favorites.some((f) => f.id === id), [favorites]);
 
   const add = useCallback((item: FavoriteItem) => {
-    setFavoritesState((prev) => {
-      if (has(item.id)) return prev;
-      const next = [...prev, item];
-      if (user) {
-        void supabase
-          .from("customer_favorites")
-          .upsert(
-            [{ user_id: user.id, item_id: item.id, item_kind: item.kind }],
-            { onConflict: "user_id,item_kind,item_id" },
-          );
-      }
-      return next;
-    });
-  }, [has, user]);
+    if (has(item.id)) return;
+    setFavoritesState((prev) => (prev.some((f) => f.id === item.id) ? prev : [...prev, item]));
+    if (userId) {
+      // Query builders are lazy: .then() is required to send the request.
+      void supabase
+        .from("customer_favorites")
+        .upsert(
+          [{ user_id: userId, item_id: item.id, item_kind: item.kind }],
+          { onConflict: "user_id,item_kind,item_id" },
+        )
+        .then(({ error }) => { if (error) console.error("favorite add failed", error); });
+    }
+  }, [has, userId]);
 
   const remove = useCallback((id: string) => {
     setFavoritesState((prev) => prev.filter((f) => f.id !== id));
-    if (user) {
-      void supabase.from("customer_favorites").delete().eq("user_id", user.id).eq("item_id", id);
+    if (userId) {
+      void supabase
+        .from("customer_favorites")
+        .delete()
+        .eq("user_id", userId)
+        .eq("item_id", id)
+        .then(({ error }) => { if (error) console.error("favorite remove failed", error); });
     }
-  }, [user]);
+  }, [userId]);
 
   const toggle = useCallback((item: FavoriteItem) => {
     if (has(item.id)) {
