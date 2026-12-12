@@ -13,7 +13,7 @@ const LoyaltyTierCard = () => {
 
   if (loading) {
     return (
-      <section aria-label="Memuat poin dan tier" className="mx-5 mt-5 space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+      <section aria-label="Memuat poin dan tier" className="mx-5 mt-5 space-y-3 rounded-[18px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)]">
         <div className="h-4 w-28 animate-pulse rounded bg-[#F1F2F4]" />
         <div className="h-6 w-20 animate-pulse rounded bg-[#F1F2F4]" />
         <div className="h-2 w-full animate-pulse rounded bg-[#F1F2F4]" />
@@ -23,7 +23,7 @@ const LoyaltyTierCard = () => {
 
   if (error || !data) {
     return (
-      <section className="mx-5 mt-5 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+      <section className="mx-5 mt-5 rounded-[18px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)]">
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-sm text-[#4B515C]">
             <AlertCircle className="h-4 w-4 text-[#D60000]" />
@@ -41,15 +41,15 @@ const LoyaltyTierCard = () => {
 
   const { tier } = data;
   return (
-    <section className="mx-5 mt-5 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+    <section className="mx-5 mt-5 rounded-[18px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)]">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#1A1D23]">
-            <Star className="h-4 w-4 text-[#4B515C]" />
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#5C6370]">
+            <Star className="h-3.5 w-3.5 text-[#5C6370]" />
             Poin &amp; tier
           </p>
-          <p className="mt-1 text-[1.25rem] font-semibold tabular-nums text-[#1A1D23]">
-            {formatPoints(data.balance)} <span className="text-sm font-normal">poin</span>
+          <p className="mt-1.5 text-[1.75rem] font-bold leading-none tabular-nums text-[#1A1D23]">
+            {formatPoints(data.balance)} <span className="text-sm font-medium normal-case tracking-normal text-[#5C6370]">poin</span>
           </p>
         </div>
         <span
@@ -73,11 +73,8 @@ const LoyaltyTierCard = () => {
       <div className="mt-3">
         {tier.nextTierName ? (
           <>
-            <p className="text-xs text-[#4B515C]">
-              {formatPoints(tier.pointsToNext ?? 0)} poin lagi ke {tier.nextTierName}
-            </p>
             <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-[#F1F2F4]"
+              className="h-1.5 overflow-hidden rounded-full bg-[#F1F2F4]"
               role="progressbar"
               aria-label={`Progres ke ${tier.nextTierName}`}
               aria-valuenow={tier.progressPercent}
@@ -89,6 +86,9 @@ const LoyaltyTierCard = () => {
                 style={{ width: `${tier.progressPercent}%`, backgroundColor: tier.color }}
               />
             </div>
+            <p className="mt-2 text-xs text-[#5C6370]">
+              {formatPoints(tier.pointsToNext ?? 0)} poin lagi ke {tier.nextTierName}
+            </p>
           </>
         ) : (
           <p className="text-xs font-medium text-[#4B515C]">Tier tertinggi</p>
