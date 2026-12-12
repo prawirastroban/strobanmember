@@ -6,6 +6,7 @@ import ServiceCatalog from "@/components/ServiceCatalog";
 import StatsBanner from "@/components/StatsBanner";
 import Testimonials from "@/components/Testimonials";
 import MobileHomeHeader from "@/components/mobile/home/MobileHomeHeader";
+import HomeCatalogSearch from "@/components/mobile/home/HomeCatalogSearch";
 import PromoCarousel from "@/components/mobile/PromoCarousel";
 import ServiceCategoryGrid from "@/components/mobile/home/ServiceCategoryGrid";
 import AccountChecklistCard from "@/components/mobile/home/AccountChecklistCard";
@@ -37,7 +38,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0 web-glass">
-      <Navbar homeHero />
+      <Navbar homeHero mobileSearchSlot={<HomeCatalogSearch />} />
       <main id="main">
       {/* Desktop hero (hidden on mobile/tablet) */}
       <div className="hidden lg:block">

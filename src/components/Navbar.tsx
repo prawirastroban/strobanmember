@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -19,10 +19,12 @@ const Navbar = ({
   homeHero = false,
   redHeader = true,
   hideMobileHeader = false,
+  mobileSearchSlot,
 }: {
   homeHero?: boolean;
   redHeader?: boolean;
   hideMobileHeader?: boolean;
+  mobileSearchSlot?: ReactNode;
 }) => {
   homeHero = homeHero || redHeader;
   const { user } = useAuth();
@@ -66,23 +68,36 @@ const Navbar = ({
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-14 gap-2 lg:gap-3 py-0">
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none lg:shrink-0">
             <DesktopSidebar />
-            <button
-              onClick={() => navigate("/")}
-              aria-label="Beranda"
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            >
-              <img src={logoLight} alt={brandName} className="h-7 w-auto object-contain hidden sm:block" />
-              <img src={logoLight} alt={brandName} className={`h-5 w-auto object-contain sm:hidden ${homeHero ? "brightness-0 invert" : ""}`} />
-            </button>
+            {mobileSearchSlot ? (
+              <>
+                <div className="min-w-0 flex-1 lg:hidden">{mobileSearchSlot}</div>
+                <button
+                  onClick={() => navigate("/")}
+                  aria-label="Beranda"
+                  className="hidden items-center gap-2 hover:opacity-80 transition-opacity lg:flex"
+                >
+                  <img src={logoLight} alt={brandName} className="h-7 w-auto object-contain" />
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => navigate("/")}
+                aria-label="Beranda"
+                className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              >
+                <img src={logoLight} alt={brandName} className="h-7 w-auto object-contain hidden sm:block" />
+                <img src={logoLight} alt={brandName} className={`h-5 w-auto object-contain sm:hidden ${homeHero ? "brightness-0 invert" : ""}`} />
+              </button>
+            )}
           </div>
 
-          <div className="flex-1" />
+          <div className="hidden flex-1 lg:block" />
 
           <div
             data-scrolled={scrolled ? "true" : "false"}
-            className="nav-icon-cluster flex shrink-0 items-center gap-2 max-lg:fixed max-lg:right-4 max-lg:z-[55] max-lg:top-[calc(env(safe-area-inset-top)+0.5rem)]"
+            className="nav-icon-cluster flex shrink-0 items-center gap-2 max-lg:relative max-lg:z-[55]"
           >
             {!location.pathname.startsWith("/dashboard") && (
               <button
@@ -94,7 +109,7 @@ const Navbar = ({
               >
                 <ShoppingBag className="h-[18px] w-[18px]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center ring-2 ring-background">
+                  <span className="absolute -top-1 -right-1 text-[10px] font-bold leading-none tabular-nums">
                     {cartCount > 9 ? "9+" : cartCount}
                   </span>
                 )}
