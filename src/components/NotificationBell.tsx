@@ -130,10 +130,10 @@ const NotificationBell = () => {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Notifikasi" className="glass-icon-btn relative overflow-visible">
-          <Bell className="h-[18px] w-[18px]" />
+        <Button variant="ghost" size="icon" aria-label="Notifikasi" className="glass-icon-btn relative overflow-visible h-[40px] w-[40px]">
+          <Bell className="!h-[20px] !w-[20px]" />
           {unreadCount > 0 && (
-            <span className="pointer-events-none absolute -top-1 -right-1 text-[10px] font-bold leading-none tabular-nums">
+            <span className="pointer-events-none absolute top-0 right-0 text-[11px] font-bold leading-none tabular-nums">
               {unreadCount}
             </span>
           )}

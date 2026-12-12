@@ -1966,6 +1966,11 @@ html, body {
     box-shadow: none;
   }
   .glass-icon-btn:hover { filter: brightness(1.08); }
+  /* Tinggi spacer mengikuti tinggi header beranda (58px di HP, 3.5rem di desktop) */
+  .home-hero-spacer { height: calc(3.5rem + env(safe-area-inset-top)); }
+  @media (max-width: 1023px) {
+    .home-hero-spacer { height: calc(58px + env(safe-area-inset-top)); }
+  }
   /* Beranda HP: latar merah Stroban ala Speedwork */
   .home-red-bg {
     background:
@@ -1977,7 +1982,7 @@ html, body {
     html, body { overscroll-behavior-y: none; }
     .home-hero-nav { border-color: transparent !important; box-shadow: none !important; }
     .home-hero-nav .glass-icon-btn {
-      height: 2.25rem; width: 2.25rem;
+      height: 40px; width: 40px;
       background: transparent;
       border: none;
       -webkit-backdrop-filter: none; backdrop-filter: none;

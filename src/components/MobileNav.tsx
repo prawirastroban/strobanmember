@@ -42,8 +42,8 @@ const MobileNav = () => {
     <>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="glass-icon-btn md:hidden" aria-label="Menu panel">
-            <Menu className="h-[18px] w-[18px]" />
+          <Button variant="ghost" size="icon" className="glass-icon-btn md:hidden h-[40px] w-[40px]" aria-label="Menu panel">
+            <Menu className="!h-[20px] !w-[20px]" />
           </Button>
         </SheetTrigger>
         <SheetContent

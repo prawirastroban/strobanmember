@@ -55,8 +55,8 @@ const Navbar = ({
     {/* Spacer to offset fixed navbar height (incl. safe-area for notch/status bar on Android edge-to-edge) */}
     <div
       aria-hidden
-      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? "max-lg:bg-primary" : ""}`}
-      style={{ height: "calc(3.5rem + env(safe-area-inset-top))" }}
+      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? "max-lg:bg-primary home-hero-spacer" : ""}`}
+      style={homeHero ? undefined : { height: "calc(3.5rem + env(safe-area-inset-top))" }}
     />
     <nav
       className={`${hideMobileHeader ? "hidden lg:flex" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
@@ -67,7 +67,7 @@ const Navbar = ({
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-14 gap-2 lg:gap-3 py-0">
+        <div className={`flex items-center justify-between h-14 gap-2 lg:gap-3 py-0 ${homeHero ? "max-lg:h-[58px] max-lg:pt-2" : ""}`}>
           <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none lg:shrink-0">
             <DesktopSidebar />
             {mobileSearchSlot ? (
@@ -105,11 +105,11 @@ const Navbar = ({
                 onClick={openCart}
                 aria-label={cartCount > 0 ? `Keranjang, ${cartCount} layanan` : "Keranjang"}
                 title="Keranjang"
-                className="glass-icon-btn relative"
+                className="glass-icon-btn relative h-[40px] w-[40px]"
               >
-                <ShoppingBag className="h-[18px] w-[18px]" />
+                <ShoppingBag className="h-[20px] w-[20px]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 text-[10px] font-bold leading-none tabular-nums">
+                  <span className="absolute top-0 right-0 text-[11px] font-bold leading-none tabular-nums">
                     {cartCount > 9 ? "9+" : cartCount}
                   </span>
                 )}
