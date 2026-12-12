@@ -80,7 +80,7 @@ const BottomNav = () => {
   return (
     <nav
       className="fixed left-6 right-6 z-50 md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
-      style={{ bottom: "max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px))" }}
+      style={{ bottom: "max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px))" }}
     >
       <div className="relative flex h-[68px] items-center justify-around px-2">
         {tabs.map((tab) => (
