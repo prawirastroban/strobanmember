@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import { useLoyaltyTier } from "@/hooks/useLoyaltyTier";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 type Vehicle = { id: string; brand: string; model: string; year: number | null; license_plate: string };
@@ -58,46 +59,56 @@ const MobileHomeHeader = () => {
     <section className="relative" aria-label="Informasi akun">
       <div className="home-red-bg relative z-10 -mt-px rounded-b-[32px] px-4 pt-1 pb-12" aria-hidden />
       <div className="px-4 -mt-9 relative z-30">
-        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-4 py-4 shadow-sm">
-          <p className="text-[14px] text-muted-foreground leading-snug">Selamat datang</p>
-          {user ? (
-            <p className="flex items-center gap-1.5 text-[18px] font-semibold text-foreground leading-snug">
-              <span className="min-w-0 truncate">{name}</span>
-              {tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
-                <span aria-label={`Tier ${tier.tierName}`} className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-muted">
-                  <Icon aria-hidden className={`h-[14px] w-[14px] ${TIER_ICON_COLOR[tier.tier]}`} />
-                </span>
-              ); })()}
-            </p>
-          ) : (
-            <Button variant="ghost" onClick={() => openLoginDialog()} className="px-0 text-primary">
-              Masuk / Daftar <ChevronRight />
-            </Button>
-          )}
-          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3">
+        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-3 shadow-sm">
+          <p className="text-[12px] leading-none text-muted-foreground">Selamat datang</p>
+          <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
             <div className="min-w-0">
-              <div className="grid grid-cols-2 gap-2">
-                <Button variant="ghost" onClick={() => openLoyalty("/loyalty")} aria-label="Poin saya" className="h-auto min-h-[52px] flex-col items-start gap-1 rounded-none px-0 py-0 font-normal">
-                  <span className="text-[14px] text-muted-foreground">Poin</span>
-                  <span className="flex items-center gap-1 text-[16px] font-semibold tabular-nums"><Star className="text-warning fill-current" />{user ? loyalty?.balance.toLocaleString("id-ID") ?? "–" : 0}</span>
+              {user ? (
+                <p className="flex items-center gap-1.5 text-[15px] font-semibold leading-snug text-foreground">
+                  <span className="min-w-0 truncate">{name}</span>
+                  {tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
+                    <span aria-label={`Tier ${tier.tierName}`} className="inline-flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full bg-muted">
+                      <Icon aria-hidden className={`h-[12px] w-[12px] ${TIER_ICON_COLOR[tier.tier]}`} />
+                    </span>
+                  ); })()}
+                </p>
+              ) : (
+                <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-[14px] text-primary">
+                  Masuk / Daftar <ChevronRight />
                 </Button>
-                <Button variant="ghost" onClick={() => openLoyalty("/loyalty?tab=vouchers")} aria-label="Voucher saya" className="h-auto min-h-[52px] flex-col items-start gap-1 rounded-none border-l border-border pl-2 pr-0 py-0 font-normal">
-                  <span className="text-[14px] text-muted-foreground">Voucher</span>
-                  <span className="flex items-center gap-1 text-[16px] font-semibold tabular-nums"><Ticket className="text-primary" />{user ? vouchers ?? "–" : 0}</span>
+              )}
+              {tier && (
+                <div className="mt-2">
+                  <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="h-[5px] border-0 bg-muted" />
+                  <p className="mt-1 text-[11px] leading-none text-muted-foreground">
+                    {tier.nextTierName && tier.pointsToNext != null
+                      ? `${tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju ${tier.nextTierName}`
+                      : `Tier ${tier.tierName} tercapai`}
+                  </p>
+                </div>
+              )}
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Button variant="ghost" onClick={() => openLoyalty("/loyalty")} aria-label="Poin saya" className="h-auto min-h-[44px] flex-col items-start gap-0.5 rounded-none px-0 py-0 font-normal">
+                  <span className="text-[11px] text-muted-foreground">Poin</span>
+                  <span className="flex items-center gap-1 text-[14px] font-semibold tabular-nums"><Star className="h-[13px] w-[13px] fill-current text-warning" />{user ? loyalty?.balance.toLocaleString("id-ID") ?? "–" : 0}</span>
+                </Button>
+                <Button variant="ghost" onClick={() => openLoyalty("/loyalty?tab=vouchers")} aria-label="Voucher saya" className="h-auto min-h-[44px] flex-col items-start gap-0.5 rounded-none border-l border-border pl-2 pr-0 py-0 font-normal">
+                  <span className="text-[11px] text-muted-foreground">Voucher</span>
+                  <span className="flex items-center gap-1 text-[14px] font-semibold tabular-nums"><Ticket className="h-[13px] w-[13px] text-primary" />{user ? vouchers ?? "–" : 0}</span>
                 </Button>
               </div>
             </div>
             <div className="flex min-w-0 flex-col justify-between border-l border-border pl-3">
-              <div className="flex items-start gap-2">
-                <Car aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground" />
-                <div className="min-w-0 text-[14px] leading-snug">
-                  {vehicle ? <><p className="break-words font-medium text-foreground">{vehicle.brand} {vehicle.model} {vehicle.year}</p><p className="mt-0.5 break-words text-foreground">{vehicle.license_plate}</p></> : <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>}
+              <div className="flex items-start gap-1.5">
+                <Car aria-hidden className="mt-0.5 h-[16px] w-[16px] shrink-0 text-muted-foreground" />
+                <div className="min-w-0 text-[12px] leading-snug">
+                  {vehicle ? <><p className="break-words font-medium text-foreground">{vehicle.brand} {vehicle.model} {vehicle.year}</p><p className="mt-0.5 break-words text-muted-foreground">{vehicle.license_plate}</p></> : <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>}
                 </div>
               </div>
-              <Button variant="ghost" disabled={vehicleLoading} onClick={() => user ? vehicles.length ? setSheet(true) : navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="min-h-[44px] gap-2 self-start px-0 text-[14px] font-normal"><Pencil />{vehicle ? "Ganti" : "Tambah"}</Button>
+              <Button variant="ghost" disabled={vehicleLoading} onClick={() => user ? vehicles.length ? setSheet(true) : navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="h-auto min-h-[44px] gap-1 self-start px-0 text-[12px] font-normal"><Pencil className="h-[12px] w-[12px]" />{vehicle ? "Ganti" : "Tambah"}</Button>
             </div>
           </div>
-          {(loyaltyError || loadError) && <Button variant="ghost" onClick={() => { retry(); setAttempt((a) => a + 1); }} className="mt-2 px-0 text-primary">Coba lagi</Button>}
+          {(loyaltyError || loadError) && <Button variant="ghost" onClick={() => { retry(); setAttempt((a) => a + 1); }} className="mt-1 h-auto min-h-[44px] px-0 text-[12px] text-primary">Coba lagi</Button>}
         </div>
       </div>
       <Sheet open={sheet} onOpenChange={setSheet}>
