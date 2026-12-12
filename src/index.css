@@ -2677,11 +2677,10 @@ html.dark body { background-color: #1C1C1E; }
   }
 }
 
-/* HP: latar merah header berupa gambar merah solid, menyambung ke area status bar */
+/* HP: latar merah header solid murni, menyambung ke area status bar */
 @media (max-width: 1023px) {
   html, html body, nav.home-hero-nav, .home-red-bg[class*="rounded-b-[32px]"] {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23D60000'/%3E%3C/svg%3E") !important;
-    background-size: 100% 100% !important;
+    background-image: none !important;
     background-color: #D60000 !important;
   }
   nav.home-hero-nav { margin-top: 0 !important; }
