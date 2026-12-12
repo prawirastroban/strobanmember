@@ -1,7 +1,7 @@
 import { Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useContentSync } from "@/hooks/useContentSync";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -83,7 +83,6 @@ const formatServiceBadge = (badge: string) =>
   })[badge.toLowerCase()] ?? badge;
 
 const Katalog = () => {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const cart = useCart();
   const { openCart } = useCartDialog();
@@ -385,16 +384,7 @@ const Katalog = () => {
                       )
                     )}px`,
                   }}
-                  className="group relative flex items-stretch bg-card border rounded-2xl overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99] cursor-pointer"
-                  role="link"
-                  tabIndex={0}
-                  onClick={() => navigate(catalogProductPath(s.id, s.name))}
-                  onKeyDown={(event) => {
-                    if (event.currentTarget === event.target && (event.key === "Enter" || event.key === " ")) {
-                      event.preventDefault();
-                      navigate(catalogProductPath(s.id, s.name));
-                    }
-                  }}
+                  className="group relative flex items-stretch bg-card border rounded-2xl overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99]"
                 >
                   {/* Media block */}
                   <div
@@ -431,7 +421,12 @@ const Katalog = () => {
                   {/* Body */}
                   <div className="flex-1 min-w-0 flex flex-col px-3 py-2">
                     <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
-                      {s.name}
+                      <Link
+                        to={catalogProductPath(s.id, s.name)}
+                        className="after:absolute after:inset-0 after:content-['']"
+                      >
+                        {s.name}
+                      </Link>
                     </h3>
 
                     {/* Kriteria kendaraan & garansi */}
@@ -474,10 +469,10 @@ const Katalog = () => {
                           aria-label={
                             favHas(s.id)
                               ? `${s.name} sudah di favorit`
-                              : `Tambahkan ${s.name} ke favorit`
+                            : `Tambahkan ${s.name} ke favorit`
                           }
                           aria-pressed={favHas(s.id)}
-                          className={`h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
+                          className={`relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
                             favHas(s.id) ? "border-[#D60000] text-[#D60000]" : "text-[#1A1D23]"
                           }`}
                         >
@@ -494,7 +489,7 @@ const Katalog = () => {
                               ? `${s.name} sudah di pesanan`
                               : `Tambahkan ${s.name} ke pesanan`
                           }
-                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                          className="relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
                         >
                           {inCart ? (
                             <Check className="h-4 w-4" />
@@ -509,7 +504,7 @@ const Katalog = () => {
                             handleShare(s);
                           }}
                           aria-label={`Bagikan ${s.name}`}
-                          className="h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                          className="relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
                         >
                           <Share2 className="h-4 w-4" />
                         </button>
@@ -533,9 +528,7 @@ const Katalog = () => {
                   <TireResultCard
                     key={t.id}
                     tire={t}
-                    onOpen={(item) =>
-                      navigate(catalogProductPath(item.id, `Ban ${item.brand} ${item.type} ${item.size}`))
-                    }
+                    href={catalogProductPath(t.id, `Ban ${t.brand} ${t.type} ${t.size}`)}
                   />
                 ))}
               </div>
