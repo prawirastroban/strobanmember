@@ -59,7 +59,7 @@ const Navbar = ({
       style={homeHero ? undefined : { height: "calc(3.5rem + env(safe-area-inset-top))" }}
     />
     <nav
-      className={`${hideMobileHeader ? "hidden lg:flex" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
+      className={`${hideMobileHeader ? "hidden lg:flex" : homeHero ? "fixed" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
         scrolled
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"

@@ -2583,3 +2583,23 @@ html.dark body { background-color: #1C1C1E; }
   nav.home-hero-nav, nav.home-hero-nav[data-scrolled="true"] { background: hsl(var(--primary)) !important; opacity: 1 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding-top: env(safe-area-inset-top) !important; }
   #root { background-color: hsl(var(--background)); min-height: 100dvh; }
 }
+
+/* HP Beranda (final, 13 Des): header merah SOLID menempel di atas (status bar iPhone ikut merah polos,
+   tanpa blur/gradien/lapisan), tetap terlihat saat digulir bersama ikon, sudut bawah membulat. */
+@media (max-width: 1023px) {
+  nav.home-hero-nav,
+  nav.home-hero-nav[data-scrolled="true"] {
+    position: fixed !important; top: 0 !important; left: 0; right: 0;
+    background: #D60000 !important; background-image: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    filter: none !important; opacity: 1 !important;
+    border: 0 !important; border-radius: 0 0 24px 24px !important;
+    padding-top: env(safe-area-inset-top) !important;
+    transition: box-shadow .2s ease !important;
+    box-shadow: none !important;
+  }
+  /* Lapisan merah 100vh di atas header membuat Safari salah membaca warna tepi atas: dimatikan.
+     Tarikan ke atas tetap merah karena latar html merah. */
+  nav.home-hero-nav::after { content: none !important; display: none !important; }
+  html[data-scrolled="true"] nav.home-hero-nav { box-shadow: 0 8px 20px rgba(26, 29, 35, 0.16) !important; }
+}
