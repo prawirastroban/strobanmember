@@ -109,7 +109,7 @@ const Navbar = ({
               >
                 <ShoppingBag className="h-[20px] w-[20px]" />
                 {cartCount > 0 && (
-                  <span className="absolute top-0 right-0 text-[11px] font-bold leading-none tabular-nums">
+                  <span className="absolute top-0 right-0 text-[11px] font-normal leading-none tabular-nums">
                     {cartCount > 9 ? "9+" : cartCount}
                   </span>
                 )}

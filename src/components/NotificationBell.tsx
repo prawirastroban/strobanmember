@@ -133,7 +133,7 @@ const NotificationBell = () => {
         <Button variant="ghost" size="icon" aria-label="Notifikasi" className="glass-icon-btn relative overflow-visible h-[40px] w-[40px]">
           <Bell className="!h-[20px] !w-[20px]" />
           {unreadCount > 0 && (
-            <span className="pointer-events-none absolute top-0 right-0 text-[11px] font-bold leading-none tabular-nums">
+            <span className="pointer-events-none absolute top-0 right-0 text-[11px] font-normal leading-none tabular-nums">
               {unreadCount}
             </span>
           )}
