@@ -79,10 +79,10 @@ const BottomNav = () => {
 
   return (
     <nav
-      className="fixed left-6 right-6 z-50 md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
+      className="fixed left-6 right-6 z-50 mx-auto max-w-md md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
       style={{ bottom: "max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px))" }}
     >
-      <div className="relative flex h-[68px] items-center justify-around px-2">
+      <div className="relative flex h-[68px] items-center justify-between px-3.5">
         {tabs.map((tab) => (
           <button
             key={tab.path}
@@ -91,10 +91,10 @@ const BottomNav = () => {
             aria-label={tab.label}
             aria-current={tab.active ? "page" : undefined}
             className={cn(
-              "relative flex items-center justify-center gap-1.5 flex-1 h-12 min-w-0 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transform-none",
+              "relative flex h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transform-none",
               tab.active
-                ? "max-w-[112px] flex-[1.35] bg-[#D60000] px-2 text-white"
-                : "text-white/75 hover:text-white"
+                ? "bg-[#D60000] px-3.5 text-white"
+                : "w-[44px] text-white/75 hover:text-white"
             )}
           >
             <tab.icon className="h-5 w-5 shrink-0" strokeWidth={2} />
