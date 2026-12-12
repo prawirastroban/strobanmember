@@ -75,3 +75,9 @@
 
 ---
 *Catatan: Semua pengujian D1 loyalty tier menggunakan data staging/mock yang aman — tidak menyentuh data produksi sama sekali.*
+# Beranda HP: penyelarasan gaya (langkah mikro)
+- [x] Langkah 1: jarak aman atas header + warna sapaan lebih lembut; kartu booking tiga baris tetap.
+- [x] Langkah 2: judul seksi "Layanan bengkel" dengan label "Jelajahi", tile "Semua" gelap, tile kategori seragam tinggi 76 radius 20.
+- [x] Langkah 3: kartu poin & tier radius 18 tanpa garis tepi, saldo poin lebih tegas, bar progres tipis dengan teks sisa poin di bawah.
+- [x] Langkah 4: label "Rekomendasi", judul 1.15rem, pill pengurut tanpa garis tepi, kartu produk radius 24, baris kendaraan abu seragam.
+- [ ] Langkah 5: judul seksi terbaca di tema gelap (warna teks mengikuti tema) — menunggu persetujuan.
