@@ -22,7 +22,7 @@ const Index = () => {
   if (isPhone && !loading && !user) return <Navigate to="/auth" replace />;
 
   return (
-    <div className="min-h-screen bg-background pb-[calc(7rem+env(safe-area-inset-bottom,0px))] md:pb-0 web-glass">
+    <div className="min-h-screen bg-[#F3F1EC] pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:bg-background md:pb-0">
       <Navbar homeHero hideMobileHeader />
       <main id="main">
       {/* Desktop hero (hidden on mobile/tablet) */}
@@ -31,7 +31,7 @@ const Index = () => {
       </div>
 
       {/* Mobile/tablet homepage — Urban-style booking flow */}
-      <div className="home-canvas lg:hidden" style={{ maxWidth: "100vw", overflowX: "hidden" }}>
+      <div className="home-canvas min-h-screen lg:hidden" style={{ maxWidth: "100vw", overflowX: "hidden" }}>
         <MobileHomeHeader />
         <ServiceCategoryGrid />
         <PromoCarousel />

@@ -41,11 +41,11 @@ const LoyaltyTierCard = () => {
 
   const { tier } = data;
   return (
-    <section className="mx-5 mt-5 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+    <section className="mx-5 mt-6 overflow-hidden rounded-[22px] bg-[#E8E1D4] p-5 shadow-none">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold text-[#1A1D23]">
-            <Star className="h-4 w-4 text-[#4B515C]" />
+            <Star className="h-4 w-4 text-[#8A641D]" />
             Poin &amp; tier
           </p>
           <p className="mt-1 text-[1.25rem] font-semibold tabular-nums text-[#1A1D23]">
@@ -53,7 +53,7 @@ const LoyaltyTierCard = () => {
           </p>
         </div>
         <span
-          className="shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-white"
+          className="shrink-0 rounded-full border border-black/10 !bg-[#191A1D] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white"
           style={{ backgroundColor: tier.color }}
         >
           {tier.tierName}
@@ -77,7 +77,7 @@ const LoyaltyTierCard = () => {
               {formatPoints(tier.pointsToNext ?? 0)} poin lagi ke {tier.nextTierName}
             </p>
             <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-[#F1F2F4]"
+              className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/10"
               role="progressbar"
               aria-label={`Progres ke ${tier.nextTierName}`}
               aria-valuenow={tier.progressPercent}
