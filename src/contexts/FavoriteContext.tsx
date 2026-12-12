@@ -45,20 +45,22 @@ const writeStorage = (favorites: FavoriteItem[]) => {
 };
 
 export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
-  const { user } = useAuth();
+  const { user: authUser, loading: authLoading } = useAuth();
+  const user = authUser;
+  const userId = authUser?.id ?? null;
   const [favorites, setFavoritesState] = useState<FavoriteItem[]>(() => readStorage());
   const [synced, setSynced] = useState(false);
 
   // Guest persistence: only write to localStorage when not logged in.
   useEffect(() => {
-    if (user) return;
+    if (userId) return;
     writeStorage(favorites);
-  }, [favorites, user]);
+  }, [favorites, userId]);
 
   // On login: merge localStorage into Supabase, then switch to Supabase.
   // Runs once per login session.
   useEffect(() => {
-    if (!user || synced) return;
+    if (authLoading || !userId || synced) return;
     let cancelled = false;
     void (async () => {
       const local = readStorage();
@@ -66,7 +68,7 @@ export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
         await supabase
           .from("customer_favorites")
           .upsert(
-            local.map((f) => ({ user_id: user.id, item_id: f.id, item_kind: f.kind })),
+            local.map((f) => ({ user_id: userId, item_id: f.id, item_kind: f.kind })),
             { onConflict: "user_id,item_kind,item_id" },
           );
         writeStorage([]);
@@ -74,8 +76,9 @@ export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
       const { data } = await supabase
         .from("customer_favorites")
         .select("item_id, item_kind")
-        .eq("user_id", user.id);
-      if (!cancelled && data) {
+        .eq("user_id", userId);
+      if (cancelled) return;
+      if (data) {
         setFavoritesState(
           data.map((d) => ({ id: d.item_id, name: "", kind: d.item_kind as FavoriteItem["kind"] })),
         );
@@ -85,12 +88,12 @@ export const FavoriteProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       cancelled = true;
     };
-  }, [user, synced]);
+  }, [userId, authLoading, synced]);
 
   // Reset sync flag on logout so a later login re-syncs.
   useEffect(() => {
-    if (!user) setSynced(false);
-  }, [user]);
+    if (!authLoading && !userId) setSynced(false);
+  }, [userId, authLoading]);
 
   // Cross-tab sync (guests only)
   useEffect(() => {

@@ -87,6 +87,17 @@ const Katalog = () => {
   const cart = useCart();
   const { openCart } = useCartDialog();
   const { favorites, has: favHas, toggle } = useFavorite();
+  const [loveCounts, setLoveCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let alive = true;
+    void supabase.rpc("get_catalog_favorite_counts").then(({ data }) => {
+      if (!alive || !data) return;
+      const map: Record<string, number> = {};
+      for (const r of data as { item_id: string; favorite_count: number }[]) map[r.item_id] = Number(r.favorite_count);
+      setLoveCounts(map);
+    });
+    return () => { alive = false; };
+  }, []);
 
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -464,6 +475,7 @@ const Katalog = () => {
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
+                            setLoveCounts((m) => ({ ...m, [s.id]: Math.max(0, (m[s.id] ?? 0) + (favHas(s.id) ? -1 : 1)) }));
                             handleToggleFavorite(s);
                           }}
                           aria-label={
@@ -472,11 +484,14 @@ const Katalog = () => {
                             : `Tambahkan ${s.name} ke favorit`
                           }
                           aria-pressed={favHas(s.id)}
-                          className={`relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
+                          className={`relative z-10 h-9 min-w-9 px-2 gap-1 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
                             favHas(s.id) ? "border-[#D60000] text-[#D60000]" : "text-[#1A1D23]"
                           }`}
                         >
                           <Heart className={`h-4 w-4 ${favHas(s.id) ? "fill-current" : ""}`} />
+                          {(loveCounts[s.id] ?? 0) > 0 && (
+                            <span className="text-[11px] font-semibold tabular-nums">{loveCounts[s.id]}</span>
+                          )}
                         </button>
                         <button
                           type="button"
