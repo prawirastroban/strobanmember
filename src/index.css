@@ -2571,7 +2571,9 @@ html.dark body { background-color: #1C1C1E; }
   .home-hero-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: hsl(var(--primary)); pointer-events: none; }
 }
 
-/* iPhone: pita merah solid di area status bar, tetap saat digeser (tanpa kabut) */
+/* iPhone: header merah menempel di atas saat digeser, Safari mewarnai status bar merah polos */
 @media (max-width: 1023px) {
-  body:has(.home-hero-nav)::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: hsl(var(--primary)); z-index: 60; pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  nav.home-hero-nav { position: fixed !important; top: 0 !important; }
+  .home-hero-nav .nav-icon-cluster[data-scrolled="true"] .glass-icon-btn,
+  .home-hero-nav .nav-icon-cluster[data-scrolled="true"] .glass-icon-btn svg { color: hsl(0 0% 100%) !important; stroke: hsl(0 0% 100%) !important; background: transparent !important; }
 }
