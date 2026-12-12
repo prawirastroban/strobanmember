@@ -2659,10 +2659,10 @@ html.dark body { background-color: #1C1C1E; }
   background: linear-gradient(135deg, hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0.03) 50%, hsl(0 0% 100% / 0.08));
 }
 
-/* HP Beranda (final, 13 Des): merah header SOLID menyambung, tanpa celah putih.
-   1) Sudut bawah header diratakan (sebelumnya membulat 24px -> ada irisan putih di kiri/kanan).
-   2) Panel merah di bawah header dipaksa warna merah yang sama, gradien/radial dimatikan,
-      dan dinaikkan 2px agar menempel rapat ke header -> merah rata dari tepi atas s/d kartu. */
+/* HP Beranda (final, 13 Des): merah header SOLID menyambung, sudut bawah membulat.
+   1) Bar atas (searchbar + 3 tombol) tetap kotak -> tidak ada irisan putih di tengah.
+   2) Panel merah di bawahnya: warna merah solid sama, gradien mati, naik 2px agar rapat,
+      dan HANYA dua sudut paling bawahnya yang membulat 32px. */
 @media (max-width: 1023px) {
   nav.home-hero-nav,
   nav.home-hero-nav[data-scrolled="true"],
@@ -2673,6 +2673,6 @@ html.dark body { background-color: #1C1C1E; }
     background: #D60000 !important;
     background-image: none !important;
     margin-top: -2px !important;
-    border-radius: 0 !important;
+    border-radius: 0 0 32px 32px !important;
   }
 }
