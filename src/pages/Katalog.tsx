@@ -199,12 +199,17 @@ const Katalog = () => {
   useEffect(() => {
     const rawParam = searchParams.get("category") || (searchParams.get("tab") === "ban" ? "ban" : null);
     const param = rawParam && ["ban", "tire", "tyre"].includes(rawParam.toLowerCase()) ? "tires" : rawParam;
+    // Alias: "promo" membuka tab Promo (slug aslinya promo-spesial).
+    const promoAlias = ["promo", "promo-spesial", "promo spesial"].includes(String(param ?? "").toLowerCase());
+    const promoCategory = categories.includes("promo-spesial") ? "promo-spesial" : "all";
     if (!param) {
       if (activeCategory !== "all") setActiveCategory("all");
       return;
     }
     if (param === activeCategory) return;
-    if (param === "all" || param === "tires" || categories.includes(param)) {
+    if (promoAlias) {
+      setActiveCategory(promoCategory);
+    } else if (param === "all" || param === "tires" || categories.includes(param)) {
       setActiveCategory(param);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

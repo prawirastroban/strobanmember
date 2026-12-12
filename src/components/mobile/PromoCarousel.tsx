@@ -5,8 +5,15 @@ import { useHomeBanners } from "@/hooks/useHomeBanners";
 
 type Slide = { image?: string; alt: string; title?: string; subtitle?: string; badge?: string; to: string };
 
+/** Arah klik banner: tautan kosong / halaman promo diarahkan ke tab Promo di katalog. */
+export const promoSlideHref = (link: string | null | undefined): string => {
+  const raw = (link ?? "").trim();
+  if (!raw || raw === "/promo" || raw === "/promo/") return "/katalog?category=promo-spesial";
+  return raw;
+};
+
 const FALLBACK: Slide[] = [
-  { image: promoStormber, alt: "Promo Stormber: paket servis, cuci AC, tune up injector, promo ban", to: "/katalog" },
+  { image: promoStormber, alt: "Promo Stormber: paket servis, cuci AC, tune up injector, promo ban", to: "/katalog?category=promo-spesial" },
   { alt: "Servis kurang dari 1 jam", badge: "HEMAT WAKTU", title: "Servis < 1 Jam", subtitle: "Tanpa antri, langsung jalan", to: "/booking" },
   { alt: "Diskon ganti ban", badge: "PROMO", title: "Diskon Ganti Ban", subtitle: "Hingga 20% untuk member", to: "/katalog?category=tires" },
 ];
@@ -15,7 +22,7 @@ const PromoCarousel = () => {
   const navigate = useNavigate();
   const { banners, settings, loading } = useHomeBanners();
   const SLIDES: Slide[] = banners.length
-    ? banners.map((b) => ({ image: b.image_url, alt: b.title ?? "Promo Stroban", to: b.link_url ?? "" }))
+    ? banners.map((b) => ({ image: b.image_url, alt: b.title ?? "Promo Stroban", to: promoSlideHref(b.link_url) }))
     : loading ? [] : FALLBACK;
   const [idx, setIdx] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -38,10 +45,6 @@ const PromoCarousel = () => {
 
   return (
     <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-3 pb-2">
-      <div className="relative flex items-center justify-between px-1 mb-1.5">
-        <h2 className="text-[0.875rem] font-bold text-foreground">Promo Spesial</h2>
-        <button onClick={() => navigate("/promo")} className="text-[12px] font-semibold text-primary min-h-[32px] px-1">Lihat semua</button>
-      </div>
       <div ref={ref} onScroll={onScroll} className="relative flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-2xl promo-track">
         {SLIDES.map((s, i) => (
           <button
