@@ -61,7 +61,7 @@ All colors MUST be HSL.
     --font-serif: Montserrat, ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
 
     /* ── Dashboard (Accurate Online–style) tokens ── */
-    --dashboard-bg: 40 14% 95%;
+    --dashboard-bg: 220 20% 97%;
     --dashboard-surface: 0 0% 100%;
     --tab-inactive-bg: 220 14% 92%;
     --tab-inactive-fg: 220 15% 25%;
@@ -141,42 +141,6 @@ All colors MUST be HSL.
     --sidebar-ring: 0 100% 42%;
     --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
     --font-serif: Montserrat, ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
-  }
-}
-
-/* Mobile-first visual foundation: warm workshop surfaces, restrained red accents. */
-@layer components {
-  .home-canvas {
-    background:
-      radial-gradient(circle at 95% 4%, rgba(201, 0, 0, 0.06), transparent 22rem),
-      #f3f1ec;
-  }
-
-  [data-dashboard-content] .ui-card,
-  [data-dashboard-content] .card-surface {
-    border-color: rgba(25, 26, 29, 0.07);
-    border-radius: 1.125rem;
-    box-shadow: 0 3px 16px rgba(25, 26, 29, 0.045);
-  }
-
-  [data-dashboard-content] table {
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  [data-dashboard-content] thead {
-    color: #757670;
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  [data-dashboard-content] tbody tr {
-    transition: background-color 160ms ease;
-  }
-
-  [data-dashboard-content] tbody tr:hover {
-    background: rgba(25, 26, 29, 0.025);
   }
 }
 

@@ -43,14 +43,7 @@ const ServiceCategoryGrid = () => {
   if (!loading && !error && services.length === 0) return null;
 
   return (
-    <section className="mt-7 lg:hidden" aria-label="Kategori layanan">
-      <div className="mb-3 flex items-end justify-between px-5">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#85857F]">Jelajahi</span>
-          <h2 className="mt-0.5 text-[1.15rem] font-bold tracking-[-0.03em] text-[#191A1D]">Layanan bengkel</h2>
-        </div>
-        <button type="button" onClick={() => navigate("/katalog")} className="min-h-10 text-[11px] font-bold text-[#C90000]">Lihat semua</button>
-      </div>
+    <section className="mt-4 lg:hidden" aria-label="Kategori layanan">
       {error ? (
         <div className="mx-5 rounded-[18px] bg-white p-4 text-center">
           <p className="text-[0.875rem] text-[#4B515C]">Kategori belum dapat dimuat.</p>
@@ -59,11 +52,11 @@ const ServiceCategoryGrid = () => {
           </button>
         </div>
       ) : (
-      <div className="flex gap-2.5 overflow-x-auto px-5 pb-2 scrollbar-hide">
+      <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 scrollbar-hide">
         <button
           type="button"
           onClick={() => navigate("/katalog")}
-          className="flex h-[76px] w-[156px] shrink-0 items-center gap-3 rounded-[20px] bg-[#191A1D] px-3.5 text-left text-white shadow-[0_8px_20px_rgba(20,20,20,0.12)]"
+          className="flex h-16 w-[164px] shrink-0 items-center gap-2 rounded-[18px] bg-[#1A1D23] px-3 text-left text-white"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/25">
             <LayoutGrid className="h-5 w-5" strokeWidth={2} />
@@ -83,7 +76,7 @@ const ServiceCategoryGrid = () => {
             type="button"
             key={category.value}
             onClick={() => navigate(`/katalog?category=${encodeURIComponent(category.value)}`)}
-            className="h-[76px] w-[142px] shrink-0 rounded-[20px] border border-black/[0.05] bg-white px-3.5 text-left shadow-[0_3px_12px_rgba(26,29,35,0.04)] transition-transform active:scale-[0.97]"
+            className="h-16 w-[136px] shrink-0 rounded-[18px] bg-white px-3 text-left shadow-[0_2px_8px_rgba(26,29,35,0.06)]"
           >
             <span className="block whitespace-nowrap text-[0.875rem] font-bold text-[#1A1D23]">{category.label}</span>
             <span className="mt-1 block whitespace-nowrap text-[12px] text-[#5C6370]">{category.count} layanan</span>

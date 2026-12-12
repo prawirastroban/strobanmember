@@ -3,7 +3,6 @@ import { CalendarCheck, Home, User, ClipboardList, LayoutGrid } from "lucide-rea
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 
 const BottomNav = () => {
   const navigate = useNavigate();
@@ -80,9 +79,10 @@ const BottomNav = () => {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 md:hidden border-t border-black/[0.07] bg-[#FCFBF8]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom,0px))] pt-2 text-[#1B1C1E] shadow-[0_-8px_32px_rgba(20,20,20,0.06)] backdrop-blur-xl"
+      className="fixed left-6 right-6 z-50 md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
+      style={{ bottom: "max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px))" }}
     >
-      <div className="relative mx-auto flex h-[58px] max-w-lg items-center justify-around">
+      <div className="relative flex h-[68px] items-center justify-around px-2">
         {tabs.map((tab) => (
           <button
             key={tab.path}
@@ -91,21 +91,14 @@ const BottomNav = () => {
             aria-label={tab.label}
             aria-current={tab.active ? "page" : undefined}
             className={cn(
-              "relative flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transform-none",
+              "relative flex items-center justify-center gap-1.5 flex-1 h-12 min-w-0 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transform-none",
               tab.active
-                ? "text-[#C90000]"
-                : "text-[#7A7C80]"
+                ? "max-w-[112px] flex-[1.35] bg-[#D60000] px-2 text-white"
+                : "text-white/75 hover:text-white"
             )}
           >
-            {tab.active && (
-              <motion.span
-                layoutId="bottom-nav-indicator"
-                className="absolute top-0 h-[3px] w-7 rounded-full bg-[#C90000]"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              />
-            )}
-            <tab.icon className="h-[19px] w-[19px] shrink-0" strokeWidth={tab.active ? 2.35 : 1.9} />
-            <span className={cn("text-[10px] leading-none", tab.active ? "font-bold" : "font-medium")}>{tab.label}</span>
+            <tab.icon className="h-5 w-5 shrink-0" strokeWidth={2} />
+            {tab.active && <span className="text-[12px] font-semibold">{tab.label}</span>}
           </button>
         ))}
       </div>

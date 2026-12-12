@@ -20,7 +20,7 @@ const DashboardTopbar = ({ title }: Props) => {
   }, [activePath, title]);
 
   return (
-    <div className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 overflow-hidden border-b border-black/[0.06] bg-[#F8F7F3]/90 px-2 backdrop-blur-md sm:px-4">
+    <div className="sticky top-0 z-30 flex items-center gap-2 border-b border-border/60 bg-background/80 backdrop-blur-md px-2 sm:px-3 h-11 shrink-0 overflow-hidden">
       <SidebarTrigger className="shrink-0 h-11 w-11 md:h-9 md:w-9" aria-label="Buka/tutup menu samping" />
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 min-w-0">
         {tabs.map((tab) => {
@@ -29,10 +29,10 @@ const DashboardTopbar = ({ title }: Props) => {
             <div
               key={tab.path}
               className={cn(
-                "group flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-xl px-3 text-xs font-semibold transition-colors sm:text-[12px]",
+                "group flex items-center gap-2 px-3 h-8 rounded-t-md text-xs sm:text-[13px] font-medium shrink-0 cursor-pointer transition-colors",
                 isActive
-                  ? "bg-[#191A1D] text-white shadow-sm"
-                  : "bg-transparent text-[#74756F] hover:bg-black/[0.04]"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-[hsl(var(--tab-inactive-bg))] text-[hsl(var(--tab-inactive-fg))] hover:bg-[hsl(var(--tab-inactive-bg))]/80"
               )}
               onClick={() => navigate(tab.path)}
             >

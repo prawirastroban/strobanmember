@@ -68,8 +68,8 @@ const AdminSidebar = () => {
         <CollapsibleTrigger asChild>
           <SidebarMenuButton
             className={cn(
-              "cursor-pointer transition-all duration-200 w-full justify-between !overflow-visible rounded-xl",
-              isSectionActive ? "bg-[#191A1D] text-white font-semibold" : "text-[#696A66] hover:bg-black/[0.04]"
+              "cursor-pointer transition-all duration-200 w-full justify-between !overflow-visible",
+              isSectionActive ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted/60"
             )}
           >
             <span className="flex items-center gap-2">
@@ -107,8 +107,8 @@ const AdminSidebar = () => {
               className={cn(
                 "cursor-pointer transition-all duration-200 pl-8 h-9 text-sm",
                 isActive(child.url)
-                  ? "bg-[#F0DEDC] text-[#B60000] font-semibold"
-                  : "text-[#696A66] hover:bg-black/[0.04]"
+                  ? "bg-primary/10 text-primary font-medium border-l-2 border-primary"
+                  : "hover:bg-muted/60"
               )}
             >
               <child.icon className={cn("h-3.5 w-3.5", isActive(child.url) && "text-primary")} />
@@ -151,10 +151,10 @@ const AdminSidebar = () => {
         <SidebarMenuButton
           onClick={() => { trackMenuClick(item.url); navigate(item.url); }}
           className={cn(
-            "cursor-pointer transition-all duration-200 relative !overflow-visible rounded-xl",
+            "cursor-pointer transition-all duration-200 relative !overflow-visible",
             isActive(item.url)
-              ? "bg-[#191A1D] text-white font-semibold shadow-none"
-              : "text-[#696A66] hover:bg-black/[0.04]"
+              ? "bg-primary/10 text-primary font-medium shadow-[0_0_8px_hsl(var(--primary)/0.2)] border-l-2 border-primary"
+              : "hover:bg-muted/60"
           )}
         >
           <span className="relative !overflow-visible">
@@ -181,8 +181,8 @@ const AdminSidebar = () => {
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-black/[0.06] top-16 h-[calc(100vh-4rem)] bg-[#F8F7F3]">
-      <SidebarContent className="pt-3 bg-[#F8F7F3] group-data-[collapsible=icon]:!overflow-visible">
+    <Sidebar collapsible="icon" className="border-r top-16 h-[calc(100vh-4rem)]">
+      <SidebarContent className="pt-2 group-data-[collapsible=icon]:!overflow-visible">
         <SidebarGroup>
           <SidebarGroupLabel>
             {!collapsed && "Dashboard Panel"}
@@ -202,10 +202,10 @@ const AdminSidebar = () => {
                 <SidebarMenuButton
                   onClick={() => navigate("/dashboard")}
                   className={cn(
-                    "cursor-pointer transition-all duration-200 h-10 rounded-xl",
+                    "cursor-pointer transition-all duration-200 h-10",
                     isDashboardActive
-                      ? "bg-[#191A1D] text-white font-semibold shadow-none"
-                      : "text-[#696A66] hover:bg-black/[0.04]"
+                      ? "bg-primary/10 text-primary font-semibold shadow-[0_0_10px_hsl(var(--primary)/0.25)] border-l-2 border-primary"
+                      : "hover:bg-muted/60"
                   )}
                 >
                   <LayoutDashboard className={cn("h-5 w-5", isDashboardActive && "text-primary")} />
