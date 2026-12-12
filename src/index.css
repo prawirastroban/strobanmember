@@ -2593,7 +2593,7 @@ html.dark body { background-color: #1C1C1E; }
     background: #D60000 !important; background-image: none !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
     filter: none !important; opacity: 1 !important;
-    border: 0 !important; border-radius: 0 0 24px 24px !important;
+    border: 0 !important; border-radius: 0 !important;
     padding-top: env(safe-area-inset-top) !important;
     transition: box-shadow .2s ease !important;
     box-shadow: none !important;
@@ -2657,4 +2657,22 @@ html.dark body { background-color: #1C1C1E; }
 }
 .dark .svc3d-tile::before {
   background: linear-gradient(135deg, hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0.03) 50%, hsl(0 0% 100% / 0.08));
+}
+
+/* HP Beranda (final, 13 Des): merah header SOLID menyambung, tanpa celah putih.
+   1) Sudut bawah header diratakan (sebelumnya membulat 24px -> ada irisan putih di kiri/kanan).
+   2) Panel merah di bawah header dipaksa warna merah yang sama, gradien/radial dimatikan,
+      dan dinaikkan 2px agar menempel rapat ke header -> merah rata dari tepi atas s/d kartu. */
+@media (max-width: 1023px) {
+  nav.home-hero-nav,
+  nav.home-hero-nav[data-scrolled="true"],
+  html[data-scrolled="true"] nav.home-hero-nav {
+    border-radius: 0 !important;
+  }
+  .home-red-bg[class*="rounded-b-[32px]"] {
+    background: #D60000 !important;
+    background-image: none !important;
+    margin-top: -2px !important;
+    border-radius: 0 !important;
+  }
 }
