@@ -176,55 +176,42 @@ const ServiceCategoryGrid = () => {
                 <button
                   key={cat.key}
                   onClick={() => openCategory(cat)}
-                  className="glisses-tile relative flex flex-col items-center justify-start gap-0 press-tap text-center min-h-[44px]"
+                  className="relative flex min-h-[44px] flex-col items-center justify-start gap-1 press-tap text-center"
                   aria-label={cat.label}
-                  style={{
-                    padding: "2px 2px 7px",
-                  }}
                 >
-                  {art ? (
-                    <>
-                      <div
-                        aria-hidden
-                        style={{
-                          position: "absolute",
-                          left: "50%",
-                          top: 68,
-                          width: "70%",
-                          height: 14,
-                          transform: "translateX(-50%)",
-                          background: "radial-gradient(ellipse at center, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0) 70%)",
-                          filter: "blur(5px)",
-                          borderRadius: "50%",
-                          pointerEvents: "none",
-                          zIndex: 0,
-                        }}
-                      />
+                  <div className="relative w-full" style={{ aspectRatio: "1 / 1" }}>
+                    <div
+                      aria-hidden
+                      className="glisses-tile absolute"
+                      style={{ top: 0, right: 0, width: "82%", height: "82%", borderRadius: 18 }}
+                    />
+                    {art ? (
                       <img
                         src={art}
                         alt=""
                         loading="eager"
                         decoding="async"
+                        className="absolute"
                         style={{
-                          position: "relative",
-                          width: art === tireArt || art === maintenanceArt ? 120 : 102,
-                          height: art === tireArt || art === maintenanceArt ? 120 : 102,
-                          margin: art === tireArt || art === maintenanceArt ? "-23px 0 -25px" : "-14px 0 -16px",
-                          filter: "drop-shadow(0 8px 10px rgba(0,0,0,0.22))",
+                          left: "-4%",
+                          bottom: "-2%",
+                          width: "88%",
+                          height: "88%",
                           objectFit: "contain",
+                          filter: "drop-shadow(0 6px 6px rgba(0,0,0,0.25))",
                           pointerEvents: "none",
-                          zIndex: 1,
+                          zIndex: 2,
                         }}
                       />
-                    </>
-                  ) : (
-                    <span style={{ position: "absolute", top: -18, left: "50%", transform: "translateX(-50%)" }}>
-                      <ServiceIcon icon={cat.iconValue} className="h-9 w-9 text-primary" size={36} />
-                    </span>
-                  )}
+                    ) : (
+                      <span className="absolute" style={{ left: "6%", bottom: "6%", zIndex: 2 }}>
+                        <ServiceIcon icon={cat.iconValue} className="h-9 w-9 text-primary" size={36} />
+                      </span>
+                    )}
+                  </div>
                   <span
                     className="font-sans text-foreground relative z-[2]"
-                    style={{ marginTop: -6, fontSize: 12, fontWeight: 500, lineHeight: 1.2, letterSpacing: "-0.01em" }}
+                    style={{ fontSize: 12, fontWeight: 500, lineHeight: 1.2, letterSpacing: "-0.01em" }}
                   >
                     {line1.trim()}
                     {line2 ? (
