@@ -117,8 +117,8 @@ const HomeRecommendations = () => {
     <section className="mb-5 mt-5 px-5 lg:hidden" aria-labelledby="home-recommendations-title">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#85857F]">Rekomendasi</span>
-          <h2 id="home-recommendations-title" className="mt-0.5 block min-w-0 text-[1.15rem] font-bold tracking-[-0.03em] text-[#1A1D23]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Rekomendasi</span>
+          <h2 id="home-recommendations-title" className="mt-0.5 block min-w-0 text-[1.15rem] font-bold tracking-[-0.03em] text-foreground">
             {title}
           </h2>
         </div>

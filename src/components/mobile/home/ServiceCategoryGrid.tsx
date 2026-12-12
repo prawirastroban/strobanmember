@@ -45,8 +45,8 @@ const ServiceCategoryGrid = () => {
   return (
     <section className="mt-7 lg:hidden" aria-label="Kategori layanan">
       <div className="mb-3 px-5">
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#85857F]">Jelajahi</span>
-        <h2 className="mt-0.5 text-[1.15rem] font-bold tracking-[-0.03em] text-[#1A1D23]">Layanan bengkel</h2>
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Jelajahi</span>
+        <h2 className="mt-0.5 text-[1.15rem] font-bold tracking-[-0.03em] text-foreground">Layanan bengkel</h2>
       </div>
       {error ? (
         <div className="mx-5 rounded-[18px] bg-white p-4 text-center">
