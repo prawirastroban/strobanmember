@@ -1,8 +1,9 @@
 import { useNavigate, useLocation } from "react-router-dom";
-import { CalendarCheck, Home, User, ClipboardList, LayoutGrid } from "lucide-react";
+import { Home, User, ClipboardList, LayoutGrid, MapPin, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const BottomNav = () => {
   const navigate = useNavigate();
@@ -54,19 +55,19 @@ const BottomNav = () => {
       onClick: () => goTo("/katalog"),
     },
     {
-      label: "Booking",
-      icon: CalendarCheck,
-      path: "/booking",
-      active: location.pathname === "/booking",
-      onClick: () => goToAuthAware("/booking"),
-    },
-    {
       label: "Servis",
       icon: ClipboardList,
       path: "/pesanan",
       active: location.pathname === "/pesanan",
       onClick: () => goToAuthAware("/pesanan"),
       shine: false,
+    },
+    {
+      label: "Cabang",
+      icon: MapPin,
+      path: "/cabang",
+      active: location.pathname === "/cabang",
+      onClick: () => goTo("/cabang"),
     },
     {
       label: "Akun",
@@ -79,29 +80,42 @@ const BottomNav = () => {
 
   return (
     <nav
-      className="fixed left-6 right-6 z-50 md:hidden overflow-hidden rounded-[34px] bg-[rgba(26,29,35,0.78)] text-white shadow-[0_12px_30px_rgba(26,29,35,0.25)] backdrop-blur-xl"
+      aria-label="Navigasi utama"
+      className="light fixed left-3 right-3 z-50 flex items-center gap-2 md:hidden"
       style={{ bottom: "max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px))" }}
     >
-      <div className="relative flex h-[68px] items-center justify-around px-2">
+      <div className="lg-dock relative flex h-[60px] min-w-0 flex-1 items-center justify-between rounded-full !border-background/70 !bg-background/80 !bg-none px-1 !shadow-sm transform-gpu">
         {tabs.map((tab) => (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             key={tab.path}
             onClick={tab.onClick}
             type="button"
             aria-label={tab.label}
             aria-current={tab.active ? "page" : undefined}
             className={cn(
-              "relative flex items-center justify-center gap-1.5 flex-1 h-12 min-w-0 rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transform-none",
+              "relative h-[50px] min-w-[44px] flex-1 gap-1 rounded-full bg-transparent px-0 text-foreground transition-colors duration-200 motion-reduce:transform-none",
               tab.active
-                ? "max-w-[112px] flex-[1.35] bg-[#D60000] px-2 text-white"
-                : "text-white/75 hover:text-white"
+                ? "flex-[2.1] bg-foreground/10 px-2 hover:bg-foreground/10"
+                : "hover:bg-muted/50"
             )}
           >
-            <tab.icon className="h-5 w-5 shrink-0" strokeWidth={2} />
-            {tab.active && <span className="text-[12px] font-semibold">{tab.label}</span>}
-          </button>
+            <tab.icon className="!h-[22px] !w-[22px] shrink-0" strokeWidth={2} fill={tab.active && tab.path === "/" ? "currentColor" : "none"} />
+            {tab.active && <span className="min-w-0 truncate text-[12px] font-semibold">{tab.label}</span>}
+          </Button>
         ))}
       </div>
+      <Button
+        variant="ghost"
+        size="icon"
+        type="button"
+        aria-label="Booking"
+        onClick={() => goToAuthAware("/booking")}
+        className="h-[60px] w-[60px] shrink-0 rounded-full bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 motion-reduce:transform-none"
+      >
+        <Plus className="!h-[30px] !w-[30px]" strokeWidth={1.8} />
+      </Button>
     </nav>
   );
 };
