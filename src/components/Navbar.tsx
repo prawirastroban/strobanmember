@@ -42,7 +42,7 @@ const Navbar = ({
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta && window.innerWidth < 1024) meta.setAttribute("content", s ? "#ffffff" : "#D60000");
+      if (meta && window.innerWidth < 1024) meta.setAttribute("content", "#D60000");
       document.documentElement.dataset.scrolled = s ? "true" : "false";
     };
     onScroll();

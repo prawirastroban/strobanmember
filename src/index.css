@@ -2039,7 +2039,6 @@ html, body {
   /* Header merah: gradien + tekstur jernih tanpa kabut sampai tepi atas */
   .home-hero-nav, .home-hero-nav.home-red-bg { background: hsl(var(--primary)) !important; filter: none !important; }
   /* Saat digulir: area atas bersih putih, tanpa bayangan merah */
-  html[data-scrolled="true"], html[data-scrolled="true"] body { background-color: hsl(var(--background)) !important; }
 }
 
 /* Latar kaca Glisses untuk konten Beranda (promo s/d ulasan) */
@@ -2567,7 +2566,12 @@ html.dark body { background-color: #1C1C1E; }
 
 /* HP: merah header tembus sampai tepi atas layar (status bar/notch & tarikan atas) */
 @media (max-width: 1023px) {
-  html:not([data-scrolled="true"]), html:not([data-scrolled="true"]) body { background-color: hsl(var(--primary)) !important; }
+  html, body { background-color: hsl(var(--primary)) !important; }
   .home-hero-nav { top: 0 !important; margin-top: 0 !important; }
   .home-hero-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: hsl(var(--primary)); pointer-events: none; }
+}
+
+/* iPhone: pita merah solid di area status bar, tetap saat digeser (tanpa kabut) */
+@media (max-width: 1023px) {
+  body:has(.home-hero-nav)::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: hsl(var(--primary)); z-index: 60; pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
