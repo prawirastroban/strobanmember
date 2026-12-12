@@ -187,10 +187,10 @@ const MobileHomeHeader = () => {
   const bookingUrl = `/booking${bookingParams.toString() ? `?${bookingParams.toString()}` : ""}`;
 
   return (
-    <section className="px-5 pt-4">
+    <section className="px-5 pt-[max(1rem,env(safe-area-inset-top,0px))]">
       <header className="flex items-start justify-between">
         <div className="min-w-0">
-          <p className="text-[0.9375rem] text-[#4B515C]">Selamat sore, {name}</p>
+          <p className="text-[0.9375rem] text-[#5C6370]">Selamat sore, {name}</p>
           <h1 className="mt-1 max-w-[280px] text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#1A1D23]">
             Mau servis apa hari ini?
           </h1>
