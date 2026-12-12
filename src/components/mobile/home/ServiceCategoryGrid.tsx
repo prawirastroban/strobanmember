@@ -179,12 +179,8 @@ const ServiceCategoryGrid = () => {
                   className="relative flex min-h-[44px] flex-col items-center justify-start gap-1 press-tap text-center"
                   aria-label={cat.label}
                 >
-                  <div className="relative w-full" style={{ aspectRatio: "1 / 1" }}>
-                    <div
-                      aria-hidden
-                      className="glisses-tile absolute"
-                      style={{ top: 0, right: 0, width: "82%", height: "82%", borderRadius: 18 }}
-                    />
+                  <div className="svc3d-stage relative w-full" style={{ aspectRatio: "1 / 1" }}>
+                    <div aria-hidden className="svc3d-tile" />
                     {art ? (
                       <img
                         src={art}
@@ -195,16 +191,18 @@ const ServiceCategoryGrid = () => {
                         style={{
                           left: "-4%",
                           bottom: "-2%",
-                          width: "88%",
-                          height: "88%",
+                          width: "90%",
+                          height: "90%",
                           objectFit: "contain",
-                          filter: "drop-shadow(0 6px 6px rgba(0,0,0,0.25))",
+                          filter:
+                            "drop-shadow(0 2px 3px rgba(0,0,0,0.3)) drop-shadow(0 12px 12px rgba(0,0,0,0.32))",
                           pointerEvents: "none",
                           zIndex: 2,
+                          transform: "translateZ(14px)",
                         }}
                       />
                     ) : (
-                      <span className="absolute" style={{ left: "6%", bottom: "6%", zIndex: 2 }}>
+                      <span className="absolute" style={{ left: "6%", bottom: "6%", zIndex: 2, transform: "translateZ(14px)" }}>
                         <ServiceIcon icon={cat.iconValue} className="h-9 w-9 text-primary" size={36} />
                       </span>
                     )}
