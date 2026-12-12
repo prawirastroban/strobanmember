@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, CalendarDays, CarFront, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, CarFront, ChevronRight, MapPin, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import NotificationBell from "@/components/NotificationBell";
@@ -187,12 +187,12 @@ const MobileHomeHeader = () => {
   const bookingUrl = `/booking${bookingParams.toString() ? `?${bookingParams.toString()}` : ""}`;
 
   return (
-    <section className="px-5 pt-4">
+    <section className="px-5 pt-[max(1rem,env(safe-area-inset-top,0px))]">
       <header className="flex items-start justify-between">
         <div className="min-w-0">
-          <p className="text-[0.9375rem] text-[#4B515C]">Selamat sore, {name}</p>
-          <h1 className="mt-1 max-w-[280px] text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#1A1D23]">
-            Mau servis apa hari ini?
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#797973]">Bengkel Stroban</p>
+          <h1 className="mt-1 max-w-[280px] text-[1.85rem] font-bold leading-[1.05] tracking-[-0.045em] text-[#17181A]">
+            Halo, {name}.
           </h1>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -204,39 +204,53 @@ const MobileHomeHeader = () => {
         </div>
       </header>
 
-      <div className="mt-5 rounded-[24px] bg-white p-2 shadow-[0_10px_30px_rgba(26,29,35,0.08)]">
-        <button type="button" onClick={() => navigate("/cabang")} className="flex min-h-[60px] w-full items-center gap-3 px-2 text-left">
-          <MapPin className="h-5 w-5 shrink-0 text-[#5C6370]" strokeWidth={2} />
+      <div className="relative mt-5 overflow-hidden rounded-[26px] bg-[#191A1D] p-5 text-white shadow-[0_16px_34px_rgba(20,20,20,0.16)]">
+        <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full border-[28px] border-white/[0.04]" />
+        <div className="relative mb-5 flex items-start justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/50">Booking berikutnya</span>
+            <h2 className="mt-1.5 max-w-[230px] text-[1.35rem] font-semibold leading-tight tracking-[-0.035em]">
+              Rawat mobil tanpa buang waktu.
+            </h2>
+          </div>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#C90000]">
+            <Wrench className="h-[18px] w-[18px]" />
+          </span>
+        </div>
+        <div className="relative rounded-[18px] bg-white/[0.07] px-3">
+        <button type="button" onClick={() => navigate("/cabang")} className="flex min-h-[58px] w-full items-center gap-3 text-left">
+          <MapPin className="h-[18px] w-[18px] shrink-0 text-white/55" strokeWidth={2} />
           <span className="min-w-0">
-            <span className="block text-[12px] text-[#5C6370]">Cabang</span>
-            <span className="block truncate text-[0.9375rem] font-semibold text-[#1A1D23]">{branchName}</span>
+            <span className="block text-[10px] text-white/45">Cabang</span>
+            <span className="block truncate text-[0.875rem] font-semibold text-white">{branchName}</span>
           </span>
         </button>
         <button
           type="button"
           onClick={() => slotError ? setSlotRetry((value) => value + 1) : navigate(bookingUrl)}
           aria-label={slotError ? "Coba lagi memuat jadwal" : "Pilih tanggal dan jam"}
-          className="flex min-h-[60px] w-full items-center gap-3 border-t border-[#EEF0F3] px-2 text-left"
+          className="flex min-h-[58px] w-full items-center gap-3 border-t border-white/10 text-left"
         >
-          <CalendarDays className="h-5 w-5 shrink-0 text-[#5C6370]" strokeWidth={2} />
+          <CalendarDays className="h-[18px] w-[18px] shrink-0 text-white/55" strokeWidth={2} />
           <span className="min-w-0">
-            <span className="block text-[12px] text-[#5C6370]">Tanggal & jam</span>
-            <span className="block truncate text-[0.9375rem] font-semibold text-[#1A1D23]">
+            <span className="block text-[10px] text-white/45">Tanggal & jam</span>
+            <span className="block truncate text-[0.875rem] font-semibold text-white">
               {slotLoading ? "Mencari jadwal terdekat…" : slotError ? "Jadwal belum dimuat · Coba lagi" : slot ? `${formatShortDate(slot.date)} · ${slot.time.replace(":", ".")}` : "Pilih jadwal"}
             </span>
           </span>
         </button>
-        <div className="flex min-h-[64px] w-full items-center gap-3 border-t border-[#EEF0F3] px-2">
+        <div className="flex min-h-[62px] w-full items-center gap-3 border-t border-white/10">
           <button type="button" onClick={() => navigate(user ? "/my-vehicles" : "/auth")} className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 text-left">
-            <CarFront className="h-5 w-5 shrink-0 text-[#5C6370]" strokeWidth={2} />
+            <CarFront className="h-[18px] w-[18px] shrink-0 text-white/55" strokeWidth={2} />
             <span className="min-w-0 flex-1">
-              <span className="block text-[12px] text-[#5C6370]">Kendaraan</span>
-              <span className="block truncate text-[0.9375rem] font-semibold text-[#1A1D23]">{vehicleName}</span>
+              <span className="block text-[10px] text-white/45">Kendaraan</span>
+              <span className="block truncate text-[0.875rem] font-semibold text-white">{vehicleName}</span>
             </span>
           </button>
-          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[46px] w-[46px] shrink-0 translate-y-1 items-center justify-center rounded-[14px] bg-[#D60000] text-white shadow-[0_3px_10px_rgba(214,0,0,0.30)] transition-transform active:scale-95">
+          <button type="button" onClick={() => navigate(bookingUrl)} aria-label="Lanjut booking" className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[14px] bg-[#C90000] text-white shadow-[0_5px_14px_rgba(201,0,0,0.28)] transition-transform active:scale-95">
             <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
           </button>
+        </div>
         </div>
       </div>
 
@@ -251,8 +265,8 @@ const MobileHomeHeader = () => {
       )}
 
       {activeService && (
-        <button type="button" onClick={() => navigate("/pesanan")} className="mt-3 flex min-h-[64px] w-full items-center gap-3 rounded-[18px] bg-white px-4 text-left shadow-[0_2px_8px_rgba(26,29,35,0.06)]">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D60000]" />
+        <button type="button" onClick={() => navigate("/pesanan")} className="mt-3 flex min-h-[68px] w-full items-center gap-3 rounded-[20px] border border-black/[0.05] bg-white px-4 text-left shadow-[0_3px_14px_rgba(26,29,35,0.04)]">
+          <span className="relative h-2.5 w-2.5 shrink-0 rounded-full bg-[#C90000] after:absolute after:inset-0 after:animate-ping after:rounded-full after:bg-[#C90000]/40" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[0.875rem] font-bold text-[#1A1D23]">{activeService.name}</span>
             {activeService.branch && <span className="block truncate text-[12px] text-[#5C6370]">{activeService.branch}</span>}
