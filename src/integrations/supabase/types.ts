@@ -4168,6 +4168,13 @@ export type Database = {
         }[]
       }
       get_cashback_balance: { Args: { _user_id: string }; Returns: number }
+      get_catalog_favorite_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          favorite_count: number
+          item_id: string
+        }[]
+      }
       get_legal_document: {
         Args: { _slug: string }
         Returns: {

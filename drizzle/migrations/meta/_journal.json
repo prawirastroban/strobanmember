@@ -204,6 +204,13 @@
       "when": 1796967807859,
       "tag": "0028_create_customer_favorites_and_cart_items",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797068896978,
+      "tag": "0029_get_catalog_favorite_counts",
+      "breakpoints": true
     }
   ]
 }
