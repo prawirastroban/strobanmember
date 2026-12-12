@@ -6,19 +6,19 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
 import { useLoyaltyTier } from "@/hooks/useLoyaltyTier";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 type Vehicle = { id: string; brand: string; model: string; year: number | null; license_plate: string };
 const VEHICLE_KEY = "stroban_reco_vehicle";
-const tierLabel = (name: string) => name.toLowerCase() === "diamond" ? "Black Diamond" : name;
+const TIER_ICON = { silver: Medal, gold: Medal, diamond: Gem } as const;
+const TIER_ICON_COLOR = { silver: "text-muted-foreground", gold: "text-warning", diamond: "text-foreground" } as const;
 
 /** Kartu akun, loyalti dan kendaraan di Beranda HP. */
 const MobileHomeHeader = () => {
   const { user } = useAuth();
   const { openLoginDialog } = useLoginDialog();
   const navigate = useNavigate();
-  const { data: loyalty, loading: loyaltyLoading, error: loyaltyError, retry } = useLoyaltyTier();
+  const { data: loyalty, error: loyaltyError, retry } = useLoyaltyTier();
   const [vouchers, setVouchers] = useState<number | null>(null);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [vehicleId, setVehicleId] = useState<string | null>(() => localStorage.getItem(VEHICLE_KEY));
@@ -61,13 +61,20 @@ const MobileHomeHeader = () => {
         <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-4 py-4 shadow-sm">
           <p className="text-[14px] text-muted-foreground leading-snug">Selamat datang</p>
           {user ? (
-            <p className="text-[18px] font-semibold text-foreground truncate leading-snug">{name}</p>
+            <p className="flex items-center gap-1.5 text-[18px] font-semibold text-foreground leading-snug">
+              <span className="min-w-0 truncate">{name}</span>
+              {tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
+                <span aria-label={`Tier ${tier.tierName}`} className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-muted">
+                  <Icon aria-hidden className={`h-[14px] w-[14px] ${TIER_ICON_COLOR[tier.tier]}`} />
+                </span>
+              ); })()}
+            </p>
           ) : (
             <Button variant="ghost" onClick={() => openLoginDialog()} className="px-0 text-primary">
               Masuk / Daftar <ChevronRight />
             </Button>
           )}
-          <div className="mt-5 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3">
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3">
             <div className="min-w-0">
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="ghost" onClick={() => openLoyalty("/loyalty")} aria-label="Poin saya" className="h-auto min-h-[52px] flex-col items-start gap-1 rounded-none px-0 py-0 font-normal">
@@ -79,28 +86,15 @@ const MobileHomeHeader = () => {
                   <span className="flex items-center gap-1 text-[16px] font-semibold tabular-nums"><Ticket className="text-primary" />{user ? vouchers ?? "–" : 0}</span>
                 </Button>
               </div>
-              <div className="mt-3 min-h-[48px]" aria-busy={loyaltyLoading}>
-                {tier ? <>
-                  <Progress value={tier.progressPercent} aria-label={tier.nextTierName ? `Progres menuju ${tierLabel(tier.nextTierName)}` : "Tier tertinggi"} className="h-[6px] border-0" />
-                  <p className="mt-2 text-[14px] leading-snug text-muted-foreground">{tier.nextTierName ? `${(tier.pointsToNext ?? 0).toLocaleString("id-ID")} Poin lagi menuju ${tierLabel(tier.nextTierName)}` : "Tier tertinggi tercapai"}</p>
-                </> : <p className="text-[14px] text-muted-foreground">{loyaltyLoading ? "Memuat poin…" : loyaltyError ? "Poin gagal dimuat" : "Masuk untuk melihat tier"}</p>}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-[14px] leading-snug">
-                {([ ["silver", "Silver", Medal, "text-muted-foreground"], ["gold", "Gold", Medal, "text-warning"], ["diamond", "Black Diamond", Gem, "text-foreground"] ] as const).map(([code, label, Icon, color]) => (
-                  <span key={code} aria-label={`${label}${tier?.tier === code ? ", tier aktif" : ""}`} className={`inline-flex items-center gap-1 ${tier?.tier === code ? "font-semibold text-foreground" : "text-muted-foreground"}`}><Icon aria-hidden className={`h-[18px] w-[18px] shrink-0 ${color}`} />{label}{tier?.tier === code && <Check aria-hidden className="h-3 w-3 text-primary" />}</span>
-                ))}
-              </div>
             </div>
-            <div className="min-w-0 border-l border-border pl-3">
-              <p className="text-[14px] leading-snug text-muted-foreground">Informasi Kendaraan</p>
-              <div className="mt-3 flex items-start gap-2">
+            <div className="flex min-w-0 flex-col justify-between border-l border-border pl-3">
+              <div className="flex items-start gap-2">
                 <Car aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground" />
                 <div className="min-w-0 text-[14px] leading-snug">
-                  <p className="text-muted-foreground">Kendaraan Aktif</p>
-                  {vehicle ? <><p className="mt-1 break-words font-medium text-foreground">{vehicle.brand} {vehicle.model} {vehicle.year}</p><p className="mt-1 break-words text-foreground">{vehicle.license_plate}</p></> : <p className="mt-1 text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>}
+                  {vehicle ? <><p className="break-words font-medium text-foreground">{vehicle.brand} {vehicle.model} {vehicle.year}</p><p className="mt-0.5 break-words text-foreground">{vehicle.license_plate}</p></> : <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>}
                 </div>
               </div>
-              <Button variant="ghost" disabled={vehicleLoading} onClick={() => user ? vehicles.length ? setSheet(true) : navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="mt-1 min-h-[44px] gap-2 px-0 text-[14px] font-normal"><Pencil />{vehicle ? "Ganti" : "Tambah"}</Button>
+              <Button variant="ghost" disabled={vehicleLoading} onClick={() => user ? vehicles.length ? setSheet(true) : navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="min-h-[44px] gap-2 self-start px-0 text-[14px] font-normal"><Pencil />{vehicle ? "Ganti" : "Tambah"}</Button>
             </div>
           </div>
           {(loyaltyError || loadError) && <Button variant="ghost" onClick={() => { retry(); setAttempt((a) => a + 1); }} className="mt-2 px-0 text-primary">Coba lagi</Button>}
