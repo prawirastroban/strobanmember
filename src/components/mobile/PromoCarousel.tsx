@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import promoStormber from "@/assets/promo-stormber.png";
 import { useHomeBanners } from "@/hooks/useHomeBanners";
 
-type Slide = {
-  image: string;
-  alt: string;
-  to: string;
-};
+type Slide = { image?: string; alt: string; title?: string; subtitle?: string; badge?: string; to: string };
+
+const FALLBACK: Slide[] = [
+  { image: promoStormber, alt: "Promo Stormber: paket servis, cuci AC, tune up injector, promo ban", to: "/katalog" },
+  { alt: "Servis kurang dari 1 jam", badge: "HEMAT WAKTU", title: "Servis < 1 Jam", subtitle: "Tanpa antri, langsung jalan", to: "/booking" },
+  { alt: "Diskon ganti ban", badge: "PROMO", title: "Diskon Ganti Ban", subtitle: "Hingga 20% untuk member", to: "/katalog?category=tires" },
+];
 
 const PromoCarousel = () => {
   const navigate = useNavigate();
   const { banners, settings, loading } = useHomeBanners();
-  const SLIDES: Slide[] = banners.map((b) => ({
-    image: b.image_url,
-    alt: b.title ?? "Promo Stroban",
-    to: b.link_url ?? "",
-  }));
+  const SLIDES: Slide[] = banners.length
+    ? banners.map((b) => ({ image: b.image_url, alt: b.title ?? "Promo Stroban", to: b.link_url ?? "" }))
+    : loading ? [] : FALLBACK;
   const [idx, setIdx] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -35,34 +36,34 @@ const PromoCarousel = () => {
     if (el) setIdx(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  if (loading) {
-    return <div className="lg:hidden mx-5 mt-5 h-[196px] animate-pulse rounded-[24px] bg-[#F1F2F4]" />;
-  }
-  if (SLIDES.length === 0) return null;
-
   return (
-    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-5 px-5">
-      <div className="relative mb-3 flex items-center justify-between">
-        <h2 className="text-[1.25rem] font-extrabold text-[#1A1D23]">Promo spesial</h2>
-        <button type="button" onClick={() => navigate("/promo")} className="min-h-11 px-1 text-[0.875rem] font-semibold text-[#4B515C]">Lihat semua</button>
+    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-3 pb-2">
+      <div className="relative flex items-center justify-between px-1 mb-1.5">
+        <h2 className="text-[0.875rem] font-bold text-foreground">Promo Spesial</h2>
+        <button onClick={() => navigate("/promo")} className="text-[12px] font-semibold text-primary min-h-[32px] px-1">Lihat semua</button>
       </div>
-      <div ref={ref} onScroll={onScroll} className="relative flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-[24px] promo-track">
+      <div ref={ref} onScroll={onScroll} className="relative flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-2xl promo-track">
         {SLIDES.map((s, i) => (
           <button
             key={i}
             type="button"
-            onClick={() => {
-              if (!s.to) { navigate("/promo"); return; }
-              if (/^https?:\/\//i.test(s.to)) window.open(s.to, "_blank", "noopener,noreferrer");
-              else navigate(s.to);
-            }}
+            onClick={() => { if (!s.to) return; if (/^https?:\/\//i.test(s.to)) window.open(s.to, "_blank", "noopener,noreferrer"); else navigate(s.to); }}
             aria-label={s.alt}
-            className="relative h-[196px] w-full shrink-0 snap-center overflow-hidden rounded-[24px] bg-[#1F2328] text-left text-white active:scale-[0.99] transition-transform"
+            className="relative shrink-0 w-full snap-center overflow-hidden text-left aspect-[288/157] active:scale-[0.99] transition-transform"
           >
-            <img src={s.image} alt="" loading={i === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
+            {s.image ? (
+              <img src={s.image} alt="" loading="eager" className="block h-full w-full object-cover" />
+            ) : (
+              <div className="home-red-bg flex h-full w-full flex-col justify-center p-5 text-primary-foreground">
+                <span className="self-start text-[10px] font-bold tracking-widest bg-primary-foreground/20 px-2 py-0.5 rounded mb-2">{s.badge}</span>
+                <span className="text-[1.125rem] font-bold leading-tight">{s.title}</span>
+                <span className="text-[12px] opacity-90 mt-1">{s.subtitle}</span>
+              </div>
+            )}
           </button>
         ))}
       </div>
+      {loading && SLIDES.length === 0 && <div className="aspect-[288/157] w-full animate-pulse rounded-2xl bg-muted" />}
       {SLIDES.length > 1 && <div className="relative flex justify-center" aria-label="Pilih slide promo">
         {SLIDES.map((_, i) => (
           <button

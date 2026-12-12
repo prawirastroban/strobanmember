@@ -19,3 +19,5 @@
 
 - Customer verification filters synchronize with URL parameters and preserve unrelated query parameters, so dashboard deep links and browser history retain the selected list.
 - Account favorites and cart items are user-owned database rows with owner-only writes and combined owner/staff reads; cart rows store no prices so booking pricing remains server-calculated.
+
+- Restore homepage presentation through its page and home-only components, without rolling back catalog, booking, authentication or database code; this preserves independently shipped features.
