@@ -2826,7 +2826,7 @@ html:has(.login-screen) #root { background: var(--login-sky) !important; min-hei
 .login-form-gradient {
   position: absolute;
   inset: auto 0 0;
-  height: calc(104px + env(safe-area-inset-bottom, 0px));
+  height: calc(124px + env(safe-area-inset-bottom, 0px));
   background: var(--login-form-fade);
   pointer-events: none;
 }
