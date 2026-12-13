@@ -11,13 +11,21 @@ const BottomNav = () => {
   const { user } = useAuth();
   const { openLoginDialog } = useLoginDialog();
 
+  const scrollToTop = () => {
+    const homeScroll = document.querySelector<HTMLElement>('[data-home-scroll]');
+    if (homeScroll && window.innerWidth < 1024) {
+      homeScroll.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
   const goTo = (path: string) => {
     if (location.pathname === path) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     } else {
       navigate(path);
       // ensure new page starts at top
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+      requestAnimationFrame(scrollToTop);
     }
   };
   const goToAuthAware = (path: string) => {

@@ -37,9 +37,10 @@ const Index = () => {
   if (isPhone && !loading && !user) return <Navigate to="/auth" replace />;
 
   return (
-    <div className="min-h-screen bg-background pb-16 md:pb-0 web-glass">
+    <div className="home-scroll-shell min-h-screen bg-background pb-16 md:pb-0 web-glass">
+      <div className="home-status-strip" aria-hidden="true" />
       <Navbar homeHero mobileSearchSlot={<HomeCatalogSearch />} />
-      <main id="main">
+      <main id="main" className="home-content-scroll" data-home-scroll>
       {/* Desktop hero (hidden on mobile/tablet) */}
       <div className="hidden lg:block">
         <Hero />

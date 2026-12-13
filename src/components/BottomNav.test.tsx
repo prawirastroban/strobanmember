@@ -23,6 +23,19 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("Navigasi bawah", () => {
+  it("Beranda mengembalikan guliran konten mobile ke posisi nol", () => {
+    vi.stubGlobal("innerWidth", 393);
+    const scroller = document.createElement("main");
+    scroller.setAttribute("data-home-scroll", "");
+    scroller.scrollTop = 650;
+    scroller.scrollTo = vi.fn();
+    document.body.appendChild(scroller);
+    render(<BottomNav />);
+    fireEvent.click(screen.getByRole("button", { name: "Beranda" }));
+    expect(scroller.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(state.navigate).not.toHaveBeenCalled();
+    scroller.remove();
+  });
   it("membuka Cabang melalui tombol yang dikembalikan", () => {
     render(<BottomNav />);
     fireEvent.click(screen.getByRole("button", { name: "Cabang" }));

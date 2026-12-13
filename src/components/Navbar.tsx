@@ -38,8 +38,10 @@ const Navbar = ({
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => {
-      const s = window.scrollY > 10;
+    const onScroll = (event?: Event) => {
+      if (event?.target instanceof Element && !event.target.matches('[data-home-scroll]')) return;
+      const homeScroll = document.querySelector<HTMLElement>('[data-home-scroll]');
+      const s = (neutralHomeHeader && window.innerWidth < 1024 ? homeScroll?.scrollTop ?? 0 : window.scrollY) > 10;
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -51,8 +53,8 @@ const Navbar = ({
       document.documentElement.dataset.scrolled = s ? "true" : "false";
     };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", onScroll, true);
   }, [neutralHomeHeader]);
 
   return (

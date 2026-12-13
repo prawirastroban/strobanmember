@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Beranda PWA iOS: area atas terpisah dari guliran
+- [x] Pelindung atas nyata dan guliran internal di bawah header diterapkan hanya di beranda mobile; HP/tablet/desktop, kembali ke atas, serta pemulihan scroll di katalog terverifikasi; 12 tes lolos. Efek status bar sistem belum terverifikasi di iPhone asli, perubahan belum dipublish.
 # Beranda: ikon dan kartu kendaraan (13 Des)
 - [x] Angka notifikasi hitam saat awal dan digulir, kotak ikon 3D abu-abu, ilustrasi diperbesar 10%, dan kartu Kendaraan aktif di rekomendasi dihapus; tampilan 393×852 diperiksa, 11 tes lolos, build OK. Pilihan tab rekomendasi belum diverifikasi karena pencari tombol pengujian tidak menemukannya.
 # Beranda dan dashboard: Opsi A lalu B

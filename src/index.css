@@ -2722,3 +2722,45 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
     color: hsl(var(--home-header-ink)) !important;
   }
 }
+
+/* Only the mobile homepage owns an internal scroller; unmounting restores document scrolling. */
+.home-status-strip { display: none; }
+@media (max-width: 1023px) {
+  html:has(.home-scroll-shell),
+  html:has(.home-scroll-shell) body {
+    height: 100dvh;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  .home-scroll-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  .home-scroll-shell .home-status-strip {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(env(safe-area-inset-top, 0px) + 4px);
+    z-index: 9999;
+    background: var(--home-header-surface);
+    pointer-events: none;
+  }
+  .home-scroll-shell .home-neutral-spacer { display: none; }
+  .home-scroll-shell .home-content-scroll {
+    position: fixed;
+    top: calc(58px + env(safe-area-inset-top, 0px));
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    background: var(--home-header-surface);
+  }
+}
