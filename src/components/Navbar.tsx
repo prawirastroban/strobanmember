@@ -64,7 +64,7 @@ const Navbar = ({
     />
     <nav
       className={`${hideMobileHeader ? "hidden lg:flex" : homeHero ? "fixed" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
-        scrolled
+        scrolled && !neutralHomeHeader
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"
       } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""}`}

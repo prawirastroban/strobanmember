@@ -2704,9 +2704,20 @@ html.dark body { background-color: #1C1C1E; }
     filter: none !important;
     box-shadow: none !important;
   }
+  html body nav.home-hero-nav.home-neutral-header *,
+  html body nav.home-hero-nav.home-neutral-header::before,
+  html body nav.home-hero-nav.home-neutral-header::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
   html body nav.home-hero-nav.home-neutral-header .nav-icon-cluster[data-scrolled] .glass-icon-btn,
   html body nav.home-hero-nav.home-neutral-header .nav-icon-cluster[data-scrolled] .glass-icon-btn :is(svg, span) {
     color: hsl(var(--home-header-ink)) !important;
     stroke: currentColor !important;
+  }
+  html body nav.home-hero-nav.home-neutral-header .nav-icon-cluster[data-scrolled] .glass-icon-btn .notification-count {
+    color: hsl(var(--primary)) !important;
   }
 }
