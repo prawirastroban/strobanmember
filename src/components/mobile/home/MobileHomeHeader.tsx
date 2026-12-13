@@ -93,7 +93,8 @@ const MobileHomeHeader = () => {
         <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-2.5 shadow-none">
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
-            <div className="flex min-w-0 flex-col">
+            <div className="flex min-w-0 flex-col justify-between gap-2">
+              <div className="min-w-0">
               <p className="text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
                 <p className="flex items-center gap-1.5 text-[15px] font-semibold leading-snug text-foreground">
@@ -115,27 +116,27 @@ const MobileHomeHeader = () => {
                   </p>
                 </div>
               )}
-              <div className="mt-2 flex items-center justify-center gap-1.5">
-                <Button
-                  variant="ghost"
+              </div>
+              {/* Poin & voucher: angka rata kiri di dasar kolom, sejajar dengan "Lihat riwayat" di kanan */}
+              <div className="grid grid-cols-2 border-t border-border">
+                <button
+                  type="button"
                   onClick={() => openLoyalty("/loyalty")}
                   aria-label={`Poin saya: ${poinLabel}`}
-                  title="Poin saya"
-                  className="home-stat-btn h-[40px] min-h-0 min-w-[40px] gap-1.5 px-3 text-[13px] font-semibold tabular-nums text-foreground"
+                  className="flex min-h-[44px] min-w-0 flex-col items-start justify-center text-left active:opacity-70"
                 >
-                  <Star className="!h-[14px] !w-[14px] fill-current text-warning" />
-                  {poinLabel}
-                </Button>
-                <Button
-                  variant="ghost"
+                  <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
+                  <span className="mt-1 text-[15px] font-semibold leading-none tabular-nums text-foreground">{poinLabel}</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => openLoyalty("/loyalty?tab=vouchers")}
                   aria-label={`Voucher saya: ${voucherLabel}`}
-                  title="Voucher saya"
-                  className="home-stat-btn h-[40px] min-h-0 min-w-[40px] gap-1.5 px-3 text-[13px] font-semibold tabular-nums text-foreground"
+                  className="flex min-h-[44px] min-w-0 flex-col items-start justify-center border-l border-border pl-2.5 text-left active:opacity-70"
                 >
-                  <Ticket className="!h-[14px] !w-[14px] text-primary" />
-                  {voucherLabel}
-                </Button>
+                  <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
+                  <span className="mt-1 text-[15px] font-semibold leading-none tabular-nums text-foreground">{voucherLabel}</span>
+                </button>
               </div>
             </div>
 
