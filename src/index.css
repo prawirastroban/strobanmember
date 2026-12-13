@@ -2660,6 +2660,24 @@ html.dark body { background-color: #1C1C1E; }
   nav.home-hero-nav { margin-top: 0 !important; }
 }
 
+/* Homepage search: contrasting solid capsule in light mode only. */
+html:not(.dark) {
+  --home-search-surface: 220 15% 8%;
+  --home-search-ink: 0 0% 100%;
+  --home-search-placeholder: 220 9% 75%;
+}
+html:not(.dark) body label.home-catalog-search.home-solid {
+  background: hsl(var(--home-search-surface)) !important;
+  color: hsl(var(--home-search-ink));
+}
+html:not(.dark) body label.home-catalog-search :is(input, svg, button) {
+  color: hsl(var(--home-search-ink));
+}
+html:not(.dark) body label.home-catalog-search input::placeholder {
+  color: hsl(var(--home-search-placeholder));
+  opacity: 1;
+}
+
 /* Neutral homepage header only; other pages retain their red headers. */
 @media (max-width: 1023px) {
   html:has(nav.home-neutral-header),
