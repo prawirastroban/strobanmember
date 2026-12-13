@@ -100,3 +100,6 @@
 
 # Login mobile: foto tetap dan guliran mandiri
 - [x] Latar merah login dihapus, foto mempertahankan rasio dan tidak bergerak saat form digulir; input dan dialog diperiksa pada 390/820, desktop 1280 tidak terkunci. 85 tes lolos, build OK; status bar iPhone asli belum terverifikasi dan belum dipublish.
+
+# Login mobile: gambar penuh dan form tanpa swipe
+- [x] Foto cover penuh, putih memudar, geseran terkunci dan border teks legal dihapus; HP 393/375, tablet 820, desktop 1280, input dan dialog terverifikasi; 85 tes lolos, build OK. Belum dipublish atau diverifikasi pada status bar iPhone asli.

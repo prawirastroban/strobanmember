@@ -27,4 +27,4 @@
 - Mobile homepage content scrolls inside `[data-home-scroll]` below the fixed header and real status strip; scroll consumers must use that element on mobile and the window elsewhere to preserve navigation and refresh behavior.
 - The home account SPK chart groups vehicle-owned, non-deleted, non-cancelled records over the latest six calendar months, with a separate exact total query; this avoids demo metrics and unrelated vehicle history.
 
-- Mobile login keeps its width-fitted photograph outside its internal scroller and scopes document scroll locking and sky-colored status background to the mounted login screen; this prevents swipes and keyboard access from moving the photograph or changing other pages.
+- Mobile login uses a cover photograph outside its swipe-locked form layer, with a tokenized white fade and scoped document locking; this keeps the photo stationary without changing other pages.

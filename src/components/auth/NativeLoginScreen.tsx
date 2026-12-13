@@ -120,6 +120,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       <img src={heroMasuk} alt="" className="login-background" width={780} height={1386} />
       <h1 className="sr-only">Mari buat akun {brandName || "Stroban"} sekarang</h1>
       <div className="login-scroll" data-login-scroll>
+      <div className="login-form-gradient" aria-hidden="true" />
       <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
