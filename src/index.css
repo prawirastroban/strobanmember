@@ -2843,14 +2843,16 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
 }
 .login-form-content > form, .login-form-content > [role="status"] { flex-shrink: 0; }
 .login-phone-row { display: flex; align-items: center; gap: 12px; }
-.login-screen .login-send-arrow {
-  width: 50px;
-  height: 50px;
-  flex: 0 0 50px;
+.login-screen .login-submit.login-send-arrow {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  min-width: 0;
   padding: 0;
-  border-radius: 16px;
+  padding-inline: 0;
+  border-radius: 14px;
 }
-.login-screen .login-send-arrow svg { width: 24px; height: 24px; }
+.login-screen .login-submit.login-send-arrow svg { width: 22px; height: 22px; }
 .login-screen .login-phone, .login-screen .login-panel {
   background: var(--login-paper) !important;
   border: 1px solid var(--login-border);
