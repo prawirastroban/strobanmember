@@ -2776,7 +2776,7 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
   --login-placeholder: #68707C;
   --login-border: #D5D8DD;
   --login-soft: #F1F2F4;
-  --login-form-fade: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,.7) 18%, rgba(255,255,255,.95) 40%, var(--login-paper) 70%);
+  --login-form-fade: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 22%, rgba(255,255,255,.85) 45%, var(--login-paper) 68%);
 }
 html:has(.login-screen), html:has(.login-screen) body {
   height: 100dvh;
@@ -2792,7 +2792,8 @@ html:has(.login-screen) body {
   touch-action: pan-y;
 }
 html:has(.login-screen) #root { background: var(--login-sky) !important; min-height: 0 !important; }
-.login-agree { color: var(--login-ink) !important; text-shadow: none; }
+.login-agree { color: #FFFFFF !important; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.login-screen .login-agree .login-legal-link { color: #FFFFFF !important; text-shadow: inherit; }
 .login-screen {
   position: fixed;
   inset: 0;
@@ -2826,8 +2827,9 @@ html:has(.login-screen) #root { background: var(--login-sky) !important; min-hei
 .login-form-gradient {
   position: absolute;
   inset: auto 0 0;
-  height: calc(124px + env(safe-area-inset-bottom, 0px));
+  height: calc(150px + env(safe-area-inset-bottom, 0px));
   background: var(--login-form-fade);
+  transform: translateZ(0);
   pointer-events: none;
 }
 .login-form-content {
