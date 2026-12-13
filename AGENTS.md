@@ -22,4 +22,5 @@
 
 - Restore homepage presentation through its page and home-only components, without rolling back catalog, booking, authentication or database code; this preserves independently shipped features.
 - Scope neutral mobile header styling to the homepage navigation marker; shared navigation must preserve other pages' header appearance.
+- Use the homepage surface token for mobile header, spacer, canvas and runtime theme color; keeping one source prevents status-bar seams after scrolling.
 - Keep the homepage header and descendants free of refraction filters, and target notification counts separately from icon colors so global glass rules cannot obscure them.

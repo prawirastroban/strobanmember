@@ -2683,13 +2683,22 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
   html:has(nav.home-neutral-header),
   html:has(nav.home-neutral-header) body {
     --home-header-ink: 0 0% 0%;
-    background-color: hsl(var(--background)) !important;
+    --home-header-surface: hsl(var(--background));
+    background-color: var(--home-header-surface) !important;
     background-image: none !important;
+  }
+  html:not(.dark):has(nav.home-neutral-header),
+  html:not(.dark):has(nav.home-neutral-header) body {
+    --home-header-surface: #F8F9FA;
+  }
+  html:has(nav.home-neutral-header) .home-neutral-spacer,
+  html:has(nav.home-neutral-header) .home-canvas::after {
+    background: var(--home-header-surface) !important;
   }
   html body nav.home-hero-nav.home-neutral-header,
   html body nav.home-hero-nav.home-neutral-header:not([data-scrolled="true"]),
   html[data-scrolled="true"] body nav.home-hero-nav.home-neutral-header {
-    background: hsl(var(--dashboard-surface)) !important;
+    background: var(--home-header-surface) !important;
     opacity: 1 !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;

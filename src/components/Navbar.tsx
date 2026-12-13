@@ -45,7 +45,8 @@ const Navbar = ({
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta && window.innerWidth < 1024) {
         const background = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
-        meta.setAttribute("content", neutralHomeHeader ? `hsl(${background})` : "#D60000");
+        const homeSurface = getComputedStyle(document.documentElement).getPropertyValue("--home-header-surface").trim();
+        meta.setAttribute("content", neutralHomeHeader ? homeSurface || `hsl(${background})` : "#D60000");
       }
       document.documentElement.dataset.scrolled = s ? "true" : "false";
     };
@@ -59,7 +60,7 @@ const Navbar = ({
     {/* Spacer to offset fixed navbar height (incl. safe-area for notch/status bar on Android edge-to-edge) */}
     <div
       aria-hidden
-      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? `${neutralHomeHeader ? "max-lg:bg-background" : "max-lg:bg-primary"} home-hero-spacer` : ""}`}
+      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? `${neutralHomeHeader ? "home-neutral-spacer" : "max-lg:bg-primary"} home-hero-spacer` : ""}`}
       style={homeHero ? undefined : { height: "calc(3.5rem + env(safe-area-inset-top))" }}
     />
     <nav
@@ -67,8 +68,7 @@ const Navbar = ({
         scrolled && !neutralHomeHeader
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"
-      } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""}`}
-      style={{ paddingTop: "env(safe-area-inset-top)" }}
+      } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""} pt-[env(safe-area-inset-top)]`}
     >
       <div className="container mx-auto px-4">
         <div className={`flex items-center justify-between h-14 gap-2 lg:gap-3 py-0 ${homeHero ? "max-lg:h-[58px] max-lg:pt-2" : ""}`}>
