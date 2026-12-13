@@ -191,8 +191,8 @@ const ServiceCategoryGrid = () => {
                         style={{
                           left: "-4%",
                           bottom: "-2%",
-                          width: "90%",
-                          height: "90%",
+                          width: "99%",
+                          height: "99%",
                           objectFit: "contain",
                           filter:
                             "drop-shadow(0 2px 3px rgba(0,0,0,0.3)) drop-shadow(0 12px 12px rgba(0,0,0,0.32))",
@@ -203,7 +203,7 @@ const ServiceCategoryGrid = () => {
                       />
                     ) : (
                       <span className="absolute" style={{ left: "6%", bottom: "6%", zIndex: 2, transform: "translateZ(14px)" }}>
-                        <ServiceIcon icon={cat.iconValue} className="h-9 w-9 text-primary" size={36} />
+                        <ServiceIcon icon={cat.iconValue} className="h-10 w-10 text-primary" size={40} />
                       </span>
                     )}
                   </div>

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Car, Disc3, Droplet, Wrench, ArrowRight, Check, Plus } from "lucide-react";
+import { Disc3, Droplet, Wrench, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 type Tab = "ban" | "oli" | "servis";
 const TABS: { key: Tab; label: string }[] = [
@@ -35,8 +34,7 @@ const TrustStrip = () => {
   const [tab, setTab] = useState<Tab>(() => topTab(readClicks()));
   const [brand, setBrand] = useState("Semua");
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [vehId, setVehId] = useState<string | null>(() => localStorage.getItem(VEH_KEY));
-  const [sheet, setSheet] = useState(false);
+  const [vehId] = useState<string | null>(() => localStorage.getItem(VEH_KEY));
   const [tires, setTires] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -87,26 +85,6 @@ const TrustStrip = () => {
     <section className="lg:hidden mt-5 mb-5 px-4" aria-labelledby="reco-title">
       <h2 id="reco-title" className="text-[0.875rem] font-semibold tracking-tight text-foreground">Rekomendasi untuk kendaraanmu</h2>
 
-      <div className="relative mt-2.5 flex items-center gap-3 overflow-hidden rounded-2xl border border-border/40 bg-card/60 px-3 py-2 backdrop-blur-2xl shadow-[0_10px_30px_-18px_hsl(var(--foreground)/0.25),inset_0_1px_2px_hsl(var(--background)/0.6)]">
-        
-        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <Car className="h-4 w-4" />
-        </div>
-        <div className="relative min-w-0 flex-1">
-          <p className="text-[11px] text-muted-foreground">Kendaraan aktif</p>
-          <p className="truncate text-[13px] font-medium text-foreground">
-            {vehicle ? `${vehicle.brand} ${vehicle.model}${vehicle.year ? " " + vehicle.year : ""} · ${vehicle.license_plate}` : user ? "Belum ada kendaraan" : "Masuk untuk memilih mobil"}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => (user ? (vehicles.length ? setSheet(true) : navigate("/my-vehicles")) : navigate("/auth"))}
-          className="relative min-h-[44px] px-2 text-[12px] font-medium text-primary"
-        >
-          {vehicles.length ? "Ganti" : user ? "Tambah" : "Masuk"}
-        </button>
-      </div>
-
       <div className="mt-2.5 flex gap-5 border-b border-border/40" role="tablist">
         {TABS.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => pickTab(t.key)}
@@ -152,25 +130,6 @@ const TrustStrip = () => {
         Lihat semua {TABS.find((t) => t.key === tab)?.label} <ArrowRight className="h-3.5 w-3.5" />
       </button>
 
-      <Sheet open={sheet} onOpenChange={setSheet}>
-        <SheetContent side="bottom" className="max-h-[85dvh] rounded-t-[28px] pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <SheetHeader><SheetTitle>Pilih kendaraan</SheetTitle></SheetHeader>
-          <div className="mt-3 space-y-2 overflow-y-auto">
-            {vehicles.map((v) => (
-              <button key={v.id} onClick={() => { setVehId(v.id); localStorage.setItem(VEH_KEY, v.id); setSheet(false); }}
-                className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl border border-border/60 bg-card p-3 text-left">
-                <Car className="h-5 w-5 text-primary" />
-                <span className="min-w-0 flex-1 truncate text-[0.875rem] font-semibold">{v.brand} {v.model}{v.year ? ` ${v.year}` : ""} · {v.license_plate}</span>
-                {vehicle?.id === v.id && <Check className="h-4 w-4 text-primary" />}
-              </button>
-            ))}
-            <button onClick={() => { setSheet(false); navigate("/my-vehicles"); }}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-[13px] font-semibold text-muted-foreground">
-              <Plus className="h-4 w-4" /> Tambah kendaraan
-            </button>
-          </div>
-        </SheetContent>
-      </Sheet>
     </section>
   );
 };

@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Beranda: ikon dan kartu kendaraan (13 Des)
+- [x] Angka notifikasi hitam saat awal dan digulir, kotak ikon 3D abu-abu, ilustrasi diperbesar 10%, dan kartu Kendaraan aktif di rekomendasi dihapus; tampilan 393×852 diperiksa, 11 tes lolos, build OK. Pilihan tab rekomendasi belum diverifikasi karena pencari tombol pengujian tidak menemukannya.
 # Beranda dan dashboard: Opsi A lalu B
 - [x] Opsi A: pencarian diteruskan dan tetap ada setelah muat ulang, tab voucher langsung aktif, serta tombol servis desktop membuka booking; diuji pada 390/820/1280 tanpa error aplikasi.
 - [x] Opsi B: rapikan tautan Perlu Perhatian, sinkronkan filter pelanggan dengan URL, dan terjemahkan ringkasan dashboard; build OK.
