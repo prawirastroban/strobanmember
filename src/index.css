@@ -2604,18 +2604,12 @@ html.dark body { background-color: #1C1C1E; }
   html[data-scrolled="true"] nav.home-hero-nav { box-shadow: 0 8px 20px rgba(26, 29, 35, 0.16) !important; }
 }
 
-/* ============ Kotak ikon 3D — grid kategori Beranda ============
-   Kotak dibuat miring 3D: sudut kanan atas menjauh, kiri bawah mendekat,
-   sehingga bagian depannya menghadap ke pojok kiri bawah. Ketebalan balok
-   digambar sebagai salinan wajah yang digeser ke kiri-bawah di belakang
-   wajah depan, plus garis tepi terang di sisi dekat, supaya terbaca sebagai
-   balok tanpa lipatan gelap di sudut. */
+/* Kotak kategori Beranda: ukuran seragam, miring ke kiri bawah, tanpa bayangan. */
 .svc3d-stage {
   perspective: 420px;
   perspective-origin: 50% 45%;
 }
 .svc3d-tile {
-  --svc3d-depth: 14px;
   position: absolute;
   top: 4%;
   right: 2%;
@@ -2626,7 +2620,7 @@ html.dark body { background-color: #1C1C1E; }
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
   background: hsl(var(--muted));
   border: 1px solid hsl(var(--border));
-  box-shadow: inset 0 1px 2px hsl(0 0% 100% / 0.85), 0 12px 22px -14px hsl(0 0% 0% / 0.4);
+  box-shadow: none;
   z-index: 1;
 }
 /* Kotak miring tetap ada tanpa lapisan balok tambahan atau kilau bertumpuk. */

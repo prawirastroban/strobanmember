@@ -176,7 +176,7 @@ const ServiceCategoryGrid = () => {
                 <button
                   key={cat.key}
                   onClick={() => openCategory(cat)}
-                  className="relative flex min-h-[44px] flex-col items-center justify-start gap-1 press-tap text-center"
+                  className="relative flex min-w-0 w-full min-h-[44px] flex-col items-center justify-start gap-1 press-tap text-center"
                   aria-label={cat.label}
                 >
                   <div className="svc3d-stage relative w-full" style={{ aspectRatio: "1 / 1" }}>
@@ -194,8 +194,6 @@ const ServiceCategoryGrid = () => {
                           width: "99%",
                           height: "99%",
                           objectFit: "contain",
-                          filter:
-                            "drop-shadow(0 2px 3px rgba(0,0,0,0.3)) drop-shadow(0 12px 12px rgba(0,0,0,0.32))",
                           pointerEvents: "none",
                           zIndex: 2,
                           transform: "translateZ(14px)",
