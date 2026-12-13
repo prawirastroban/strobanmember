@@ -124,6 +124,21 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
+            <label className="login-agree mb-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5]">
+              <input
+                type="checkbox"
+                checked={agree}
+                onChange={(e) => setAgree(e.target.checked)}
+                className="mt-px h-[18px] w-[18px] shrink-0 accent-primary"
+              />
+              <span>
+                Saya setuju dengan{" "}
+                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("terms"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Syarat &amp; Ketentuan</Button>{" "}
+                dan{" "}
+                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("privacy"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Kebijakan Privasi</Button>{" "}
+                Stroban.
+              </span>
+            </label>
             <div className="login-phone-row">
             <label className="login-phone field-wrap flex h-[50px] min-w-0 flex-1 items-center gap-2 rounded-full px-4">
               <MessageCircle className="h-5 w-5 text-[color:var(--login-muted)]" aria-hidden="true" />
@@ -145,21 +160,6 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" strokeWidth={2.4} />}
             </Button>
             </div>
-            <label className="login-agree mt-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5]">
-              <input
-                type="checkbox"
-                checked={agree}
-                onChange={(e) => setAgree(e.target.checked)}
-                className="mt-px h-[18px] w-[18px] shrink-0 accent-primary"
-              />
-              <span>
-                Saya setuju dengan{" "}
-                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("terms"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Syarat &amp; Ketentuan</Button>{" "}
-                dan{" "}
-                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("privacy"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Kebijakan Privasi</Button>{" "}
-                Stroban.
-              </span>
-            </label>
             <div className="mt-5 flex flex-col gap-3">
               <div className="flex items-center gap-3 text-[14px] font-medium text-[color:var(--login-muted)]">
                 <span className="h-px flex-1 bg-[var(--login-border)]" />atau masuk dengan<span className="h-px flex-1 bg-[var(--login-border)]" />
