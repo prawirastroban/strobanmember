@@ -2764,3 +2764,14 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
     background: var(--home-header-surface);
   }
 }
+
+/* Tombol Poin & Voucher di kartu akun beranda: terbaca jelas sebagai tombol */
+.home-stat-btn {
+  background: hsl(var(--muted)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 9999px !important;
+  color: hsl(var(--foreground)) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.home-stat-btn:hover { background: hsl(var(--muted) / 0.7) !important; }

@@ -84,13 +84,16 @@ const MobileHomeHeader = () => {
   const chartData = homeSpkHistory(spkRows);
   const tier = loyalty?.tier;
   const openLoyalty = (path: string) => user ? navigate(path) : openLoginDialog(path);
+  const poinLabel = user ? loyalty?.balance.toLocaleString("id-ID") ?? "–" : "0";
+  const voucherLabel = user ? vouchers ?? "–" : "0";
 
   return (
     <section className="relative" aria-label="Informasi akun">
-      <div className="px-4 pt-3 relative z-30">
-        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-3 shadow-none">
+      <div className="px-4 pt-2 relative z-30">
+        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-2.5 shadow-none">
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
-            <div className="min-w-0">
+            {/* Kolom kiri: akun, tier, tombol poin & voucher */}
+            <div className="flex min-w-0 flex-col">
               <p className="text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
                 <p className="flex items-center gap-1.5 text-[15px] font-semibold leading-snug text-foreground">
@@ -105,41 +108,76 @@ const MobileHomeHeader = () => {
                 <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-[14px] text-primary">Masuk / Daftar <ChevronRight /></Button>
               )}
               {tier && (
-                <div className="mt-2">
+                <div className="mt-1.5">
                   <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="h-[5px] border-0 bg-muted" />
-                  <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                     {tier.nextTierName && tier.pointsToNext != null ? `${tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju ${tier.nextTierName}` : `Tier ${tier.tierName} tercapai`}
                   </p>
                 </div>
               )}
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button variant="ghost" onClick={() => openLoyalty("/loyalty")} aria-label="Poin saya" className="h-auto min-h-[44px] flex-col items-start gap-0.5 rounded-none px-0 py-0 font-normal">
-                  <span className="text-[11px] text-muted-foreground">Poin</span>
-                  <span className="flex items-center gap-1 text-[14px] font-semibold tabular-nums"><Star className="h-[13px] w-[13px] fill-current text-warning" />{user ? loyalty?.balance.toLocaleString("id-ID") ?? "–" : 0}</span>
+              <div className="mt-2 flex items-center justify-center gap-1.5">
+                <Button
+                  variant="ghost"
+                  onClick={() => openLoyalty("/loyalty")}
+                  aria-label={`Poin saya: ${poinLabel}`}
+                  title="Poin saya"
+                  className="home-stat-btn h-[40px] min-h-0 min-w-[40px] gap-1.5 px-3 text-[13px] font-semibold tabular-nums text-foreground"
+                >
+                  <Star className="!h-[14px] !w-[14px] fill-current text-warning" />
+                  {poinLabel}
                 </Button>
-                <Button variant="ghost" onClick={() => openLoyalty("/loyalty?tab=vouchers")} aria-label="Voucher saya" className="h-auto min-h-[44px] flex-col items-start gap-0.5 rounded-none px-0 py-0 font-normal">
-                  <span className="text-[11px] text-muted-foreground">Voucher</span>
-                  <span className="flex items-center gap-1 text-[14px] font-semibold tabular-nums"><Ticket className="h-[13px] w-[13px] text-primary" />{user ? vouchers ?? "–" : 0}</span>
+                <Button
+                  variant="ghost"
+                  onClick={() => openLoyalty("/loyalty?tab=vouchers")}
+                  aria-label={`Voucher saya: ${voucherLabel}`}
+                  title="Voucher saya"
+                  className="home-stat-btn h-[40px] min-h-0 min-w-[40px] gap-1.5 px-3 text-[13px] font-semibold tabular-nums text-foreground"
+                >
+                  <Ticket className="!h-[14px] !w-[14px] text-primary" />
+                  {voucherLabel}
                 </Button>
               </div>
             </div>
-            <div className="min-w-0 border-l border-border pl-3">
-              <div className="flex min-w-0 items-start gap-1.5">
-                <Car aria-hidden className="mt-1 h-[16px] w-[16px] shrink-0 text-muted-foreground" />
-                <div className="min-w-0 flex-1 text-[11px] leading-snug">
-                  {vehicle ? <><p className="break-words font-medium text-foreground">{vehicle.brand} {vehicle.model} {vehicle.year}</p><div className="flex min-w-0 items-center justify-between gap-1"><p className="min-w-0 break-words text-muted-foreground">{vehicle.license_plate}</p>
-                  <Button variant="ghost" aria-label="Ganti kendaraan" disabled={vehicleLoading} onClick={() => setSheet(true)} className="h-[44px] min-w-[44px] shrink-0 gap-0.5 px-0 text-[10px] font-normal"><Pencil className="!h-[10px] !w-[10px]" />Ganti</Button></div></> : <><p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p><Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="h-[44px] px-0 text-[11px]">Tambah</Button></>}
-                </div>
+
+            {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
+            <div className="flex min-w-0 flex-col border-l border-border pl-3">
+              <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
+                {vehicle ? (
+                  <>
+                    <p className="flex min-w-0 items-center gap-1 font-medium text-foreground">
+                      <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
+                      <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
+                    </p>
+                    <div className="flex min-w-0 items-center justify-between gap-1.5">
+                      <span className="min-w-0 truncate text-muted-foreground">{vehicle.license_plate}</span>
+                      <Button
+                        variant="ghost"
+                        aria-label="Ganti kendaraan"
+                        disabled={vehicleLoading}
+                        onClick={() => setSheet(true)}
+                        className="h-[22px] min-h-0 shrink-0 gap-0.5 rounded-full border border-border/60 px-1.5 text-[10px] font-normal"
+                      >
+                        <Pencil className="!h-[9px] !w-[9px]" />Ganti
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>
+                    <Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="h-[22px] min-h-0 px-2 text-[11px]">Tambah</Button>
+                  </>
+                )}
               </div>
-              <div className="mt-1 border-t border-border pt-2" aria-label="Riwayat servis SPK">
-                <div className="flex items-center justify-between gap-1">
+
+              <div className="mt-1 flex min-w-0 flex-1 flex-col border-t border-border pt-1.5" aria-label="Riwayat servis SPK">
+                <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
                 </div>
-                <div className="mt-1 h-[52px] w-full min-w-0">
-                  {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[44px] px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-3 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 4, right: 5, bottom: 0, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={16} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
+                <div className="mt-0.5 h-[40px] w-full min-w-0">
+                  {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 0, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={14} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
-                <Button variant="ghost" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="h-[44px] w-full justify-end gap-0 px-0 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
+                <Button variant="ghost" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="h-[26px] min-h-0 w-full justify-end gap-0 px-0 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
               </div>
             </div>
           </div>

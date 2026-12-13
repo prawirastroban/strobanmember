@@ -94,3 +94,6 @@
 # Kartu akun: referensi compact
 - [x] Susun dua kolom tanpa bayangan tambahan; kendaraan dan riwayat SPK asli, grafik enam bulan, tautan riwayat dan pemilih kendaraan.
 - [x] Dua tes agregasi lolos; akun masuk pada 390/820/1280, dua SPK kendaraan terbaca, pilihan kendaraan dan tautan riwayat berjalan, tanpa overflow atau pageerror. Nama akun masih tampil Tamu (temuan lama di luar perubahan ini); belum dipublish.
+
+# Beranda: kartu akun compact + tombol Poin & Voucher (13 Des)
+- [x] Kartu akun dipadatkan dari 210px jadi 154px; tombol Poin & Voucher jadi kapsul rata tengah; hanya teks Poin/Voucher yang dipusatkan. 85 tes lolos.
