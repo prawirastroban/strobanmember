@@ -2770,6 +2770,7 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
 /* Login owns a cover photograph and a swipe-locked form layer. */
 :root {
   --login-sky: hsl(219 47% 62%);
+  --login-status-strip: hsl(0 0% 0%);
   --login-paper: hsl(0 0% 100%);
   --login-ink: hsl(220 15% 12%);
   --login-muted: hsl(219 10% 33%);
@@ -2816,6 +2817,18 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
   object-position: center top;
   pointer-events: none;
   user-select: none;
+}
+/* Bilah hitam di tepi atas halaman login; hanya sudut bawahnya yang membulat. */
+.login-status-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top, 0px) + 34px);
+  background: var(--login-status-strip);
+  border-radius: 0 0 26px 26px;
+  pointer-events: none;
+  z-index: 3;
 }
 .login-scroll {
   position: absolute;
