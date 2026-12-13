@@ -2766,3 +2766,96 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
 }
 
 
+
+/* Login owns a stationary, width-fitted photograph and a separate touch scroller. */
+:root {
+  --login-sky: #6F92CB;
+  --login-paper: #FFFFFF;
+  --login-ink: #1A1D23;
+  --login-muted: #4B515C;
+  --login-placeholder: #68707C;
+  --login-border: #D5D8DD;
+  --login-soft: #F1F2F4;
+}
+html:has(.login-screen), html:has(.login-screen) body {
+  height: 100dvh;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  background: var(--login-sky) !important;
+}
+.login-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--login-paper);
+  color: var(--login-ink);
+  isolation: isolate;
+}
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 1386;
+  pointer-events: none;
+  user-select: none;
+}
+.login-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.login-scroll::-webkit-scrollbar { display: none; }
+.login-form-content {
+  min-height: 100%;
+  padding-top: calc(min(100vw, 28rem) * 1.385);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.login-screen .login-phone, .login-screen .login-panel {
+  background: var(--login-paper) !important;
+  border: 1px solid var(--login-border);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.login-phone:focus-within { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.login-screen .login-submit {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground));
+  box-shadow: none !important;
+  padding-inline: 48px;
+  white-space: normal;
+}
+.login-screen .login-submit:hover { background: hsl(var(--primary) / .94) !important; }
+.login-screen .login-google {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid var(--login-border);
+  background: var(--login-paper) !important;
+  box-shadow: none !important;
+}
+.login-screen .login-google svg { width: 20px; height: 20px; }
+.login-screen .login-legal-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  white-space: normal;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.login-screen .login-link {
+  background: transparent !important;
+  box-shadow: none !important;
+}

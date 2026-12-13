@@ -97,3 +97,6 @@
 
 # Beranda: kartu akun compact + tombol Poin & Voucher (13 Des)
 - [x] Kartu akun dipadatkan dari 210px jadi 154px; tombol Poin & Voucher jadi kapsul rata tengah; hanya teks Poin/Voucher yang dipusatkan. 85 tes lolos.
+
+# Login mobile: foto tetap dan guliran mandiri
+- [x] Latar merah login dihapus, foto mempertahankan rasio dan tidak bergerak saat form digulir; input dan dialog diperiksa pada 390/820, desktop 1280 tidak terkunci. 85 tes lolos, build OK; status bar iPhone asli belum terverifikasi dan belum dipublish.

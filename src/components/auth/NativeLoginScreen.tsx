@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { callPhoneOtp, toPhone62 } from "@/lib/phoneOtp";
 import heroMasuk from "@/assets/hero-masuk.webp";
@@ -48,6 +49,16 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
     return () => clearInterval(id);
   }, [cooldown]);
 
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const previous = meta?.getAttribute("content");
+    const surface = getComputedStyle(document.documentElement).getPropertyValue("--login-sky").trim();
+    if (surface) meta?.setAttribute("content", surface);
+    return () => {
+      if (previous != null) meta?.setAttribute("content", previous);
+    };
+  }, []);
+
   const phone = toPhone62(phoneInput);
 
   const sendCode = async (e?: FormEvent) => {
@@ -92,47 +103,30 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
     window.location.href = res.action_link;
   };
 
-  // Tombol masuk lain: squircle putih, hanya Google (login email dihapus, keputusan Pram 8 Des).
-  const squircle =
-    "flex h-[3.125rem] w-[3.125rem] items-center justify-center rounded-2xl border border-[#EEF0F2] bg-white text-[#1A1D23] shadow-[0_6px_16px_rgba(26,29,35,0.08)] transition-transform active:scale-95 disabled:opacity-60";
   const otherLogins = (
     <div className="flex justify-center gap-4">
-      <button type="button" onClick={onGoogle} disabled={googleLoading} aria-label="Masuk dengan Google" className={squircle}>
+      <Button variant="ghost" type="button" onClick={onGoogle} disabled={googleLoading} aria-label="Masuk dengan Google" className="login-google">
         {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <GoogleIcon />}
-      </button>
+      </Button>
     </div>
   );
 
-  const redButton =
-    "relative h-[3.125rem] w-full rounded-full bg-[#D60000] text-[1rem] font-semibold text-white shadow-[0_12px_24px_rgba(214,0,0,0.28)] transition-colors hover:bg-[#B80000] active:scale-[0.99] disabled:opacity-60";
-  const linkBtn = "py-1 text-[13px] font-medium text-[#4B515C] underline underline-offset-[3px]";
-  const title = "text-[1.25rem] font-bold tracking-[-0.01em]";
+  const redButton = "login-submit relative h-[50px] w-full rounded-full text-[16px] font-semibold";
+  const linkBtn = "login-link py-1 text-[14px] font-medium underline underline-offset-[3px]";
+  const title = "text-[20px] font-bold";
 
   return (
-    <div className="relative mx-auto min-h-[100dvh] max-w-md overflow-hidden bg-white text-[#1A1D23]">
-      {/* Foto hero dari Pram tampil utuh (judul, subjudul, mobil); bawahnya sudah pudar ke putih. */}
-      <img src={heroMasuk} alt="" className="absolute inset-x-0 top-0 w-full" style={{ aspectRatio: "780 / 1386" }} />
-      <span
-        className="pointer-events-none absolute inset-x-0"
-        style={{
-          top: "calc(min(100vw, 28rem) * 1.54)",
-          height: "calc(min(100vw, 28rem) * 0.24)",
-          background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%)",
-        }}
-      />
+    <div className="login-screen">
+      <img src={heroMasuk} alt="" className="login-background" width={780} height={1386} />
       <h1 className="sr-only">Mari buat akun {brandName || "Stroban"} sekarang</h1>
-
-      {/* Form mulai tepat di bawah mobil (540/390 lebar gambar). */}
-      <div
-        className="relative flex flex-col px-5"
-        style={{ marginTop: "calc(min(100vw, 28rem) * 1.385)", paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
-      >
+      <div className="login-scroll" data-login-scroll>
+      <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="field-wrap flex h-[3.125rem] w-full items-center gap-2 rounded-full border border-black/[0.08] bg-white/85 px-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
-              <MessageCircle className="h-5 w-5 text-[#5C6370]" aria-hidden="true" />
-              <span className="text-[1rem] font-semibold">+62</span>
-              <span className="h-[22px] w-px bg-[#D5D8DD]" aria-hidden="true" />
+            <label className="login-phone field-wrap flex h-[50px] w-full items-center gap-2 rounded-full px-4">
+              <MessageCircle className="h-5 w-5 text-[color:var(--login-muted)]" aria-hidden="true" />
+              <span className="text-[16px] font-semibold">+62</span>
+              <span className="h-[22px] w-px bg-[var(--login-border)]" aria-hidden="true" />
               <input
                 type="tel"
                 inputMode="numeric"
@@ -142,33 +136,33 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
                 maxLength={14}
-                className="input-plain min-w-0 flex-1 bg-transparent text-[1rem] font-medium outline-none placeholder:text-[#8A9099]"
+                className="input-plain min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[color:var(--login-placeholder)]"
               />
             </label>
-            <label className="mt-3 flex items-start gap-2 px-1 text-[12.5px] leading-[1.5] text-[#4B515C]">
+            <label className="mt-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5] text-[color:var(--login-muted)]">
               <input
                 type="checkbox"
                 checked={agree}
                 onChange={(e) => setAgree(e.target.checked)}
-                className="mt-px h-[18px] w-[18px] shrink-0 accent-[#D60000]"
+                className="mt-px h-[18px] w-[18px] shrink-0 accent-primary"
               />
               <span>
                 Saya setuju dengan{" "}
-                <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("terms"); }} className="font-semibold text-[#1A1D23] underline decoration-[#1A1D23]/25 underline-offset-2">Syarat &amp; Ketentuan</button>{" "}
+                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("terms"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Syarat &amp; Ketentuan</Button>{" "}
                 dan{" "}
-                <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("privacy"); }} className="font-semibold text-[#1A1D23] underline decoration-[#1A1D23]/25 underline-offset-2">Kebijakan Privasi</button>{" "}
+                <Button variant="ghost" type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal("privacy"); }} className="login-legal-link font-semibold text-[color:var(--login-ink)] underline decoration-current underline-offset-2">Kebijakan Privasi</Button>{" "}
                 Stroban.
               </span>
             </label>
-            <button type="submit" disabled={loading} className={`mt-4 ${redButton}`}>
+            <Button variant="ghost" type="submit" disabled={loading} className={`mt-4 ${redButton}`}>
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Kirim kode WhatsApp"}
-              <span className="absolute right-1 top-1 flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-full bg-white/20" aria-hidden="true">
+              <span className="absolute right-1 top-1 flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-full bg-primary-foreground/15" aria-hidden="true">
                 <ArrowRight className="h-5 w-5" strokeWidth={2.4} />
               </span>
-            </button>
+            </Button>
             <div className="mt-5 flex flex-col gap-3">
-              <div className="flex items-center gap-3 text-[12px] font-medium text-[#6B7280]">
-                <span className="h-px flex-1 bg-[#E5E7EB]" />atau masuk dengan<span className="h-px flex-1 bg-[#E5E7EB]" />
+              <div className="flex items-center gap-3 text-[14px] font-medium text-[color:var(--login-muted)]">
+                <span className="h-px flex-1 bg-[var(--login-border)]" />atau masuk dengan<span className="h-px flex-1 bg-[var(--login-border)]" />
               </div>
               {otherLogins}
             </div>
@@ -176,10 +170,10 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "code" && (
-          <form onSubmit={verify} className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md">
+          <form onSubmit={verify} className="login-panel flex flex-col gap-3 rounded-lg p-4">
             <div>
               <p className={title}>Masukkan kode</p>
-              <p className="mt-1 text-[0.875rem] leading-snug text-[#4B515C]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[#1A1D23]">{masked}</b>.</p>
+              <p className="mt-1 text-[0.875rem] leading-snug text-[color:var(--login-muted)]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[color:var(--login-ink)]">{masked}</b>.</p>
             </div>
             {/* 6 kotak angka; satu input transparan di atasnya supaya tempel/isi otomatis SMS tetap jalan. */}
             <div className="relative rounded-2xl">
@@ -188,7 +182,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                   <span
                     key={i}
                     className={`flex h-[2.75rem] items-center justify-center rounded-xl text-[1.25rem] font-bold leading-none transition-colors ${
-                      i === Math.min(code.length, 5) ? "bg-[#E3E5E9]" : "bg-[#F1F2F4]"
+                      i === Math.min(code.length, 5) ? "bg-[var(--login-border)]" : "bg-[var(--login-soft)]"
                     }`}
                   >
                     {code[i] ?? ""}
@@ -207,38 +201,39 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 className="input-plain absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
               />
             </div>
-            <button type="submit" disabled={loading || code.length !== 6} className={redButton}>
+            <Button variant="ghost" type="submit" disabled={loading || code.length !== 6} className={redButton}>
               {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Masuk"}
-            </button>
+            </Button>
             <div className="flex items-center justify-between">
-              <button type="button" onClick={() => setStep("phone")} className={linkBtn}>
+              <Button variant="ghost" type="button" onClick={() => setStep("phone")} className={linkBtn}>
                 Ganti nomor
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 type="button"
                 onClick={() => sendCode()}
                 disabled={cooldown > 0 || loading}
-                className="py-1 text-[13px] font-semibold text-[#1A1D23] disabled:font-medium disabled:text-[#8A9099]"
+                className="py-1 text-[13px] font-semibold text-[color:var(--login-ink)] disabled:font-medium disabled:text-[color:var(--login-placeholder)]"
               >
                 {cooldown > 0 ? `Kirim ulang (${cooldown})` : "Kirim ulang kode"}
-              </button>
+              </Button>
             </div>
           </form>
         )}
 
         {step === "other" && (
-          <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.06] bg-white/90 p-4 shadow-[0_8px_24px_rgba(26,29,35,0.08)] backdrop-blur-md" role="status">
+          <div className="login-panel flex flex-col gap-3 rounded-lg p-4" role="status">
             <p className={title}>Akun Anda sudah ada</p>
-            <p className="text-[0.875rem] leading-relaxed text-[#4B515C]">
-              Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[#1A1D23]">{maskedEmail}</b> : "lain"}.
+            <p className="text-[0.875rem] leading-relaxed text-[color:var(--login-muted)]">
+              Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[color:var(--login-ink)]">{maskedEmail}</b> : "lain"}.
               Masuk lewat Google supaya riwayat servis dan poin Anda tetap ada.
             </p>
             <div className="mt-1">{otherLogins}</div>
-            <button type="button" onClick={() => setStep("phone")} className={`self-center ${linkBtn}`}>
+            <Button variant="ghost" type="button" onClick={() => setStep("phone")} className={`self-center ${linkBtn}`}>
               Pakai nomor lain
-            </button>
+            </Button>
           </div>
         )}
+      </div>
       </div>
       <LegalSheet slug={legal} onClose={() => setLegal(null)} onAgree={() => setAgree(true)} />
     </div>
