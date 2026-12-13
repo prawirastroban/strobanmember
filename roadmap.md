@@ -103,3 +103,7 @@
 
 # Login mobile: gambar penuh dan form tanpa swipe
 - [x] Foto cover penuh, putih memudar, geseran terkunci dan border teks legal dihapus; HP 393/375, tablet 820, desktop 1280, input dan dialog terverifikasi; 85 tes lolos, build OK. Belum dipublish atau diverifikasi pada status bar iPhone asli.
+
+# Login mobile: referensi kedua
+- [x] Nomor dan panah sejajar, persetujuan abu gelap, putih memudar dan layar terkunci; pemuatan putih dan status default diterapkan. HP 393/390/375, tablet 820, desktop 1280 serta dialog diperiksa tanpa error aplikasi.
+- [ ] Perbaiki panah yang terukur 98×50, bukan 50×50: aturan bantalan tombol umum menimpa tombol panah. Menunggu persetujuan tambahan sesuai aturan berhenti setelah temuan; status bar iPhone asli dan publikasi belum terverifikasi.

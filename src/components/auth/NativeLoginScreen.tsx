@@ -52,7 +52,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     const previous = meta?.getAttribute("content");
-    const surface = getComputedStyle(document.documentElement).getPropertyValue("--login-sky").trim();
+    const surface = getComputedStyle(document.documentElement).getPropertyValue("--login-paper").trim();
     if (surface) meta?.setAttribute("content", surface);
     return () => {
       if (previous != null) meta?.setAttribute("content", previous);
@@ -124,7 +124,8 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="login-phone field-wrap flex h-[50px] w-full items-center gap-2 rounded-full px-4">
+            <div className="login-phone-row">
+            <label className="login-phone field-wrap flex h-[50px] min-w-0 flex-1 items-center gap-2 rounded-full px-4">
               <MessageCircle className="h-5 w-5 text-[color:var(--login-muted)]" aria-hidden="true" />
               <span className="text-[16px] font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[var(--login-border)]" aria-hidden="true" />
@@ -140,6 +141,10 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 className="input-plain min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[color:var(--login-placeholder)]"
               />
             </label>
+            <Button variant="ghost" type="submit" disabled={loading} aria-label="Kirim kode WhatsApp" aria-busy={loading} className="login-submit login-send-arrow">
+              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" strokeWidth={2.4} />}
+            </Button>
+            </div>
             <label className="login-agree mt-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5]">
               <input
                 type="checkbox"
@@ -155,12 +160,6 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 Stroban.
               </span>
             </label>
-            <Button variant="ghost" type="submit" disabled={loading} className={`mt-4 ${redButton}`}>
-              {loading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Kirim kode WhatsApp"}
-              <span className="absolute right-1 top-1 flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-full bg-primary-foreground/15" aria-hidden="true">
-                <ArrowRight className="h-5 w-5" strokeWidth={2.4} />
-              </span>
-            </Button>
             <div className="mt-5 flex flex-col gap-3">
               <div className="flex items-center gap-3 text-[14px] font-medium text-[color:var(--login-muted)]">
                 <span className="h-px flex-1 bg-[var(--login-border)]" />atau masuk dengan<span className="h-px flex-1 bg-[var(--login-border)]" />

@@ -61,7 +61,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#F8F9FA" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <script>if(/^\/auth/.test(location.pathname)){document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content","black-translucent");}</script>
     <meta name="apple-mobile-web-app-title" content="Bengkel Mobil Stroban" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/pwa-192x192.png" />
@@ -196,10 +195,10 @@
     <div id="root">
       <div
         id="il"
-        style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#D60000;z-index:9999"
+        style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffff;z-index:9999"
       >
         <div
-          style="width:32px;height:32px;border:3px solid rgba(255,255,255,0.35);border-top-color:#ffffff;border-radius:50%;animation:spin .7s linear infinite"
+          style="width:32px;height:32px;border:3px solid hsl(218 11% 85%);border-top-color:hsl(0 100% 42%);border-radius:50%;animation:spin .7s linear infinite"
         ></div>
         <style>
           @keyframes spin{to{transform:rotate(360deg)}}

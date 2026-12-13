@@ -2769,20 +2769,20 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
 
 /* Login owns a cover photograph and a swipe-locked form layer. */
 :root {
-  --login-sky: #6F92CB;
-  --login-paper: #FFFFFF;
-  --login-ink: #1A1D23;
-  --login-muted: #4B515C;
-  --login-placeholder: #68707C;
-  --login-border: #D5D8DD;
-  --login-soft: #F1F2F4;
-  --login-form-fade: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 22%, rgba(255,255,255,.85) 45%, var(--login-paper) 68%);
+  --login-sky: hsl(219 47% 62%);
+  --login-paper: hsl(0 0% 100%);
+  --login-ink: hsl(220 15% 12%);
+  --login-muted: hsl(219 10% 33%);
+  --login-placeholder: hsl(216 9% 45%);
+  --login-border: hsl(218 11% 85%);
+  --login-soft: hsl(220 12% 95%);
+  --login-form-fade: linear-gradient(to bottom, hsl(0 0% 100% / 0) 0%, hsl(0 0% 100% / .65) 18%, var(--login-paper) 40%);
 }
 html:has(.login-screen), html:has(.login-screen) body {
   height: 100dvh;
   overflow: hidden !important;
   overscroll-behavior: none !important;
-  background: var(--login-sky) !important;
+  background: var(--login-paper) !important;
   background-image: none !important;
 }
 html:has(.login-screen) body {
@@ -2791,9 +2791,9 @@ html:has(.login-screen) body {
   width: 100% !important;
   touch-action: pan-y;
 }
-html:has(.login-screen) #root { background: var(--login-sky) !important; min-height: 0 !important; }
-.login-agree { color: #FFFFFF !important; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
-.login-screen .login-agree .login-legal-link { color: #FFFFFF !important; text-shadow: inherit; }
+html:has(.login-screen) #root { background: var(--login-paper) !important; min-height: 0 !important; }
+.login-agree { color: var(--login-muted) !important; text-shadow: none; }
+.login-screen .login-agree .login-legal-link { color: var(--login-ink) !important; text-shadow: none; }
 .login-screen {
   position: fixed;
   inset: 0;
@@ -2809,7 +2809,9 @@ html:has(.login-screen) #root { background: var(--login-sky) !important; min-hei
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 78%;
+  max-height: 100%;
   object-fit: cover;
   object-position: center top;
   pointer-events: none;
@@ -2827,7 +2829,7 @@ html:has(.login-screen) #root { background: var(--login-sky) !important; min-hei
 .login-form-gradient {
   position: absolute;
   inset: auto 0 0;
-  height: calc(150px + env(safe-area-inset-bottom, 0px));
+  height: calc(320px + env(safe-area-inset-bottom, 0px));
   background: var(--login-form-fade);
   transform: translateZ(0);
   pointer-events: none;
@@ -2837,9 +2839,18 @@ html:has(.login-screen) #root { background: var(--login-sky) !important; min-hei
   min-height: 100%;
   justify-content: flex-end;
   padding-top: 16px;
-  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(clamp(32px, 9dvh, 80px) + env(safe-area-inset-bottom, 0px));
 }
 .login-form-content > form, .login-form-content > [role="status"] { flex-shrink: 0; }
+.login-phone-row { display: flex; align-items: center; gap: 12px; }
+.login-screen .login-send-arrow {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  padding: 0;
+  border-radius: 16px;
+}
+.login-screen .login-send-arrow svg { width: 24px; height: 24px; }
 .login-screen .login-phone, .login-screen .login-panel {
   background: var(--login-paper) !important;
   border: 1px solid var(--login-border);
