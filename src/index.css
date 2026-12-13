@@ -2685,3 +2685,25 @@ html.dark body { background-color: #1C1C1E; }
   }
   nav.home-hero-nav { margin-top: 0 !important; }
 }
+
+/* Neutral homepage header only; other pages retain their red headers. */
+@media (max-width: 1023px) {
+  html:has(nav.home-neutral-header),
+  html:has(nav.home-neutral-header) body {
+    background-color: hsl(var(--background)) !important;
+    background-image: none !important;
+  }
+  html body nav.home-hero-nav.home-neutral-header,
+  html body nav.home-hero-nav.home-neutral-header:not([data-scrolled="true"]),
+  html[data-scrolled="true"] body nav.home-hero-nav.home-neutral-header {
+    background: hsl(var(--background)) !important;
+    box-shadow: none !important;
+  }
+  html body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn,
+  html body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn svg,
+  html body nav.home-neutral-header .glass-icon-btn,
+  html body nav.home-neutral-header .glass-icon-btn svg {
+    color: hsl(var(--foreground)) !important;
+    stroke: currentColor !important;
+  }
+}

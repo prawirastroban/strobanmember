@@ -34,6 +34,7 @@ const Navbar = ({
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
+  const neutralHomeHeader = homeHero && location.pathname === "/";
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -42,20 +43,23 @@ const Navbar = ({
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta && window.innerWidth < 1024) meta.setAttribute("content", "#D60000");
+      if (meta && window.innerWidth < 1024) {
+        const background = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+        meta.setAttribute("content", neutralHomeHeader ? `hsl(${background})` : "#D60000");
+      }
       document.documentElement.dataset.scrolled = s ? "true" : "false";
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [neutralHomeHeader]);
 
   return (
     <>
     {/* Spacer to offset fixed navbar height (incl. safe-area for notch/status bar on Android edge-to-edge) */}
     <div
       aria-hidden
-      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? "max-lg:bg-primary home-hero-spacer" : ""}`}
+      className={`${hideMobileHeader ? "hidden lg:block" : ""} ${homeHero ? `${neutralHomeHeader ? "max-lg:bg-background" : "max-lg:bg-primary"} home-hero-spacer` : ""}`}
       style={homeHero ? undefined : { height: "calc(3.5rem + env(safe-area-inset-top))" }}
     />
     <nav
@@ -63,7 +67,7 @@ const Navbar = ({
         scrolled
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"
-      } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""}`}
+      } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""}`}
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       <div className="container mx-auto px-4">

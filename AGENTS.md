@@ -21,3 +21,4 @@
 - Account favorites and cart items are user-owned database rows with owner-only writes and combined owner/staff reads; cart rows store no prices so booking pricing remains server-calculated.
 
 - Restore homepage presentation through its page and home-only components, without rolling back catalog, booking, authentication or database code; this preserves independently shipped features.
+- Scope neutral mobile header styling to the homepage navigation marker; shared navigation must preserve other pages' header appearance.

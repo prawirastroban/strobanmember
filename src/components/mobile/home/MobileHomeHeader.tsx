@@ -57,8 +57,7 @@ const MobileHomeHeader = () => {
 
   return (
     <section className="relative" aria-label="Informasi akun">
-      <div className="home-red-bg relative z-10 -mt-px rounded-b-[32px] px-4 pt-1 pb-12" aria-hidden />
-      <div className="px-4 -mt-9 relative z-30">
+      <div className="px-4 pt-3 relative z-30">
         <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-3 shadow-sm">
           <p className="text-[12px] leading-none text-muted-foreground">Selamat datang</p>
           <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
