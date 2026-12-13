@@ -90,3 +90,7 @@
 - [x] Pulihkan lima berkas Beranda dari e97298ae; katalog favorit, bagikan/SEO, Booking, Login dan database tidak disentuh.
 - [x] Setelah masuk: Beranda diuji pada 393/820/1280, tanpa pelebaran halaman atau pageerror; Oli membuka kategori katalog dan Booking terbuka. 17 tes katalog/favorit/keranjang lolos; build OK. Lima berkas identik e97298ae.
 - Batas verifikasi: e97298ae belum terbukti sebagai commit publish terakhir; CSS/global nav tidak dipulihkan. Tablet masih menunjukkan gambar kategori berdekatan dengan label. Biaya aktual tidak dapat dijamin 1 kredit; tidak mengklaim identik 100% dengan live publish.
+
+# Kartu akun: referensi compact
+- [x] Susun dua kolom tanpa bayangan tambahan; kendaraan dan riwayat SPK asli, grafik enam bulan, tautan riwayat dan pemilih kendaraan.
+- [x] Dua tes agregasi lolos; akun masuk pada 390/820/1280, dua SPK kendaraan terbaca, pilihan kendaraan dan tautan riwayat berjalan, tanpa overflow atau pageerror. Nama akun masih tampil Tamu (temuan lama di luar perubahan ini); belum dipublish.
