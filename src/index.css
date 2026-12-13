@@ -2780,9 +2780,18 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
 html:has(.login-screen), html:has(.login-screen) body {
   height: 100dvh;
   overflow: hidden !important;
-  overscroll-behavior: none;
+  overscroll-behavior: none !important;
   background: var(--login-sky) !important;
+  background-image: none !important;
 }
+html:has(.login-screen) body {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  touch-action: pan-y;
+}
+html:has(.login-screen) #root { background: var(--login-sky) !important; min-height: 0 !important; }
+.login-agree { color: var(--login-ink) !important; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
 .login-screen {
   position: fixed;
   inset: 0;
@@ -2795,7 +2804,7 @@ html:has(.login-screen), html:has(.login-screen) body {
   isolation: isolate;
 }
 .login-background {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;

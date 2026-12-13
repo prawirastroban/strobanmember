@@ -139,7 +139,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 className="input-plain min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[color:var(--login-placeholder)]"
               />
             </label>
-            <label className="mt-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5] text-[color:var(--login-muted)]">
+            <label className="login-agree mt-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5]">
               <input
                 type="checkbox"
                 checked={agree}
