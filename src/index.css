@@ -2690,20 +2690,23 @@ html.dark body { background-color: #1C1C1E; }
 @media (max-width: 1023px) {
   html:has(nav.home-neutral-header),
   html:has(nav.home-neutral-header) body {
+    --home-header-ink: 0 0% 0%;
     background-color: hsl(var(--background)) !important;
     background-image: none !important;
   }
   html body nav.home-hero-nav.home-neutral-header,
   html body nav.home-hero-nav.home-neutral-header:not([data-scrolled="true"]),
   html[data-scrolled="true"] body nav.home-hero-nav.home-neutral-header {
-    background: hsl(var(--background)) !important;
+    background: hsl(var(--dashboard-surface)) !important;
+    opacity: 1 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
     box-shadow: none !important;
   }
-  html body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn,
-  html body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn svg,
-  html body nav.home-neutral-header .glass-icon-btn,
-  html body nav.home-neutral-header .glass-icon-btn svg {
-    color: hsl(var(--foreground)) !important;
+  html body nav.home-hero-nav.home-neutral-header .nav-icon-cluster[data-scrolled] .glass-icon-btn,
+  html body nav.home-hero-nav.home-neutral-header .nav-icon-cluster[data-scrolled] .glass-icon-btn :is(svg, span) {
+    color: hsl(var(--home-header-ink)) !important;
     stroke: currentColor !important;
   }
 }
