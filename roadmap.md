@@ -1,3 +1,5 @@
+# Beranda: turunkan grafik SPK
+- [x] Grafik dan nama bulan diturunkan sekitar 2px; pada 393px terukur 1,8125px, enam label bulan tetap di dalam grafik, tombol Lihat riwayat dan tinggi kartu tetap. Build OK; pemeriksaan berhenti karena selisih subpiksel dari target tepat 2px, layar lain belum terverifikasi. Data SPK tidak diubah; belum dipublish.
 # Beranda: naikkan label kategori
 - [x] Teks Oli, Ban, Paket, dan Promo dinaikkan 2px tanpa mengubah tinggi tombol, ikon, atau posisi banner; build OK. Pemeriksaan visual berhenti karena tombol tidak ditemukan dalam sesi pengujian; tampilan dan klik belum terverifikasi, katalog belum diubah.
 # Beranda: jarak tombol 3D utuh
