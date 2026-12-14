@@ -2619,7 +2619,7 @@ html.dark body { background-color: #1C1C1E; }
   transform-style: preserve-3d;
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
   background: hsl(var(--muted));
-  border: 1px solid hsl(var(--primary) / 0.3);
+  border: 1px solid hsl(var(--border));
   box-shadow: none;
   z-index: 1;
 }
@@ -2629,7 +2629,7 @@ html.dark body { background-color: #1C1C1E; }
   content: none;
 }
 .dark .svc3d-tile {
-  border-color: hsl(var(--primary) / 0.3);
+  border-color: hsl(var(--border));
   background: hsl(var(--muted));
 }
 
@@ -2663,13 +2663,13 @@ html.dark body { background-color: #1C1C1E; }
 /* Homepage search: white capsule with a neutral gray outline in light mode only. */
 html:not(.dark) {
   --home-search-surface: 0 0% 100%;
-  --home-search-outline: var(--home-header-ink, var(--foreground));
+  --home-search-outline: var(--border);
   --home-search-ink: var(--foreground);
   --home-search-placeholder: var(--muted-foreground);
 }
 html:not(.dark) body label.home-catalog-search.home-solid {
   background: hsl(var(--home-search-surface)) !important;
-  border: 1.5px solid hsl(var(--home-search-outline)) !important;
+  border: 1px solid hsl(var(--home-search-outline)) !important;
   color: hsl(var(--home-search-ink));
 }
 html:not(.dark) body label.home-catalog-search :is(input, svg, button) {
@@ -2680,16 +2680,15 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
   opacity: 1;
 }
 
-/* Dark mode: searchbar outline matches the header icons (same 1.5px weight and ink). */
+/* Dark mode: searchbar outline uses the default neutral gray border. */
 html.dark body label.home-catalog-search.home-solid {
-  border: 1.5px solid hsl(var(--home-header-ink, var(--primary-foreground))) !important;
+  border: 1px solid hsl(var(--border)) !important;
 }
 
 /* Poin & Voucher: the ghost-button rule paints a white 18% border on every side,
-   which is invisible on the white card. Draw the divider in the same soft red as
-   the 3D category boxes instead. */
+   which is invisible on the white card. Draw the divider in the default neutral gray. */
 html body .home-loyalty-split > button + button {
-  border-left-color: hsl(var(--primary) / 0.3) !important;
+  border-left-color: hsl(var(--border)) !important;
 }
 
 /* Neutral homepage header only; other pages retain their red headers. */

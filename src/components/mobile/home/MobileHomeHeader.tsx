@@ -123,7 +123,7 @@ const MobileHomeHeader = () => {
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="grid grid-cols-2 divide-x divide-primary/30 border-t border-primary/30 home-loyalty-split">
+              <div className="grid grid-cols-2 divide-x divide-border border-t border-border home-loyalty-split">
                 <Button
                   variant="ghost"
                   type="button"
@@ -148,7 +148,7 @@ const MobileHomeHeader = () => {
             </div>
 
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
-            <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-primary/30 pl-md">
+            <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-border pl-md">
               <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
                 {vehicle ? (
                   <>
@@ -177,7 +177,7 @@ const MobileHomeHeader = () => {
                 )}
               </div>
 
-              <div className="flex min-w-0 flex-col border-t border-primary/30 pt-1" aria-label="Riwayat servis SPK">
+              <div className="flex min-w-0 flex-col border-t border-border pt-1" aria-label="Riwayat servis SPK">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
