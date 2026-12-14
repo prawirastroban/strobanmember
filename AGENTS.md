@@ -26,6 +26,6 @@
 - Keep the homepage header and descendants free of refraction filters, and target notification counts separately from icon colors so global glass rules cannot obscure them.
 - Mobile homepage content scrolls inside `[data-home-scroll]` below the fixed header and real status strip; scroll consumers must use that element on mobile and the window elsewhere to preserve navigation and refresh behavior.
 - The home account SPK chart groups vehicle-owned, non-deleted, non-cancelled records over the latest six calendar months, with a separate exact total query; this avoids demo metrics and unrelated vehicle history.
-- Home account columns share CSS subgrid row tracks so their section dividers and lower content remain aligned as account text changes.
+- Home account cards use equal fixed-token inset on all four sides and independent flex columns anchored at top and bottom; avoid shared row stretching that creates empty gaps inside the account information.
 
 - Mobile login uses a ratio-preserving photograph outside its swipe-locked form layer, a tokenized white fade and page-scoped white document surface; keep the OTP submit arrow beside the phone input so the reference layout does not change authentication behavior.

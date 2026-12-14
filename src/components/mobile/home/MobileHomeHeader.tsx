@@ -90,10 +90,10 @@ const MobileHomeHeader = () => {
   return (
     <section className="relative" aria-label="Informasi akun">
       <div className="px-4 pt-2 relative z-30">
-        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-none">
-          <div className="grid grid-cols-2 grid-rows-[auto_auto] gap-x-6 gap-y-2">
+        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card p-md shadow-none">
+          <div className="grid grid-cols-2 gap-0">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
-            <div className="row-span-2 grid min-w-0 grid-rows-subgrid">
+            <div className="flex min-w-0 flex-col justify-between gap-2 pr-md">
               <div className="relative min-w-0">
               <p className="pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
@@ -111,14 +111,19 @@ const MobileHomeHeader = () => {
               {tier && (
                 <div className="mt-3">
                   <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="h-[5px] border-0 bg-muted" />
-                  <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
-                    {tier.nextTierName && tier.pointsToNext != null ? `${tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju ${tier.nextTierName}` : `Tier ${tier.tierName} tercapai`}
-                  </p>
+                  {tier.nextTierName && tier.pointsToNext != null ? (
+                    <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
+                  ) : (
+                    <p className="mt-2 flex w-fit max-w-full items-center gap-1 rounded-md bg-success/10 px-1.5 py-1 text-[11px] font-medium leading-snug text-success">
+                      <span className="inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-success text-success-foreground"><Check aria-hidden className="h-2 w-2" /></span>
+                      <span className="min-w-0">Tier {tier.tierName} · Level Maks</span>
+                    </p>
+                  )}
                 </div>
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="relative grid grid-cols-2 items-end divide-x divide-border border-t border-transparent before:pointer-events-none before:absolute before:-top-px before:inset-x-0 before:border-t before:border-border before:content-['']">
+              <div className="grid grid-cols-2 divide-x divide-border border-t border-border">
                 <Button
                   variant="ghost"
                   type="button"
@@ -143,7 +148,7 @@ const MobileHomeHeader = () => {
             </div>
 
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
-            <div className="relative row-span-2 grid min-w-0 grid-rows-subgrid before:pointer-events-none before:absolute before:inset-y-0 before:-left-3 before:border-l before:border-border before:content-['']">
+            <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-border pl-md">
               <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
                 {vehicle ? (
                   <>

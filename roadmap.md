@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Kartu akun: batas luar simetris dan badge tier maksimal
+- [x] Kolom alami dan jarak bingkai 12px seragam diterapkan; badge hijau centang “Tier Diamond · Level Maks” tampil dan membungkus di HP agar tidak terpotong. Akun masuk diperiksa pada 390/393/820: batas atas/bawah sama, enam bulan utuh, tanpa overflow; desktop 1280 tidak menampilkan kartu mobile, navigasi riwayat berjalan, dua tes lolos, build OK. Nama Tamu tetap temuan lama di luar lingkup; belum dipublish.
 # Beranda: simetri kartu dan label kategori (14 Des)
 - [x] Kedua kolom memakai baris bersama: garis tengah dan tepi bawah sejajar (selisih 0px); label ikon 13px dinaikkan 4px. Akun masuk diperiksa pada 393/390/820, enam bulan utuh, navigasi riwayat berjalan; desktop 1280 tidak menampilkan kartu mobile, tanpa overflow/pageerror; dua tes lolos, build OK. Nama Tamu adalah temuan lama di luar lingkup; belum dipublish.
 # Kartu akun: garis batas dan posisi grafik (14 Des)
