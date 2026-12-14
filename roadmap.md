@@ -1,3 +1,5 @@
+# Beranda: naikkan label kategori
+- [x] Teks Oli, Ban, Paket, dan Promo dinaikkan 2px tanpa mengubah tinggi tombol, ikon, atau posisi banner; build OK. Pemeriksaan visual berhenti karena tombol tidak ditemukan dalam sesi pengujian; tampilan dan klik belum terverifikasi, katalog belum diubah.
 # Beranda: jarak tombol 3D utuh
 - [ ] Jarak didekatkan; pengukuran batas penuh ikon/kotak/teks: atas 12px, bawah 10,875px pada 390/393 dan 11,656px pada 820. Teks sedikit melampaui kotak tombol sehingga belum persis simetris; koreksi tambahan menunggu persetujuan sesuai aturan berhenti. Navigasi kategori berjalan, desktop tetap, tanpa overflow/galat halaman, tiga tes banner lolos, build OK; belum dipublish.
 # Dashboard: satu judul utama
