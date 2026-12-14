@@ -44,7 +44,7 @@ const PromoCarousel = () => {
   };
 
   return (
-    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-6 pb-2">
+    <section id="promo" aria-label="Promo" className="lg:hidden relative mt-0 px-3 pt-3 pb-2">
       <div ref={ref} onScroll={onScroll} className="relative flex overflow-x-auto snap-x snap-mandatory scrollbar-none rounded-2xl promo-track">
         {SLIDES.map((s, i) => (
           <button

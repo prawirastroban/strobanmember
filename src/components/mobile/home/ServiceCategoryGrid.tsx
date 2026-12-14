@@ -154,7 +154,8 @@ const ServiceCategoryGrid = () => {
 
   return (
     <section className="lg:hidden" style={{ maxWidth: "100%", boxSizing: "border-box" }}>
-      <div style={{ padding: "0 12px 0", marginTop: 12, position: "relative", zIndex: 5 }}>
+      {/* 8px outer gap + 4px grid inset = 12px to the full icon/box/text button. */}
+      <div style={{ padding: "0 12px 0", marginTop: 8, position: "relative", zIndex: 5 }}>
         <div className="relative" style={{ maxWidth: "100%", boxSizing: "border-box" }}>
           <div
             className="grid grid-cols-4"

@@ -1,3 +1,5 @@
+# Beranda: jarak tombol 3D utuh
+- [ ] Jarak didekatkan; pengukuran batas penuh ikon/kotak/teks: atas 12px, bawah 10,875px pada 390/393 dan 11,656px pada 820. Teks sedikit melampaui kotak tombol sehingga belum persis simetris; koreksi tambahan menunggu persetujuan sesuai aturan berhenti. Navigasi kategori berjalan, desktop tetap, tanpa overflow/galat halaman, tiga tes banner lolos, build OK; belum dipublish.
 # Dashboard: satu judul utama
 # Kartu akun: batas luar simetris dan badge tier maksimal
 - [x] Kolom alami dan jarak bingkai 12px seragam diterapkan; badge hijau centang “Tier Diamond · Level Maks” tampil dan membungkus di HP agar tidak terpotong. Akun masuk diperiksa pada 390/393/820: batas atas/bawah sama, enam bulan utuh, tanpa overflow; desktop 1280 tidak menampilkan kartu mobile, navigasi riwayat berjalan, dua tes lolos, build OK. Nama Tamu tetap temuan lama di luar lingkup; belum dipublish.
