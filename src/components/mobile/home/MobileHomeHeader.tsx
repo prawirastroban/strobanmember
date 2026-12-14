@@ -90,10 +90,10 @@ const MobileHomeHeader = () => {
   return (
     <section className="relative" aria-label="Informasi akun">
       <div className="px-4 pt-2 relative z-30">
-        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card px-3 py-2.5 shadow-none">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
+        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-none">
+          <div className="grid grid-cols-2 grid-rows-[auto_auto] gap-x-6 gap-y-2">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
-            <div className="flex min-w-0 flex-col justify-between gap-2">
+            <div className="row-span-2 grid min-w-0 grid-rows-subgrid">
               <div className="relative min-w-0">
               <p className="pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
@@ -118,7 +118,7 @@ const MobileHomeHeader = () => {
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="relative grid grid-cols-2 divide-x divide-border border-t border-transparent before:pointer-events-none before:absolute before:-top-1 before:inset-x-0 before:border-t before:border-border before:content-['']">
+              <div className="relative grid grid-cols-2 items-end divide-x divide-border border-t border-transparent before:pointer-events-none before:absolute before:-top-px before:inset-x-0 before:border-t before:border-border before:content-['']">
                 <Button
                   variant="ghost"
                   type="button"
@@ -143,7 +143,7 @@ const MobileHomeHeader = () => {
             </div>
 
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
-            <div className="flex min-w-0 flex-col border-l border-border pl-3">
+            <div className="relative row-span-2 grid min-w-0 grid-rows-subgrid before:pointer-events-none before:absolute before:inset-y-0 before:-left-3 before:border-l before:border-border before:content-['']">
               <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
                 {vehicle ? (
                   <>
@@ -172,12 +172,12 @@ const MobileHomeHeader = () => {
                 )}
               </div>
 
-              <div className="mt-1.5 flex min-w-0 flex-1 flex-col border-t border-border pt-1" aria-label="Riwayat servis SPK">
+              <div className="flex min-w-0 flex-col border-t border-border pt-1" aria-label="Riwayat servis SPK">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
                 </div>
-                <div className="mt-1.5 -mb-1 h-[48px] w-full min-w-0 shrink-0">
+                <div className="mt-1.5 h-[48px] w-full min-w-0 shrink-0">
                   {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
                 <Button variant="ghost" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="mt-auto h-[26px] min-h-0 w-full shrink-0 justify-end gap-0 px-0 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>

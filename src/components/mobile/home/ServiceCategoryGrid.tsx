@@ -206,7 +206,7 @@ const ServiceCategoryGrid = () => {
                     )}
                   </div>
                   <span
-                    className="font-sans text-muted-foreground -mt-0.5 relative z-[2] text-xs font-semibold leading-[1.2] tracking-normal"
+                    className="font-sans text-muted-foreground -mt-1.5 relative z-[2] text-[13px] font-semibold leading-[1.2] tracking-normal"
                   >
                     {line1.trim()}
                     {line2 ? (

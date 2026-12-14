@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Beranda: simetri kartu dan label kategori (14 Des)
+- [x] Kedua kolom memakai baris bersama: garis tengah dan tepi bawah sejajar (selisih 0px); label ikon 13px dinaikkan 4px. Akun masuk diperiksa pada 393/390/820, enam bulan utuh, navigasi riwayat berjalan; desktop 1280 tidak menampilkan kartu mobile, tanpa overflow/pageerror; dua tes lolos, build OK. Nama Tamu adalah temuan lama di luar lingkup; belum dipublish.
 # Kartu akun: garis batas dan posisi grafik (14 Des)
 - [x] Garis batas akun/Poin-Voucher dinaikkan 4px dan grafik diturunkan sekitar 4px tanpa menggeser Lihat riwayat; akun masuk diperiksa pada 393/390/820 dan desktop 1280, enam label bulan utuh tanpa overflow, dua tes lolos, build OK; belum dipublish. Nama akun masih Tamu (temuan lama di luar lingkup). Pemisah vertikal Poin/Voucher tetap menunggu persetujuan terpisah.
 # Kartu akun: posisi tier dan jarak lanjutan (14 Des)
