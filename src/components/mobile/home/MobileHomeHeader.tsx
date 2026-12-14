@@ -118,7 +118,7 @@ const MobileHomeHeader = () => {
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="grid grid-cols-2 divide-x divide-border border-t border-border">
+              <div className="relative grid grid-cols-2 divide-x divide-border border-t border-transparent before:pointer-events-none before:absolute before:-top-1 before:inset-x-0 before:border-t before:border-border before:content-['']">
                 <Button
                   variant="ghost"
                   type="button"
@@ -177,7 +177,7 @@ const MobileHomeHeader = () => {
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
                 </div>
-                <div className="mt-0.5 h-[48px] w-full min-w-0 shrink-0">
+                <div className="mt-1.5 -mb-1 h-[48px] w-full min-w-0 shrink-0">
                   {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
                 <Button variant="ghost" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="mt-auto h-[26px] min-h-0 w-full shrink-0 justify-end gap-0 px-0 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>

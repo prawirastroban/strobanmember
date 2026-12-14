@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Kartu akun: garis batas dan posisi grafik (14 Des)
+- [x] Garis batas akun/Poin-Voucher dinaikkan 4px dan grafik diturunkan sekitar 4px tanpa menggeser Lihat riwayat; akun masuk diperiksa pada 393/390/820 dan desktop 1280, enam label bulan utuh tanpa overflow, dua tes lolos, build OK; belum dipublish. Nama akun masih Tamu (temuan lama di luar lingkup). Pemisah vertikal Poin/Voucher tetap menunggu persetujuan terpisah.
 # Kartu akun: posisi tier dan jarak lanjutan (14 Des)
 - [x] Nama/progres dan riwayat SPK diturunkan, tier diperbesar di pojok area akun, angka menjadi 13px; HP 393/390 dan tablet 820 diperiksa dengan akun masuk, enam label bulan utuh, tautan riwayat berjalan, dua tes lolos, build OK; belum dipublish.
 - [ ] Perjelas pemisah Poin/Voucher: garis 1px terpasang tetapi warna putih transparan dari gaya tombol membuatnya tidak terlihat; menunggu persetujuan perbaikan tambahan sesuai aturan berhenti setelah temuan.
