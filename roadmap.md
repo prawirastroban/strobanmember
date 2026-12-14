@@ -1,3 +1,5 @@
+# Beranda: outline kotak 3D dan banner promo
+- [x] Outline merah primer 30% diterapkan pada kedua tema, banner diturunkan satu langkah jarak. HP 393px: empat garis rgba(214,0,0,0.3), tanpa overflow; padding aktual 14,5px (bertambah 3,625px karena skala rem), bukan 16px. Pemeriksaan berhenti pada assertion ukuran sesuai aturan pengguna; tablet/desktop dan tema gelap belum terverifikasi. Build OK; ikon, kartu akun, dan katalog tidak diubah, belum dipublish.
 # Beranda: turunkan grafik SPK
 - [x] Grafik dan nama bulan diturunkan sekitar 2px; pada 393px terukur 1,8125px, enam label bulan tetap di dalam grafik, tombol Lihat riwayat dan tinggi kartu tetap. Build OK; pemeriksaan berhenti karena selisih subpiksel dari target tepat 2px, layar lain belum terverifikasi. Data SPK tidak diubah; belum dipublish.
 # Beranda: naikkan label kategori

@@ -2619,7 +2619,7 @@ html.dark body { background-color: #1C1C1E; }
   transform-style: preserve-3d;
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
   background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--primary) / 0.3);
   box-shadow: none;
   z-index: 1;
 }
@@ -2629,7 +2629,7 @@ html.dark body { background-color: #1C1C1E; }
   content: none;
 }
 .dark .svc3d-tile {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--primary) / 0.3);
   background: hsl(var(--muted));
 }
 
