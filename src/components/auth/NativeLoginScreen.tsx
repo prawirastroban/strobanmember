@@ -118,8 +118,6 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
   return (
     <div className="login-screen">
       <img src={heroMasuk} alt="" className="login-background" width={780} height={1386} />
-      {/* Strip hitam di atas layar dengan sudut bawah membulat (13 Des 2026). */}
-      <div className="login-status-strip" aria-hidden="true" />
       <h1 className="sr-only">Mari buat akun {brandName || "Stroban"} sekarang</h1>
       <div className="login-scroll" data-login-scroll>
       <div className="login-form-gradient" aria-hidden="true" />
