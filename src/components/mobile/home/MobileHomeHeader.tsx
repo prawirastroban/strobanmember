@@ -95,16 +95,16 @@ const MobileHomeHeader = () => {
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
             <div className="flex min-w-0 flex-col justify-between gap-2 pr-md">
               <div className="relative min-w-0">
-              <p className="pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
+              <p className="translate-y-1 pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
-                <p className="mt-1.5 flex items-center pr-9 text-[15px] font-semibold leading-snug text-foreground">
+                <p className="mt-1.5 flex translate-y-1 items-center pr-9 text-[15px] font-semibold leading-snug text-foreground">
                   <span className="min-w-0 truncate">{name}</span>
                 </p>
               ) : (
                 <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-[14px] text-primary">Masuk / Daftar <ChevronRight /></Button>
               )}
               {user && tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
-                <span aria-label={`Tier ${tier.tierName}`} className="absolute right-0 top-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted">
+                <span aria-label={`Tier ${tier.tierName}`} className="absolute right-0 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted">
                   <Icon aria-hidden className={`h-5 w-5 ${TIER_ICON_COLOR[tier.tier]}`} />
                 </span>
               ); })()}
@@ -152,11 +152,11 @@ const MobileHomeHeader = () => {
               <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
                 {vehicle ? (
                   <>
-                    <p className="flex min-w-0 items-center gap-1 font-medium text-foreground">
+                    <p className="flex min-w-0 translate-y-1 items-center gap-1 font-medium text-foreground">
                       <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
                     </p>
-                    <div className="flex min-w-0 items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 translate-y-1 items-center justify-between gap-1.5">
                       <span className="min-w-0 truncate text-muted-foreground">{vehicle.license_plate}</span>
                       <Button
                         variant="ghost"
