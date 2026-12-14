@@ -16,3 +16,7 @@
 
 # Beranda: bayangan kotak 3D ikon dibuat lebih terlihat (14 Des)
 - [x] Bayangan kotak miring 3D diperbesar dan disebar agar benar-benar terlihat di kotak kecil: dari 0 10px 26px -14px menjadi 0 14px 22px -10px plus 0 4px 8px -4px. File: src/index.css (.svc3d-tile). Akun masuk diperiksa pada 393px: mode terang — bayangan terlihat mengangkat kotak dari latar, latar kotak tetap putih, tanpa overflow; mode gelap — bayangan hitam tetap terpasang tetapi tidak terlihat karena latar halaman hitam. Kemiringan, ukuran, warna, ikon, posisi label, dan jarak ke banner tidak diubah; build OK. Belum dipublish.
+
+
+# Katalog: tab kategori jadi teks polos & jarak header-konten dirapikan (14 Des)
+- [x] Tab kategori katalog tidak lagi memakai kotak/pill: latar, border, radius, dan bayangan dihapus sehingga murni teks. Tab aktif hitam (mode terang) / putih (mode gelap) dengan bobot semi-bold, tab tidak aktif abu-abu; ikon petir "FLASH SALE !" ikut warna teksnya. Jarak header→kategori dan kategori→kartu produk disamakan jadi 12,7px. File: src/pages/Katalog.tsx. Diperiksa pada 393px di kedua tema: latar transparan, border 0px, radius 0px, shadow none; aktif rgb(26,29,35) terang / rgb(255,255,255) gelap, tidak aktif rgb(52,66,86) terang / rgb(188,197,210) gelap; kedua jarak 12,7px; tanpa overflow horizontal (scrollWidth 393); build OK. Logika filter, pencarian ban, kartu produk, keranjang, dan navbar bawah tidak diubah; belum dipublish.

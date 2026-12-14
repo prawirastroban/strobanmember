@@ -298,7 +298,7 @@ const Katalog = () => {
 
       <main className="max-w-6xl mx-auto px-4 pt-6 lg:pt-10 max-lg:pt-0">
         {/* Header */}
-        <section className={`-mx-4 lg:mx-0 ${isTireMode ? "mb-4" : "mb-3 lg:mb-5"}`}>
+        <section className={`-mx-4 lg:mx-0 ${isTireMode ? "mb-4" : "mb-3.5 lg:mb-5"}`}>
         <header className={`relative z-20 px-4 pt-2 lg:p-0 ${isTireMode ? "" : "max-lg:hidden"}`}>
           {/* Search bar — adaptif: mode ban punya perilaku pintar */}
           {isTireMode ? (
@@ -330,11 +330,11 @@ const Katalog = () => {
 
         {/* Category filter */}
         <ScrollHintRow
-          wrapperClassName="-mx-4 mb-4"
+          wrapperClassName="-mx-4 mb-3.5"
           className="px-4 overflow-x-auto scrollbar-hide"
           aria-label="Kategori layanan"
         >
-          <div className="flex gap-2 min-w-max">
+          <div className="flex gap-4 min-w-max">
             {categories.map((c) => {
               const active = activeCategory === c;
               const isFlash = c.toLowerCase().includes("flash");
@@ -343,12 +343,12 @@ const Katalog = () => {
                   key={c}
                   onClick={() => handleCategoryChange(c)}
                   data-active={active}
-                  className={`${isFlash ? "" : "katalog-pill "}shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-normal transition-colors duration-200 ${
-                    isFlash
-                      ? "katalog-pill-flash inline-flex items-center gap-1 font-semibold"
-                      : active
-                      ? "bg-primary text-primary-foreground shadow-[inset_0_1px_2px_hsl(0_0%_100%/0.5)]"
-                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
+                  className={`shrink-0 px-1 py-1.5 text-[13px] transition-colors duration-200 ${
+                    isFlash ? "inline-flex items-center gap-1" : ""
+                  } ${
+                    active
+                      ? "font-semibold text-foreground"
+                      : "font-normal text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {isFlash && <Zap className="h-3.5 w-3.5" fill="currentColor" />}
