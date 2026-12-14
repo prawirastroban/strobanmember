@@ -2663,13 +2663,13 @@ html.dark body { background-color: #1C1C1E; }
 /* Homepage search: white capsule with a neutral gray outline in light mode only. */
 html:not(.dark) {
   --home-search-surface: 0 0% 100%;
-  --home-search-outline: var(--border);
+  --home-search-outline: var(--home-header-ink, var(--foreground));
   --home-search-ink: var(--foreground);
   --home-search-placeholder: var(--muted-foreground);
 }
 html:not(.dark) body label.home-catalog-search.home-solid {
   background: hsl(var(--home-search-surface)) !important;
-  border: 1px solid hsl(var(--home-search-outline)) !important;
+  border: 2px solid hsl(var(--home-search-outline)) !important;
   color: hsl(var(--home-search-ink));
 }
 html:not(.dark) body label.home-catalog-search :is(input, svg, button) {
@@ -2678,6 +2678,18 @@ html:not(.dark) body label.home-catalog-search :is(input, svg, button) {
 html:not(.dark) body label.home-catalog-search input::placeholder {
   color: hsl(var(--home-search-placeholder));
   opacity: 1;
+}
+
+/* Dark mode: searchbar outline matches the header icons (same 2px weight and ink). */
+html.dark body label.home-catalog-search.home-solid {
+  border: 2px solid hsl(var(--home-header-ink, var(--primary-foreground))) !important;
+}
+
+/* Poin & Voucher: the ghost-button rule paints a white 18% border on every side,
+   which is invisible on the white card. Draw the divider in the same soft red as
+   the 3D category boxes instead. */
+html body .home-loyalty-split > button + button {
+  border-left-color: hsl(var(--primary) / 0.3) !important;
 }
 
 /* Neutral homepage header only; other pages retain their red headers. */

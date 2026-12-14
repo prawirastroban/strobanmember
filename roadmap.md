@@ -1,3 +1,6 @@
+# Beranda: outline searchbar dan garis pemisah kartu merah (14 Des)
+- [x] Garis tepi searchbar dibuat sama persis dengan garis ikon di sampingnya: 2px, hitam di mode terang dan putih di mode gelap. Semua garis pemisah di dalam kartu akun (antar kolom, di atas Poin/Voucher, antara Poin dan Voucher, dan di atas riwayat SPK) memakai merah halus 30% seperti kotak 3D. Akun masuk diperiksa pada 393px di kedua tema: warna dan tebal terukur sama, tanpa overflow, teks utuh; dua tes lolos, build OK. Tablet/desktop belum diukur; belum dipublish.
+
 # Beranda: outline kotak 3D dan banner promo
 - [x] Outline merah primer 30% diterapkan pada kedua tema, banner diturunkan satu langkah jarak. HP 393px: empat garis rgba(214,0,0,0.3), tanpa overflow; padding aktual 14,5px (bertambah 3,625px karena skala rem), bukan 16px. Pemeriksaan berhenti pada assertion ukuran sesuai aturan pengguna; tablet/desktop dan tema gelap belum terverifikasi. Build OK; ikon, kartu akun, dan katalog tidak diubah, belum dipublish.
 # Beranda: turunkan grafik SPK
