@@ -94,31 +94,31 @@ const MobileHomeHeader = () => {
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
             <div className="flex min-w-0 flex-col justify-between gap-2">
-              <div className="min-w-0">
-              <p className="text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
+              <div className="relative min-w-0">
+              <p className="pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
-                <p className="mt-1 flex items-center gap-1.5 text-[15px] font-semibold leading-snug text-foreground">
+                <p className="mt-1.5 flex items-center pr-9 text-[15px] font-semibold leading-snug text-foreground">
                   <span className="min-w-0 truncate">{name}</span>
-                  {tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
-                    <span aria-label={`Tier ${tier.tierName}`} className="inline-flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full bg-muted">
-                      <Icon aria-hidden className={`h-[12px] w-[12px] ${TIER_ICON_COLOR[tier.tier]}`} />
-                    </span>
-                  ); })()}
                 </p>
               ) : (
                 <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-[14px] text-primary">Masuk / Daftar <ChevronRight /></Button>
               )}
+              {user && tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
+                <span aria-label={`Tier ${tier.tierName}`} className="absolute right-0 top-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted">
+                  <Icon aria-hidden className={`h-5 w-5 ${TIER_ICON_COLOR[tier.tier]}`} />
+                </span>
+              ); })()}
               {tier && (
-                <div className="mt-2">
+                <div className="mt-3">
                   <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="h-[5px] border-0 bg-muted" />
-                  <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                  <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
                     {tier.nextTierName && tier.pointsToNext != null ? `${tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju ${tier.nextTierName}` : `Tier ${tier.tierName} tercapai`}
                   </p>
                 </div>
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="grid grid-cols-2 border-t border-border">
+              <div className="grid grid-cols-2 divide-x divide-border border-t border-border">
                 <Button
                   variant="ghost"
                   type="button"
@@ -127,17 +127,17 @@ const MobileHomeHeader = () => {
                   className="h-auto min-h-[44px] min-w-0 flex-col items-center justify-center gap-0 rounded-none px-1 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
-                  <span className="mt-1 text-[15px] font-semibold leading-none tabular-nums text-foreground">{poinLabel}</span>
+                  <span className="mt-1 text-[13px] font-semibold leading-none tabular-nums text-foreground">{poinLabel}</span>
                 </Button>
                 <Button
                   variant="ghost"
                   type="button"
                   onClick={() => openLoyalty("/loyalty?tab=vouchers")}
                   aria-label={`Voucher saya: ${voucherLabel}`}
-                  className="h-auto min-h-[44px] min-w-0 flex-col items-center justify-center gap-0 rounded-none border-l border-border px-1 py-1.5 text-center active:opacity-70"
+                  className="h-auto min-h-[44px] min-w-0 flex-col items-center justify-center gap-0 rounded-none px-1 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
-                  <span className="mt-1 text-[15px] font-semibold leading-none tabular-nums text-foreground">{voucherLabel}</span>
+                  <span className="mt-1 text-[13px] font-semibold leading-none tabular-nums text-foreground">{voucherLabel}</span>
                 </Button>
               </div>
             </div>
@@ -172,7 +172,7 @@ const MobileHomeHeader = () => {
                 )}
               </div>
 
-              <div className="mt-0.5 flex min-w-0 flex-1 flex-col border-t border-border pt-0.5" aria-label="Riwayat servis SPK">
+              <div className="mt-1.5 flex min-w-0 flex-1 flex-col border-t border-border pt-1" aria-label="Riwayat servis SPK">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>

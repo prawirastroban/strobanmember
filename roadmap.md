@@ -1,4 +1,7 @@
 # Dashboard: satu judul utama
+# Kartu akun: posisi tier dan jarak lanjutan (14 Des)
+- [x] Nama/progres dan riwayat SPK diturunkan, tier diperbesar di pojok area akun, angka menjadi 13px; HP 393/390 dan tablet 820 diperiksa dengan akun masuk, enam label bulan utuh, tautan riwayat berjalan, dua tes lolos, build OK; belum dipublish.
+- [ ] Perjelas pemisah Poin/Voucher: garis 1px terpasang tetapi warna putih transparan dari gaya tombol membuatnya tidak terlihat; menunggu persetujuan perbaikan tambahan sesuai aturan berhenti setelah temuan.
 # Kartu akun: jarak dan grafik (14 Des)
 - [x] Nama/progres diturunkan, keterangan diberi jarak, Poin/Voucher dipusatkan dan riwayat SPK dinaikkan; akun nyata diperiksa pada 393/390/820, label enam bulan utuh tanpa pelebaran, tautan riwayat berjalan, dua tes lolos. Desktop tidak menampilkan kartu mobile; belum dipublish.
 # Beranda PWA iOS: area atas terpisah dari guliran
