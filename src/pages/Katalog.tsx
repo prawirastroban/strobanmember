@@ -4,6 +4,7 @@ import { useContentSync } from "@/hooks/useContentSync";
 import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
+import HomeCatalogSearch from "@/components/mobile/home/HomeCatalogSearch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
 import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
@@ -293,12 +294,12 @@ const Katalog = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24 home-canvas app-glass-page web-glass">
-      <Navbar redHeader />
+      <Navbar redHeader mobileSearchSlot={<HomeCatalogSearch />} />
 
       <main className="max-w-6xl mx-auto px-4 pt-6 lg:pt-10 max-lg:pt-0">
         {/* Header */}
-        <section className="-mx-4 mb-5 lg:mx-0">
-        <header className="home-red-bg relative z-20 -mt-px rounded-b-[28px] px-4 pb-5 pt-2 lg:rounded-none lg:bg-none lg:p-0">
+        <section className={`-mx-4 lg:mx-0 ${isTireMode ? "mb-4" : "mb-3 lg:mb-5"}`}>
+        <header className={`relative z-20 px-4 pt-2 lg:p-0 ${isTireMode ? "" : "max-lg:hidden"}`}>
           {/* Search bar — adaptif: mode ban punya perilaku pintar */}
           {isTireMode ? (
             <TireSmartSearch
