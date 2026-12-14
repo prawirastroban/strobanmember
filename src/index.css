@@ -2618,7 +2618,7 @@ html.dark body { background-color: #1C1C1E; }
   border-radius: 18px;
   transform-style: preserve-3d;
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
-  background: hsl(var(--muted));
+  background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
   box-shadow: none;
   z-index: 1;
@@ -2630,7 +2630,7 @@ html.dark body { background-color: #1C1C1E; }
 }
 .dark .svc3d-tile {
   border-color: hsl(var(--border));
-  background: hsl(var(--muted));
+  background: hsl(var(--card));
 }
 
 /* HP Beranda (final, 13 Des): merah header SOLID menyambung, sudut bawah membulat.
