@@ -2669,7 +2669,7 @@ html:not(.dark) {
 }
 html:not(.dark) body label.home-catalog-search.home-solid {
   background: hsl(var(--home-search-surface)) !important;
-  border: 2px solid hsl(var(--home-search-outline)) !important;
+  border: 1.5px solid hsl(var(--home-search-outline)) !important;
   color: hsl(var(--home-search-ink));
 }
 html:not(.dark) body label.home-catalog-search :is(input, svg, button) {
@@ -2680,9 +2680,9 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
   opacity: 1;
 }
 
-/* Dark mode: searchbar outline matches the header icons (same 2px weight and ink). */
+/* Dark mode: searchbar outline matches the header icons (same 1.5px weight and ink). */
 html.dark body label.home-catalog-search.home-solid {
-  border: 2px solid hsl(var(--home-header-ink, var(--primary-foreground))) !important;
+  border: 1.5px solid hsl(var(--home-header-ink, var(--primary-foreground))) !important;
 }
 
 /* Poin & Voucher: the ghost-button rule paints a white 18% border on every side,

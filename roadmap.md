@@ -1,3 +1,6 @@
+# Beranda: header tercenter & outline searchbar lebih tipis (14 Des)
+- [x] Padding atas header dihapus sehingga searchbar dan tombol ikon berjarak sama ke batas atas dan bawah (9px/9px); garis tepi searchbar ditipiskan dari 2px jadi 1,5px. Akun masuk diperiksa pada 393/390/820 di mode terang dan gelap: jarak atas-bawah sama persis, outline utuh hitam/putih, tanpa overflow; build OK. Tinggi header 58px dan isi halaman lain tidak diubah; belum dipublish.
+
 # Beranda: outline searchbar dan garis pemisah kartu merah (14 Des)
 - [x] Garis tepi searchbar dibuat sama persis dengan garis ikon di sampingnya: 2px, hitam di mode terang dan putih di mode gelap. Semua garis pemisah di dalam kartu akun (antar kolom, di atas Poin/Voucher, antara Poin dan Voucher, dan di atas riwayat SPK) memakai merah halus 30% seperti kotak 3D. Akun masuk diperiksa pada 393px di kedua tema: warna dan tebal terukur sama, tanpa overflow, teks utuh; dua tes lolos, build OK. Tablet/desktop belum diukur; belum dipublish.
 

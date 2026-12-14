@@ -73,7 +73,7 @@ const Navbar = ({
       } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""} pt-[env(safe-area-inset-top)]`}
     >
       <div className="container mx-auto px-4">
-        <div className={`flex items-center justify-between h-14 gap-2 lg:gap-3 py-0 ${homeHero ? "max-lg:h-[58px] max-lg:pt-2" : ""}`}>
+        <div className={`flex items-center justify-between h-14 gap-2 lg:gap-3 py-0 ${homeHero ? "max-lg:h-[58px]" : ""}`}>
           <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none lg:shrink-0">
             <DesktopSidebar />
             {mobileSearchSlot ? (
