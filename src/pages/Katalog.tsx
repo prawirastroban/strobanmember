@@ -6,13 +6,13 @@ import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import HomeCatalogSearch from "@/components/mobile/home/HomeCatalogSearch";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
 import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
 import ServiceMediaSlideshow, {
   type MediaItem,
 } from "@/components/catalog/ServiceMediaSlideshow";
 import ServiceThumbnail from "@/components/catalog/ServiceThumbnail";
-import { ratioToNumber } from "@/lib/serviceThumbnail";
 import TireSmartSearch from "@/components/catalog/TireSmartSearch";
 import TireResultCard, { type CatalogTire } from "@/components/catalog/TireResultCard";
 import { matchTire, parseTireQuery, parseTireSize } from "@/lib/tireSearch";
@@ -361,11 +361,18 @@ const Katalog = () => {
           </div>
         </ScrollHintRow>
 
-        {/* Service grid — slideshow card style */}
+        {/* Service grid — vertical product cards */}
         {loading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-32 rounded-2xl" />
+              <div key={i} className="overflow-hidden rounded-lg border border-border bg-card">
+                <Skeleton className="aspect-square w-full rounded-none" />
+                <div className="space-y-2 p-2.5">
+                  <Skeleton className="h-9 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-9 w-full" />
+                </div>
+              </div>
             ))}
           </div>
         ) : visibleServices.length === 0 && tireResults.length === 0 ? (
@@ -383,29 +390,17 @@ const Katalog = () => {
               Layanan Ban
             </h2>
           )}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 animate-fade-in">
-            {visibleServices.map((s, i) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
+            {visibleServices.map((s) => {
               const inCart = cart.has(s.id);
               return (
                 <article
                   key={s.id}
-                  style={{
-                    animationDelay: `${Math.min(i * 40, 400)}ms`,
-                    minHeight: `${Math.max(
-                      96,
-                      Math.round(
-                        92 /
-                          (s.thumbnail_url
-                            ? ratioToNumber(s.thumbnail_ratio) || 1
-                            : 1)
-                      )
-                    )}px`,
-                  }}
-                  className="group relative flex items-stretch bg-card border rounded-2xl overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99]"
+                  className="group relative flex min-w-0 flex-col bg-card border border-border rounded-lg overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99] motion-reduce:transition-none"
                 >
                   {/* Media block */}
                   <div
-                    className="relative w-[92px] sm:w-28 shrink-0 self-stretch overflow-hidden bg-primary"
+                    className="relative aspect-square w-full shrink-0 overflow-hidden bg-muted"
                   >
                     <div className="absolute inset-0">
                     {s.thumbnail_url ? (
@@ -428,16 +423,15 @@ const Katalog = () => {
                     )}
                     </div>
                     {s.badge && (
-                      <span className="absolute top-1.5 left-1.5 z-10 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 shadow-sm">
+                      <span className="absolute top-2 left-2 right-2 z-10 w-fit max-w-[calc(100%-1rem)] rounded bg-primary text-primary-foreground text-[10px] font-semibold px-1.5 py-0.5">
                         {formatServiceBadge(s.badge)}
                       </span>
                     )}
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-card/80 to-transparent" />
                   </div>
 
                   {/* Body */}
-                  <div className="flex-1 min-w-0 flex flex-col px-3 py-2">
-                    <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+                  <div className="flex-1 min-w-0 flex flex-col p-2.5">
+                    <h3 className="min-h-9 text-[13px] font-medium text-foreground leading-[18px] line-clamp-2 break-words">
                       <Link
                         to={catalogProductPath(s.id, s.name)}
                         className="after:absolute after:inset-0 after:content-['']"
@@ -448,15 +442,15 @@ const Katalog = () => {
 
                     {/* Kriteria kendaraan & garansi */}
                     {(s.vehicle_criteria || s.warranty_info) && (
-                      <div className="mt-1.5 flex gap-1.5 overflow-hidden">
+                      <div className="mt-1.5 flex flex-col items-start gap-1 overflow-hidden">
                         {s.vehicle_criteria && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-muted text-muted-foreground text-[11px] font-medium px-2 py-0.5 max-w-full">
+                          <span className="inline-flex items-center gap-1 rounded bg-muted text-muted-foreground text-[10px] font-medium px-1.5 py-0.5 max-w-full">
                             <Car className="h-3 w-3 shrink-0" />
                             <span className="truncate">{s.vehicle_criteria}</span>
                           </span>
                         )}
                         {s.warranty_info && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary text-[11px] font-medium px-2 py-0.5 max-w-full">
+                          <span className="inline-flex items-center gap-1 rounded bg-primary/10 text-primary text-[10px] font-medium px-1.5 py-0.5 max-w-full">
                             <ShieldCheck className="h-3 w-3 shrink-0" />
                             <span className="truncate">{s.warranty_info}</span>
                           </span>
@@ -464,9 +458,9 @@ const Katalog = () => {
                       </div>
                     )}
 
-                    <div className="mt-auto pt-2 flex items-end justify-between gap-2">
+                    <div className="mt-auto pt-2.5">
                       <div className="min-w-0">
-                        <p className="text-[0.9375rem] font-semibold text-primary leading-none truncate tabular-nums">
+                        <p className="text-[15px] font-semibold text-primary leading-5 break-words tabular-nums">
                           {formatIDR(s.price)}
                         </p>
                         {s.duration > 0 && (
@@ -476,8 +470,10 @@ const Katalog = () => {
                           </span>
                         )}
                       </div>
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <button
+                      <div className="mt-2 flex items-center justify-between gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -490,16 +486,18 @@ const Katalog = () => {
                             : `Tambahkan ${s.name} ke favorit`
                           }
                           aria-pressed={favHas(s.id)}
-                          className={`relative z-10 h-9 min-w-9 px-2 gap-1 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white ${
-                            favHas(s.id) ? "border-[#D60000] text-[#D60000]" : "text-[#1A1D23]"
+                          className={`relative z-10 h-9 w-auto min-w-9 px-1.5 gap-1 rounded-md bg-transparent ${
+                            favHas(s.id) ? "text-primary" : "text-muted-foreground"
                           }`}
                         >
                           <Heart className={`h-4 w-4 ${favHas(s.id) ? "fill-current" : ""}`} />
                           {(loveCounts[s.id] ?? 0) > 0 && (
                             <span className="text-[11px] font-semibold tabular-nums">{loveCounts[s.id]}</span>
                           )}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -510,25 +508,27 @@ const Katalog = () => {
                               ? `${s.name} sudah di pesanan`
                               : `Tambahkan ${s.name} ke pesanan`
                           }
-                          className="relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                          className="relative z-10 h-9 w-9 shrink-0 rounded-md bg-transparent text-foreground"
                         >
                           {inCart ? (
                             <Check className="h-4 w-4" />
                           ) : (
                             <ShoppingCart className="h-4 w-4" />
                           )}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleShare(s);
                           }}
                           aria-label={`Bagikan ${s.name}`}
-                          className="relative z-10 h-9 w-9 rounded-2xl inline-flex items-center justify-center shadow-sm active:scale-95 transition-colors border border-[#DADDE2] bg-white text-[#1A1D23]"
+                          className="relative z-10 h-9 w-9 shrink-0 rounded-md bg-transparent text-muted-foreground"
                         >
                           <Share2 className="h-4 w-4" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>

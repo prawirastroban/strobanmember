@@ -29,3 +29,4 @@
 - Home account cards use equal fixed-token inset on all four sides and independent flex columns anchored at top and bottom; avoid shared row stretching that creates empty gaps inside the account information.
 
 - Mobile login uses a ratio-preserving photograph outside its swipe-locked form layer, a tokenized white fade and page-scoped white document surface; keep the OTP submit arrow beside the phone input so the reference layout does not change authentication behavior.
+- Catalog service cards and their loading placeholders share a two-column mobile grid with square media above details and a separate action row; keep tire search/results independent to preserve their specialized presentation.
