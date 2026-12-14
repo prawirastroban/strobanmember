@@ -1,4 +1,6 @@
 # Dashboard: satu judul utama
+# Kartu akun: jarak dan grafik (14 Des)
+- [x] Nama/progres diturunkan, keterangan diberi jarak, Poin/Voucher dipusatkan dan riwayat SPK dinaikkan; akun nyata diperiksa pada 393/390/820, label enam bulan utuh tanpa pelebaran, tautan riwayat berjalan, dua tes lolos. Desktop tidak menampilkan kartu mobile; belum dipublish.
 # Beranda PWA iOS: area atas terpisah dari guliran
 - [x] Pelindung atas nyata dan guliran internal di bawah header diterapkan hanya di beranda mobile; HP/tablet/desktop, kembali ke atas, serta pemulihan scroll di katalog terverifikasi; 12 tes lolos. Efek status bar sistem belum terverifikasi di iPhone asli, perubahan belum dipublish.
 # Beranda: ikon dan kartu kendaraan (13 Des)
