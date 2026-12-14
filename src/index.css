@@ -2620,8 +2620,8 @@ html.dark body { background-color: #1C1C1E; }
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
-  /* Bayangan halus tipis senada kartu akun, mengikuti kemiringan kotak. */
-  box-shadow: 0 10px 26px -14px hsl(0 0% 0% / 0.3);
+  /* Bayangan halus mengikuti kemiringan kotak; menyebar agar terlihat di kotak kecil. */
+  box-shadow: 0 14px 22px -10px hsl(0 0% 0% / 0.38), 0 4px 8px -4px hsl(0 0% 0% / 0.22);
   z-index: 1;
 }
 /* Kotak miring tetap ada tanpa lapisan balok tambahan atau kilau bertumpuk. */
