@@ -2620,7 +2620,8 @@ html.dark body { background-color: #1C1C1E; }
   transform: translateZ(-4px) rotateX(28deg) rotateY(28deg);
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
-  box-shadow: none;
+  /* Bayangan halus tipis senada kartu akun, mengikuti kemiringan kotak. */
+  box-shadow: 0 10px 26px -14px hsl(0 0% 0% / 0.3);
   z-index: 1;
 }
 /* Kotak miring tetap ada tanpa lapisan balok tambahan atau kilau bertumpuk. */
@@ -2712,6 +2713,15 @@ html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button:hover {
 html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button[aria-current="page"] {
   color: hsl(var(--dock-ink)) !important;
   background-color: hsl(0 0% 100% / 0.12) !important;
+}
+
+/* Light mode: tabs that are not the open page read as neutral gray, while the
+   open tab keeps the full-contrast ink color and its soft pill. */
+html:not(.dark) body nav[aria-label="Navigasi utama"] .lg-dock > button {
+  color: hsl(var(--muted-foreground)) !important;
+}
+html:not(.dark) body nav[aria-label="Navigasi utama"] .lg-dock > button[aria-current="page"] {
+  color: hsl(var(--foreground)) !important;
 }
 
 /* Neutral homepage header only; other pages retain their red headers. */
