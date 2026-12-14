@@ -2660,10 +2660,10 @@ html.dark body { background-color: #1C1C1E; }
   nav.home-hero-nav { margin-top: 0 !important; }
 }
 
-/* Homepage search: white capsule with a black outline in light mode only. */
+/* Homepage search: white capsule with a neutral gray outline in light mode only. */
 html:not(.dark) {
   --home-search-surface: 0 0% 100%;
-  --home-search-outline: 0 0% 0%;
+  --home-search-outline: var(--border);
   --home-search-ink: var(--foreground);
   --home-search-placeholder: var(--muted-foreground);
 }
@@ -2681,6 +2681,11 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
 }
 
 /* Neutral homepage header only; other pages retain their red headers. */
+html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn,
+html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn :is(svg, span) {
+  color: hsl(var(--primary-foreground)) !important;
+  stroke: currentColor !important;
+}
 @media (max-width: 1023px) {
   html:has(nav.home-neutral-header),
   html:has(nav.home-neutral-header) body {
@@ -2692,6 +2697,10 @@ html:not(.dark) body label.home-catalog-search input::placeholder {
   html:not(.dark):has(nav.home-neutral-header),
   html:not(.dark):has(nav.home-neutral-header) body {
     --home-header-surface: #F8F9FA;
+  }
+  html.dark:has(nav.home-neutral-header),
+  html.dark:has(nav.home-neutral-header) body {
+    --home-header-ink: var(--primary-foreground);
   }
   html:has(nav.home-neutral-header) .home-neutral-spacer,
   html:has(nav.home-neutral-header) .home-canvas::after {
