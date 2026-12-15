@@ -201,10 +201,16 @@ const Profile = () => {
     },
   ];
 
+  const accountHeaderSlot = (
+    <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+      Akun
+    </h1>
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background home-canvas app-glass-page web-glass">
-        <Navbar redHeader />
+        <Navbar redHeader mobileSearchSlot={accountHeaderSlot} />
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -214,14 +220,11 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen bg-background home-canvas app-glass-page web-glass">
-      <Navbar redHeader />
-      <section>
-        <div className="home-red-bg relative -mt-px overflow-hidden rounded-b-[28px] px-4 pb-4 pt-1 text-primary-foreground">
-          <div className="relative mx-auto max-w-xl">
-            <p className="text-lg font-medium tracking-tight">Akun Saya</p>
-          </div>
-        </div>
-      </section>
+      <Navbar redHeader mobileSearchSlot={accountHeaderSlot} />
+      {/* Judul layar besar; di mobile judul sudah ada di header. */}
+      <h1 className="mx-auto hidden max-w-xl px-4 pt-4 text-xl font-semibold tracking-tight text-foreground lg:block">
+        Akun
+      </h1>
 
       <main className="container mx-auto px-4 pb-32 md:pb-10 max-w-xl space-y-3 mt-3 relative z-10">
         {/* Identity card */}
@@ -252,9 +255,9 @@ const Profile = () => {
               </div>
 
               <div className="flex-1 min-w-0 pr-1">
-                <h1 className="text-[1rem] font-medium text-foreground leading-tight truncate">
+                <p className="text-[1rem] font-medium text-foreground leading-tight truncate">
                   {fullName || t.common.member}
-                </h1>
+                </p>
                 <p className="text-[12px] text-muted-foreground truncate">{user?.email}</p>
                 {phone && <p className="text-[12px] text-muted-foreground truncate">{phone}</p>}
                 {customerId && (
