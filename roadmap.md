@@ -1,3 +1,6 @@
+# Beranda: hilangkan pemisah dan turunkan informasi akun
+- [x] Empat garis pemisah dihilangkan, salam/nama/progres/tier dan nama mobil diturunkan 4 px melalui offset lokal tanpa perubahan fungsi. Akun masuk diperiksa pada 393/390/820px di dua tema: tidak bertumpuk atau melebar, screenshot diperiksa; desktop tetap. Poin membuka /loyalty, Voucher membuka /loyalty?tab=vouchers, Lihat riwayat membuka /pesanan?tab=riwayat, Ganti membuka pilihan kendaraan dan Tambah membuka /my-vehicles. Dua tes kartu lolos, build OK; belum dipublish. Pekerjaan rekomendasi lama menunggu persetujuan terpisah.
+
 # Beranda: Stroban Box Buka dan nama produk naik
 - [ ] Stroban Box Buka sudah diterapkan, tetapi pemeriksaan 393px menemukan nama naik 3,625 px (skala rem) dan tombol menyusut sekitar 2 px karena garis fisik sebelumnya. Tujuh tes fungsi lolos dan build OK. Berhenti tanpa perbaikan berulang; perlu persetujuan koreksi nilai posisi menjadi tepat 4 px dan pemulihan garis fisik agar ukuran tetap. File: TrustStrip.tsx dan src/index.css; tanpa perubahan tabel, data, gambar, harga atau tujuan produk. Pekerjaan lama di luar persetujuan ini tetap terpisah.
 

@@ -96,7 +96,7 @@ const MobileHomeHeader = () => {
           <div className="grid grid-cols-2 gap-0">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
             <div className="flex min-w-0 flex-col justify-between gap-2 pr-md">
-              <div className="relative min-w-0">
+              <div className="relative min-w-0 translate-y-[4px]">
               <p className="translate-y-1 pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
                 <p className="mt-1.5 flex translate-y-1 items-center pr-9 text-[15px] font-semibold leading-snug text-foreground">
@@ -125,8 +125,7 @@ const MobileHomeHeader = () => {
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="relative grid grid-cols-2 gap-2 border-t border-border pt-1.5 home-loyalty-split">
-                <span aria-hidden className="pointer-events-none absolute bottom-0 left-[calc(50%-6px)] top-0 w-px -translate-x-1/2 bg-border" />
+              <div className="relative grid grid-cols-2 gap-2 border-t border-transparent pt-1.5 home-loyalty-split">
                 <Button
                   variant="outline"
                   type="button"
@@ -151,11 +150,11 @@ const MobileHomeHeader = () => {
             </div>
 
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
-            <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-border pl-md">
+            <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-transparent pl-md">
               <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
                 {vehicle ? (
                   <>
-                    <p className="flex min-w-0 translate-y-1 items-center gap-1 font-medium text-foreground">
+                    <p className="flex min-w-0 translate-y-[calc(0.25rem+4px)] items-center gap-1 font-medium text-foreground">
                       <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
                     </p>
@@ -181,7 +180,7 @@ const MobileHomeHeader = () => {
                 )}
               </div>
 
-              <div className="flex min-w-0 flex-col border-t border-border pt-1" aria-label="Riwayat servis SPK">
+              <div className="flex min-w-0 flex-col border-t border-transparent pt-1" aria-label="Riwayat servis SPK">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
                   <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
