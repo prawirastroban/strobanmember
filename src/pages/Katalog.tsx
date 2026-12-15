@@ -390,7 +390,7 @@ const Katalog = () => {
               Layanan Ban
             </h2>
           )}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-start gap-2">
             {visibleServices.map((s) => {
               const inCart = cart.has(s.id);
               return (
@@ -423,15 +423,15 @@ const Katalog = () => {
                     )}
                     </div>
                     {s.badge && (
-                      <span className="absolute top-2 left-2 right-2 z-10 w-fit max-w-[calc(100%-1rem)] rounded bg-primary text-primary-foreground text-[10px] font-semibold px-1.5 py-0.5">
+                      <span className="catalog-badge-glass absolute bottom-1.5 right-1.5 z-10 max-w-[calc(100%-0.75rem)] truncate rounded-full border border-white/25 bg-black/55 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md">
                         {formatServiceBadge(s.badge)}
                       </span>
                     )}
                   </div>
 
                   {/* Body */}
-                  <div className="flex-1 min-w-0 flex flex-col p-2.5">
-                    <h3 className="min-h-9 text-[13px] font-medium text-foreground leading-[18px] line-clamp-2 break-words">
+                  <div className="flex-1 min-w-0 flex flex-col p-2">
+                    <h3 className="text-[13px] font-medium text-foreground leading-[18px] line-clamp-2 break-words">
                       <Link
                         to={catalogProductPath(s.id, s.name)}
                         className="after:absolute after:inset-0 after:content-['']"
@@ -442,7 +442,7 @@ const Katalog = () => {
 
                     {/* Kriteria kendaraan & garansi */}
                     {(s.vehicle_criteria || s.warranty_info) && (
-                      <div className="mt-1.5 flex flex-col items-start gap-1 overflow-hidden">
+                      <div className="mt-1 flex flex-col items-start gap-0.5 overflow-hidden">
                         {s.vehicle_criteria && (
                           <span className="inline-flex items-center gap-1 rounded bg-muted text-muted-foreground text-[10px] font-medium px-1.5 py-0.5 max-w-full">
                             <Car className="h-3 w-3 shrink-0" />
@@ -458,19 +458,19 @@ const Katalog = () => {
                       </div>
                     )}
 
-                    <div className="mt-auto pt-2.5">
+                    <div className="pt-1.5">
                       <div className="min-w-0">
                         <p className="text-[15px] font-semibold text-primary leading-5 break-words tabular-nums">
                           {formatIDR(s.price)}
                         </p>
                         {s.duration > 0 && (
-                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                          <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                             <Clock className="h-3 w-3" />
                             {s.duration} mnt
                           </span>
                         )}
                       </div>
-                      <div className="mt-2 flex items-center justify-between gap-1">
+                      <div className="mt-1 flex items-center justify-between gap-1">
                         <Button
                           variant="ghost"
                           size="icon"
