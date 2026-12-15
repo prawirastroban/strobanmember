@@ -98,10 +98,11 @@ const TireSmartSearch = ({
                   key={`brand-${b}`}
                   type="button"
                   onClick={() => onBrandToggle(b)}
+                  aria-pressed={active}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
                     active
-                      ? "bg-primary-foreground text-primary"
-                      : "tire-chip text-primary-foreground"
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-card/60 text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {b}
@@ -115,10 +116,11 @@ const TireSmartSearch = ({
                   key={`rim-${r}`}
                   type="button"
                   onClick={() => onRimToggle(r)}
+                  aria-pressed={active}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
                     active
-                      ? "bg-primary-foreground text-primary"
-                      : "tire-chip text-primary-foreground"
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-card/60 text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   R{r}
