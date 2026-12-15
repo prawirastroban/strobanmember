@@ -1,3 +1,6 @@
+# Beranda: samakan box Ganti dan Lihat riwayat dengan Poin/Voucher
+- [x] Ganti dan Lihat riwayat memakai gaya box bersama Poin/Voucher dengan sudut 12px, tinggi 32px dan lebar pas isi; teks tetap merah. Pemeriksaan akun masuk pada 394/390/820px di dua tema: radius, latar dan bayangan keempat tombol identik, teks utuh, tanpa halaman melebar atau kesalahan runtime; desktop tetap menyembunyikan kartu mobile. Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat; dua tes kartu lolos, build OK. Data dan garis pemisah tidak diubah; belum dipublish.
+
 # Beranda: geser sekat Poin/Voucher & kotakkan Ganti/Lihat riwayat (15 Des)
 - [x] Garis vertikal antara Poin dan Voucher digeser 6px ke kiri; tombol Ganti dan Lihat riwayat berubah dari kapsul menjadi kotak bersudut tumpul 8px. File: src/components/mobile/home/MobileHomeHeader.tsx, src/index.css. Akun masuk diperiksa pada 394x729 di tema terang dan gelap: sekat terukur 6px di kiri titik tengah baris (tinggi 49px, lebar 1px), radius Ganti dan Lihat riwayat 8px dengan teks merah rgb(214,0,0), radius Poin/Voucher tetap 12px, tanpa teks terpotong, tanpa overflow horizontal, tanpa kesalahan runtime; tes tata letak kartu lolos, build OK. Data, grafik SPK, sheet ganti kendaraan, dan navigasi tidak diubah; belum dipublish.
 
