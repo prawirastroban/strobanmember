@@ -2800,13 +2800,33 @@ html:not(.dark) body nav[aria-label="Navigasi utama"] .lg-dock > button[aria-cur
   color: hsl(var(--foreground)) !important;
 }
 
-/* Selected search/dock/booking surfaces: bevel only, preserving all colors
-   and geometry, including the solid homepage search and primary booking CTA. */
+/* Paint the exact card rim outside layout: preserve existing border widths,
+   solid surfaces, content coordinates and the primary booking CTA. */
 @media screen {
   html body label.home-catalog-search.home-solid.home-solid,
   html body nav[aria-label="Navigasi utama"] .lg-dock.lg-dock,
   html body nav[aria-label="Navigasi utama"] button[aria-label="Booking"] {
-    box-shadow: var(--stroban-button-shadow) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    --selected-rim-inset: -1px;
+  }
+
+  html body nav[aria-label="Navigasi utama"] button[aria-label="Booking"] {
+    position: relative;
+    --selected-rim-inset: 0px;
+  }
+
+  html body label.home-catalog-search.home-solid.home-solid::after,
+  html body nav[aria-label="Navigasi utama"] .lg-dock.lg-dock::after,
+  html body nav[aria-label="Navigasi utama"] button[aria-label="Booking"]::after {
+    content: "";
+    position: absolute;
+    inset: var(--selected-rim-inset);
+    border-radius: inherit;
+    border: 1px solid var(--stroban-box-border);
+    border-top: 1.5px solid var(--stroban-box-rim);
+    box-shadow: var(--stroban-box-shadow);
+    pointer-events: none;
   }
 }
 
