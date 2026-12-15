@@ -1,3 +1,6 @@
+# Beranda: tombol Buka lebih kecil
+- [x] Tombol Buka diperkecil dan jaraknya dirapatkan; placeholder mengikuti susunan kartu. Data asli diperiksa pada 394/390/820px di kedua tema: tombol sekitar 28px, gambar utuh, tanpa halaman melebar atau kesalahan runtime; Buka membuka katalog, desktop tetap. Dua tes peringkat lolos, build OK; belum dipublish.
+
 # Beranda: rekomendasi ringkas tanpa filter
 - [x] Tab dan filter merek dihapus; Buka berada langsung di bawah nama dalam kartu tanpa footer atau tinggi paksa. Urutan memakai jumlah klik bersama yang tersedia, bukan klik tab lokal atau kendaraan. Data asli dan tombol diperiksa pada 394/390/820px di dua tema, desktop tetap; empat tes lolos, build OK. Belum dipublish.
 - [ ] Peringkat klik global seluruh kategori: menunggu persetujuan perubahan pencatatan; hanya Ban memiliki kolom jumlah klik, Oli/Servis belum memiliki data tersebut.

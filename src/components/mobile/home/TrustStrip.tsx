@@ -52,10 +52,15 @@ const TrustStrip = () => {
       <div role="region" aria-label="Pilihan rekomendasi" tabIndex={0}
         className="-mx-4 mt-2 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 pt-1 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {loading ? (
-          [0, 1, 2].map((i) => <Card key={i} aria-hidden="true" className="h-[144px] w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
-            <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
-            <div className="mt-3 flex gap-3"><div className="h-16 flex-1 animate-pulse rounded bg-muted/50" /><div className="h-16 w-16 animate-pulse rounded bg-muted/50" /></div>
-            <div className="mt-3 h-8 animate-pulse rounded bg-muted/50" />
+          [0, 1, 2].map((i) => <Card key={i} aria-hidden="true" className="w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
+                <div className="mt-1 h-8 animate-pulse rounded bg-muted/50" />
+                <div className="mt-1 h-7 w-16 animate-pulse rounded-lg bg-muted/50" />
+              </div>
+              <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-muted/50" />
+            </div>
           </Card>)
         ) : error ? (
           <div className="w-full py-3 text-center">
@@ -75,8 +80,8 @@ const TrustStrip = () => {
                   <h3 className="mt-1 break-words text-[13px] font-bold leading-snug text-foreground">{it.title}</h3>
                   {it.price != null && <p className="mt-1 text-[12px] font-medium tabular-nums text-foreground">{rp(it.price)}</p>}
                   <Button size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                    className="mt-2 min-h-11 rounded-lg px-3 py-1 text-[12px]">
-                    Buka <ArrowRight className="h-3.5 w-3.5" />
+                    className="mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
+                    Buka <ArrowRight className="h-3 w-3" />
                   </Button>
                 </div>
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
