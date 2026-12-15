@@ -390,13 +390,13 @@ const Katalog = () => {
               Layanan Ban
             </h2>
           )}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-start gap-2">
+          <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-2">
             {visibleServices.map((s) => {
               const inCart = cart.has(s.id);
               return (
                 <article
                   key={s.id}
-                  className="group relative flex min-w-0 flex-col bg-card border border-border rounded-lg overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99] motion-reduce:transition-none"
+                  className="group relative mb-2 flex w-full min-w-0 break-inside-avoid flex-col bg-card border border-border rounded-lg overflow-hidden shadow-sm transition-transform duration-200 active:scale-[0.99] motion-reduce:transition-none"
                 >
                   {/* Media block */}
                   <div
