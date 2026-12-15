@@ -30,3 +30,5 @@
 
 - Mobile login uses a ratio-preserving photograph outside its swipe-locked form layer, a tokenized white fade and page-scoped white document surface; keep the OTP submit arrow beside the phone input so the reference layout does not change authentication behavior.
 - Catalog service cards and their loading placeholders share a two-column mobile grid with square media above details and a separate action row; keep tire search/results independent to preserve their specialized presentation.
+
+- Product detail media renders at its natural ratio with auto height and contains only safe-area-aware back/share controls; keep product headings below it so poster content stays uncropped and unobstructed.
