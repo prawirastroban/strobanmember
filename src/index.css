@@ -2755,6 +2755,17 @@ html.dark body label.home-catalog-search.home-solid {
   html body .stroban-btn-box:hover:not(:disabled) {
     border-color: hsl(var(--border)) !important;
   }
+
+  /* Only the recommendation catalog action overrides legacy glass paint.
+     Keep control geometry and all other buttons unchanged. */
+  html body section:has(> #reco-title) > button.stroban-box {
+    background: var(--stroban-box-surface) !important;
+    border-color: var(--stroban-box-border) !important;
+    border-top-color: var(--stroban-box-rim) !important;
+    box-shadow: var(--stroban-box-shadow) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 /* Selected account actions retain their existing geometry and appearance. */
