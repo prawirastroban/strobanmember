@@ -1,3 +1,7 @@
+# Pesanan: hilangkan pendaran merah (15 Des)
+- [ ] Hapus overlay merah, buat kartu pesanan solid tanpa bayangan, sederhanakan sudut dan netralkan fokus kartu; periksa riwayat dengan akun masuk di kedua tema. Data, tab, filter, header, dan tautan tetap.
+  - Perubahan awal tersimpan dan build OK, tetapi pemeriksaan riwayat asli pada 394px gagal: kartu masih transparan dengan bayangan inset abu dan blur 4px. Eksekusi dihentikan sesuai aturan pengguna; pemeriksaan tema lain dan klik detail belum selesai. Menunggu persetujuan baru untuk menelusuri aturan yang masih menimpa tampilan; belum dipublish.
+
 # Perapian Cabang dan Akun (15 Des)
 - [x] Langkah 1: tombol Cabang memakai teks netral dan ikon merah, efek naik/zoom dan bayangan tambahan kartu dihapus, judul desktop diperkecil, kondisi kosong diberi bingkai. Diperiksa dengan delapan cabang asli pada 394x729 dan 1280x1800 di kedua tema: foto tampil, tautan Telepon/WhatsApp/Arah terjaga, tanpa overflow atau kesalahan runtime; build OK. Gaya kaca global, header, data, dan dock tidak diubah; belum dipublish.
 - [x] Langkah 2: baris Premium tanpa gradien emas, badge tier netral, Logout berupa baris teks merah, dan menu dua kolom di desktop. Diperiksa dengan akun masuk pada 394x729 dan 1280x1800 di kedua tema: tanpa overflow/kesalahan runtime, Premium membuka Loyalty, dialog edit dan konfirmasi Logout berfungsi tanpa menyimpan data atau keluar akun; build OK. Data, foto, header, dock, dan fungsi akun tidak diubah; belum dipublish.

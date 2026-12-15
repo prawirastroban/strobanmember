@@ -32,3 +32,4 @@
 - Catalog service cards and their loading placeholders share a two-column mobile grid with square media above details and a separate action row; keep tire search/results independent to preserve their specialized presentation.
 
 - Product detail uses Navbar headerActions for a solid neutral back/share-only header, keeping controls outside media and preserving shared navigation elsewhere; media renders at its natural ratio with auto height; keep product headings below it and round the lower media corners without borders or shadows. Information surfaces use card/border tokens over a contrasting page surface so boxes remain distinct in both themes.
+- Order cards use a page-scoped solid surface override without decorative shadows or refraction, so global glass rules cannot reintroduce the removed red glow.
