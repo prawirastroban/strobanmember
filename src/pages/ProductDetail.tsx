@@ -228,7 +228,7 @@ const ProductDetail = () => {
   const image = service?.image_url ?? tire?.image_url ?? `${SITE}/og-image.png`;
 
   return (
-    <div className="min-h-screen bg-background pb-[calc(8rem+env(safe-area-inset-bottom,0px))]">
+    <div className="min-h-screen bg-muted dark:bg-background pb-[calc(8rem+env(safe-area-inset-bottom,0px))]">
       <Helmet>
         <title>{title} | Sahabat Stroban Service</title>
         <meta name="description" content={description} />
@@ -263,7 +263,7 @@ const ProductDetail = () => {
       <main id="main">
         {id && query.isPending ? (
           <div aria-busy="true" aria-label="Memuat produk" className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:gap-8 lg:px-6 lg:pt-8">
-            <div className="aspect-square w-full animate-pulse bg-muted lg:rounded-[32px]" />
+            <div className="aspect-square w-full animate-pulse rounded-b-[28px] bg-muted lg:rounded-[32px]" />
             <div className="space-y-4 px-5 pt-6 lg:px-0">
               <p className="text-[0.875rem] font-semibold text-[#4B515C]">Memuat produk…</p>
               <div className="h-8 w-3/4 animate-pulse rounded bg-[#E3E5E9]" />
@@ -295,14 +295,14 @@ const ProductDetail = () => {
         ) : (
           <article className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-6 lg:pt-8">
             <section aria-label={`Foto ${name}`}>
-              <div className="relative overflow-hidden bg-muted lg:rounded-[32px]">
+              <div className="relative overflow-hidden rounded-b-[28px] border-0 bg-transparent shadow-none lg:rounded-[32px]">
                 {selectedMedia ? (
                   selectedMedia.type === "video" ? (
                     <video
                       key={selectedMedia.url}
                       src={selectedMedia.url}
                       aria-label={name}
-                      className="block h-auto w-full object-contain"
+                      className="block h-auto w-full object-contain [clip-path:inset(0_0_1px)]"
                       autoPlay
                       muted
                       playsInline
@@ -314,7 +314,7 @@ const ProductDetail = () => {
                       src={selectedMedia.url}
                       alt={name}
                       fetchPriority="high"
-                      className="block h-auto w-full object-contain"
+                      className="block h-auto w-full object-contain [clip-path:inset(0_0_1px)]"
                     />
                   )
                 ) : (
@@ -387,7 +387,7 @@ const ProductDetail = () => {
             </section>
 
             <div className="space-y-5 px-5 pt-5 lg:px-0 lg:pt-0">
-              <header className="min-w-0 space-y-2">
+              <header className="min-w-0 space-y-2 rounded-[20px] border border-border/60 bg-card p-4">
                 <p className="text-sm font-medium text-muted-foreground">
                   {service ? formatCategory(service.category) : "Ban"}
                 </p>
@@ -417,15 +417,15 @@ const ProductDetail = () => {
               )}
 
               {service?.warranty_info && (
-                <section className="flex items-start gap-3 rounded-[18px] bg-white p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E6F4EA] text-[#25834A]">
+                <section className="flex flex-wrap items-start gap-3 rounded-[18px] border border-border/60 bg-card p-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
                     <ShieldCheck className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-[0.9375rem] font-bold text-[#1A1D23]">Garansi servis Stroban</h2>
-                    <p className="mt-1 whitespace-pre-line text-[0.8125rem] text-[#4B515C]">{service.warranty_info}</p>
+                    <h2 className="text-[0.9375rem] font-bold text-foreground">Garansi servis Stroban</h2>
+                    <p className="mt-1 whitespace-pre-line text-[0.8125rem] text-muted-foreground">{service.warranty_info}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#E6F4EA] px-3 py-1 text-[12px] font-semibold text-[#25834A]">
+                  <span className="shrink-0 rounded-full bg-success/10 px-3 py-1 text-[12px] font-semibold text-success">
                     Bergaransi
                   </span>
                 </section>
@@ -444,18 +444,18 @@ const ProductDetail = () => {
                   {detailItems.length > 0 && (
                     <div id="rincian-grid" className="scroll-mt-6 grid grid-cols-3 gap-2">
                       {detailItems.map((item, index) => (
-                        <div key={item.label} className="min-h-[92px] rounded-2xl bg-white p-3">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FDECEC] text-[12px] font-bold text-[#D60000]">
+                        <div key={item.label} className="min-h-[92px] min-w-0 rounded-2xl border border-border/60 bg-card p-3">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-[12px] font-bold text-primary">
                             {index + 1}
                           </span>
-                          <p className="mt-2 text-[12px] text-[#4B515C]">{item.label}</p>
-                          <p className="line-clamp-2 text-[0.875rem] font-bold text-[#1A1D23]">{item.value}</p>
+                          <p className="mt-2 text-[12px] text-muted-foreground">{item.label}</p>
+                          <p className="break-words text-[0.875rem] font-bold text-foreground">{item.value}</p>
                         </div>
                       ))}
                     </div>
                   )}
                   {localizedServiceDescription && (
-                    <p className="mt-3 whitespace-pre-line rounded-[18px] bg-white p-4 text-[0.875rem] leading-relaxed text-[#4B515C]">
+                    <p className="mt-3 whitespace-pre-line rounded-[18px] border border-border/60 bg-card p-4 text-[0.875rem] leading-relaxed text-muted-foreground">
                       {localizedServiceDescription}
                     </p>
                   )}
@@ -463,8 +463,8 @@ const ProductDetail = () => {
               )}
 
               {tire?.oem_compatibility?.length ? (
-                <section className="rounded-[18px] bg-white p-4">
-                  <h2 className="flex items-center gap-2 text-[0.9375rem] font-bold text-[#1A1D23]">
+                <section className="rounded-[18px] border border-border/60 bg-card p-4">
+                  <h2 className="flex items-center gap-2 text-[0.9375rem] font-bold text-foreground">
                     <Car className="h-5 w-5 text-[#4B515C]" /> Kompatibilitas kendaraan
                   </h2>
                   <p className="mt-2 text-[0.875rem] text-[#4B515C]">{tire.oem_compatibility.join(", ")}</p>

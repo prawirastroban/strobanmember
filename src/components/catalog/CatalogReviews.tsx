@@ -125,40 +125,40 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
   };
 
   return (
-    <section className="rounded-[18px] bg-white p-4">
+    <section className="rounded-[18px] border border-border/60 bg-card p-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[0.9375rem] font-bold text-[#1A1D23]">Ulasan pelanggan</h2>
+        <h2 className="text-[0.9375rem] font-bold text-foreground">Ulasan pelanggan</h2>
         {reviews.length > 0 && (
-          <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[#1A1D23]">
+          <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-foreground">
             <Star className="h-4 w-4 fill-[#B8892B] text-[#B8892B]" />
             {avg.toFixed(1)}
-            <span className="font-normal text-[#4B515C]">({reviews.length})</span>
+            <span className="font-normal text-muted-foreground">({reviews.length})</span>
           </span>
         )}
       </div>
 
       {reviews.length === 0 && !reviewable && (
-        <p className="mt-2 text-[0.875rem] text-[#4B515C]">Belum ada ulasan untuk {serviceName}.</p>
+        <p className="mt-2 text-[0.875rem] text-muted-foreground">Belum ada ulasan untuk {serviceName}.</p>
       )}
 
       <ul className="mt-3 space-y-3">
         {reviews.map((r) => (
-          <li key={r.id} className="border-t border-[#EEF0F3] pt-3 first:border-t-0 first:pt-0">
+          <li key={r.id} className="border-t border-border pt-3 first:border-t-0 first:pt-0">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[0.875rem] font-semibold text-[#1A1D23]">{r.reviewer_name}</p>
-              <span className="text-[12px] text-[#8A9099]">{dateLabel(r.created_at)}</span>
+              <p className="text-[0.875rem] font-semibold text-foreground">{r.reviewer_name}</p>
+              <span className="text-[12px] text-muted-foreground">{dateLabel(r.created_at)}</span>
             </div>
             <div className="mt-1">
               <Stars value={r.rating} />
             </div>
             {r.review_text && (
-              <p className="mt-1 whitespace-pre-line text-[0.875rem] leading-relaxed text-[#4B515C]">{r.review_text}</p>
+              <p className="mt-1 whitespace-pre-line text-[0.875rem] leading-relaxed text-muted-foreground">{r.review_text}</p>
             )}
           </li>
         ))}
       </ul>
 
-      <div className="mt-4 border-t border-[#EEF0F3] pt-4">
+      <div className="mt-4 border-t border-border pt-4">
         {!user ? (
           <button
             type="button"
@@ -175,7 +175,7 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
             }}
             className="space-y-3"
           >
-            <p className="text-[0.875rem] font-semibold text-[#1A1D23]">
+            <p className="text-[0.875rem] font-semibold text-foreground">
               Pernah booking {serviceName}? Ceritakan pengalamanmu.
             </p>
             <Stars value={rating} onPick={setRating} />
@@ -187,7 +187,7 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
                 rows={3}
                 maxLength={1000}
                 placeholder="Tulis ulasan jujurmu…"
-                className="w-full rounded-[14px] border border-[#DADDE2] bg-white px-3 py-2.5 text-[0.875rem] text-[#1A1D23] outline-none focus:border-[#D60000]"
+                className="w-full rounded-[14px] border border-[#DADDE2] bg-white px-3 py-2.5 text-[0.875rem] text-foreground outline-none focus:border-[#D60000]"
               />
             </label>
             <button
@@ -199,7 +199,7 @@ const CatalogReviews = ({ serviceId, serviceName }: { serviceId: string; service
             </button>
           </form>
         ) : (
-          <p className="text-[0.875rem] text-[#4B515C]">
+          <p className="text-[0.875rem] text-muted-foreground">
             Ulasan hanya untuk pelanggan yang booking {serviceName} sudah selesai.
           </p>
         )}

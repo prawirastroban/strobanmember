@@ -29,3 +29,6 @@
 
 # Detail produk: gambar utuh sampai ujung atas (15 Des)
 - [x] Gambar mengikuti rasio alami tanpa potongan dan mulai y=0 di mobile; tombol kembali/share kaca memakai batas aman layar, nama/kategori/kendaraan/durasi berada di bawah gambar. Alur katalog → detail → berbagi → kembali diperiksa di 390/393/820/1280px pada kedua tema, tanpa halaman melebar atau kesalahan runtime; tujuh tes tautan/berbagi/keranjang lolos. Area status bar HP native belum diuji pada perangkat fisik; belum dipublish.
+
+# Detail produk: box informasi dan sudut bawah foto (15 Des)
+- [x] Box judul, garansi, rincian, deskripsi, dan ulasan dipulihkan memakai token kartu di atas latar kontras; sudut bawah foto 28px tanpa border/bayangan, garis tepi foto satu piksel disembunyikan tanpa mengubah rasio. Diperiksa dengan data asli pada 394/390/820/1280px di kedua tema: tanpa overflow atau kesalahan runtime, satu h1, rasio alami tetap, dan tombol kembali membuka katalog. Tujuh tes katalog/berbagi/keranjang lolos; build OK. Booking dan data tidak diubah; belum dipublish.
