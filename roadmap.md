@@ -1,3 +1,6 @@
+# Katalog: garis merah di atas tab aktif
+- [x] Garis merah terpusat di atas tab aktif; posisi dan ukuran tombol identik sebelum/sesudah pada 394x729. Semua, Promo, Servis, Oli dan Ban mengganti garis serta filter sesuai URL di dua tema; 390/820/1280px tanpa halaman melebar. Gambar diperiksa, dua tes tautan katalog lolos, build OK; belum dipublish.
+
 # Gaya item pilihan: pencarian dan navigasi bawah
 - [x] Garis, kilau atas dan bayangan identik dengan kartu melalui lapisan tanpa perubahan ukuran, posisi atau warna dasar. Perbandingan sebelum/sesudah 394x729, DPR 1.125, dua tema lolos; gambar diperiksa, Katalog dan Booking terbuka, dua tes kartu lolos, build OK; belum dipublish.
 - [x] Bayangan bevel bersama diterapkan pada pencarian, dock bawah dan tombol Booking. Perbandingan sebelum/sesudah pada 394/390/820/1280px di kedua tema: warna, latar, bentuk, ukuran, posisi, teks dan ikon identik, tanpa halaman melebar. Pencarian oli membuka katalog dengan query yang sama; Cabang dan Booking membuka halaman yang benar, tanpa kesalahan runtime. Delapan tes terkait lolos, build OK; belum dipublish.

@@ -330,8 +330,8 @@ const Katalog = () => {
 
         {/* Category filter */}
         <ScrollHintRow
-          wrapperClassName="-mx-4 mb-3.5"
-          className="px-4 overflow-x-auto scrollbar-hide"
+          wrapperClassName="-mx-4 mb-3.5 flow-root"
+          className="-mt-3 pt-3 px-4 overflow-x-auto scrollbar-hide"
           aria-label="Kategori layanan"
         >
           <div className="flex gap-4 min-w-max">
@@ -343,7 +343,7 @@ const Katalog = () => {
                   key={c}
                   onClick={() => handleCategoryChange(c)}
                   data-active={active}
-                  className={`shrink-0 px-1 py-1.5 text-[13px] transition-colors duration-200 ${
+                  className={`relative shrink-0 px-1 py-1.5 text-[13px] transition-colors duration-200 ${
                     isFlash ? "inline-flex items-center gap-1" : ""
                   } ${
                     active
@@ -351,6 +351,13 @@ const Katalog = () => {
                       : "font-normal text-muted-foreground hover:text-foreground"
                   }`}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      data-category-indicator
+                      className={`pointer-events-none absolute left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-primary ${isTireMode ? "-top-1.5" : "-top-[5px] lg:-top-2"}`}
+                    />
+                  )}
                   {isFlash && <Zap className="h-3.5 w-3.5" fill="currentColor" />}
                   {CATEGORY_LABELS[c] ??
                     categoryLabelFor(c) ??
