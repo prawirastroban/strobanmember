@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { format, parseISO } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import {
-  BellRing, Car, CheckCircle2, ChevronRight, ClipboardList, Clock, FileText,
+  BellRing, Car, CheckCircle2, ChevronRight, Clock, FileText,
   History as HistoryIcon, Receipt, RefreshCw, Wrench, XCircle, MapPin,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -137,15 +137,18 @@ const Pesanan = () => {
 
   return (
     <div className="min-h-screen bg-background home-canvas app-glass-page web-glass">
-      <Navbar redHeader />
-      <section>
-      <div className="home-red-bg relative -mt-px overflow-hidden rounded-b-[28px] px-4 pb-5 pt-2 text-primary-foreground">
-        <div className="relative mx-auto flex max-w-3xl items-center justify-between">
-          <h1 className="text-xl font-semibold tracking-tight">Pesanan</h1>
-          <ClipboardList className="h-5 w-5 opacity-80" aria-hidden />
-        </div>
-      </div>
-      </section>
+      <Navbar
+        redHeader
+        mobileSearchSlot={
+          <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+            Pesanan
+          </h1>
+        }
+      />
+      {/* Judul halaman untuk layar besar; di mobile judul sudah ada di header. */}
+      <h1 className="mx-auto hidden max-w-3xl px-5 pt-4 text-xl font-semibold tracking-tight text-foreground lg:block">
+        Pesanan
+      </h1>
       <main id="main" className="relative mx-auto mt-1 max-w-3xl bg-transparent pb-28">
         {/* Tabs garis bawah */}
         <div role="tablist" className="flex gap-6 border-b border-border/60 px-5 pt-3">

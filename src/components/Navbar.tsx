@@ -34,7 +34,7 @@ const Navbar = ({
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
-  const neutralHomeHeader = homeHero && (location.pathname === "/" || location.pathname === "/katalog");
+  const neutralHomeHeader = homeHero && (location.pathname === "/" || location.pathname === "/katalog" || location.pathname === "/pesanan");
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

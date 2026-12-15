@@ -32,3 +32,6 @@
 
 # Detail produk: box informasi dan sudut bawah foto (15 Des)
 - [x] Box judul, garansi, rincian, deskripsi, dan ulasan dipulihkan memakai token kartu di atas latar kontras; sudut bawah foto 28px tanpa border/bayangan, garis tepi foto satu piksel disembunyikan tanpa mengubah rasio. Diperiksa dengan data asli pada 394/390/820/1280px di kedua tema: tanpa overflow atau kesalahan runtime, satu h1, rasio alami tetap, dan tombol kembali membuka katalog. Tujuh tes katalog/berbagi/keranjang lolos; build OK. Booking dan data tidak diubah; belum dipublish.
+
+# Pesanan: header netral bergaya beranda (15 Des)
+- [x] Halaman /pesanan memakai header netral yang sama dengan Beranda & Katalog: slot bilah pencarian di mobile diganti tulisan "Pesanan", banner merah melengkung di atas daftar dihapus, dan judul tetap tampil di layar besar. File: src/components/Navbar.tsx, src/pages/Pesanan.tsx. Diperiksa dengan data asli pada 394px dan 1280px di kedua tema: satu judul terlihat, latar header putih terang / hitam gelap, tanpa banner merah, tanpa overflow horizontal, tanpa kesalahan runtime; build OK. Logika muat pesanan & SPK, realtime, tab Aktif/Riwayat, filter kendaraan, kartu pesanan, dan navbar bawah tidak diubah; belum dipublish.
