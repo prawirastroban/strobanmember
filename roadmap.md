@@ -1,3 +1,6 @@
+# Beranda: turunkan kartu akun 4 px lagi
+- [x] Hanya jarak atas kartu akun ditambah 4 px lagi. Perbandingan 393x852, 390x844 dan 820x1180 pada kedua tema: posisi turun tepat 4 px, ukuran/warna/bingkai/bayangan/isi tetap; tanpa halaman melebar atau kesalahan runtime. Ganti dan Lihat riwayat tetap bekerja, screenshot diperiksa, dua tes kartu lolos, build OK. Belum dipublish; pekerjaan lama di luar persetujuan ini tetap menunggu persetujuan terpisah.
+
 # Beranda: turunkan kartu akun sedikit
 - [x] Seluruh kartu akun diturunkan tepat 4 px melalui jarak atas. Perbandingan akun masuk pada 393x852, 390x844 dan 820x1180 di kedua tema: posisi turun 4 px, lebar/tinggi/warna/bingkai/bayangan/isi tetap, tanpa halaman melebar atau runtime error. Ganti membuka dialog kendaraan, Lihat riwayat membuka /pesanan?tab=riwayat; screenshot diperiksa, dua tes kartu lolos, build OK. Belum dipublish.
 
