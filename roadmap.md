@@ -42,3 +42,6 @@
 
 # Pesanan: header netral bergaya beranda (15 Des)
 - [x] Halaman /pesanan memakai header netral yang sama dengan Beranda & Katalog: slot bilah pencarian di mobile diganti tulisan "Pesanan", banner merah melengkung di atas daftar dihapus, dan judul tetap tampil di layar besar. File: src/components/Navbar.tsx, src/pages/Pesanan.tsx. Diperiksa dengan data asli pada 394px dan 1280px di kedua tema: satu judul terlihat, latar header putih terang / hitam gelap, tanpa banner merah, tanpa overflow horizontal, tanpa kesalahan runtime; build OK. Logika muat pesanan & SPK, realtime, tab Aktif/Riwayat, filter kendaraan, kartu pesanan, dan navbar bawah tidak diubah; belum dipublish.
+
+# Detail produk: header solid dan perapihan (15 Des)
+- [x] Header netral dua tombol kembali/bagikan, foto utuh di bawah header, token tampilan dan tombol bersama. Data asli diperiksa pada 394/390/820/1280px di kedua tema: dua tombol, foto mulai 58px di mobile dengan rasio alami, satu h1, tanpa overflow/kesalahan runtime; bagikan menyalin tautan dan kembali membuka katalog. Tujuh tes lolos, build OK; belum dipublish dan perangkat fisik belum diuji.

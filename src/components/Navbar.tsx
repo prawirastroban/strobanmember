@@ -20,11 +20,13 @@ const Navbar = ({
   redHeader = true,
   hideMobileHeader = false,
   mobileSearchSlot,
+  headerActions,
 }: {
   homeHero?: boolean;
   redHeader?: boolean;
   hideMobileHeader?: boolean;
   mobileSearchSlot?: ReactNode;
+  headerActions?: ReactNode;
 }) => {
   homeHero = homeHero || redHeader;
   const { user } = useAuth();
@@ -34,7 +36,7 @@ const Navbar = ({
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
-  const neutralHomeHeader = homeHero && (location.pathname === "/" || location.pathname === "/katalog" || location.pathname === "/pesanan" || location.pathname === "/cabang" || location.pathname === "/profile");
+  const neutralHomeHeader = homeHero && (Boolean(headerActions) || location.pathname === "/" || location.pathname === "/katalog" || location.pathname === "/pesanan" || location.pathname === "/cabang" || location.pathname === "/profile");
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -74,6 +76,7 @@ const Navbar = ({
     >
       <div className="container mx-auto px-4">
         <div className={`flex items-center justify-between h-14 gap-2 lg:gap-3 py-0 ${homeHero ? "max-lg:h-[58px]" : ""}`}>
+          {headerActions ?? (<>
           <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none lg:shrink-0">
             <DesktopSidebar />
             {mobileSearchSlot ? (
@@ -129,6 +132,7 @@ const Navbar = ({
             )}
             <MobileNav />
           </div>
+          </>)}
         </div>
       </div>
     </nav>

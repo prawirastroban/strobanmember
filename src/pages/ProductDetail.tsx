@@ -259,35 +259,48 @@ const ProductDetail = () => {
           </script>
         )}
       </Helmet>
-      <Navbar redHeader hideMobileHeader />
+      <Navbar redHeader headerActions={
+        <>
+          <Button variant="ghost" size="icon" onClick={() => navigate("/katalog")}
+            aria-label="Kembali ke katalog" title="Kembali ke katalog"
+            className="h-11 w-11 shrink-0 rounded-lg text-foreground [&_svg]:size-5">
+            <ArrowLeft />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={share} disabled={!query.data}
+            aria-label="Bagikan produk" title="Bagikan produk"
+            className="h-11 w-11 shrink-0 rounded-lg text-foreground [&_svg]:size-5">
+            <Share2 />
+          </Button>
+        </>
+      } />
       <main id="main">
         {id && query.isPending ? (
           <div aria-busy="true" aria-label="Memuat produk" className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:gap-8 lg:px-6 lg:pt-8">
             <div className="aspect-square w-full animate-pulse rounded-b-[28px] bg-muted lg:rounded-[32px]" />
             <div className="space-y-4 px-5 pt-6 lg:px-0">
-              <p className="text-[0.875rem] font-semibold text-[#4B515C]">Memuat produk…</p>
-              <div className="h-8 w-3/4 animate-pulse rounded bg-[#E3E5E9]" />
-              <div className="h-32 w-full animate-pulse rounded-[18px] bg-[#E3E5E9]" />
+              <p className="text-[0.875rem] font-semibold text-muted-foreground">Memuat produk…</p>
+              <div className="h-8 w-3/4 animate-pulse rounded bg-muted" />
+              <div className="h-32 w-full animate-pulse rounded-2xl bg-muted" />
             </div>
           </div>
         ) : query.isError || !query.data ? (
           <section className="mx-auto max-w-xl px-5 py-16 text-center">
-            <h1 className="text-[1.5rem] font-bold text-[#1A1D23]">{title}</h1>
-            <p className="mt-2 text-[0.875rem] text-[#4B515C]">
+            <h1 className="text-[1.5rem] font-bold text-foreground">{title}</h1>
+            <p className="mt-2 text-[0.875rem] text-muted-foreground">
               {query.isError ? "Periksa koneksi lalu coba lagi." : "Produk mungkin sudah tidak tersedia."}
             </p>
             <div className="mt-5 flex justify-center gap-3">
               {query.isError && (
-                <button
+                <Button variant="default"
                   type="button"
                   onClick={() => void query.refetch()}
                   disabled={query.isFetching}
-                  className="min-h-[3.125rem] rounded-full bg-[#D60000] px-5 text-[0.9375rem] font-semibold text-white disabled:opacity-60"
+                  className="min-h-[3.125rem] rounded-full bg-primary px-5 text-[0.9375rem] font-semibold text-primary-foreground disabled:opacity-60"
                 >
                   Coba lagi
-                </button>
+                </Button>
               )}
-              <Link to="/katalog" className="inline-flex min-h-[3.125rem] items-center rounded-full border border-[#DADDE2] bg-white px-5 text-[0.9375rem] font-semibold text-[#1A1D23]">
+              <Link to="/katalog" className="inline-flex min-h-[3.125rem] items-center rounded-full border border-border bg-card px-5 text-[0.9375rem] font-semibold text-foreground">
                 Kembali ke katalog
               </Link>
             </div>
@@ -322,31 +335,7 @@ const ProductDetail = () => {
                     <Wrench className="h-12 w-12 text-muted-foreground" aria-hidden />
                   </div>
                 )}
-                <div
-                  className="absolute left-4 right-4 z-10 flex items-center justify-between"
-                  style={{ top: "calc(env(safe-area-inset-top, 0px) + 12px)" }}
-                >
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => navigate("/katalog")}
-                    aria-label="Kembali ke katalog"
-                    title="Kembali ke katalog"
-                    className="glass-detail-body h-[44px] w-[44px] rounded-full text-foreground transform-gpu [&_svg]:size-5"
-                  >
-                    <ArrowLeft />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={share}
-                    aria-label="Bagikan produk"
-                    title="Bagikan produk"
-                    className="glass-detail-body h-[44px] w-[44px] rounded-full text-foreground transform-gpu [&_svg]:size-5"
-                  >
-                    <Share2 />
-                  </Button>
-                </div>
+
               </div>
 
               {mediaItems.length > 1 && (
@@ -354,7 +343,7 @@ const ProductDetail = () => {
                   {(showAllMedia || mediaItems.length <= 4 ? mediaItems : mediaItems.slice(0, 4)).map((item, index) => {
                     const hasMore = !showAllMedia && mediaItems.length > 4 && index === 3;
                     return (
-                    <button
+                    <Button variant="outline" size="icon"
                       type="button"
                       key={`${item.url}-${index}`}
                       onClick={() => {
@@ -363,23 +352,23 @@ const ProductDetail = () => {
                       }}
                       aria-label={hasMore ? `Tampilkan ${mediaItems.length - 3} foto dan video lainnya` : `Tampilkan ${item.type === "video" ? "video" : "foto"} ${index + 1}`}
                       aria-pressed={selectedMediaIndex === index}
-                      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-[#E3E5E9] ${
-                        selectedMediaIndex === index ? "ring-2 ring-[#D60000]" : ""
+                      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-muted ${
+                        selectedMediaIndex === index ? "ring-2 ring-primary" : ""
                       }`}
                     >
                       {item.type === "video" ? (
-                        <span className="flex h-full items-center justify-center bg-[#1A1D23] text-white">
+                        <span className="flex h-full items-center justify-center bg-foreground text-background">
                           <Play className="h-5 w-5 fill-current" />
                         </span>
                       ) : (
                         <img src={item.url} alt="" loading="lazy" className="h-full w-full object-cover" />
                       )}
                       {hasMore && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-[#1A1D23]/75 text-[0.875rem] font-bold text-white">
+                        <span className="absolute inset-0 flex items-center justify-center bg-foreground/75 text-[0.875rem] font-bold text-background">
                           +{mediaItems.length - 3}
                         </span>
                       )}
-                    </button>
+                    </Button>
                     );
                   })}
                 </div>
@@ -387,7 +376,7 @@ const ProductDetail = () => {
             </section>
 
             <div className="space-y-5 px-5 pt-5 lg:px-0 lg:pt-0">
-              <header className="min-w-0 space-y-2 rounded-[20px] border border-border/60 bg-card p-4">
+              <header className="min-w-0 space-y-2 rounded-2xl border border-border/60 bg-card p-4">
                 <p className="text-sm font-medium text-muted-foreground">
                   {service ? formatCategory(service.category) : "Ban"}
                 </p>
@@ -411,13 +400,13 @@ const ProductDetail = () => {
                 )}
               </header>
               {service?.badge && (
-                <span className="inline-flex min-h-6 items-center rounded-full bg-white px-3 text-[12px] font-semibold text-[#D60000]">
+                <span className="inline-flex min-h-6 items-center rounded-full bg-card px-3 text-sm font-semibold text-primary">
                   {formatBadge(service.badge)}
                 </span>
               )}
 
               {service?.warranty_info && (
-                <section className="flex flex-wrap items-start gap-3 rounded-[18px] border border-border/60 bg-card p-4">
+                <section className="flex flex-wrap items-start gap-3 rounded-2xl border border-border/60 bg-card p-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
                     <ShieldCheck className="h-5 w-5" />
                   </span>
@@ -425,7 +414,7 @@ const ProductDetail = () => {
                     <h2 className="text-[0.9375rem] font-bold text-foreground">Garansi servis Stroban</h2>
                     <p className="mt-1 whitespace-pre-line text-[0.8125rem] text-muted-foreground">{service.warranty_info}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-success/10 px-3 py-1 text-[12px] font-semibold text-success">
+                  <span className="shrink-0 rounded-full bg-success/10 px-3 py-1 text-sm font-semibold text-success">
                     Bergaransi
                   </span>
                 </section>
@@ -434,7 +423,7 @@ const ProductDetail = () => {
               {(service?.description || detailItems.length > 0) && (
                 <section id="rincian" className="scroll-mt-6">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <h2 className="text-[1.25rem] font-extrabold text-foreground">
+                    <h2 className="text-[1.25rem] font-semibold text-foreground">
                       {service ? "Yang dikerjakan" : "Spesifikasi"}
                     </h2>
                     <a href="#rincian-grid" className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-semibold text-muted-foreground">
@@ -445,17 +434,17 @@ const ProductDetail = () => {
                     <div id="rincian-grid" className="scroll-mt-6 grid grid-cols-3 gap-2">
                       {detailItems.map((item, index) => (
                         <div key={item.label} className="min-h-[92px] min-w-0 rounded-2xl border border-border/60 bg-card p-3">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-[12px] font-bold text-primary">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary">
                             {index + 1}
                           </span>
-                          <p className="mt-2 text-[12px] text-muted-foreground">{item.label}</p>
+                          <p className="mt-2 text-sm text-muted-foreground">{item.label}</p>
                           <p className="break-words text-[0.875rem] font-bold text-foreground">{item.value}</p>
                         </div>
                       ))}
                     </div>
                   )}
                   {localizedServiceDescription && (
-                    <p className="mt-3 whitespace-pre-line rounded-[18px] border border-border/60 bg-card p-4 text-[0.875rem] leading-relaxed text-muted-foreground">
+                    <p className="mt-3 whitespace-pre-line rounded-2xl border border-border/60 bg-card p-4 text-[0.875rem] leading-relaxed text-muted-foreground">
                       {localizedServiceDescription}
                     </p>
                   )}
@@ -463,34 +452,34 @@ const ProductDetail = () => {
               )}
 
               {tire?.oem_compatibility?.length ? (
-                <section className="rounded-[18px] border border-border/60 bg-card p-4">
+                <section className="rounded-2xl border border-border/60 bg-card p-4">
                   <h2 className="flex items-center gap-2 text-[0.9375rem] font-bold text-foreground">
-                    <Car className="h-5 w-5 text-[#4B515C]" /> Kompatibilitas kendaraan
+                    <Car className="h-5 w-5 text-muted-foreground" /> Kompatibilitas kendaraan
                   </h2>
-                  <p className="mt-2 text-[0.875rem] text-[#4B515C]">{tire.oem_compatibility.join(", ")}</p>
+                  <p className="mt-2 text-[0.875rem] text-muted-foreground">{tire.oem_compatibility.join(", ")}</p>
                 </section>
               ) : null}
 
               {service && (
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button variant="outline"
                     type="button"
                     onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin konsultasi ${name}. ${pageUrl}` })}
-                    className="flex min-h-[3.125rem] flex-1 items-center justify-center gap-2 rounded-full border border-[#DADDE2] bg-white px-4 text-[0.9375rem] font-semibold text-[#1A1D23]"
+                    className="flex min-h-[3.125rem] flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-[0.9375rem] font-semibold text-foreground"
                   >
                     <MessageCircle className="h-5 w-5" /> Konsultasi WhatsApp
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline" size="icon"
                     type="button"
                     onClick={() => toggle({ id: service.id, name: service.name, kind: "service" })}
                     aria-pressed={favHas(service.id)}
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#DADDE2] transition-colors ${
-                      favHas(service.id) ? "bg-[#D60000] text-white border-[#D60000]" : "bg-white border-[#D60000] text-[#1A1D23]"
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border transition-colors ${
+                      favHas(service.id) ? "bg-primary text-primary-foreground border-primary" : "bg-card border-primary text-foreground"
                     }`}
                     aria-label={favHas(service.id) ? "Hapus dari favorit" : "Tambahkan ke favorit"}
                   >
                     <Heart className="h-5 w-5 fill-current" />
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -503,42 +492,42 @@ const ProductDetail = () => {
       {query.data && (
         <div
           style={{ bottom: "calc(20px + env(safe-area-inset-bottom, 0px))" }}
-          className="fixed left-4 right-4 z-40 min-h-[84px] max-w-[640px] rounded-[24px] bg-white px-4 py-4 shadow-[0_12px_30px_rgba(26,29,35,0.12)] lg:left-1/2 lg:right-auto lg:w-[min(640px,calc(100%-32px))] lg:-translate-x-1/2"
+          className="fixed left-4 right-4 z-40 min-h-[84px] max-w-[640px] rounded-2xl bg-card px-4 py-4 border border-border shadow-sm lg:left-1/2 lg:right-auto lg:w-[min(640px,calc(100%-32px))] lg:-translate-x-1/2"
         >
           <div className="mx-auto flex min-h-[52px] max-w-6xl items-center gap-2">
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] text-[#4B515C]">{service ? "Harga" : "Ukuran"}</p>
-              <p className="truncate text-[1.125rem] font-extrabold leading-tight text-[#1A1D23] sm:text-[1.5rem]">
+              <p className="text-sm text-muted-foreground">{service ? "Harga" : "Ukuran"}</p>
+              <p className="truncate text-[1.125rem] font-semibold leading-tight text-foreground sm:text-[1.5rem]">
                 {service ? money(service.price) : tire?.size}
               </p>
             </div>
-            <span aria-hidden className="h-10 w-px shrink-0 bg-[#E5E7EB]" />
+            <span aria-hidden className="h-10 w-px shrink-0 bg-border" />
             {service ? (
               <>
-                <button
+                <Button variant="outline" size="icon"
                   type="button"
                   onClick={() => { if (cart.has(service.id)) openCart(); else { add(); openCart(); } }}
                   aria-label={cart.has(service.id) ? "Lihat keranjang" : "Tambah ke keranjang"}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#DADDE2] bg-white text-[#1A1D23]"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground"
                 >
                   {cart.has(service.id) ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
-                </button>
-                <button
+                </Button>
+                <Button variant="default"
                   type="button"
                   onClick={book}
-                  className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-full bg-[#D60000] px-3 text-[0.875rem] font-bold text-white active:bg-[#B80000] sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
+                  className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-[0.875rem] font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
                 >
                   Booking <ArrowRight className="h-4 w-4" />
-                </button>
+                </Button>
               </>
             ) : (
-              <button
+              <Button variant="outline"
                 type="button"
                 onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin tanya stok dan harga ${name} ukuran ${tire?.size}. ${pageUrl}` })}
-                className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-full bg-[#D60000] px-3 text-[0.875rem] font-bold text-white active:bg-[#B80000] sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
+                className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-[0.875rem] font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
               >
                 Tanya stok <ArrowRight className="h-4 w-4" />
-              </button>
+              </Button>
             )}
           </div>
         </div>
