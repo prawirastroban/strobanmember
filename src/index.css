@@ -2736,6 +2736,28 @@ html.dark body label.home-catalog-search.home-solid {
 /* Shared defaults are screen-only: never leak into document/PDF styles.
    No sizing, spacing or transforms are imposed on existing controls. */
 @media screen {
+  /* Tire search owns its paint so legacy glass rules cannot mute its text. */
+  html body .tire-smart-search input.tire-search-box {
+    background: var(--stroban-button-surface) !important;
+    color: hsl(var(--foreground)) !important;
+    box-shadow: inset 0 1px 0 var(--stroban-box-rim), inset 0 0 0 1px var(--stroban-box-border), var(--stroban-button-shadow);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html body .tire-smart-search button.tire-filter[aria-pressed="false"] {
+    background: var(--stroban-button-surface) !important;
+    border-color: var(--stroban-box-border) !important;
+    border-top-color: var(--stroban-box-rim) !important;
+    box-shadow: var(--stroban-button-shadow) !important;
+    color: hsl(var(--muted-foreground)) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html body .tire-smart-search button.tire-filter[aria-pressed="true"] {
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    box-shadow: var(--stroban-button-shadow) !important;
+  }
   html body .stroban-box:not(.home-solid):not(.bg-primary):not(.booking-selection-solid) {
     background: var(--stroban-box-surface) !important;
     border: 1px solid var(--stroban-box-border) !important;

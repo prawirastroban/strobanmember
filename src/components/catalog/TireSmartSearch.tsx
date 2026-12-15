@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Disc3, Search } from "lucide-react";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
+import { Button } from "@/components/ui/button";
 import { availableRims, buildSuggestions, type TireSearchable } from "@/lib/tireSearch";
 
 interface TireSmartSearchProps {
@@ -47,7 +48,7 @@ const TireSmartSearch = ({
   }, []);
 
   return (
-    <div className="space-y-2" ref={wrapRef}>
+    <div className="tire-smart-search space-y-2" ref={wrapRef}>
       <div className="relative">
         <Disc3 className="absolute left-3.5 top-1/2 -translate-y-1/2 z-[60] h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
         <input
@@ -59,7 +60,7 @@ const TireSmartSearch = ({
           }}
           onFocus={() => setOpen(true)}
           placeholder="Merk / Ukuran / Rim — cth: Bridgestone 205/65 R15"
-          className="home-solid relative z-50 w-full rounded-full bg-card pl-9 pr-4 h-9 text-[13px] text-foreground placeholder:text-muted-foreground outline-none"
+          className="tire-search-box home-solid relative z-50 w-full rounded-full bg-card pl-9 pr-4 h-9 text-[13px] text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Cari ban berdasarkan merk, ukuran, atau rim"
           autoComplete="off"
         />
@@ -94,37 +95,39 @@ const TireSmartSearch = ({
             {brands.map((b) => {
               const active = activeBrand === b;
               return (
-                <button
+                <Button
                   key={`brand-${b}`}
+                  variant="ghost"
                   type="button"
                   onClick={() => onBrandToggle(b)}
                   aria-pressed={active}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  className={`tire-filter min-h-0 shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                     active
                       ? "bg-primary text-primary-foreground"
-                      : "border border-border bg-card/60 text-muted-foreground hover:text-foreground"
+                      : "stroban-btn-box border border-border bg-card/60 text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {b}
-                </button>
+                </Button>
               );
             })}
             {rims.map((r) => {
               const active = activeRim === r;
               return (
-                <button
+                <Button
                   key={`rim-${r}`}
+                  variant="ghost"
                   type="button"
                   onClick={() => onRimToggle(r)}
                   aria-pressed={active}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
+                  className={`tire-filter min-h-0 shrink-0 px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all ${
                     active
                       ? "bg-primary text-primary-foreground"
-                      : "border border-border bg-card/60 text-muted-foreground hover:text-foreground"
+                      : "stroban-btn-box border border-border bg-card/60 text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   R{r}
-                </button>
+                </Button>
               );
             })}
           </div>
