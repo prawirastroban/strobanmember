@@ -36,3 +36,4 @@
 - The home account and vehicle card opts into the shared order-card glass surface through its own marker class instead of the solid-home-surface marker, so both cards stay visually identical in both themes; keep the marker when restyling either card.
 - Scope content-sized account actions to the home-account-action marker (capsules) and its home-account-stat variant (rounded boxes) so global glass rules cannot stretch or recolor other buttons.
 - Home category tiles use the existing glisses-tile surface marker while svc3d-tile owns their geometry, so order-card styling cannot move the icons, labels or tilted boxes.
+- The home account card keeps its divider lines (column seam, above Poin/Voucher, between the two buttons, above the SPK history) on border tokens; the Poin/Voucher seam is a positioned span inside the split container so content-sized buttons cannot move or drop it.
