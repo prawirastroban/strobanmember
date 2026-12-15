@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Disc3, Droplet, Wrench, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 type Tab = "ban" | "oli" | "servis";
 const TABS: { key: Tab; label: string }[] = [
@@ -83,52 +85,67 @@ const TrustStrip = () => {
 
   return (
     <section className="lg:hidden mt-5 mb-5 px-4" aria-labelledby="reco-title">
-      <h2 id="reco-title" className="text-[0.875rem] font-semibold tracking-tight text-foreground">Rekomendasi untuk kendaraanmu</h2>
+      <h2 id="reco-title" className="text-[0.875rem] font-semibold text-foreground">Rekomendasi untuk kendaraanmu</h2>
 
       <div className="mt-2.5 flex gap-5 border-b border-border/40" role="tablist">
         {TABS.map((t) => (
-          <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => pickTab(t.key)}
-            className={`-mb-px min-h-[40px] border-b-2 px-0.5 text-[13px] transition-colors duration-200 ${tab === t.key ? "border-primary font-semibold text-foreground" : "border-transparent font-medium text-muted-foreground"}`}>
+          <Button variant="ghost" key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => pickTab(t.key)}
+            className={`-mb-px min-h-[40px] rounded-none border-b-2 px-0.5 py-0 text-[13px] transition-colors duration-200 ${tab === t.key ? "border-primary font-semibold text-foreground" : "border-transparent font-medium text-muted-foreground"}`}>
             {t.label}
-          </button>
+          </Button>
         ))}
       </div>
 
       <div className="-mx-4 mt-2.5 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {brands.map((b) => (
-          <button key={b} onClick={() => setBrand(b)}
-            className={`min-h-[32px] shrink-0 rounded-full border px-3 text-[12px] font-medium transition-colors duration-200 ${brand === b ? "border-primary/40 bg-primary/10 text-primary" : "border-border/40 bg-card/60 text-muted-foreground backdrop-blur-xl"}`}>
+          <Button variant="ghost" key={b} aria-pressed={brand === b} onClick={() => setBrand(b)}
+            className={`min-h-[32px] shrink-0 rounded-full border px-3 py-0 text-[12px] font-medium transition-colors duration-200 ${brand === b ? "border-primary/40 bg-primary/10 text-primary" : "border-border/40 bg-card/60 text-muted-foreground backdrop-blur-xl"}`}>
             {pretty(b)}
-          </button>
+          </Button>
         ))}
       </div>
 
-      <div className="relative mt-2 divide-y divide-border/40 overflow-hidden rounded-2xl border border-border/40 bg-card/60 backdrop-blur-2xl shadow-[0_10px_30px_-18px_hsl(var(--foreground)/0.25),inset_0_1px_2px_hsl(var(--background)/0.6)]">
+      <div role="region" aria-label="Pilihan rekomendasi" tabIndex={0}
+        className="-mx-4 mt-2 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-4 pb-3 pt-1 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {loading ? (
-          [0, 1, 2].map((i) => <div key={i} className="h-[64px] animate-pulse bg-muted/30" />)
+          [0, 1, 2].map((i) => <Card key={i} aria-hidden="true" className="h-[168px] w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
+            <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
+            <div className="mt-3 flex gap-3"><div className="h-16 flex-1 animate-pulse rounded bg-muted/50" /><div className="h-16 w-16 animate-pulse rounded bg-muted/50" /></div>
+            <div className="mt-3 h-8 animate-pulse rounded bg-muted/50" />
+          </Card>)
         ) : list.length === 0 ? (
-          <p className="p-5 text-center text-[13px] text-muted-foreground">Belum ada rekomendasi.</p>
+          <p className="w-full py-5 text-center text-[13px] text-muted-foreground">Belum ada rekomendasi.</p>
         ) : (
-          list.map((it, i) => (
-            <button key={it.id} onClick={() => navigate(it.to)} className="flex min-h-[64px] w-full items-center gap-3 px-3 py-2 text-left transition-colors active:bg-muted/30">
-              <span className="w-4 shrink-0 text-center text-[11px] font-medium tabular-nums text-muted-foreground">{i + 1}</span>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted/40">
-                {it.image ? <img src={it.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <TabIcon className="h-5 w-5 text-muted-foreground" />}
+          list.map((it) => (
+            <Card key={it.id} className="flex w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start flex-col overflow-hidden rounded-xl">
+              <div className="flex flex-1 items-start gap-3 p-3">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12px] font-semibold text-primary">{pretty(it.brand)}</p>
+                  <h3 className="mt-1 break-words text-[13px] font-bold leading-snug text-foreground">{it.title}</h3>
+                </div>
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+                  {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <TabIcon className="h-8 w-8 text-muted-foreground" />}
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] text-muted-foreground">{pretty(it.brand)}</p>
-                <p className="line-clamp-2 text-[13px] font-medium leading-snug text-foreground">{it.title}</p>
+              <div className="flex min-h-[52px] items-center justify-between gap-2 border-t border-border px-3 py-2">
+                <p className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium tabular-nums text-foreground">
+                  <TabIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span>{it.price ? rp(it.price) : TABS.find((t) => t.key === tab)?.label}</span>
+                </p>
+                <Button size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
+                  className="min-h-8 shrink-0 rounded-lg bg-primary px-3 py-1 text-[12px] text-primary-foreground hover:bg-primary/90">
+                  Buka <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
               </div>
-              {it.price ? <p className="shrink-0 text-[13px] font-semibold tabular-nums text-foreground">{rp(it.price)}</p> : null}
-            </button>
+            </Card>
           ))
         )}
       </div>
 
-      <button onClick={() => navigate(tab === "ban" ? "/katalog?tab=ban" : "/katalog")}
-        className="mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-1 rounded-full border border-border/40 bg-gradient-to-b from-card/80 to-card/40 text-[13px] font-medium text-foreground backdrop-blur-xl shadow-[inset_0_1px_2px_hsl(var(--background)/0.7)]">
+      <Button variant="outline" onClick={() => navigate(tab === "ban" ? "/katalog?tab=ban" : "/katalog")}
+        className="mt-1 flex min-h-[44px] w-full items-center justify-center gap-1 text-[13px] font-medium">
         Lihat semua {TABS.find((t) => t.key === tab)?.label} <ArrowRight className="h-3.5 w-3.5" />
-      </button>
+      </Button>
 
     </section>
   );

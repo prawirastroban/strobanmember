@@ -1,6 +1,6 @@
 # Beranda: batas bawah header melengkung
 - [x] Langkah 1: sudut bawah header 22px dan bayangan tipis, hanya Beranda mobile; 16 keadaan pada 394/390/820/1280px, kedua tema dan saat digulir diperiksa dengan akun masuk. Warna, ukuran, posisi dan kontrol identik; desktop dan Katalog tetap. Screenshot diperiksa, build OK; belum dipublish.
-- [ ] Langkah 2: redesign rekomendasi kendaraan mengikuti referensi; menunggu persetujuan terpisah.
+- [x] Langkah 2: rekomendasi menjadi kartu geser horizontal dengan merek merah, judul tebal, foto kanan, pemisah dan baris harga asli/tombol Buka; tanpa promo atau harga buatan. Data asli diperiksa pada 394/390/820px, tiga kategori dan kedua tema (18 keadaan): tanpa halaman melebar atau kesalahan runtime; filter Bridgestone, Buka Ban/Oli dan Lihat semua membuka katalog sesuai tujuan. Desktop tetap menyembunyikan bagian ini; gambar diperiksa, empat tes terkait lolos, build OK. Header, query data, ranking kendaraan dan tujuan tautan tidak diubah; belum dipublish.
 
 # Katalog: garis merah di atas tab aktif
 - [x] Garis merah terpusat di atas tab aktif; posisi dan ukuran tombol identik sebelum/sesudah pada 394x729. Semua, Promo, Servis, Oli dan Ban mengganti garis serta filter sesuai URL di dua tema; 390/820/1280px tanpa halaman melebar. Gambar diperiksa, dua tes tautan katalog lolos, build OK; belum dipublish.
