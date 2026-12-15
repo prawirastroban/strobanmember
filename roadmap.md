@@ -1,3 +1,7 @@
+# Beranda: batas bawah header melengkung
+- [x] Langkah 1: sudut bawah header 22px dan bayangan tipis, hanya Beranda mobile; 16 keadaan pada 394/390/820/1280px, kedua tema dan saat digulir diperiksa dengan akun masuk. Warna, ukuran, posisi dan kontrol identik; desktop dan Katalog tetap. Screenshot diperiksa, build OK; belum dipublish.
+- [ ] Langkah 2: redesign rekomendasi kendaraan mengikuti referensi; menunggu persetujuan terpisah.
+
 # Katalog: garis merah di atas tab aktif
 - [x] Garis merah terpusat di atas tab aktif; posisi dan ukuran tombol identik sebelum/sesudah pada 394x729. Semua, Promo, Servis, Oli dan Ban mengganti garis serta filter sesuai URL di dua tema; 390/820/1280px tanpa halaman melebar. Gambar diperiksa, dua tes tautan katalog lolos, build OK; belum dipublish.
 

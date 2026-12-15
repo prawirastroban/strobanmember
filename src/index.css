@@ -38,6 +38,7 @@ All colors MUST be HSL.
     --ring: 0 100% 42%;
 
     --radius: 0.75rem;
+    --home-header-edge-shadow: 0 3px 8px -3px hsl(0 0% 0% / 0.18), inset 0 -1px 0 hsl(var(--border) / 0.35);
 
     /* Shared neutral surfaces: approved account/order card and action boxes. */
     --stroban-box-surface: linear-gradient(180deg, hsl(0 0% 100% / 0.16), hsl(0 0% 100% / 0.03));
@@ -104,6 +105,7 @@ All colors MUST be HSL.
   }
 
   .dark {
+    --home-header-edge-shadow: 0 3px 8px -3px hsl(0 0% 0% / 0.6), inset 0 -1px 0 hsl(var(--border) / 0.5);
     --stroban-box-surface: linear-gradient(180deg, hsl(0 0% 100% / 0.05), hsl(0 0% 100% / 0.01));
     --stroban-box-border: hsl(0 0% 100% / 0.16);
     --stroban-box-rim: hsl(0 0% 100% / 0.42);
@@ -2911,6 +2913,11 @@ html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn :is(svg
     pointer-events: none;
   }
   .home-scroll-shell .home-neutral-spacer { display: none; }
+  /* Homepage-only edge: preserve the fixed header's surface, controls and geometry. */
+  html body .home-scroll-shell nav.home-hero-nav.home-neutral-header {
+    border-radius: 0 0 22px 22px !important;
+    box-shadow: var(--home-header-edge-shadow) !important;
+  }
   .home-scroll-shell .home-content-scroll {
     position: fixed;
     top: calc(58px + env(safe-area-inset-top, 0px));
