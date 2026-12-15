@@ -2950,11 +2950,3 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
   background: transparent !important;
   box-shadow: none !important;
 }
-
-/* Pesanan: exclude solid order cards from decorative glass and red refraction. */
-html body .app-glass-page .pesanan-card.home-solid {
-  background: hsl(var(--card)) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-}

@@ -56,16 +56,17 @@ const formatDate = (d: string) => {
   try { return format(parseISO(d), "d MMM yyyy", { locale: idLocale }); } catch { return d; }
 };
 
-/** Kartu solid tanpa pendaran dekoratif. */
+/** Kartu kaca (glisses) dengan specular highlight. */
 const GlassCard = ({ className, children, tone = "default" }: { className?: string; children: React.ReactNode; tone?: "default" | "alert" }) => (
   <div
     className={cn(
-      "pesanan-card home-solid relative overflow-hidden rounded-lg border bg-card shadow-none",
+      "relative overflow-hidden rounded-[20px] border bg-card/60 backdrop-blur-2xl",
+      "shadow-[0_20px_50px_-20px_hsl(var(--foreground)/0.18),inset_0_1px_2px_hsl(var(--background)/0.6)]",
       tone === "alert" ? "border-primary/40" : "border-border/60",
       className,
     )}
   >
-    {children}
+    <div className="relative">{children}</div>
   </div>
 );
 
@@ -240,7 +241,7 @@ const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; h
 
   return (
     <GlassCard tone={needsApproval ? "alert" : "default"}>
-      <button onClick={() => navigate(detailPath)} className="block w-full rounded-lg p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-inset">
+      <button onClick={() => navigate(detailPath)} className="block w-full p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[28px]">
         <div className="flex items-start gap-3">
           <div className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl",
             cancelled ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary")}>
