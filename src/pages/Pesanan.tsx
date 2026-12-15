@@ -149,9 +149,9 @@ const Pesanan = () => {
       <h1 className="mx-auto hidden max-w-3xl px-5 pt-4 text-xl font-semibold tracking-tight text-foreground lg:block">
         Pesanan
       </h1>
-      <main id="main" className="relative mx-auto mt-1 max-w-3xl bg-transparent pb-28">
+      <main id="main" className="relative mx-auto max-w-3xl bg-transparent pb-28">
         {/* Tabs garis bawah */}
-        <div role="tablist" className="flex gap-6 border-b border-border/60 px-5 pt-3">
+        <div role="tablist" className="flex gap-6 border-b border-border/60 px-5 pt-1">
           {[
             { key: "aktif", label: "Pesanan Aktif", count: active.length },
             { key: "riwayat", label: "Riwayat", count: history.length },
@@ -173,7 +173,7 @@ const Pesanan = () => {
         </div>
 
         {/* Filter kendaraan */}
-        <div className="px-4 pt-3">
+        <div className="px-4 pt-2">
         {plates.length > 1 && (
           <div className="relative -mx-4 mb-3 flex gap-2 overflow-x-auto bg-muted/40 px-4 py-2.5">
             {["all", ...plates].map((p) => (
@@ -202,15 +202,15 @@ const Pesanan = () => {
               </Button>
             </GlassCard>
           ) : list.length === 0 ? (
-            <div className="px-2 py-8 text-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full glisses-tile text-primary">
+            <div className="rounded-[20px] border border-border/60 bg-card px-4 py-5 text-center">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 {tab === "aktif" ? <Car className="h-7 w-7" /> : <HistoryIcon className="h-7 w-7" />}
               </div>
               <p className="text-base font-semibold">Belum ada pesanan nih</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {tab === "aktif" ? "Yuk booking servis di Bengkel Mobil Stroban" : "Servis selesai akan tampil di sini beserta SPK digital"}
               </p>
-              <Button onClick={() => navigate("/booking")} className="mt-5 h-12 w-full rounded-2xl bg-gradient-to-b from-primary to-primary/80 text-sm font-semibold shadow-[0_10px_24px_-10px_hsl(var(--primary)/0.7),inset_0_2px_4px_hsl(0_0%_100%/0.35)]">Pesan Servis</Button>
+              <Button onClick={() => navigate("/booking")} className="mt-4 h-11 w-full rounded-2xl text-sm font-semibold">Pesan Servis</Button>
             </div>
           ) : (
             list.map((b) => (
@@ -219,11 +219,11 @@ const Pesanan = () => {
           )}
         </div>
 
-        <div className="relative mt-4 grid grid-cols-2 gap-2">
-          <Button asChild variant="outline" className="min-h-11 gap-2 rounded-2xl">
+        <div className="relative mt-2.5 grid grid-cols-2 gap-2">
+          <Button asChild variant="outline" className="min-h-11 gap-2 rounded-2xl bg-card">
             <Link to="/reminder-service"><BellRing className="h-4 w-4" /> Pengingat Servis</Link>
           </Button>
-          <Button asChild variant="outline" className="min-h-11 gap-2 rounded-2xl">
+          <Button asChild variant="outline" className="min-h-11 gap-2 rounded-2xl bg-card">
             <Link to="/profile/history-perawatan"><HistoryIcon className="h-4 w-4" /> Kesehatan Mobil</Link>
           </Button>
         </div>
