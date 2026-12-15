@@ -1,3 +1,6 @@
+# Beranda: Stroban Box tombol Lihat semua katalog
+- [ ] Gaya bersama sudah dipasang pada tombol, tetapi pemeriksaan menemukan aturan kaca umum masih menimpa permukaan, garis bawah dan bayangan; ukuran, posisi dan warna teks tetap. Build OK, dua tes peringkat lolos. Menunggu persetujuan untuk penyesuaian gaya khusus tombol ini, tanpa perbaikan lanjutan otomatis.
+
 # Beranda: tombol Buka lebih kecil
 - [x] Tombol Buka diperkecil dan jaraknya dirapatkan; placeholder mengikuti susunan kartu. Data asli diperiksa pada 394/390/820px di kedua tema: tombol sekitar 28px, gambar utuh, tanpa halaman melebar atau kesalahan runtime; Buka membuka katalog, desktop tetap. Dua tes peringkat lolos, build OK; belum dipublish.
 

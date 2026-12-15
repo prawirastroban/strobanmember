@@ -93,8 +93,8 @@ const TrustStrip = () => {
         )}
       </div>
 
-      <Button variant="outline" onClick={() => navigate("/katalog")}
-        className="mt-1 flex min-h-[44px] w-full items-center justify-center gap-1 text-[13px] font-medium">
+      <Button variant="ghost" onClick={() => navigate("/katalog")}
+        className="stroban-box mt-1 flex min-h-[44px] w-full items-center justify-center gap-1 rounded-xl border border-border text-[13px] font-medium">
         Lihat semua katalog <ArrowRight className="h-3.5 w-3.5" />
       </Button>
 
