@@ -112,15 +112,15 @@ const MobileHomeHeader = () => {
               ); })()}
               {tier && (
                 <div className="mt-3">
-                  <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="h-[5px] border-0 bg-muted" />
                   {tier.nextTierName && tier.pointsToNext != null ? (
-                    <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
+                    <p className="text-[11px] leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
                   ) : (
-                    <p className="mt-2 flex w-fit max-w-full items-center gap-1 rounded-md bg-success/10 px-1.5 py-1 text-[11px] font-medium leading-snug text-success">
+                    <p className="flex w-fit max-w-full items-center gap-1 rounded-md bg-success/10 px-1.5 py-1 text-[11px] font-medium leading-snug text-success">
                       <span className="inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-success text-success-foreground"><Check aria-hidden className="h-2 w-2" /></span>
                       <span className="min-w-0">Tier {tier.tierName} · Level Maks</span>
                     </p>
                   )}
+                  <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="mt-2 h-[5px] border-0 bg-muted" />
                 </div>
               )}
               </div>
@@ -151,14 +151,15 @@ const MobileHomeHeader = () => {
 
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
             <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-transparent pl-md">
-              <div className="flex min-w-0 flex-col gap-0.5 text-[11px] leading-snug">
+              {/* Baris kanan mengikuti baris kiri: nama mobil = "Selamat datang", pelat + Ganti = baris nama akun */}
+              <div className="flex min-w-0 flex-col text-[11px] leading-snug">
                 {vehicle ? (
                   <>
                     <p className="flex min-w-0 translate-y-[calc(0.25rem+4px)] items-center gap-1 font-medium text-foreground">
                       <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
                     </p>
-                    <div className="flex min-w-0 mt-2 translate-y-1 items-center justify-between gap-1.5">
+                    <div className="mb-[15px] mt-1.5 flex h-[calc(15px*1.375)] min-w-0 translate-y-[calc(0.25rem+4px)] items-center justify-between gap-1.5">
                       <span className="min-w-0 truncate text-muted-foreground">{vehicle.license_plate}</span>
                       <Button
                         variant="outline"
@@ -175,7 +176,7 @@ const MobileHomeHeader = () => {
                 ) : (
                   <>
                     <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>
-                    <Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="h-[22px] min-h-0 px-2 text-[11px]">Tambah</Button>
+                    <Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="mt-0.5 h-[22px] min-h-0 px-2 text-[11px]">Tambah</Button>
                   </>
                 )}
               </div>

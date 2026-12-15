@@ -45,3 +45,4 @@
 - Recommendation Buka actions use catalogProductPath for each item's stable ID and a scoped Stroban Box inset rim/shadow without a physical border; this preserves compact button geometry and leaves other primary buttons unchanged.
 - Scope the recommendation catalog action's screen-only paint override to its section heading; use shared card tokens without changing geometry so legacy glass rules cannot override this button or affect other controls.
 - Scope tire search and quick-filter paint to tire-smart-search with shared surface tokens and theme-aware text; this prevents legacy glass overrides from muting inactive filters without changing catalog behavior.
+- Home account card rows align across columns: the vehicle name shares the greeting row's offset and line box, and the plate/Ganti row shares the account-name row's margin, height and offset with a compensating bottom margin; change both columns together so the card height and alignment stay fixed.
