@@ -126,7 +126,7 @@ const MobileHomeHeader = () => {
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
               <div className="relative grid grid-cols-2 gap-2 border-t border-border pt-1.5 home-loyalty-split">
-                <span aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-border" />
+                <span aria-hidden className="pointer-events-none absolute bottom-0 left-[calc(50%-6px)] top-0 w-px -translate-x-1/2 bg-border" />
                 <Button
                   variant="outline"
                   type="button"
@@ -167,7 +167,7 @@ const MobileHomeHeader = () => {
                         aria-label="Ganti kendaraan"
                         disabled={vehicleLoading}
                         onClick={() => setSheet(true)}
-                        className="home-account-action h-[22px] min-h-0 w-fit shrink-0 gap-0.5 rounded-full px-1.5 text-[10px] font-normal text-primary"
+                        className="home-account-action h-[22px] min-h-0 w-fit shrink-0 gap-0.5 rounded-lg px-1.5 text-[10px] font-normal text-primary"
                       >
                         <Pencil className="!h-[9px] !w-[9px]" />Ganti
                       </Button>
@@ -189,7 +189,7 @@ const MobileHomeHeader = () => {
                 <div className="mt-1.5 h-[48px] w-full min-w-0 translate-y-0.5 shrink-0">
                   {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
-                <Button variant="outline" size="sm" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="home-account-action mt-auto h-[26px] min-h-0 w-fit max-w-full shrink-0 self-end gap-1 rounded-full px-2 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
+                <Button variant="outline" size="sm" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="home-account-action mt-auto h-[26px] min-h-0 w-fit max-w-full shrink-0 self-end gap-1 rounded-lg px-2 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
               </div>
             </div>
           </div>
