@@ -1,3 +1,6 @@
+# Gaya item pilihan: pencarian dan navigasi bawah
+- [x] Bayangan bevel bersama diterapkan pada pencarian, dock bawah dan tombol Booking. Perbandingan sebelum/sesudah pada 394/390/820/1280px di kedua tema: warna, latar, bentuk, ukuran, posisi, teks dan ikon identik, tanpa halaman melebar. Pencarian oli membuka katalog dengan query yang sama; Cabang dan Booking membuka halaman yang benar, tanpa kesalahan runtime. Delapan tes terkait lolos, build OK; belum dipublish.
+
 # Standar kartu dan tombol netral
 - [x] Gaya kartu akun/Pesanan dan tombol Poin/Voucher menjadi default Card dan Button outline/box melalui token bersama serta utility stroban-box/stroban-btn-box. Akun masuk diperiksa pada 390x844, 820x1180, dan 1280x1800 di dua tema: tanpa halaman melebar atau kesalahan runtime; empat tombol akun tetap identik, Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat. Dua tes kartu lolos, build OK; fungsi, data, CTA merah tidak diubah dan efek bersama dibatasi ke layar. Dokumen PDF tidak diperiksa langsung; belum dipublish.
 

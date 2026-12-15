@@ -2800,6 +2800,16 @@ html:not(.dark) body nav[aria-label="Navigasi utama"] .lg-dock > button[aria-cur
   color: hsl(var(--foreground)) !important;
 }
 
+/* Selected search/dock/booking surfaces: bevel only, preserving all colors
+   and geometry, including the solid homepage search and primary booking CTA. */
+@media screen {
+  html body label.home-catalog-search.home-solid.home-solid,
+  html body nav[aria-label="Navigasi utama"] .lg-dock.lg-dock,
+  html body nav[aria-label="Navigasi utama"] button[aria-label="Booking"] {
+    box-shadow: var(--stroban-button-shadow) !important;
+  }
+}
+
 /* Neutral homepage header only; other pages retain their red headers. */
 html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn,
 html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn :is(svg, span) {

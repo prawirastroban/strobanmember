@@ -38,3 +38,4 @@
 - Home category tiles use the existing glisses-tile surface marker while svc3d-tile owns their geometry, so order-card styling cannot move the icons, labels or tilted boxes.
 - The home account card keeps its divider lines (column seam, above Poin/Voucher, between the two buttons, above the SPK history) on border tokens; the Poin/Voucher seam is a positioned span inside the split container so content-sized buttons cannot move or drop it.
 - Shared Card defaults use stroban-box and neutral Button outline/box variants use stroban-btn-box with global surface tokens; keep sizing and business behavior independent, exclude solid/primary/booking-selection surfaces, and restrict shared effects to screen media to protect printed documents.
+- Apply the shared bevel shadow only to the home search, bottom dock and booking CTA through scoped screen selectors; retain their existing solid colors, geometry and navigation behavior.
