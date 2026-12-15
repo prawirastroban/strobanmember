@@ -1,3 +1,6 @@
+# Beranda: tombol kartu akun dan posisi pelat nomor (15 Des)
+- [x] Pelat nomor dan Ganti diturunkan 4px; empat tombol terpilih menjadi kapsul berbingkai netral selebar isinya. Akun masuk diperiksa pada 394/390/820px di kedua tema: teks utuh, tanpa halaman melebar atau kesalahan runtime; Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat. Kartu mobile tetap tidak tampil di desktop; dua tes kartu lolos, build OK. Data dan navigasi tidak diubah; belum dipublish.
+
 # Beranda: gaya box 3D mengikuti kartu Pesanan (15 Des)
 - [x] Empat box kategori memakai permukaan kaca bersama seperti kartu Pesanan dan sudut 20px; pemeriksaan akun masuk pada 394x729 di kedua tema membuktikan ukuran, posisi, kemiringan, gambar, label, dan jarak identik sebelum/sesudah. Gambar tampil, tombol Oli membuka kategori katalog yang benar, tanpa halaman melebar atau kesalahan runtime; build OK. Hanya gaya berubah; belum dipublish.
 

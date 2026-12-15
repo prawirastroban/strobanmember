@@ -123,23 +123,23 @@ const MobileHomeHeader = () => {
               )}
               </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="grid grid-cols-2 divide-x divide-border border-t border-border home-loyalty-split">
+              <div className="grid grid-cols-2 gap-2 border-t border-border pt-1.5 home-loyalty-split">
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   type="button"
                   onClick={() => openLoyalty("/loyalty")}
                   aria-label={`Poin saya: ${poinLabel}`}
-                  className="h-auto min-h-[44px] min-w-0 flex-col items-center justify-center gap-0 rounded-none px-1 py-1.5 text-center active:opacity-70"
+                  className="home-account-action h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-full px-2 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
                   <span className="mt-1 text-[13px] font-semibold leading-none tabular-nums text-foreground">{poinLabel}</span>
                 </Button>
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   type="button"
                   onClick={() => openLoyalty("/loyalty?tab=vouchers")}
                   aria-label={`Voucher saya: ${voucherLabel}`}
-                  className="h-auto min-h-[44px] min-w-0 flex-col items-center justify-center gap-0 rounded-none px-1 py-1.5 text-center active:opacity-70"
+                  className="home-account-action h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-full px-2 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
                   <span className="mt-1 text-[13px] font-semibold leading-none tabular-nums text-foreground">{voucherLabel}</span>
@@ -156,14 +156,15 @@ const MobileHomeHeader = () => {
                       <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
                     </p>
-                    <div className="flex min-w-0 translate-y-1 items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 translate-y-2 items-center justify-between gap-1.5">
                       <span className="min-w-0 truncate text-muted-foreground">{vehicle.license_plate}</span>
                       <Button
-                        variant="ghost"
+                        variant="outline"
+                        size="sm"
                         aria-label="Ganti kendaraan"
                         disabled={vehicleLoading}
                         onClick={() => setSheet(true)}
-                        className="h-[22px] min-h-0 shrink-0 gap-0.5 rounded-lg border border-border/60 bg-card px-1.5 text-[10px] font-normal shadow-[inset_0_1px_2px_hsl(var(--background)/0.8)]"
+                        className="home-account-action h-[22px] min-h-0 w-fit shrink-0 gap-0.5 rounded-full px-1.5 text-[10px] font-normal"
                       >
                         <Pencil className="!h-[9px] !w-[9px]" />Ganti
                       </Button>
@@ -185,7 +186,7 @@ const MobileHomeHeader = () => {
                 <div className="mt-1.5 h-[48px] w-full min-w-0 translate-y-0.5 shrink-0">
                   {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
-                <Button variant="ghost" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="mt-auto h-[26px] min-h-0 w-full shrink-0 justify-end gap-0 px-0 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
+                <Button variant="outline" size="sm" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="home-account-action mt-auto h-[26px] min-h-0 w-fit max-w-full shrink-0 self-end gap-1 rounded-full px-2 text-[11px] font-normal text-foreground">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
               </div>
             </div>
           </div>
