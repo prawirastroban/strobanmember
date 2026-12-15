@@ -2550,6 +2550,36 @@ html:not(.dark) body :is(.app-glass-page :is(article,.rounded-2xl,.rounded-xl,.r
 html:not(.dark) body :is(.app-glass-page,.web-glass,.home-canvas) :is([class*="rounded"][class*="border"],.glisses-tile,[class*="bg-card"],[class*="backdrop-blur"]):not(.home-solid):not(.home-solid *):not(.catalog-badge-glass):not(nav):not(nav *):not(button):not(.bg-primary){background:linear-gradient(180deg,hsl(0 0% 100%/.16),hsl(0 0% 100%/.03)) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
 html.dark body :is(.app-glass-page,.web-glass,.home-canvas) :is([class*="rounded"][class*="border"],.glisses-tile,[class*="bg-card"],[class*="backdrop-blur"]):not(.home-solid):not(.home-solid *):not(.catalog-badge-glass):not(nav):not(nav *):not(button):not(.bg-primary){background:linear-gradient(180deg,hsl(0 0% 100%/.05),hsl(0 0% 100%/.01)) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
 
+/* Kartu akun & kendaraan di Beranda: meniru gaya kartu kaca Pesanan.
+   Aturan glass global sudah memberi latar gradien + blur yang sama, jadi di sini
+   hanya sudut, garis tepi, dan bayangan yang disamakan. Tata letak & posisi tidak berubah. */
+html body .home-account-card.home-account-card,
+html body .app-glass-page .home-account-card.home-account-card,
+html body .web-glass .home-account-card.home-account-card,
+html body .home-canvas .home-account-card.home-account-card,
+html:not(.dark) body .home-account-card.home-account-card,
+html:not(.dark) body .app-glass-page .home-account-card.home-account-card,
+html:not(.dark) body .web-glass .home-account-card.home-account-card,
+html:not(.dark) body .home-canvas .home-account-card.home-account-card {
+  border-radius: 20px !important;
+  border: 1px solid hsl(0 0% 0% / 0.08) !important;
+  border-top: 1.5px solid hsl(0 0% 100%) !important;
+  box-shadow: inset 0 1px 2px hsl(0 0% 100% / 0.95), 0 6px 16px -8px hsl(0 0% 0% / 0.2) !important;
+}
+html.dark body .home-account-card.home-account-card,
+html.dark body .app-glass-page .home-account-card.home-account-card,
+html.dark body .web-glass .home-account-card.home-account-card,
+html.dark body .home-canvas .home-account-card.home-account-card,
+html.dark body .dark .home-account-card.home-account-card,
+html.dark body .dark .app-glass-page .home-account-card.home-account-card,
+html.dark body .dark .web-glass .home-account-card.home-account-card,
+html.dark body .dark .home-canvas .home-account-card.home-account-card {
+  border-radius: 20px !important;
+  border: 1px solid hsl(0 0% 100% / 0.16) !important;
+  border-top: 1.5px solid hsl(0 0% 100% / 0.42) !important;
+  box-shadow: inset 0 1px 2px hsl(0 0% 100% / 0.22), 0 12px 26px -12px hsl(0 0% 0% / 0.8) !important;
+}
+
 /* Beranda: keep red header unscrolled (exclude from glass card override) */
 @media (max-width:1023px){
   html body nav.home-hero-nav:not([data-scrolled="true"]){background:hsl(var(--primary)) !important;background-image:none !important;border-color:transparent !important;box-shadow:none !important;}

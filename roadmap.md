@@ -1,3 +1,6 @@
+# Beranda: kartu akun & kendaraan memakai gaya kartu Pesanan (15 Des)
+- [x] Kartu info akun & kendaraan di Beranda melepas penanda putih solid dan memakai permukaan kaca yang sama dengan kartu di halaman Pesanan: sudut 20px, garis tepi dan bayangan disamakan lewat penanda .home-account-card di index.css; tombol "Ganti" kendaraan ikut jadi kotak membulat berbingkai. Tata letak, posisi, jarak, dan isi kartu tidak diubah. Akun masuk diperiksa pada 394x729 di tema terang dan gelap: gaya kartu terukur identik dengan kartu Pesanan (gradien latar, bayangan, radius, warna garis tepi sama persis), tanpa overflow horizontal, tanpa kesalahan runtime; build OK. Box 3D kategori belum disentuh (langkah terpisah); belum dipublish.
+
 # Pesanan: kembalikan kartu kaca, hilangkan bayangan merah (15 Des)
 - [x] Kartu pesanan dikembalikan ke gaya kaca sebelumnya (sudut 20px, latar kaca, bayangan netral, fokus ring asli); hanya lapisan gradien merah di dalam kartu yang dihapus, dan aturan kartu solid di index.css dicabut. Data, tab, filter, header, dan tautan tetap.
 

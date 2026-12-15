@@ -90,7 +90,7 @@ const MobileHomeHeader = () => {
   return (
     <section className="relative" aria-label="Informasi akun">
       <div className="px-4 pt-2 relative z-30">
-        <div className="home-solid relative overflow-hidden rounded-2xl border border-border/60 bg-card p-md shadow-none">
+        <div className="home-account-card relative overflow-hidden rounded-[20px] border border-border/60 bg-card/60 p-md backdrop-blur-2xl shadow-[0_20px_50px_-20px_hsl(var(--foreground)/0.18),inset_0_1px_2px_hsl(var(--background)/0.6)]">
           <div className="grid grid-cols-2 gap-0">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
             <div className="flex min-w-0 flex-col justify-between gap-2 pr-md">
@@ -163,7 +163,7 @@ const MobileHomeHeader = () => {
                         aria-label="Ganti kendaraan"
                         disabled={vehicleLoading}
                         onClick={() => setSheet(true)}
-                        className="h-[22px] min-h-0 shrink-0 gap-0.5 rounded-full border border-border/60 px-1.5 text-[10px] font-normal"
+                        className="h-[22px] min-h-0 shrink-0 gap-0.5 rounded-lg border border-border/60 bg-card px-1.5 text-[10px] font-normal shadow-[inset_0_1px_2px_hsl(var(--background)/0.8)]"
                       >
                         <Pencil className="!h-[9px] !w-[9px]" />Ganti
                       </Button>
