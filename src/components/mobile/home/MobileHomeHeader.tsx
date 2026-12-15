@@ -83,6 +83,7 @@ const MobileHomeHeader = () => {
   }, [user?.id, vehicle?.id, attempt]);
   const chartData = homeSpkHistory(spkRows);
   const tier = loyalty?.tier;
+  const barPercent = loyalty?.pointsBarPercent ?? null;
   const openLoyalty = (path: string) => user ? navigate(path) : openLoginDialog(path);
   const poinLabel = user ? loyalty?.balance.toLocaleString("id-ID") ?? "–" : "0";
   const voucherLabel = user ? vouchers ?? "–" : "0";
@@ -110,8 +111,11 @@ const MobileHomeHeader = () => {
                   <Icon aria-hidden className={`h-5 w-5 ${TIER_ICON_COLOR[tier.tier]}`} />
                 </span>
               ); })()}
+              </div>
+              {/* Info tier + bar menempel 8 px di atas tombol Poin & Voucher */}
+              <div className="flex min-w-0 flex-col">
               {tier && (
-                <div className="mt-3">
+                <div className="mb-px">
                   {tier.nextTierName && tier.pointsToNext != null ? (
                     <p className="text-[11px] leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
                   ) : (
@@ -120,10 +124,9 @@ const MobileHomeHeader = () => {
                       <span className="min-w-0">Tier {tier.tierName} · Level Maks</span>
                     </p>
                   )}
-                  <Progress value={tier.progressPercent} aria-label="Progres tier loyalti" aria-valuenow={tier.progressPercent} className="mt-2 h-[5px] border-0 bg-muted" />
+                  {barPercent != null && <Progress value={barPercent} aria-label="Saldo poin terhadap target" aria-valuenow={barPercent} className="mt-2 h-[5px] border-0 bg-muted" />}
                 </div>
               )}
-              </div>
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
               <div className="relative grid grid-cols-2 gap-2 border-t border-transparent pt-1.5 home-loyalty-split">
                 <Button
@@ -146,6 +149,7 @@ const MobileHomeHeader = () => {
                   <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
                   <span className={`mt-1 text-[13px] font-semibold leading-none tabular-nums ${voucherAktif ? "text-foreground" : "text-muted-foreground"}`}>{voucherLabel}</span>
                 </Button>
+              </div>
               </div>
             </div>
 

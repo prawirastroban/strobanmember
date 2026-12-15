@@ -17,6 +17,25 @@ export interface LoyaltyTierConfigEntry {
 
 export interface LoyaltyTierConfig {
   tiers: LoyaltyTierConfigEntry[];
+  /** Saldo poin yang membuat bar kartu akun Beranda terisi penuh. */
+  balanceBarTarget: number;
+}
+
+export const DEFAULT_BALANCE_BAR_TARGET = 1000;
+export const MAX_BALANCE_BAR_TARGET = 999999999;
+
+export const isValidBalanceBarTarget = (value: unknown): value is number =>
+  typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= MAX_BALANCE_BAR_TARGET;
+
+/** Persentase isi bar: saldo poin dibagi target, dibatasi 0–100 dengan satu desimal. */
+export function pointsBarPercent(balance: number, target: number): number {
+  if (!Number.isFinite(balance) || !isValidBalanceBarTarget(target)) return 0;
+  return Math.round(Math.max(0, Math.min(100, (balance / target) * 100)) * 10) / 10;
+}
+
+export function parsePointsBarPercent(value: unknown): number | null {
+  if (!isRecord(value) || typeof value.percent !== "number" || !Number.isFinite(value.percent)) return null;
+  return Math.max(0, Math.min(100, value.percent));
 }
 
 export interface LoyaltyTierSummary {
@@ -36,6 +55,7 @@ export const DEFAULT_LOYALTY_TIER_CONFIG: LoyaltyTierConfig = {
     { code: "gold", minPoints: 500, color: "#B8892B", benefits: [] },
     { code: "diamond", minPoints: 2000, color: "#2563EB", benefits: [] },
   ],
+  balanceBarTarget: DEFAULT_BALANCE_BAR_TARGET,
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -81,7 +101,11 @@ export function parseLoyaltyTierConfig(value: unknown): LoyaltyTierConfig | null
     return null;
   }
 
-  return { tiers };
+  const rawTarget = value.balance_bar_target;
+  if (rawTarget === undefined) return { tiers, balanceBarTarget: DEFAULT_BALANCE_BAR_TARGET };
+  if (!isValidBalanceBarTarget(rawTarget)) return null;
+
+  return { tiers, balanceBarTarget: rawTarget };
 }
 
 export function serializeLoyaltyTierConfig(config: LoyaltyTierConfig): Json {
@@ -92,6 +116,7 @@ export function serializeLoyaltyTierConfig(config: LoyaltyTierConfig): Json {
       color,
       benefits,
     })),
+    balance_bar_target: config.balanceBarTarget,
   };
 }
 

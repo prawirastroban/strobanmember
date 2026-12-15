@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { parseLoyaltyTierSummary, type LoyaltyTierSummary } from "@/lib/loyaltyTier";
+import { parseLoyaltyTierSummary, parsePointsBarPercent, type LoyaltyTierSummary } from "@/lib/loyaltyTier";
 
 interface LoyaltyTierData {
   balance: number;
   tier: LoyaltyTierSummary;
+  /** Isi bar saldo poin (0–100) dari server; null bila gagal dimuat. */
+  pointsBarPercent: number | null;
 }
 
 export function useLoyaltyTier() {
@@ -29,9 +31,10 @@ export function useLoyaltyTier() {
     const load = async () => {
       setLoading(true);
       setError(null);
-      const [tierResult, balanceResult] = await Promise.all([
+      const [tierResult, balanceResult, barResult] = await Promise.all([
         supabase.rpc("get_my_loyalty_tier"),
         supabase.from("loyalty_points").select("total_points").eq("user_id", user.id).maybeSingle(),
+        supabase.rpc("get_my_points_bar"),
       ]);
 
       if (!active) return;
@@ -54,7 +57,12 @@ export function useLoyaltyTier() {
         return;
       }
 
-      setData({ balance: balanceResult.data?.total_points ?? 0, tier });
+      const pointsBarPercent = barResult.error ? null : parsePointsBarPercent(barResult.data);
+      if (pointsBarPercent === null) {
+        console.error("[useLoyaltyTier] bar poin gagal dimuat", barResult.error?.message ?? "format tidak valid");
+      }
+
+      setData({ balance: balanceResult.data?.total_points ?? 0, tier, pointsBarPercent });
       setLoading(false);
     };
 

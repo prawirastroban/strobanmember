@@ -8,6 +8,9 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DEFAULT_LOYALTY_TIER_CONFIG,
+  MAX_BALANCE_BAR_TARGET,
+  isValidBalanceBarTarget,
+  pointsBarPercent,
   LOYALTY_TIER_COLORS,
   LOYALTY_TIER_SETTING_KEY,
   parseLoyaltyTierConfig,
@@ -82,6 +85,7 @@ const LoyaltyTierSettings = () => {
 
   const updateTier = (code: LoyaltyTierCode, changes: Partial<LoyaltyTierConfig["tiers"][number]>) => {
     setConfig((current) => ({
+      ...current,
       tiers: current.tiers.map((tier) => (tier.code === code ? { ...tier, ...changes } : tier)),
     }));
   };
@@ -102,8 +106,13 @@ const LoyaltyTierSettings = () => {
       toast.error("Ambang poin harus bilangan bulat berurutan.");
       return;
     }
+    if (!isValidBalanceBarTarget(config.balanceBarTarget)) {
+      toast.error("Target poin bar harus bilangan bulat minimal 1.");
+      return;
+    }
 
     const savedConfig: LoyaltyTierConfig = {
+      balanceBarTarget: config.balanceBarTarget,
       tiers: config.tiers.map((tier) => ({
         ...tier,
         benefits: benefitText[tier.code]
@@ -224,6 +233,29 @@ const LoyaltyTierSettings = () => {
                 </section>
               ))}
             </div>
+
+            <section className="space-y-3 rounded-xl border p-4">
+              <div className="space-y-1">
+                <Label htmlFor="balance-bar-target">Target poin bar</Label>
+                <Input
+                  id="balance-bar-target"
+                  type="number"
+                  min={1}
+                  max={MAX_BALANCE_BAR_TARGET}
+                  step={1}
+                  value={config.balanceBarTarget}
+                  onChange={(event) =>
+                    setConfig((current) => ({ ...current, balanceBarTarget: Number(event.target.value) }))
+                  }
+                  className="h-[3.125rem] rounded-full px-4 md:max-w-xs"
+                />
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Bar merah di kartu akun Beranda terisi penuh saat saldo Poin pelanggan mencapai angka ini.
+                {isValidBalanceBarTarget(config.balanceBarTarget) &&
+                  ` Contoh: saldo ${Math.round(config.balanceBarTarget / 2).toLocaleString("id-ID")} poin mengisi ${pointsBarPercent(Math.round(config.balanceBarTarget / 2), config.balanceBarTarget).toLocaleString("id-ID")}% bar.`}
+              </p>
+            </section>
 
             <div className="flex justify-end">
               <Button type="button" onClick={saveConfig} disabled={saving} className="h-[3.125rem] gap-2 rounded-full px-4">

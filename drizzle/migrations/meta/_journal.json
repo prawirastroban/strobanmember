@@ -211,6 +211,13 @@
       "when": 1797068896978,
       "tag": "0029_get_catalog_favorite_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797353939951,
+      "tag": "0030_add_points_bar_function",
+      "breakpoints": true
     }
   ]
 }

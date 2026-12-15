@@ -4184,6 +4184,7 @@ export type Database = {
         }[]
       }
       get_my_loyalty_tier: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_my_points_bar: { Args: Record<PropertyKey, never>; Returns: Json }
       get_public_booking_by_token: {
         Args: { _token: string }
         Returns: {
