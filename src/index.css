@@ -2781,9 +2781,12 @@ html.dark body label.home-catalog-search.home-solid {
   /* Only the recommendation catalog action overrides legacy glass paint.
      Keep control geometry and all other buttons unchanged. */
   html body section:has(> #reco-title) button.recommendation-open {
-    background: hsl(var(--primary)) !important;
-    color: hsl(var(--primary-foreground)) !important;
-    box-shadow: none !important;
+    background: var(--stroban-box-surface) !important;
+    color: hsl(var(--foreground)) !important;
+    border: 0 !important;
+    box-shadow: inset 0 0 0 1px var(--stroban-box-border), inset 0 1px 0 var(--stroban-box-rim), var(--stroban-box-shadow) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
   html body section:has(> #reco-title) .recommendation-media {
     background: hsl(var(--muted) / 0.3) !important;

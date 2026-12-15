@@ -78,10 +78,10 @@ const TrustStrip = () => {
               <div className="flex items-start gap-3 p-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
-                  <h3 className="mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
+                  <h3 className="relative -top-1 mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
                   {it.price != null && <p className="mt-1 text-[12px] font-medium tabular-nums text-foreground">{rp(it.price)}</p>}
-                  <Button size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                    className="recommendation-open mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
+                  <Button variant="ghost" size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
+                    className="recommendation-open stroban-box mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
                     Buka <ArrowRight className="h-3 w-3" />
                   </Button>
                 </div>

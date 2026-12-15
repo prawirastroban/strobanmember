@@ -1,3 +1,6 @@
+# Beranda: Stroban Box Buka dan nama produk naik
+- [ ] Stroban Box Buka sudah diterapkan, tetapi pemeriksaan 393px menemukan nama naik 3,625 px (skala rem) dan tombol menyusut sekitar 2 px karena garis fisik sebelumnya. Tujuh tes fungsi lolos dan build OK. Berhenti tanpa perbaikan berulang; perlu persetujuan koreksi nilai posisi menjadi tepat 4 px dan pemulihan garis fisik agar ukuran tetap. File: TrustStrip.tsx dan src/index.css; tanpa perubahan tabel, data, gambar, harga atau tujuan produk. Pekerjaan lama di luar persetujuan ini tetap terpisah.
+
 # Detail produk: ikon favorit merah saat aktif
 - [x] Hanya ikon hati yang terisi merah saat favorit aktif dan outline netral saat tidak aktif; permukaan tombol tetap netral, ukuran/posisi dan fungsi simpan favorit tidak diubah. Akun uji masuk diperiksa pada 393/390/820/1280px di kedua tema: klik menyimpan favorit, muat ulang mempertahankan pilihan, klik ulang menghapusnya; ukuran dan permukaan tetap, tanpa halaman melebar/runtime error. Screenshot diperiksa, dua tes tautan lolos, build OK; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap menunggu persetujuan terpisah.
 
