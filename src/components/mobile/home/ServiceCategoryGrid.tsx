@@ -181,7 +181,7 @@ const ServiceCategoryGrid = () => {
                   aria-label={cat.label}
                 >
                   <div className="svc3d-stage relative w-full" style={{ aspectRatio: "1 / 1" }}>
-                    <div aria-hidden className="svc3d-tile" />
+                    <div aria-hidden className="svc3d-tile glisses-tile" />
                     {art ? (
                       <img
                         src={art}
