@@ -2725,6 +2725,11 @@ html body .home-account-card button.home-account-action {
   box-shadow: inset 0 1px 2px hsl(var(--background) / 0.6), 0 4px 10px -6px hsl(var(--foreground) / 0.18) !important;
 }
 
+/* Poin & Voucher: neat rounded boxes instead of full capsules. */
+html body .home-account-card button.home-account-stat {
+  border-radius: 12px !important;
+}
+
 /* Dark mode: the bottom dock drops the forced light surface and follows the dark
    theme — dark glass, gray idle icons, white icon + label on the active tab. */
 html.dark body nav[aria-label="Navigasi utama"] {

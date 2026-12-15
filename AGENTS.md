@@ -34,5 +34,5 @@
 - Product detail uses Navbar headerActions for a solid neutral back/share-only header, keeping controls outside media and preserving shared navigation elsewhere; media renders at its natural ratio with auto height; keep product headings below it and round the lower media corners without borders or shadows. Information surfaces use card/border tokens over a contrasting page surface so boxes remain distinct in both themes.
 
 - The home account and vehicle card opts into the shared order-card glass surface through its own marker class instead of the solid-home-surface marker, so both cards stay visually identical in both themes; keep the marker when restyling either card.
-- Scope content-sized account action capsules to the home-account-action marker so global glass rules cannot stretch or recolor other buttons.
+- Scope content-sized account actions to the home-account-action marker (capsules) and its home-account-stat variant (rounded boxes) so global glass rules cannot stretch or recolor other buttons.
 - Home category tiles use the existing glisses-tile surface marker while svc3d-tile owns their geometry, so order-card styling cannot move the icons, labels or tilted boxes.

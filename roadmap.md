@@ -1,3 +1,6 @@
+# Beranda: turunkan pelat nomor, teks merah, kotak Poin/Voucher, hapus garis pemisah (15 Des)
+- [ ] Pelat nomor & Ganti diturunkan lagi (mt-2 + translate-y-1); teks dan ikon Ganti serta Lihat riwayat jadi merah Stroban (text-primary); Poin & Voucher jadi kotak membulat 12px (penanda home-account-stat) dengan angka abu-abu saat 0/tidak aktif; semua garis pemisah di dalam kartu (atas Poin/Voucher, sekat vertikal kolom, atas riwayat SPK) dihapus. File: src/components/mobile/home/MobileHomeHeader.tsx, src/index.css.
+
 # Beranda: tombol kartu akun dan posisi pelat nomor (15 Des)
 - [x] Pelat nomor dan Ganti diturunkan 4px; empat tombol terpilih menjadi kapsul berbingkai netral selebar isinya. Akun masuk diperiksa pada 394/390/820px di kedua tema: teks utuh, tanpa halaman melebar atau kesalahan runtime; Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat. Kartu mobile tetap tidak tampil di desktop; dua tes kartu lolos, build OK. Data dan navigasi tidak diubah; belum dipublish.
 
