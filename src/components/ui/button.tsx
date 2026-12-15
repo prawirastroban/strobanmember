@@ -15,7 +15,9 @@ const buttonVariants = cva(
         destructive:
           "bg-red-500/15 text-red-400 border border-red-500/20 hover:bg-red-500/20",
         outline:
-          "bg-white/10 text-foreground border border-white/15 hover:bg-white/15",
+          "stroban-btn-box rounded-xl text-foreground border border-border/60",
+        box:
+          "stroban-btn-box rounded-xl text-foreground border border-border/60",
         secondary:
           "bg-white/10 text-foreground border border-white/15 hover:bg-white/15",
         ghost:

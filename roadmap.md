@@ -1,3 +1,6 @@
+# Standar kartu dan tombol netral
+- [x] Gaya kartu akun/Pesanan dan tombol Poin/Voucher menjadi default Card dan Button outline/box melalui token bersama serta utility stroban-box/stroban-btn-box. Akun masuk diperiksa pada 390x844, 820x1180, dan 1280x1800 di dua tema: tanpa halaman melebar atau kesalahan runtime; empat tombol akun tetap identik, Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat. Dua tes kartu lolos, build OK; fungsi, data, CTA merah tidak diubah dan efek bersama dibatasi ke layar. Dokumen PDF tidak diperiksa langsung; belum dipublish.
+
 # Beranda: samakan box Ganti dan Lihat riwayat dengan Poin/Voucher
 - [x] Ganti dan Lihat riwayat memakai gaya box bersama Poin/Voucher dengan sudut 12px, tinggi 32px dan lebar pas isi; teks tetap merah. Pemeriksaan akun masuk pada 394/390/820px di dua tema: radius, latar dan bayangan keempat tombol identik, teks utuh, tanpa halaman melebar atau kesalahan runtime; desktop tetap menyembunyikan kartu mobile. Ganti membuka pilihan kendaraan dan Lihat riwayat membuka tab Riwayat; dua tes kartu lolos, build OK. Data dan garis pemisah tidak diubah; belum dipublish.
 
