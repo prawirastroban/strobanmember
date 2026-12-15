@@ -1,3 +1,6 @@
+# Detail produk: ikon favorit merah saat aktif
+- [x] Hanya ikon hati yang terisi merah saat favorit aktif dan outline netral saat tidak aktif; permukaan tombol tetap netral, ukuran/posisi dan fungsi simpan favorit tidak diubah. Akun uji masuk diperiksa pada 393/390/820/1280px di kedua tema: klik menyimpan favorit, muat ulang mempertahankan pilihan, klik ulang menghapusnya; ukuran dan permukaan tetap, tanpa halaman melebar/runtime error. Screenshot diperiksa, dua tes tautan lolos, build OK; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap menunggu persetujuan terpisah.
+
 # Beranda: turunkan kartu akun 4 px lagi
 - [x] Hanya jarak atas kartu akun ditambah 4 px lagi. Perbandingan 393x852, 390x844 dan 820x1180 pada kedua tema: posisi turun tepat 4 px, ukuran/warna/bingkai/bayangan/isi tetap; tanpa halaman melebar atau kesalahan runtime. Ganti dan Lihat riwayat tetap bekerja, screenshot diperiksa, dua tes kartu lolos, build OK. Belum dipublish; pekerjaan lama di luar persetujuan ini tetap menunggu persetujuan terpisah.
 

@@ -473,12 +473,10 @@ const ProductDetail = () => {
                     type="button"
                     onClick={() => toggle({ id: service.id, name: service.name, kind: "service" })}
                     aria-pressed={favHas(service.id)}
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border transition-colors ${
-                      favHas(service.id) ? "bg-primary text-primary-foreground border-primary" : "bg-card border-primary text-foreground"
-                    }`}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card transition-colors"
                     aria-label={favHas(service.id) ? "Hapus dari favorit" : "Tambahkan ke favorit"}
                   >
-                    <Heart className="h-5 w-5 fill-current" />
+                    <Heart className={`h-5 w-5 ${favHas(service.id) ? "fill-current text-primary" : "fill-none text-muted-foreground"}`} />
                   </Button>
                 </div>
               )}
