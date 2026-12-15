@@ -91,7 +91,7 @@ const MobileHomeHeader = () => {
 
   return (
     <section className="relative" aria-label="Informasi akun">
-      <div className="px-4 pt-2 relative z-30">
+      <div className="px-4 pt-[calc(0.5rem+4px)] relative z-30">
         <div className="home-account-card relative overflow-hidden rounded-[20px] border border-border/60 bg-card/60 p-md backdrop-blur-2xl shadow-[0_20px_50px_-20px_hsl(var(--foreground)/0.18),inset_0_1px_2px_hsl(var(--background)/0.6)]">
           <div className="grid grid-cols-2 gap-0">
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}

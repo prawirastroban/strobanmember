@@ -1,3 +1,6 @@
+# Beranda: turunkan kartu akun sedikit
+- [x] Seluruh kartu akun diturunkan tepat 4 px melalui jarak atas. Perbandingan akun masuk pada 393x852, 390x844 dan 820x1180 di kedua tema: posisi turun 4 px, lebar/tinggi/warna/bingkai/bayangan/isi tetap, tanpa halaman melebar atau runtime error. Ganti membuka dialog kendaraan, Lihat riwayat membuka /pesanan?tab=riwayat; screenshot diperiksa, dua tes kartu lolos, build OK. Belum dipublish.
+
 # Beranda: rekomendasi rapi dan Buka langsung ke produk
 - [x] Glow tombol Buka dihapus, hierarki teks dan wadah gambar dirapikan; setiap rekomendasi Ban/Oli/Servis memakai tautan detail berdasarkan ID tanpa mengubah peringkat atau query. Tujuh tes lolos; akun masuk pada 390x844 dan 820x1180 diperiksa di kedua tema tanpa halaman melebar, tiga kartu asli membuka detail produk yang cocok, desktop tetap dan tanpa runtime error. Screenshot diperiksa, build OK; belum dipublish. Penyelarasan kartu gelap dan pencatatan klik seluruh kategori tetap menunggu persetujuan terpisah.
 
