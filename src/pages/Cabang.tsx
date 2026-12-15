@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MapPin, Phone, MessageCircle, Navigation, Clock, Loader2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import branchBandung from "@/assets/branch-bandung.jpg";
 import branchTasikmalaya from "@/assets/branch-tasikmalaya.jpg";
@@ -57,7 +58,7 @@ const Cabang = () => {
       <div className="container mx-auto px-4 pt-3 lg:pt-10 max-w-5xl">
         <section className="mb-4 lg:mb-8">
           {/* Judul layar besar; di mobile judul sudah ada di header. */}
-          <h1 className="hidden text-3xl font-bold mb-1 text-foreground lg:block">Cabang</h1>
+          <h1 className="mb-1 hidden text-xl font-semibold text-foreground lg:block">Cabang</h1>
           <p className="text-sm text-muted-foreground">
             {loading ? "Memuat cabang…" : `${branches.length} cabang siap melayani — pilih yang terdekat dengan Anda.`}
           </p>
@@ -68,7 +69,7 @@ const Cabang = () => {
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : branches.length === 0 ? (
-          <p className="text-center text-sm text-muted-foreground py-12">Belum ada cabang aktif</p>
+          <p className="rounded-lg border border-border/60 bg-card px-4 py-5 text-center text-sm text-muted-foreground">Belum ada cabang aktif</p>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {branches.map((b) => {
@@ -76,14 +77,14 @@ const Cabang = () => {
               return (
                 <article
                   key={b.id}
-                  className="group rounded-2xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                  className="overflow-hidden rounded-lg border border-border bg-card"
                 >
                   <div className="aspect-[2/1] overflow-hidden bg-muted">
                     <img
                       src={image}
                       alt={b.name}
                       loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="p-3">
@@ -99,39 +100,42 @@ const Cabang = () => {
 
                     <div className="grid grid-cols-3 gap-2">
                       {b.phone && (
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={`tel:${b.phone}`}
                           aria-label={`Telepon ${b.name}`}
-                          className="flex flex-col items-center gap-1 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-[11px] font-medium transition"
                         >
-                          <Phone className="h-4 w-4" />
+                          <Phone className="h-4 w-4 text-primary" />
                           Telepon
                         </a>
+                        </Button>
                       )}
                       {b.whatsapp && (
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={buildWhatsAppUrl({ phone: b.whatsapp, text: `Halo ${b.name}` })}
                           onClick={(event) => handleWhatsAppNavigation(event, { phone: b.whatsapp, text: `Halo ${b.name}` })}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`WhatsApp ${b.name}`}
-                          className="flex flex-col items-center gap-1 py-2 rounded-lg bg-green-500/10 hover:bg-green-500/20 text-green-600 text-[11px] font-medium transition"
                         >
-                          <MessageCircle className="h-4 w-4" />
+                          <MessageCircle className="h-4 w-4 text-primary" />
                           WhatsApp
                         </a>
+                        </Button>
                       )}
                       {b.directions_url && (
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={b.directions_url}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Petunjuk arah ke ${b.name}`}
-                          className="flex flex-col items-center gap-1 py-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 text-[11px] font-medium transition"
                         >
-                          <Navigation className="h-4 w-4" />
+                          <Navigation className="h-4 w-4 text-primary" />
                           Arah
                         </a>
+                        </Button>
                       )}
                     </div>
                   </div>
