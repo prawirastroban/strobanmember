@@ -1,3 +1,7 @@
+# Beranda: rekomendasi ringkas tanpa filter
+- [x] Tab dan filter merek dihapus; Buka berada langsung di bawah nama dalam kartu tanpa footer atau tinggi paksa. Urutan memakai jumlah klik bersama yang tersedia, bukan klik tab lokal atau kendaraan. Data asli dan tombol diperiksa pada 394/390/820px di dua tema, desktop tetap; empat tes lolos, build OK. Belum dipublish.
+- [ ] Peringkat klik global seluruh kategori: menunggu persetujuan perubahan pencatatan; hanya Ban memiliki kolom jumlah klik, Oli/Servis belum memiliki data tersebut.
+
 # Beranda: batas bawah header melengkung
 - [x] Langkah 1: sudut bawah header 22px dan bayangan tipis, hanya Beranda mobile; 16 keadaan pada 394/390/820/1280px, kedua tema dan saat digulir diperiksa dengan akun masuk. Warna, ukuran, posisi dan kontrol identik; desktop dan Katalog tetap. Screenshot diperiksa, build OK; belum dipublish.
 - [x] Langkah 2: rekomendasi menjadi kartu geser horizontal dengan merek merah, judul tebal, foto kanan, pemisah dan baris harga asli/tombol Buka; tanpa promo atau harga buatan. Data asli diperiksa pada 394/390/820px, tiga kategori dan kedua tema (18 keadaan): tanpa halaman melebar atau kesalahan runtime; filter Bridgestone, Buka Ban/Oli dan Lihat semua membuka katalog sesuai tujuan. Desktop tetap menyembunyikan bagian ini; gambar diperiksa, empat tes terkait lolos, build OK. Header, query data, ranking kendaraan dan tujuan tautan tidak diubah; belum dipublish.
