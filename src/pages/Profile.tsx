@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { User, Phone, Mail, CreditCard, Save, Loader2, Camera, History, ChevronRight, Gift, Car, Pencil, LogOut, HelpCircle, MessageSquare, ShieldCheck, ChevronsRight } from "lucide-react";
+import { User, Phone, Mail, CreditCard, Save, Loader2, Camera, History, ChevronRight, Gift, Car, Pencil, LogOut, HelpCircle, MessageSquare, ShieldCheck } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -222,11 +222,11 @@ const Profile = () => {
     <div className="min-h-screen bg-background home-canvas app-glass-page web-glass">
       <Navbar redHeader mobileSearchSlot={accountHeaderSlot} />
       {/* Judul layar besar; di mobile judul sudah ada di header. */}
-      <h1 className="mx-auto hidden max-w-xl px-4 pt-4 text-xl font-semibold tracking-tight text-foreground lg:block">
+      <h1 className="mx-auto hidden max-w-xl px-4 pt-4 text-xl font-semibold tracking-tight text-foreground lg:block lg:max-w-3xl">
         Akun
       </h1>
 
-      <main className="container mx-auto px-4 pb-32 md:pb-10 max-w-xl space-y-3 mt-3 relative z-10">
+      <main className="container mx-auto px-4 pb-32 md:pb-10 max-w-xl lg:max-w-3xl space-y-3 mt-3 relative z-10">
         {/* Identity card */}
         <Card className="rounded-2xl border-border/60 shadow-lg overflow-hidden">
           <CardContent className="p-3 relative">
@@ -287,8 +287,7 @@ const Profile = () => {
                       <span className="ml-0.5 align-top text-[11px]">pt</span>
                     </p>
                     <span
-                      className="mt-1.5 inline-flex h-6 items-center whitespace-nowrap rounded-full px-2 text-[10px] font-semibold text-white"
-                      style={{ backgroundColor: loyaltyData.tier.color }}
+                      className="mt-1.5 inline-flex h-6 items-center whitespace-nowrap rounded-full border border-border/60 bg-muted px-2 text-[10px] font-medium text-foreground"
                     >
                       {loyaltyData.tier.tierName}
                     </span>
@@ -318,28 +317,32 @@ const Profile = () => {
             )}
           </CardContent>
 
-          <button
+          <Button
+            variant="ghost"
             onClick={() => navigate("/loyalty")}
-            className="bg-premium w-full flex items-center justify-between px-3 py-2 active:brightness-95 transition"
+            className="h-auto min-h-11 w-full justify-between gap-3 rounded-none border-t border-border/60 bg-primary/5 px-3 py-2 text-left text-foreground hover:bg-muted active:scale-100"
           >
-            <span className="text-[13px] font-medium tracking-tight">
+            <Gift className="h-4 w-4 shrink-0 text-primary" />
+            <span className="flex-1 whitespace-normal text-[13px] font-medium">
               Join STROBAN <em className="font-medium">PREMIUM</em> Club
             </span>
-            <ChevronsRight className="h-4 w-4" />
-          </button>
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Button>
         </Card>
 
 
         {/* Menu groups */}
+        <div className="grid items-start gap-3 lg:grid-cols-2">
         {menuGroups.map((group) => (
           <section key={group.title} className="space-y-1.5">
             <h2 className="px-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{group.title}</h2>
             <Card className="rounded-2xl border-border/60 shadow-sm overflow-hidden divide-y divide-border/60">
               {group.items.map(({ icon: Icon, label, note, onClick }) => (
-                <button
+                <Button
+                  variant="ghost"
                   key={label}
                   onClick={onClick}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 hover:bg-muted/40 active:bg-muted transition-colors text-left"
+                  className="h-auto min-h-11 w-full justify-start gap-3 rounded-none px-3.5 py-2.5 text-left text-foreground hover:bg-muted/40 active:bg-muted active:scale-100"
                 >
                   <Icon className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
                   <div className="flex-1 min-w-0">
@@ -347,18 +350,20 @@ const Profile = () => {
                     {note && <p className="text-[11px] text-muted-foreground truncate">{note}</p>}
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                </button>
+                </Button>
               ))}
             </Card>
           </section>
         ))}
 
         <Button
+          variant="ghost"
           onClick={() => setLogoutOpen(true)}
-          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-medium text-[0.875rem] hover:brightness-110"
+          className="h-11 w-full justify-start gap-3 rounded-lg px-3.5 font-medium text-[0.875rem] text-destructive hover:bg-muted active:scale-100 lg:self-end"
         >
-          <LogOut className="h-4 w-4 mr-2" /> Logout
+          <LogOut className="h-4 w-4" /> Logout
         </Button>
+        </div>
 
       </main>
 
