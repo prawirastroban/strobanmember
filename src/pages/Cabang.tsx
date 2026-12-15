@@ -45,16 +45,22 @@ const Cabang = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24 home-canvas app-glass-page web-glass">
-      <Navbar redHeader />
+      <Navbar
+        redHeader
+        mobileSearchSlot={
+          <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+            Cabang
+          </h1>
+        }
+      />
 
-      <div className="container mx-auto px-4 pt-0 lg:pt-10 max-w-5xl">
-        <section className="-mx-4 mb-5 lg:mx-0 lg:mb-8">
-        <div className="home-red-bg -mt-px rounded-b-[28px] px-4 pb-6 pt-2 text-primary-foreground lg:rounded-none lg:bg-none lg:p-0 lg:text-foreground">
-          <h1 className="text-2xl lg:text-3xl font-bold mb-1">Cabang Kami</h1>
-          <p className="text-sm opacity-85 lg:text-muted-foreground lg:opacity-100">
+      <div className="container mx-auto px-4 pt-3 lg:pt-10 max-w-5xl">
+        <section className="mb-4 lg:mb-8">
+          {/* Judul layar besar; di mobile judul sudah ada di header. */}
+          <h1 className="hidden text-3xl font-bold mb-1 text-foreground lg:block">Cabang</h1>
+          <p className="text-sm text-muted-foreground">
             {loading ? "Memuat cabang…" : `${branches.length} cabang siap melayani — pilih yang terdekat dengan Anda.`}
           </p>
-        </div>
         </section>
 
         {loading ? (
