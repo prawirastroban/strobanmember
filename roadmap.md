@@ -1,3 +1,6 @@
+# Beranda: rekomendasi rapi dan Buka langsung ke produk
+- [x] Glow tombol Buka dihapus, hierarki teks dan wadah gambar dirapikan; setiap rekomendasi Ban/Oli/Servis memakai tautan detail berdasarkan ID tanpa mengubah peringkat atau query. Tujuh tes lolos; akun masuk pada 390x844 dan 820x1180 diperiksa di kedua tema tanpa halaman melebar, tiga kartu asli membuka detail produk yang cocok, desktop tetap dan tanpa runtime error. Screenshot diperiksa, build OK; belum dipublish. Penyelarasan kartu gelap dan pencatatan klik seluruh kategori tetap menunggu persetujuan terpisah.
+
 # Katalog: kontras filter cepat ban
 - [x] Pencarian dan filter merek/ring memakai Stroban Box dengan permukaan satin, kilau atas dan bayangan bersama; teks tidak aktif mengikuti abu-abu tema, pilihan aktif tetap merah. Data asli diuji pada 394/390/820/1280px di kedua tema: pencarian dan saran bekerja, merek/ring dapat dipilih/dibatalkan, tanpa halaman melebar atau runtime error; screenshot diperiksa, dua tes tautan katalog lolos, build OK. Logika dan data tetap; belum dipublish.
 

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { rankRecommendations } from "@/lib/recommendationRanking";
+import { catalogProductPath } from "@/lib/catalogProductUrl";
 
 type Item = { id: string; brand: string; title: string; price?: number | null; image?: string | null; to: string; kind: "ban" | "oli" | "servis"; clickCount?: number | null };
 
@@ -31,8 +32,8 @@ const TrustStrip = () => {
         ]);
         if (t.error || s.error) throw t.error ?? s.error;
         const items: Item[] = [
-          ...(t.data ?? []).map((t): Item => ({ id: t.id, brand: t.brand, title: `${t.type} ${t.size}`, image: t.image_url, clickCount: t.click_count, kind: "ban", to: "/katalog?tab=ban" })),
-          ...(s.data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: "/katalog" })),
+          ...(t.data ?? []).map((t): Item => ({ id: t.id, brand: t.brand, title: `${t.type} ${t.size}`, image: t.image_url, clickCount: t.click_count, kind: "ban", to: catalogProductPath(t.id, `Ban ${t.brand} ${t.type} ${t.size}`) })),
+          ...(s.data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) })),
         ];
         if (!cancelled) setList(rankRecommendations(items).slice(0, 3));
       } catch {
@@ -76,15 +77,15 @@ const TrustStrip = () => {
             <Card key={it.id} className="flex w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start flex-col overflow-hidden rounded-xl">
               <div className="flex items-start gap-3 p-3">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-semibold text-primary">{pretty(it.brand)}</p>
-                  <h3 className="mt-1 break-words text-[13px] font-bold leading-snug text-foreground">{it.title}</h3>
+                  <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
+                  <h3 className="mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
                   {it.price != null && <p className="mt-1 text-[12px] font-medium tabular-nums text-foreground">{rp(it.price)}</p>}
                   <Button size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                    className="mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
+                    className="recommendation-open mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
                     Buka <ArrowRight className="h-3 w-3" />
                   </Button>
                 </div>
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+                <div className="recommendation-media flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                   {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <ItemIcon className="h-8 w-8 text-muted-foreground" />}
                 </div>
               </div>

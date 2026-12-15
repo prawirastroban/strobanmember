@@ -42,5 +42,6 @@
 - Paint the home search, bottom dock and booking CTA rim with shared card border/rim/shadow tokens on screen-only, pointer-transparent pseudo-elements; retain existing border widths and solid surfaces to prevent content or navigation changes.
 - Catalog active-category indicators use the existing active state and a pointer-transparent primary-colored span; reserve scroller paint space with offset padding so the line is not clipped and tab coordinates stay unchanged.
 - Home recommendations use a horizontal snap row of shared Cards with right-side contain-fit media and an inline action below the title; rank by available shared click counters, never local tab clicks or vehicle priority, and never invent counts for untracked categories.
+- Recommendation Buka actions use catalogProductPath for each item's stable ID; scope glow removal to these actions so other primary buttons retain their appearance.
 - Scope the recommendation catalog action's screen-only paint override to its section heading; use shared card tokens without changing geometry so legacy glass rules cannot override this button or affect other controls.
 - Scope tire search and quick-filter paint to tire-smart-search with shared surface tokens and theme-aware text; this prevents legacy glass overrides from muting inactive filters without changing catalog behavior.
