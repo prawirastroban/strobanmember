@@ -163,7 +163,7 @@ const MobileHomeHeader = () => {
                       <Car aria-hidden className="h-[14px] w-[14px] shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{vehicle.brand} {vehicle.model} {vehicle.year}</span>
                     </p>
-                    <div className="mb-[15px] mt-1.5 flex h-[calc(15px*1.375)] min-w-0 translate-y-[calc(0.25rem+4px)] items-center justify-between gap-1.5">
+                    <div className="mb-[3px] mt-1.5 flex h-[calc(15px*1.375)] min-w-0 translate-y-[calc(0.25rem+4px)] items-center justify-between gap-1.5">
                       <span className="min-w-0 truncate text-muted-foreground">{vehicle.license_plate}</span>
                       <Button
                         variant="outline"
