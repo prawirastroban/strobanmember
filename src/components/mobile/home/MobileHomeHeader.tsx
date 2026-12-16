@@ -124,7 +124,7 @@ const MobileHomeHeader = () => {
                       <span className="min-w-0">Tier {tier.tierName} · Level Maks</span>
                     </p>
                   )}
-                  {barPercent != null && <Progress value={barPercent} aria-label="Saldo poin terhadap target" aria-valuenow={barPercent} className="mt-2 h-[5px] border-0 bg-muted" />}
+                  {barPercent != null && <Progress value={barPercent} aria-label="Saldo poin terhadap target" aria-valuenow={barPercent} className="mt-2 h-[5px] border-0 bg-muted-foreground/20 dark:bg-muted-foreground/25" />}
                 </div>
               )}
               {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
