@@ -653,7 +653,7 @@ const Booking = () => {
                 size="icon"
                 aria-label="Kembali ke beranda"
                 onClick={() => navigate("/")}
-                className="h-11 w-11 shrink-0 rounded-2xl bg-muted text-foreground hover:bg-accent"
+                className="h-11 w-11 shrink-0 rounded-2xl bg-muted text-foreground hover:bg-muted-foreground/15 active:bg-muted-foreground/30"
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
