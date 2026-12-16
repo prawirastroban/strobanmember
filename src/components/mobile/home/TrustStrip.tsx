@@ -58,7 +58,10 @@ const TrustStrip = () => {
               <div className="min-w-0 flex-1">
                 <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
                 <div className="mt-1 h-8 animate-pulse rounded bg-muted/50" />
-                <div className="mt-1 h-7 w-16 animate-pulse rounded-lg bg-muted/50" />
+                <div className="mt-1 flex items-center gap-2">
+                  <div className="h-3 min-w-0 flex-1 animate-pulse rounded bg-muted/50" />
+                  <div className="h-11 w-11 shrink-0 animate-pulse rounded-lg bg-muted/50" />
+                </div>
               </div>
               <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-muted/50" />
             </div>
@@ -79,11 +82,13 @@ const TrustStrip = () => {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
                   <h3 className="relative -top-1 mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
-                  {it.price != null && <p className="mt-1 text-[12px] font-medium tabular-nums text-foreground">{rp(it.price)}</p>}
-                  <Button variant="ghost" size="sm" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                    className="recommendation-open stroban-box mt-1 min-h-7 gap-1 rounded-lg px-2 py-1 text-[12px] [&_svg]:size-3">
-                    Buka <ArrowRight className="h-3 w-3" />
-                  </Button>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    {it.price != null && <p className="min-w-0 break-words text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
+                    <Button size="icon" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
+                      className="recommendation-open h-11 w-11 shrink-0 rounded-lg">
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </div>
                 </div>
                 <div className="recommendation-media flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                   {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <ItemIcon className="h-8 w-8 text-muted-foreground" />}
@@ -93,11 +98,6 @@ const TrustStrip = () => {
           ); })
         )}
       </div>
-
-      <Button variant="ghost" onClick={() => navigate("/katalog")}
-        className="stroban-box mt-1 flex min-h-[44px] w-full items-center justify-center gap-1 rounded-xl border border-border text-[13px] font-medium">
-        Lihat semua katalog <ArrowRight className="h-3.5 w-3.5" />
-      </Button>
 
     </section>
   );

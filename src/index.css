@@ -2778,27 +2778,18 @@ html.dark body label.home-catalog-search.home-solid {
     border-color: hsl(var(--border)) !important;
   }
 
-  /* Only the recommendation catalog action overrides legacy glass paint.
-     Keep control geometry and all other buttons unchanged. */
+  /* Recommendation arrows keep solid primary paint without legacy glass effects. */
   html body section:has(> #reco-title) button.recommendation-open {
-    background: var(--stroban-box-surface) !important;
-    color: hsl(var(--foreground)) !important;
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
     border: 0 !important;
-    box-shadow: inset 0 0 0 1px var(--stroban-box-border), inset 0 1px 0 var(--stroban-box-rim), var(--stroban-box-shadow) !important;
+    box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   html body section:has(> #reco-title) .recommendation-media {
     background: hsl(var(--muted) / 0.3) !important;
     box-shadow: none !important;
-  }
-  html body section:has(> #reco-title) > button.stroban-box {
-    background: var(--stroban-box-surface) !important;
-    border-color: var(--stroban-box-border) !important;
-    border-top-color: var(--stroban-box-rim) !important;
-    box-shadow: var(--stroban-box-shadow) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
   }
 }
 

@@ -1,3 +1,6 @@
+# Beranda: harga dan tombol panah rekomendasi
+- [x] Harga tersedia tampil merah sejajar panah putih berlatar merah; Lihat semua katalog dihapus. Lima tes lolos, build OK; akun masuk diperiksa pada 393/390/820px di dua tema dan panah membuka detail ban yang sesuai. Harga layanan asli Rp 1.650.000 terukur merah dan sejajar dalam pemeriksaan yang menyembunyikan respons ban saja. Data ban belum memiliki harga, tidak dikarang; pemeriksaan desktop tidak selesai karena bagian ini tidak dirender. Belum dipublish.
+
 # Beranda: pangkas ruang kosong tengah kartu akun
 - [x] Spacer bawah baris pelat berkurang 12px dan kartu memendek tepat 12px pada 393/390/820px di dua tema; posisi salam, nama akun, mobil, pelat dan Ganti identik. Kelompok bawah kiri/kanan naik bersama, ukuran tombol, teks dan permukaan tetap; Ganti dan Lihat riwayat bekerja, tanpa overflow/runtime error. Screenshot diperiksa, tujuh tes lolos, build OK; desktop tetap tersembunyi, belum dipublish. Pekerjaan rekomendasi lama di luar persetujuan ini tetap terpisah.
 
@@ -24,7 +27,7 @@
 - [x] Pencarian dan filter merek/ring memakai Stroban Box dengan permukaan satin, kilau atas dan bayangan bersama; teks tidak aktif mengikuti abu-abu tema, pilihan aktif tetap merah. Data asli diuji pada 394/390/820/1280px di kedua tema: pencarian dan saran bekerja, merek/ring dapat dipilih/dibatalkan, tanpa halaman melebar atau runtime error; screenshot diperiksa, dua tes tautan katalog lolos, build OK. Logika dan data tetap; belum dipublish.
 
 # Beranda: Stroban Box tombol Lihat semua katalog
-- [ ] Aturan khusus tombol katalog sudah memakai token Stroban Box; pemeriksaan tema terang identik dengan kartu, ukuran/posisi/warna teks tetap. Tema gelap belum identik karena kartu rekomendasi sendiri masih terkena aturan kaca lama (garis/bayangan berbeda dari token bersama). Berhenti tanpa perbaikan kode lanjutan; menunggu persetujuan penyelarasan khusus bagian rekomendasi. Dua tes peringkat lolos, build OK; belum dipublish.
+- [x] Dibatalkan oleh permintaan terbaru: tombol Lihat semua katalog dihapus beserta aturan tampilannya.
 
 # Beranda: tombol Buka lebih kecil
 - [x] Tombol Buka diperkecil dan jaraknya dirapatkan; placeholder mengikuti susunan kartu. Data asli diperiksa pada 394/390/820px di kedua tema: tombol sekitar 28px, gambar utuh, tanpa halaman melebar atau kesalahan runtime; Buka membuka katalog, desktop tetap. Dua tes peringkat lolos, build OK; belum dipublish.
