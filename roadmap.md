@@ -1,3 +1,6 @@
+# Halaman legal: header kembali ke Akun
+- [x] Header seluruh /legal/:slug sama dengan Feedback: satu panah ke /profile, tanpa tautan Kembali ganda; konten, pengaduan, tautan legal dan footer tetap. Delapan tes lolos, build OK; tujuh halaman diperiksa dengan akun masuk pada 393/390/820/1280px dalam dua tema: panah kembali ke Akun, satu h1, tanpa konten tertutup header/overflow/runtime error. Screenshot diperiksa; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap terpisah.
+
 # Feedback: header kembali ke Akun
 - [x] Header memakai tampilan detail produk dengan satu panah langsung ke /profile; tautan Kembali ke beranda dihapus, formulir/footer tetap. Tes navigasi lolos, build OK; alur Akun → Kritik & Saran → Feedback → Akun terverifikasi dengan akun masuk pada 393/390/820/1280px di kedua tema, satu h1, tanpa konten tertutup header/overflow/runtime error. Screenshot diperiksa; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap terpisah.
 

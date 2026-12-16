@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import { Loader2, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import ContactComplaintForm from "@/pages/legal/ContactComplaintForm";
 
@@ -28,6 +29,7 @@ export const LEGAL_META: Record<LegalSlug, { label: string; path: string }> = {
 };
 
 const LegalPage = () => {
+  const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
   const validSlug = useMemo(
     () => (LEGAL_SLUGS.includes(slug as LegalSlug) ? (slug as LegalSlug) : null),
@@ -89,12 +91,19 @@ const LegalPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col home-canvas app-glass-page web-glass">
-      <Navbar />
+      <Navbar redHeader headerActions={
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate("/profile")}
+          aria-label="Kembali ke akun"
+          title="Kembali ke akun"
+          className="h-11 w-11 shrink-0 rounded-lg text-foreground [&_svg]:size-5"
+        >
+          <ArrowLeft />
+        </Button>
+      } />
       <main className="flex-1 container mx-auto px-4 py-8 max-w-3xl">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4">
-          <ArrowLeft className="h-4 w-4" /> Kembali
-        </Link>
-
         {loading ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
