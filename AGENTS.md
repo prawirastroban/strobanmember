@@ -33,6 +33,7 @@
 - Catalog service cards and their loading placeholders share a two-column mobile grid with square media above details and a separate action row; keep tire search/results independent to preserve their specialized presentation.
 
 - Product detail uses Navbar headerActions for a solid neutral back/share-only header, keeping controls outside media and preserving shared navigation elsewhere; media renders at its natural ratio with auto height; keep product headings below it and round the lower media corners without borders or shadows. Information surfaces use card/border tokens over a contrasting page surface so boxes remain distinct in both themes.
+- Feedback uses Navbar headerActions with a single back action to /profile, so it returns to Account without altering the public feedback form or shared navigation.
 
 - The home account and vehicle card opts into the shared order-card glass surface through its own marker class instead of the solid-home-surface marker, so both cards stay visually identical in both themes; keep the marker when restyling either card.
 - Scope content-sized account actions to home-account-action and apply home-account-stat to Poin, Voucher, Ganti and Lihat riwayat for shared rounded-box geometry; this prevents global glass rules from stretching or recoloring other buttons.

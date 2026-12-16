@@ -1,3 +1,6 @@
+# Feedback: header kembali ke Akun
+- [x] Header memakai tampilan detail produk dengan satu panah langsung ke /profile; tautan Kembali ke beranda dihapus, formulir/footer tetap. Tes navigasi lolos, build OK; alur Akun → Kritik & Saran → Feedback → Akun terverifikasi dengan akun masuk pada 393/390/820/1280px di kedua tema, satu h1, tanpa konten tertutup header/overflow/runtime error. Screenshot diperiksa; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap terpisah.
+
 # Beranda: foto dan dasar tombol rekomendasi
 - [x] Thumbnail/media foto katalog tampil pada kelima produk; harga tidak melipat dan dasar panah sejajar gambar (<1px). Lima tes lolos, build OK; akun masuk pada 393/390/820px di dua tema terverifikasi tanpa overflow/runtime error, panah membuka detail Bronze; desktop tetap tidak menampilkan bagian mobile. Screenshot diperiksa, kontras nama lama tidak diubah; belum dipublish.
 
