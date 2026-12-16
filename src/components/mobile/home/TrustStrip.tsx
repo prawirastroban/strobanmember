@@ -35,7 +35,7 @@ const TrustStrip = () => {
           ...(t.data ?? []).map((t): Item => ({ id: t.id, brand: t.brand, title: `${t.type} ${t.size}`, image: t.image_url, clickCount: t.click_count, kind: "ban", to: catalogProductPath(t.id, `Ban ${t.brand} ${t.type} ${t.size}`) })),
           ...(s.data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) })),
         ];
-        if (!cancelled) setList(rankRecommendations(items).slice(0, 3));
+        if (!cancelled) setList(rankRecommendations(items).slice(0, 5));
       } catch {
         if (!cancelled) setError(true);
       } finally {
@@ -53,7 +53,7 @@ const TrustStrip = () => {
       <div role="region" aria-label="Pilihan rekomendasi" tabIndex={0}
         className="-mx-4 mt-2 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 pt-1 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {loading ? (
-          [0, 1, 2].map((i) => <Card key={i} aria-hidden="true" className="w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
+          [0, 1, 2, 3, 4].map((i) => <Card key={i} aria-hidden="true" className="w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
                 <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
@@ -77,15 +77,14 @@ const TrustStrip = () => {
           list.map((it) => {
             const ItemIcon = it.kind === "ban" ? Disc3 : it.kind === "oli" ? Droplet : Wrench;
             return (
-            <Card key={it.id} className="flex w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start flex-col overflow-hidden rounded-xl">
-              <div className="flex items-start gap-3 p-3">
-                <div className="min-w-0 flex-1">
+            <Card key={it.id} className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-xl p-3">
+                <div className="inline-flex w-fit min-w-0 flex-col items-stretch">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
-                  <h3 className="relative -top-1 mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
-                  <div className="mt-1 flex items-center justify-between gap-2">
+                  <h3 className="mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
+                  <div className="mt-2 flex w-0 min-w-full items-center justify-between gap-3">
                     {it.price != null && <p className="min-w-0 break-words text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
                     <Button size="icon" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                      className="recommendation-open h-11 w-11 shrink-0 rounded-lg">
+                      className="recommendation-open ml-auto h-9 w-9 shrink-0 rounded-lg">
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </div>
@@ -93,7 +92,6 @@ const TrustStrip = () => {
                 <div className="recommendation-media flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                   {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <ItemIcon className="h-8 w-8 text-muted-foreground" />}
                 </div>
-              </div>
             </Card>
           ); })
         )}

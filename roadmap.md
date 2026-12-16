@@ -1,3 +1,7 @@
+# Beranda: kartu rekomendasi auto-fit
+- [x] Kartu mengikuti isi dan menampilkan lima produk; tepi kanan panah sejajar kolom nama, jarak media konsisten, tanpa overflow pada 393/390/820px di kedua tema; desktop tetap tersembunyi. Klik ban membuka detail yang sesuai, empat tes lolos, build OK.
+- [ ] Screenshot menunjukkan nama produk kurang kontras di tema terang; koreksi warna yang ditimpa gaya global memerlukan persetujuan terpisah, belum diubah. Harga ban tidak tersedia dan tidak dikarang.
+
 # Beranda: harga dan tombol panah rekomendasi
 - [x] Harga tersedia tampil merah sejajar panah putih berlatar merah; Lihat semua katalog dihapus. Lima tes lolos, build OK; akun masuk diperiksa pada 393/390/820px di dua tema dan panah membuka detail ban yang sesuai. Harga layanan asli Rp 1.650.000 terukur merah dan sejajar dalam pemeriksaan yang menyembunyikan respons ban saja. Data ban belum memiliki harga, tidak dikarang; pemeriksaan desktop tidak selesai karena bagian ini tidak dirender. Belum dipublish.
 
