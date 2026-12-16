@@ -624,7 +624,7 @@ const Booking = () => {
   return (
     <div className="min-h-screen bg-[#F2F3F5] flex flex-col pb-32">
       <Navbar redHeader={false} hideMobileHeader />
-      <div aria-hidden className="h-[env(safe-area-inset-top)] lg:hidden" />
+      <div aria-hidden className="h-[calc(120px+env(safe-area-inset-top))] shrink-0 lg:hidden" />
 
       {isVerified === false && (
         <div className="container mx-auto px-4 pt-3">
@@ -644,7 +644,7 @@ const Booking = () => {
         )}
       >
         <h1 className="sr-only">Booking Servis Bengkel Mobil Stroban</h1>
-        <div className="mb-1 rounded-[24px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)] lg:hidden">
+        <div data-booking-mobile-header className="fixed inset-x-0 top-0 z-50 min-h-[calc(120px+env(safe-area-inset-top))] rounded-b-[22px] border-b border-border/35 bg-background px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] text-foreground shadow-[var(--home-header-edge-shadow)] lg:hidden">
           <div className="flex items-center gap-3">
             {step === 1 ? (
               <Button
@@ -653,17 +653,17 @@ const Booking = () => {
                 size="icon"
                 aria-label="Kembali ke beranda"
                 onClick={() => navigate("/")}
-                className="h-11 w-11 shrink-0 rounded-2xl bg-[#F1F2F4] text-[#1A1D23] hover:bg-[#E3E5E9]"
+                className="h-11 w-11 shrink-0 rounded-2xl bg-muted text-foreground hover:bg-accent"
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             ) : (
               <span aria-hidden className="h-11 w-11 shrink-0" />
             )}
-            <h2 className="text-[1.25rem] font-bold text-[#1A1D23]">Booking servis</h2>
+            <h2 className="text-[1.25rem] font-bold text-foreground">Booking servis</h2>
           </div>
           <div
-            className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#F1F2F4]"
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
             role="progressbar"
             aria-label="Progres booking"
             aria-valuemin={1}
@@ -671,14 +671,14 @@ const Booking = () => {
             aria-valuenow={step}
           >
             <span
-              className="block h-full rounded-full bg-[#D60000] transition-[width]"
+              className="block h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[12px] font-medium text-[#4B515C]">
-            <span className={cn("whitespace-nowrap", step === 1 && "text-[#1A1D23]")}>Layanan</span>
-            <span className={cn("whitespace-nowrap", step === 2 && "text-[#1A1D23]")}>Jadwal</span>
-            <span className={cn("whitespace-nowrap", step === 3 && "text-[#1A1D23]")}>Ringkasan</span>
+          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[12px] font-medium text-muted-foreground">
+            <span className={cn("whitespace-nowrap", step === 1 && "text-foreground")}>Layanan</span>
+            <span className={cn("whitespace-nowrap", step === 2 && "text-foreground")}>Jadwal</span>
+            <span className={cn("whitespace-nowrap", step === 3 && "text-foreground")}>Ringkasan</span>
           </div>
         </div>
         {/* ───────── Left: Services ───────── */}

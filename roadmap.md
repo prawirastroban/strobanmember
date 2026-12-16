@@ -1,3 +1,6 @@
+# Booking: header mobile solid
+- [ ] Hanya header mobile dan spacer diubah; proses booking, Navbar bersama, desktop dan halaman lain tetap. Build OK. Pemeriksaan akun masuk pada 393px menemukan posisi fixed y=0, permukaan solid tanpa blur dan sudut 22px, tetapi computed shadow masih none; berhenti sesuai aturan tanpa perbaikan berulang. Menunggu persetujuan koreksi bayangan; pemeriksaan gulir/tombol kembali/ukuran lain belum selesai. Tidak ada pesanan dikirim, belum dipublish.
+
 # Halaman legal: header kembali ke Akun
 - [x] Header seluruh /legal/:slug sama dengan Feedback: satu panah ke /profile, tanpa tautan Kembali ganda; konten, pengaduan, tautan legal dan footer tetap. Delapan tes lolos, build OK; tujuh halaman diperiksa dengan akun masuk pada 393/390/820/1280px dalam dua tema: panah kembali ke Akun, satu h1, tanpa konten tertutup header/overflow/runtime error. Screenshot diperiksa; belum dipublish. Pekerjaan lama di luar persetujuan ini tetap terpisah.
 
