@@ -21,7 +21,7 @@
 - Account favorites and cart items are user-owned database rows with owner-only writes and combined owner/staff reads; cart rows store no prices so booking pricing remains server-calculated.
 
 - Restore homepage presentation through its page and home-only components, without rolling back catalog, booking, authentication or database code; this preserves independently shipped features.
-- Scope neutral mobile header styling to the homepage navigation marker; shared navigation must preserve other pages' header appearance.
+- All customer pages using Navbar opt into the shared solid neutral mobile header without a route allowlist; keep desktop surfaces and scroll styling independent so new pages inherit the approved mobile appearance.
 - Shared Navbar uses a mobile-only marker for the rounded lower edge and home shadow token, overriding legacy shadow resets without changing surfaces, controls or desktop geometry.
 - Use the homepage surface token for mobile header, spacer, canvas and runtime theme color; keeping one source prevents status-bar seams after scrolling.
 - Keep the homepage header and descendants free of refraction filters, and target notification counts separately from icon colors so global glass rules cannot obscure them.

@@ -36,14 +36,15 @@ const Navbar = ({
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
-  const neutralHomeHeader = homeHero && (Boolean(headerActions) || location.pathname === "/" || location.pathname === "/katalog" || location.pathname === "/pesanan" || location.pathname === "/cabang" || location.pathname === "/profile");
+  const neutralHomeHeader = homeHero;
+  const neutralDesktopHeader = homeHero && (Boolean(headerActions) || location.pathname === "/" || location.pathname === "/katalog" || location.pathname === "/pesanan" || location.pathname === "/cabang" || location.pathname === "/profile");
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = (event?: Event) => {
       if (event?.target instanceof Element && !event.target.matches('[data-home-scroll]')) return;
       const homeScroll = document.querySelector<HTMLElement>('[data-home-scroll]');
-      const s = (neutralHomeHeader && window.innerWidth < 1024 ? homeScroll?.scrollTop ?? 0 : window.scrollY) > 10;
+      const s = (homeScroll && window.innerWidth < 1024 ? homeScroll.scrollTop : window.scrollY) > 10;
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -69,7 +70,7 @@ const Navbar = ({
     />
     <nav
       className={`stroban-mobile-header ${hideMobileHeader ? "hidden lg:flex" : homeHero ? "fixed" : "fixed max-lg:absolute"} fixed top-0 inset-x-0 z-50 border-b border-border/60 transition-colors duration-300 ${
-        scrolled && !neutralHomeHeader
+        scrolled && !neutralDesktopHeader
           ? "bg-background/95 lg:backdrop-blur-xl shadow-sm"
           : "bg-background"
       } ${homeHero ? "home-hero-nav max-lg:home-red-bg max-lg:border-b-0 max-lg:shadow-none max-lg:backdrop-blur-none" : ""} ${neutralHomeHeader ? "home-neutral-header" : ""} pt-[env(safe-area-inset-top)]`}
@@ -97,7 +98,7 @@ const Navbar = ({
                 className="flex items-center gap-2 hover:opacity-80 transition-opacity"
               >
                 <img src={logoLight} alt={brandName} className="h-7 w-auto object-contain hidden sm:block" />
-                <img src={logoLight} alt={brandName} className={`h-5 w-auto object-contain sm:hidden ${homeHero ? "brightness-0 invert" : ""}`} />
+                <img src={logoLight} alt={brandName} className={`h-5 w-auto object-contain sm:hidden ${neutralHomeHeader ? "brightness-0 dark:invert" : homeHero ? "brightness-0 invert" : ""}`} />
               </button>
             )}
           </div>
