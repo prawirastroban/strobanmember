@@ -85,7 +85,7 @@ const TrustStrip = () => {
             <Card key={it.id} className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start items-end gap-3 overflow-hidden rounded-xl p-3">
                 <div className="inline-flex w-fit min-w-0 flex-col items-stretch">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
-                  <h3 className="mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
+                  <h3 className="relative -top-[2px] mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
                   <div className="flex w-full items-center justify-between gap-3">
                     {it.price != null && <p className="whitespace-nowrap text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
                     <Button size="icon" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
