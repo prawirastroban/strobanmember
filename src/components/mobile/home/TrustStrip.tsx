@@ -26,12 +26,20 @@ const TrustStrip = () => {
     const load = async () => {
       try {
         const { data, error } = await supabase.from("services")
-          .select("id,name,category,price,image_url")
+          .select("id,name,category,price,image_url,thumbnail_url,media_urls")
           .eq("is_active", true)
           .order("sort_order", { ascending: true })
           .limit(5);
         if (error) throw error;
-        const items = (data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) }));
+        const items = (data ?? []).map((s): Item => {
+          const mediaImage = Array.isArray(s.media_urls) ? s.media_urls.find((media) =>
+            media && typeof media === "object" && !Array.isArray(media) &&
+            typeof media.url === "string" && media.type !== "video" &&
+            !/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(media.url)
+          ) : undefined;
+          const mediaUrl = mediaImage && typeof mediaImage === "object" && !Array.isArray(mediaImage) && typeof mediaImage.url === "string" ? mediaImage.url : null;
+          return { id: s.id, brand: s.category, title: s.name, price: s.price, image: s.thumbnail_url || mediaUrl || s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) };
+        });
         if (!cancelled) setList(items);
       } catch {
         if (!cancelled) setError(true);
@@ -74,12 +82,12 @@ const TrustStrip = () => {
           list.map((it) => {
             const ItemIcon = it.kind === "ban" ? Disc3 : it.kind === "oli" ? Droplet : Wrench;
             return (
-            <Card key={it.id} className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-xl p-3">
+            <Card key={it.id} className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start items-end gap-3 overflow-hidden rounded-xl p-3">
                 <div className="inline-flex w-fit min-w-0 flex-col items-stretch">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
                   <h3 className="mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
-                  <div className="mt-2 flex w-0 min-w-full items-center justify-between gap-3">
-                    {it.price != null && <p className="min-w-0 break-words text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
+                  <div className="flex w-full items-center justify-between gap-3">
+                    {it.price != null && <p className="whitespace-nowrap text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
                     <Button size="icon" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
                       className="recommendation-open ml-auto h-9 w-9 shrink-0 rounded-lg">
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

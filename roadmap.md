@@ -1,3 +1,6 @@
+# Beranda: foto dan dasar tombol rekomendasi
+- [x] Thumbnail/media foto katalog tampil pada kelima produk; harga tidak melipat dan dasar panah sejajar gambar (<1px). Lima tes lolos, build OK; akun masuk pada 393/390/820px di dua tema terverifikasi tanpa overflow/runtime error, panah membuka detail Bronze; desktop tetap tidak menampilkan bagian mobile. Screenshot diperiksa, kontras nama lama tidak diubah; belum dipublish.
+
 # Beranda: samakan lima rekomendasi dengan kategori Semua
 - [x] Services aktif menurut sort_order dengan batas lima dan harga asli: hasil identik dengan lima produk pertama kategori Semua. Empat tes lolos, build OK; 393/390/820px di dua tema menampilkan lima harga merah, panah membuka detail Bronze, tanpa overflow/runtime error; desktop tetap tersembunyi. Screenshot diperiksa; layout tidak diubah dan masalah kontras lama tetap menunggu persetujuan terpisah. Belum dipublish.
 

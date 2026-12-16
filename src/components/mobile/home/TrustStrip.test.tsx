@@ -14,8 +14,8 @@ vi.mock("@/integrations/supabase/client", () => ({
       eq: (...args: unknown[]) => { eq(...args); return query; },
       order: (...args: unknown[]) => { order(...args); return query; },
       limit: (count: number) => { limit(count); return Promise.resolve({ error: null, data: [
-        { id: "22222222-2222-2222-2222-222222222222", name: "Paket Oli", category: "oli", price: 150000 },
-        { id: "33333333-3333-3333-3333-333333333333", name: "Spooring", category: "maintenance", price: 100000 },
+        { id: "22222222-2222-2222-2222-222222222222", name: "Paket Oli", category: "oli", price: 150000, thumbnail_url: "/thumb-oli.png", image_url: null, media_urls: [{ url: "/media-oli.png", type: "image" }] },
+        { id: "33333333-3333-3333-3333-333333333333", name: "Spooring", category: "maintenance", price: 100000, image_url: null, media_urls: [{ url: "/intro.mp4", type: "video" }, { url: "/spooring.png", type: "image" }] },
         ...[4, 5, 6].map((n) => ({ id: String(n), name: `Servis ${n}`, category: "maintenance", price: 100000 })),
         { id: "7", name: "Servis 7", category: "maintenance", price: 200000 },
       ].slice(0, count) }); },
@@ -26,6 +26,11 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 describe("recommendation product navigation", () => {
+  it("uses catalog thumbnails and image media when image_url is missing", async () => {
+    render(<TrustStrip />);
+    expect((await screen.findByRole("img", { name: "Paket Oli" })).getAttribute("src")).toBe("/thumb-oli.png");
+    expect(screen.getByRole("img", { name: "Spooring" }).getAttribute("src")).toBe("/spooring.png");
+  });
   it("shows the top five catalog products without category filtering", async () => {
     render(<TrustStrip />);
     await screen.findByRole("button", { name: "Buka Servis 6" });
