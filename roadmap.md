@@ -1,3 +1,6 @@
+# Beranda: samakan lima rekomendasi dengan kategori Semua
+- [x] Services aktif menurut sort_order dengan batas lima dan harga asli: hasil identik dengan lima produk pertama kategori Semua. Empat tes lolos, build OK; 393/390/820px di dua tema menampilkan lima harga merah, panah membuka detail Bronze, tanpa overflow/runtime error; desktop tetap tersembunyi. Screenshot diperiksa; layout tidak diubah dan masalah kontras lama tetap menunggu persetujuan terpisah. Belum dipublish.
+
 # Beranda: kartu rekomendasi auto-fit
 - [x] Kartu mengikuti isi dan menampilkan lima produk; tepi kanan panah sejajar kolom nama, jarak media konsisten, tanpa overflow pada 393/390/820px di kedua tema; desktop tetap tersembunyi. Klik ban membuka detail yang sesuai, empat tes lolos, build OK.
 - [ ] Screenshot menunjukkan nama produk kurang kontras di tema terang; koreksi warna yang ditimpa gaya global memerlukan persetujuan terpisah, belum diubah. Harga ban tidak tersedia dan tidak dikarang.

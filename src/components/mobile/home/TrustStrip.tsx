@@ -4,10 +4,9 @@ import { Disc3, Droplet, Wrench, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { rankRecommendations } from "@/lib/recommendationRanking";
 import { catalogProductPath } from "@/lib/catalogProductUrl";
 
-type Item = { id: string; brand: string; title: string; price?: number | null; image?: string | null; to: string; kind: "ban" | "oli" | "servis"; clickCount?: number | null };
+type Item = { id: string; brand: string; title: string; price?: number | null; image?: string | null; to: string; kind: "ban" | "oli" | "servis" };
 
 const rp = (n: number) => "Rp " + Math.round(n).toLocaleString("id-ID");
 const pretty = (s: string) =>
@@ -26,16 +25,14 @@ const TrustStrip = () => {
     setError(false);
     const load = async () => {
       try {
-        const [t, s] = await Promise.all([
-      supabase.from("tires").select("id,brand,type,size,image_url,click_count").eq("is_active", true).order("click_count", { ascending: false }).limit(200),
-      supabase.from("services").select("id,name,category,price,image_url").eq("is_active", true).limit(200),
-        ]);
-        if (t.error || s.error) throw t.error ?? s.error;
-        const items: Item[] = [
-          ...(t.data ?? []).map((t): Item => ({ id: t.id, brand: t.brand, title: `${t.type} ${t.size}`, image: t.image_url, clickCount: t.click_count, kind: "ban", to: catalogProductPath(t.id, `Ban ${t.brand} ${t.type} ${t.size}`) })),
-          ...(s.data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) })),
-        ];
-        if (!cancelled) setList(rankRecommendations(items).slice(0, 5));
+        const { data, error } = await supabase.from("services")
+          .select("id,name,category,price,image_url")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true })
+          .limit(5);
+        if (error) throw error;
+        const items = (data ?? []).map((s): Item => ({ id: s.id, brand: s.category, title: s.name, price: s.price, image: s.image_url, kind: /oli|oil|pelumas/i.test(`${s.category} ${s.name}`) ? "oli" : "servis", to: catalogProductPath(s.id, s.name) }));
+        if (!cancelled) setList(items);
       } catch {
         if (!cancelled) setError(true);
       } finally {
