@@ -3107,3 +3107,13 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* Account balance track only: preserve the indicator and all dimensions. */
+@media screen {
+  html body .home-account-card [role="progressbar"][aria-label="Saldo poin terhadap target"] {
+    background: hsl(var(--muted-foreground) / 0.2) !important;
+  }
+  html.dark body .home-account-card [role="progressbar"][aria-label="Saldo poin terhadap target"] {
+    background: hsl(var(--muted-foreground) / 0.25) !important;
+  }
+}
