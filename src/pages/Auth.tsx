@@ -15,6 +15,7 @@ import { Loader2, ArrowLeft, Mail, Phone, Chrome } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { lovable } from "@/integrations/lovable";
 import { signInWithGoogle } from "@/lib/googleAuth";
+import { ensureLocalPhoneOtpRedirect } from "@/lib/phoneOtp";
 import { isNative } from "@/lib/platform";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -230,7 +231,7 @@ const Auth = () => {
       return;
     }
     toast({ title: "Berhasil!", description: "Mengarahkan ke akun Anda..." });
-    window.location.href = link;
+    window.location.href = ensureLocalPhoneOtpRedirect(link, window.location.origin);
   };
 
   // Surface OAuth callback errors (e.g. duplicate_ip) as a toast.

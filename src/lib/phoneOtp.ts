@@ -10,6 +10,19 @@ export type PhoneOtpResult = {
   phone?: string;
 };
 
+export function ensureLocalPhoneOtpRedirect(actionLink: string, origin: string): string {
+  const appUrl = new URL(origin);
+  if (appUrl.protocol !== "http:" || !["localhost", "127.0.0.1"].includes(appUrl.hostname)) {
+    return actionLink;
+  }
+
+  const actionUrl = new URL(actionLink);
+  const callbackUrl = new URL("/auth/callback", appUrl.origin);
+  if (callbackUrl.hostname === "localhost") callbackUrl.hostname = "127.0.0.1";
+  actionUrl.searchParams.set("redirect_to", callbackUrl.toString());
+  return actionUrl.toString();
+}
+
 /**
  * Panggil edge function `phone-otp-login` dan selalu kembalikan isi JSON-nya,
  * termasuk saat status 4xx (mis. 409 USE_OTHER_LOGIN / PHONE_TAKEN).
@@ -18,7 +31,15 @@ export async function callPhoneOtp(body: Record<string, unknown>): Promise<Phone
   const { data, error } = await supabase.functions.invoke("phone-otp-login", {
     body: { ...body, origin: window.location.origin },
   });
-  if (!error) return (data ?? {}) as PhoneOtpResult;
+  if (!error) {
+    const result = (data ?? {}) as PhoneOtpResult;
+    return result.action_link
+      ? {
+          ...result,
+          action_link: ensureLocalPhoneOtpRedirect(result.action_link, window.location.origin),
+        }
+      : result;
+  }
   const ctx = (error as { context?: Response }).context;
   if (ctx && typeof ctx.json === "function") {
     try {
