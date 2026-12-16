@@ -644,7 +644,7 @@ const Booking = () => {
         )}
       >
         <h1 className="sr-only">Booking Servis Bengkel Mobil Stroban</h1>
-        <div data-booking-mobile-header className="fixed inset-x-0 top-0 z-50 min-h-[calc(120px+env(safe-area-inset-top))] rounded-b-[22px] border-b border-border/35 bg-background px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] text-foreground shadow-[var(--home-header-edge-shadow)] lg:hidden">
+        <div data-booking-mobile-header style={{ boxShadow: "var(--home-header-edge-shadow)" }} className="fixed inset-x-0 top-0 z-50 min-h-[calc(120px+env(safe-area-inset-top))] rounded-b-[22px] border-b border-border/35 bg-background px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] text-foreground lg:hidden">
           <div className="flex items-center gap-3">
             {step === 1 ? (
               <Button

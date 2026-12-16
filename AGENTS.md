@@ -22,7 +22,7 @@
 
 - Restore homepage presentation through its page and home-only components, without rolling back catalog, booking, authentication or database code; this preserves independently shipped features.
 - Scope neutral mobile header styling to the homepage navigation marker; shared navigation must preserve other pages' header appearance.
-- Scope the rounded lower header edge and its tokenized shadow to the mobile home-scroll-shell only; shared pages and desktop must retain their existing header geometry and surfaces.
+- Shared Navbar uses a mobile-only marker for the rounded lower edge and home shadow token, overriding legacy shadow resets without changing surfaces, controls or desktop geometry.
 - Use the homepage surface token for mobile header, spacer, canvas and runtime theme color; keeping one source prevents status-bar seams after scrolling.
 - Keep the homepage header and descendants free of refraction filters, and target notification counts separately from icon colors so global glass rules cannot obscure them.
 - Mobile homepage content scrolls inside `[data-home-scroll]` below the fixed header and real status strip; scroll consumers must use that element on mobile and the window elsewhere to preserve navigation and refresh behavior.

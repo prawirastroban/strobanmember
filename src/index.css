@@ -2949,8 +2949,8 @@ html.dark body nav.home-neutral-header .nav-icon-cluster .glass-icon-btn :is(svg
     pointer-events: none;
   }
   .home-scroll-shell .home-neutral-spacer { display: none; }
-  /* Homepage-only edge: preserve the fixed header's surface, controls and geometry. */
-  html body .home-scroll-shell nav.home-hero-nav.home-neutral-header {
+  /* Shared mobile edge: outrank legacy shadow resets without changing surfaces or controls. */
+  html body nav.stroban-mobile-header.stroban-mobile-header[class] {
     border-radius: 0 0 22px 22px !important;
     box-shadow: var(--home-header-edge-shadow) !important;
   }
