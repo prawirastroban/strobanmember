@@ -305,13 +305,16 @@ All colors MUST be HSL.
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
   }
-  .glow-btn:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 16px hsl(var(--primary) / 0.4), 0 0 32px hsl(var(--primary) / 0.15);
-  }
-  .glow-btn:active {
-    transform: scale(0.97);
-    box-shadow: 0 0 24px hsl(var(--primary) / 0.55), 0 0 48px hsl(var(--primary) / 0.2);
+
+  @media (hover:hover) {
+    .glow-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 16px hsl(var(--primary) / 0.4), 0 0 32px hsl(var(--primary) / 0.15);
+    }
+    .glow-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 0 24px hsl(var(--primary) / 0.55), 0 0 48px hsl(var(--primary) / 0.2);
+    }
   }
 
   /* Interactive card — unified hover/press/active */
@@ -319,18 +322,24 @@ All colors MUST be HSL.
     @apply relative overflow-hidden;
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
   }
-  .interactive-card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 8px 30px hsl(0 0% 0% / 0.12), 0 0 16px hsl(var(--primary) / 0.15);
+
+  @media (hover:hover) {
+    .interactive-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px hsl(0 0% 0% / 0.12), 0 0 16px hsl(var(--primary) / 0.15);
+    }
   }
 
   /* Interactive icon */
   .interactive-icon {
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, filter 0.2s ease;
   }
-  .interactive-icon:hover {
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.5));
+
+  @media (hover:hover) {
+    .interactive-icon:hover {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.5));
+    }
   }
   .interactive-icon:active {
     transform: scale(0.9);
@@ -347,12 +356,15 @@ All colors MUST be HSL.
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
     color: hsl(var(--primary));
   }
-  .cart-float:hover {
-    transform: scale(1.15);
-    border-color: hsl(var(--primary) / 0.8);
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.2);
-    color: hsl(var(--primary-foreground));
-    background: hsl(var(--primary));
+
+  @media (hover:hover) {
+    .cart-float:hover {
+      transform: scale(1.15);
+      border-color: hsl(var(--primary) / 0.8);
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.2);
+      color: hsl(var(--primary-foreground));
+      background: hsl(var(--primary));
+    }
   }
   .cart-float:active {
     transform: scale(0.9);
@@ -381,10 +393,12 @@ All colors MUST be HSL.
   .badge-float[data-tone="neutral"]  { --tone: 220 8% 55%; }
   .badge-float[data-tone="primary"]  { --tone: var(--primary); }
 
-  .badge-float:hover {
-    transform: scale(1.08);
-    border-color: hsl(var(--tone) / 0.85);
-    box-shadow: 0 0 14px hsl(var(--tone) / 0.45), 0 0 28px hsl(var(--tone) / 0.18);
+  @media (hover:hover) {
+    .badge-float:hover {
+      transform: scale(1.08);
+      border-color: hsl(var(--tone) / 0.85);
+      box-shadow: 0 0 14px hsl(var(--tone) / 0.45), 0 0 28px hsl(var(--tone) / 0.18);
+    }
   }
   .badge-float:active {
     transform: scale(0.92);
@@ -395,9 +409,11 @@ All colors MUST be HSL.
     @apply relative cursor-pointer overflow-hidden;
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
   }
-  .product-card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 24px hsl(var(--primary) / 0.2), 0 8px 32px hsl(0 0% 0% / 0.15) !important;
+  @media (hover:hover) {
+    .product-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 24px hsl(var(--primary) / 0.2), 0 8px 32px hsl(0 0% 0% / 0.15) !important;
+    }
   }
 
   /* Global input focus glow */
@@ -470,11 +486,13 @@ All colors MUST be HSL.
     color: hsl(var(--primary));
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
   }
-  .back-float:hover {
-    transform: scale(1.08);
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    box-shadow: none;
+  @media (hover:hover) {
+    .back-float:hover {
+      transform: scale(1.08);
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      box-shadow: none;
+    }
   }
   .back-float:active { transform: scale(0.92); }
 
@@ -486,9 +504,11 @@ All colors MUST be HSL.
     color: hsl(var(--primary)) !important;
     box-shadow: none !important;
   }
-  .back-float--scrolled:hover {
-    background: hsl(var(--primary)) !important;
-    color: #ffffff !important;
+  @media (hover:hover) {
+    .back-float--scrolled:hover {
+      background: hsl(var(--primary)) !important;
+      color: #ffffff !important;
+    }
   }
 
   /* =====================================================
@@ -580,7 +600,9 @@ All colors MUST be HSL.
     opacity: 0;
     transition: opacity 150ms ease;
   }
-  [data-sonner-toast]:hover [data-close-button],
+  @media (hover:hover) {
+    [data-sonner-toast]:hover [data-close-button] { opacity: 1; }
+  }
   [data-sonner-toast]:focus-within [data-close-button] { opacity: 1; }
   @media (hover: none) {
     [data-sonner-toast] [data-close-button] { opacity: 1; }
@@ -609,11 +631,13 @@ All colors MUST be HSL.
     box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.35), 0 2px 6px hsl(40 90% 45% / 0.35);
   }
 
-  .toast-float:hover,
-  [data-sonner-toast]:hover {
-    box-shadow:
-      0 14px 38px hsl(0 0% 0% / 0.28),
-      0 3px 10px hsl(0 0% 0% / 0.14) !important;
+  @media (hover:hover) {
+    .toast-float:hover,
+    [data-sonner-toast]:hover {
+      box-shadow:
+        0 14px 38px hsl(0 0% 0% / 0.28),
+        0 3px 10px hsl(0 0% 0% / 0.14) !important;
+    }
   }
 
   /* iOS-like spring entrance from the top */
@@ -993,7 +1017,9 @@ All colors MUST be HSL.
     font-weight: 600;
     transition: background 150ms ease, transform 150ms ease;
   }
-  .btn-apple-secondary:hover { background: rgba(255,255,255,0.14); }
+  @media (hover:hover) {
+    .btn-apple-secondary:hover { background: rgba(255,255,255,0.14); }
+  }
   .btn-apple-secondary:active { transform: scale(0.97); }
 
   .btn-apple-ghost {
@@ -1004,7 +1030,9 @@ All colors MUST be HSL.
     font-weight: 500;
     padding: 0;
   }
-  .btn-apple-ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover:hover) {
+    .btn-apple-ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
 
   .btn-apple-destructive {
     background: rgba(214,0,0, 0.14);
@@ -1030,7 +1058,9 @@ All colors MUST be HSL.
     justify-content: center;
     transition: background 150ms ease, transform 150ms ease;
   }
-  .btn-apple-icon:hover  { background: rgba(255,255,255,0.13); }
+  @media (hover:hover) {
+    .btn-apple-icon:hover  { background: rgba(255,255,255,0.13); }
+  }
   .btn-apple-icon:active { transform: scale(0.97); }
 }
 
@@ -1064,10 +1094,12 @@ All colors MUST be HSL.
   a[class*="bg-white/10"] {
     border: 1px solid rgba(255, 255, 255, 0.22);
   }
-  button[class*="bg-white/10"]:hover,
-  a[class*="bg-white/10"]:hover {
-    border-color: rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
+  @media (hover:hover) {
+    button[class*="bg-white/10"]:hover,
+    a[class*="bg-white/10"]:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+    }
   }
 
   /* Ghost variant (no bg) — give it an edge so it doesn't look like floating text */
@@ -1076,9 +1108,11 @@ All colors MUST be HSL.
     border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.05);
   }
-  button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#D60000]"]):hover {
-    border-color: rgba(255, 255, 255, 0.32);
-    background: rgba(255, 255, 255, 0.10);
+  @media (hover:hover) {
+    button[class*="hover:bg-white/8"]:not([class*="bg-white/10"]):not([class*="bg-[#D60000]"]):hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.10);
+    }
   }
 
   /* Primary brand button — subtle inner-glow border */
@@ -1662,7 +1696,9 @@ html, body {
     line-height: 1;
     min-height: 28px;
   }
-  .filter-chip:hover { color: hsl(var(--foreground)); }
+  @media (hover:hover) {
+    .filter-chip:hover { color: hsl(var(--foreground)); }
+  }
   .filter-chip[data-active="true"] {
     background: hsl(var(--primary) / 0.10);
     border-color: hsl(var(--primary) / 0.35);
@@ -2013,7 +2049,9 @@ html, body {
     border: none;
     box-shadow: none;
   }
-  .glass-icon-btn:hover { filter: brightness(1.08); }
+  @media (hover:hover) {
+    .glass-icon-btn:hover { filter: brightness(1.08); }
+  }
   /* Tinggi spacer mengikuti tinggi header beranda (58px di HP, 3.5rem di desktop) */
   .home-hero-spacer { height: calc(3.5rem + env(safe-area-inset-top)); }
   @media (max-width: 1023px) {
@@ -2188,7 +2226,9 @@ html, body {
 .footer-embedded .text-background, .footer-embedded .text-background\/75, .footer-embedded .text-background\/65 { color: hsl(var(--foreground) / 0.8); }
 .footer-embedded a .text-background { color: hsl(var(--foreground)); }
 .footer-embedded .border-background\/15, .footer-embedded .border-background\/10 { border-color: hsl(var(--border)); }
-.footer-embedded a:hover { color: hsl(var(--foreground)); }
+@media (hover:hover) {
+  .footer-embedded a:hover { color: hsl(var(--foreground)); }
+}
 
 /* === Glisses lintas halaman (Pesanan, Katalog, Cabang, Akun) === */
 @media (max-width: 1023px) {
@@ -2802,8 +2842,10 @@ html.dark body label.home-catalog-search.home-solid {
     box-shadow: var(--stroban-button-shadow) !important;
   }
 
-  html body .stroban-btn-box:hover:not(:disabled) {
-    border-color: hsl(var(--border)) !important;
+  @media (hover:hover) {
+    html body .stroban-btn-box:hover:not(:disabled) {
+      border-color: hsl(var(--border)) !important;
+    }
   }
 
   html body section:has(> #reco-title) .recommendation-media {
@@ -2840,8 +2882,10 @@ html.dark body nav[aria-label="Navigasi utama"] .lg-dock {
 html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button {
   color: hsl(var(--dock-idle)) !important;
 }
-html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button:hover {
-  background-color: hsl(0 0% 100% / 0.08) !important;
+@media (hover:hover) {
+  html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button:hover {
+    background-color: hsl(0 0% 100% / 0.08) !important;
+  }
 }
 html.dark body nav[aria-label="Navigasi utama"] .lg-dock > button[aria-current="page"] {
   color: hsl(var(--dock-ink)) !important;
@@ -3091,7 +3135,9 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
   padding-inline: 48px;
   white-space: normal;
 }
-.login-screen .login-submit:hover { background: hsl(var(--primary) / .94) !important; }
+@media (hover:hover) {
+  .login-screen .login-submit:hover { background: hsl(var(--primary) / .94) !important; }
+}
 .login-screen .login-google {
   width: 50px;
   height: 50px;
