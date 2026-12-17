@@ -18,6 +18,26 @@ export const TIME_SLOTS = [
   "16:00",
 ];
 
+/** Slot booking staff (08:00–16:30, tiap 30 menit, tanpa 12:00 & 12:30). */
+export const STAFF_TIME_SLOTS = [
+  "08:00",
+  "08:30",
+  "09:00",
+  "09:30",
+  "10:00",
+  "10:30",
+  "11:00",
+  "11:30",
+  "13:00",
+  "13:30",
+  "14:00",
+  "14:30",
+  "15:00",
+  "15:30",
+  "16:00",
+  "16:30",
+];
+
 /** Parse a slot like "08:00", "09.00", "09:30", or "01:00 PM" into minutes since midnight. */
 export function slotToMinutes(slot: string): number {
   const s = slot.trim().toUpperCase();

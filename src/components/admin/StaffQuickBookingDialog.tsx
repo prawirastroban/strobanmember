@@ -16,7 +16,7 @@ import {
   Loader2, Car, Plus, CalendarCheck, ChevronRight, Search, UserPlus, Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { filterFutureSlots, isSameLocalDay, slotToMinutes, TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
+import { filterFutureSlots, isSameLocalDay, slotToMinutes, STAFF_TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
 import { useScopedBranches } from "@/hooks/useBranches";
 import { useBookingServices } from "@/hooks/useBookingServices";
 import { useSlotAvailability } from "@/hooks/useSlotAvailability";
@@ -231,7 +231,7 @@ const StaffQuickBookingDialog = ({ open, onOpenChange }: StaffQuickBookingDialog
     return () => clearInterval(id);
   }, []);
   const availableSlots = useMemo(
-    () => filterFutureSlots(TIME_SLOTS, date || null, now),
+    () => filterFutureSlots(STAFF_TIME_SLOTS, date || null, now),
     [date, now],
   );
   const dateObj = useMemo(() => (date ? new Date(`${date}T00:00:00`) : null), [date]);

@@ -22,7 +22,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { getBookingStatusMeta, stageIndex } from "@/lib/bookingStatus";
+import { getBookingStatusMeta } from "@/lib/bookingStatus";
 import { WaitingConfirmationPanel } from "@/components/booking/WaitingConfirmationPanel";
 import { buildWhatsAppUrl, handleWhatsAppNavigation } from "@/lib/whatsapp";
 import { slotToMinutes, TIME_SLOTS } from "@/lib/timeSlots";

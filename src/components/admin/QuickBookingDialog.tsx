@@ -14,7 +14,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, Car, Plus, CalendarCheck, ChevronRight, Tag, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { filterFutureSlots, isSameLocalDay, slotToMinutes, TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
+import { filterFutureSlots, isSameLocalDay, slotToMinutes, STAFF_TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
 import { useScopedBranches } from "@/hooks/useBranches";
 import { useActivePromos, type ActivePromo } from "@/hooks/useActivePromos";
 import { computeDiscount, formatRp } from "@/lib/promoDiscount";
@@ -82,7 +82,7 @@ const QuickBookingDialog = ({
     const id = setInterval(() => setNow(new Date()), TIME_TICK_MS);
     return () => clearInterval(id);
   }, []);
-  const availableSlots = filterFutureSlots(TIME_SLOTS, date || null, now);
+  const availableSlots = filterFutureSlots(STAFF_TIME_SLOTS, date || null, now);
   useEffect(() => {
     if (!time || !date) return;
     if (!isSameLocalDay(date, now)) return;
