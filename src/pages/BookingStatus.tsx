@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { getBookingStatusMeta } from "@/lib/bookingStatus";
 import { WaitingConfirmationPanel } from "@/components/booking/WaitingConfirmationPanel";
 import { buildWhatsAppUrl, handleWhatsAppNavigation } from "@/lib/whatsapp";
+import { slotToMinutes, TIME_SLOTS } from "@/lib/timeSlots";
 
 interface BookingRow {
   id: string;
@@ -60,10 +61,6 @@ const PROGRESS_STEPS = [
   { key: "completed", label: "Selesai", icon: CheckCircle2 },
 ] as const;
 
-const TIME_SLOTS = [
-  "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM",
-];
-
 const formatDateID = (date: string) =>
   new Date(date).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -73,16 +70,6 @@ const getStepIndex = (status: string) => {
 };
 
 const todayISO = () => new Date().toISOString().split("T")[0];
-
-const slotToMinutes = (slot: string) => {
-  const [time, period] = slot.split(" ");
-  const [hStr, mStr] = time.split(":");
-  let h = parseInt(hStr, 10);
-  const m = parseInt(mStr, 10);
-  if (period === "PM" && h !== 12) h += 12;
-  if (period === "AM" && h === 12) h = 0;
-  return h * 60 + m;
-};
 
 const BookingStatus = () => {
   const { bookingId } = useParams<{ bookingId: string }>();

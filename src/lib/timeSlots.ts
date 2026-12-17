@@ -6,7 +6,19 @@
 
 const BUFFER_MINUTES = 30;
 
-/** Parse a slot like "08:00", "09:30", or "01:00 PM" into minutes since midnight. */
+/** Shared single source of truth for booking time slots (24-hour "HH:MM" format). */
+export const TIME_SLOTS = [
+  "08:00",
+  "09:00",
+  "10:00",
+  "11:00",
+  "13:00",
+  "14:00",
+  "15:00",
+  "16:00",
+];
+
+/** Parse a slot like "08:00", "09.00", "09:30", or "01:00 PM" into minutes since midnight. */
 export function slotToMinutes(slot: string): number {
   const s = slot.trim().toUpperCase();
   const ampmMatch = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
@@ -18,7 +30,7 @@ export function slotToMinutes(slot: string): number {
     if (period === "AM" && h === 12) h = 0;
     return h * 60 + m;
   }
-  const [hh, mm] = s.split(":");
+  const [hh, mm] = s.split(/[:.]/);
   return (parseInt(hh, 10) || 0) * 60 + (parseInt(mm, 10) || 0);
 }
 
