@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Disc3, Droplet, Wrench, ArrowRight } from "lucide-react";
+import { Disc3, Droplet, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -58,17 +58,14 @@ const TrustStrip = () => {
       <div role="region" aria-label="Pilihan rekomendasi" tabIndex={0}
         className="-mx-4 mt-2 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 pt-1 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {loading ? (
-          [0, 1, 2, 3, 4].map((i) => <Card key={i} aria-hidden="true" className="w-[284px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-3">
-            <div className="flex items-start gap-3">
+          [0, 1, 2, 3, 4].map((i) => <Card key={i} aria-hidden="true" className="w-[216px] max-w-[calc(100vw-48px)] shrink-0 snap-start rounded-xl p-2">
+            <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
                 <div className="h-3 w-20 animate-pulse rounded bg-muted/50" />
                 <div className="mt-1 h-8 animate-pulse rounded bg-muted/50" />
-                <div className="mt-1 flex items-center gap-2">
-                  <div className="h-3 min-w-0 flex-1 animate-pulse rounded bg-muted/50" />
-                  <div className="h-11 w-11 shrink-0 animate-pulse rounded-lg bg-muted/50" />
-                </div>
+                <div className="mt-1 h-3 animate-pulse rounded bg-muted/50" />
               </div>
-              <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-muted/50" />
+              <div className="h-16 w-16 shrink-0 animate-pulse rounded-lg bg-muted/50" />
             </div>
           </Card>)
         ) : error ? (
@@ -82,19 +79,21 @@ const TrustStrip = () => {
           list.map((it) => {
             const ItemIcon = it.kind === "ban" ? Disc3 : it.kind === "oli" ? Droplet : Wrench;
             return (
-            <Card key={it.id} className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start items-end gap-3 overflow-hidden rounded-xl p-3">
+            <Card key={it.id} role="link" tabIndex={0} aria-label={`Buka ${it.title}`}
+              onClick={() => navigate(it.to)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  navigate(it.to);
+                }
+              }}
+              className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start cursor-pointer items-end gap-2 overflow-hidden rounded-xl p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="inline-flex w-fit min-w-0 flex-col items-stretch">
                   <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
                   <h3 className="relative -top-[2px] mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
-                  <div className="flex w-full items-center justify-between gap-3">
-                    {it.price != null && <p className="whitespace-nowrap text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
-                    <Button size="icon" onClick={() => navigate(it.to)} aria-label={`Buka ${it.title}`}
-                      className="recommendation-open ml-auto h-9 w-9 shrink-0 rounded-lg">
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Button>
-                  </div>
+                  {it.price != null && <p className="whitespace-nowrap text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
                 </div>
-                <div className="recommendation-media flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+                <div className="recommendation-media flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                   {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <ItemIcon className="h-8 w-8 text-muted-foreground" />}
                 </div>
             </Card>

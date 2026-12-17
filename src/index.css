@@ -2778,15 +2778,6 @@ html.dark body label.home-catalog-search.home-solid {
     border-color: hsl(var(--border)) !important;
   }
 
-  /* Recommendation arrows keep solid primary paint without legacy glass effects. */
-  html body section:has(> #reco-title) button.recommendation-open {
-    background: hsl(var(--primary)) !important;
-    color: hsl(var(--primary-foreground)) !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
   html body section:has(> #reco-title) .recommendation-media {
     background: hsl(var(--muted) / 0.3) !important;
     box-shadow: none !important;

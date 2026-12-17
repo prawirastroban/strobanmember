@@ -1,3 +1,6 @@
+# Beranda: kartu rekomendasi ringkas dan klik langsung
+- [x] Tombol panah dihapus dan seluruh kartu bisa diklik atau diaktifkan dengan keyboard; kartu ponsel memendek dari 96,25 menjadi 74,5px. Tujuh tes lolos, build OK; akun masuk diperiksa pada 393/390/820px di dua tema: lima produk/harga asli tetap, klik membuka detail Bronze, screenshot diperiksa tanpa halaman melebar. Desktop tetap tersembunyi; belum dipublish, pekerjaan lama di luar permintaan ini tidak diubah.
+
 # Semua halaman pelanggan: header solid netral
 - [x] Pembatasan rute header netral dihapus dan kelas logo mobile mengikuti tema; 56 pemeriksaan header pada 393/820/1280px dalam dua tema lolos, termasuk Kendaraan Saya, Promo, Loyalti, notifikasi, cashback, pengingat dan pricelist. Detail kendaraan asli, gulir dan kembali ke Beranda juga lolos dalam kedua tema; screenshot diperiksa, sepuluh tes navigasi lolos dan build OK. Konten, kontrol, database dan tampilan desktop tetap; detail pembayaran/booking/servis selesai mewarisi header bersama tetapi belum diuji dengan record tersendiri. Belum dipublish; pekerjaan lama di luar persetujuan ini tidak diubah.
 

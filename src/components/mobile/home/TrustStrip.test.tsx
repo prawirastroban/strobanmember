@@ -33,19 +33,19 @@ describe("recommendation product navigation", () => {
   });
   it("shows the top five catalog products without category filtering", async () => {
     render(<TrustStrip />);
-    await screen.findByRole("button", { name: "Buka Servis 6" });
+    await screen.findByRole("link", { name: "Buka Servis 6" });
     expect(from).toHaveBeenCalledWith("services");
     expect(from).not.toHaveBeenCalledWith("tires");
     expect(eq).toHaveBeenCalledWith("is_active", true);
     expect(eq).toHaveBeenCalledTimes(1);
     expect(order).toHaveBeenCalledWith("sort_order", { ascending: true });
     expect(limit).toHaveBeenCalledWith(5);
-    expect(screen.getAllByRole("button", { name: /^Buka / })).toHaveLength(5);
-    expect(screen.queryByRole("button", { name: "Buka Servis 7" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: /^Buka / })).toHaveLength(5);
+    expect(screen.queryByRole("link", { name: "Buka Servis 7" })).toBeNull();
   });
   it("preserves the original catalog prices", async () => {
     render(<TrustStrip />);
-    await screen.findByRole("button", { name: "Buka Paket Oli" });
+    await screen.findByRole("link", { name: "Buka Paket Oli" });
     expect(screen.getByText("Rp 150.000")).toBeTruthy();
     expect(screen.getAllByText("Rp 100.000")).toHaveLength(4);
   });
@@ -54,7 +54,12 @@ describe("recommendation product navigation", () => {
     ["Spooring", "/katalog/spooring-33333333-3333-3333-3333-333333333333"],
   ])("opens the exact product for %s", async (title, path) => {
     render(<TrustStrip />);
-    fireEvent.click(await screen.findByRole("button", { name: `Buka ${title}` }));
+    fireEvent.click(await screen.findByRole("link", { name: `Buka ${title}` }));
     expect(navigate).toHaveBeenCalledWith(path);
+  });
+  it.each(["Enter", " "])("opens the product from the card using %s", async (key) => {
+    render(<TrustStrip />);
+    fireEvent.keyDown(await screen.findByRole("link", { name: "Buka Paket Oli" }), { key });
+    expect(navigate).toHaveBeenCalledWith("/katalog/paket-oli-22222222-2222-2222-2222-222222222222");
   });
 });
