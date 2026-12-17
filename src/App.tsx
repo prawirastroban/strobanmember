@@ -3,9 +3,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import { AuthProvider } from "@/contexts/AuthContext";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { usePresenceTracker } from "@/hooks/usePresence";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 import { useInstallTracker } from "@/hooks/useInstallTracker";
@@ -136,8 +136,20 @@ const InstallTracker = () => {
 const ClientVersionTracker = () => { useClientVersionTracker(); return null; };
 const ClientCommandsListener = () => { useClientCommands(); return null; };
 
-// Listens for `push-navigate` custom events (fired by native/web push handlers
-// when the user taps a notification) and performs SPA navigation.
+// Calls window.__hideSplash() once auth is settled and first page data renders.
+const SplashGate = () => {
+  const { loading } = useAuth();
+  const called = React.useRef(false);
+  React.useEffect(() => {
+    if (!loading && !called.current) {
+      called.current = true;
+      const hide = (window as Window & { __hideSplash?: () => void }).__hideSplash;
+      if (hide) hide();
+    }
+  }, [loading]);
+  return null;
+};
+
 const PushNavigateBridge = () => {
   const navigate = useNavigate();
   useEffect(() => {
@@ -147,9 +159,9 @@ const PushNavigateBridge = () => {
         navigate(route);
       }
     };
-    window.addEventListener("push-navigate", handler);
-    return () => window.removeEventListener("push-navigate", handler);
-  }, [navigate]);
+    window.addEventListener("push-navigate", handler as EventListener);
+    return () => window.removeEventListener("push-navigate", handler as EventListener);
+  }, []);
   return null;
 };
 
@@ -224,6 +236,7 @@ const App = () => (
           <NativeCompleteProfile />
           <AndroidBackHandler />
           <NativeAuthBridge />
+          <SplashGate />
           <SwipeBackProvider>
           <VersionEnforcementGate>
           <Routes>

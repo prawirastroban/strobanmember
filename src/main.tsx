@@ -4,6 +4,9 @@ import AppErrorBoundary from "@/components/AppErrorBoundary";
 import "./index.css";
 import "./pwa/registerSW";
 import { installVersionHeaders } from "@/lib/httpVersionHeaders";
+import "@/runtime/spk/AutomationBootstrap";
+import { supabase } from "@/integrations/supabase/client";
+
 // Phase 5.9 — AutomationEngine bootstrap (side-effect import wires runtime
 // signal handlers before any SPK Canvas/WorkQueue mounts).
 import "@/runtime/spk/AutomationBootstrap";
@@ -26,12 +29,27 @@ if (rootEl) {
     </AppErrorBoundary>
   );
 
-  const loader = document.getElementById("il");
-  if (loader) {
-    requestAnimationFrame(() => {
-      loader.style.transition = "opacity .3s";
-      loader.style.opacity = "0";
-      window.setTimeout(() => loader.remove(), 300);
-    });
-  }
+  let hideCalled = false;
+
+  // Fade-out 200ms lalu hapus elemen loader #il. Dipanggil paling banyak sekali.
+  const hideSplash = () => {
+    if (hideCalled) return;
+    hideCalled = true;
+    const loader = document.getElementById("il");
+    if (loader) {
+      requestAnimationFrame(() => {
+        loader.style.transition = "opacity .2s";
+        loader.style.opacity = "0";
+        window.setTimeout(() => loader.remove(), 200);
+      });
+    }
+  };
+
+  // Ekspos untuk App/SplashGate: dipanggil saat auth selesai dicek DAN
+  // halaman pertama sudah render data utamanya.
+  (window as Window & { __hideSplash?: () => void }).__hideSplash = hideSplash;
+
+  // Batas aman: paksa hilang setelah 6 detik sehingga layar tidak pernah macet,
+  // misalnya saat offline dan auth tidak pernah selesai dicek.
+  setTimeout(() => hideSplash(), 6000);
 }

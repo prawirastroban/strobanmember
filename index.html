@@ -17,7 +17,8 @@
     />
     <meta name="author" content="Bengkel Mobil Stroban Service" />
     <meta name="google-site-verification" content="D43MM2Vrect58Jm_Yq8FrAsC_t2JyWET-OpZpV4hE18" />
-
+    <meta name="author" content="Bengkel Mobil Stroban Service" />
+    <meta name="google-site-verification" content="D43MM2Vrect58Jm_Yq8FrAsC_t2JyWET-OpZpV4hE18" />
     <!-- Favicon (dynamically synced from Branding settings; fallback to static /favicon.png) -->
     <link id="app-favicon" rel="icon" type="image/png" href="/favicon.png" />
     <script>
@@ -59,7 +60,7 @@
     <meta name="application-name" content="Bengkel Mobil Stroban" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#F8F9FA" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Bengkel Mobil Stroban" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -126,17 +127,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.bengkelstroban.com/" />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:site_name" content="Bengkel Mobil Stroban" />
     <meta property="og:image" content="https://www.bengkelstroban.com/og-image.png" />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bengkel Mobil Stroban - Servis Mobil & Loyalty Rewards" />
-    <meta
-      name="twitter:description"
-      content="Bengkel servis mobil terpercaya. Dapatkan pengingat servis & poin loyalitas setiap kunjungan."
-    />
+    <meta name="twitter:description" content="Bengkel servis mobil terpercaya. Dapatkan pengingat servis & poin loyalitas setiap kunjungan." />
     <meta name="twitter:image" content="https://www.bengkelstroban.com/og-image.png" />
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -189,19 +184,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
   </head>
-
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise"/><feGaussianBlur in="noise" stdDeviation="2" result="blurred"/><feDisplacementMap in="SourceGraphic" in2="blurred" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
     <div id="root">
-      <div
-        id="il"
-        style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffff;z-index:9999"
-      >
-        <div
-          style="width:32px;height:32px;border:3px solid hsl(218 11% 85%);border-top-color:hsl(0 100% 42%);border-radius:50%;animation:spin .7s linear infinite"
-        ></div>
+      <div id="il"
+        style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffff;z-index:9999;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"
+        >
+        <img src="/stroban-logo.png" alt="Stroban Logo" style="width:100px;height:100px;object-fit:contain;opacity:0.85;animation:fade-in-out 2s ease-in-out infinite" />
         <style>
-          @keyframes spin{to{transform:rotate(360deg)}}
+          @keyframes fade-in-out{0%{opacity:0.85}50%{opacity:1}100%{opacity:0.85}}
         </style>
       </div>
     </div>
