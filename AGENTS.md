@@ -51,3 +51,5 @@
 - Home account card rows align across columns: preserve the greeting/vehicle and account-name/plate/Ganti offsets and line boxes; trim only the spacer below the plate row to compact the card, keeping both columns bottom-anchored so lower groups move together.
 - The home account bar reads `get_my_points_bar` (own balance over the `balance_bar_target` key stored in the loyalty tier setting); tier promotion and the Profile/Loyalty tier bars keep using `get_my_loyalty_tier`, so the two rules never share a field.
 - Exclude the labeled account balance progressbar from legacy glass background selectors and scope its track override to home-account-card on screen only; this keeps the empty track visible without changing other bars or dimensions.
+
+- Cart mutations wait for hydration, use the latest quantity and serialize writes; Booking initializes selections from the hydrated cart before mirroring edits, preventing refresh resets.

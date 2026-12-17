@@ -1,3 +1,8 @@
+# Keranjang: jumlah tetap setelah refresh
+- [x] Perbaiki penambahan/jumlah aktif dan antrekan penyimpanan keranjang.
+- [x] Tunggu keranjang termuat sebelum sinkronisasi pilihan Booking.
+- [x] Empat tes regresi lolos, build OK; akun uji menambah Bronze hingga 3, refresh katalog dan Booking tetap 3, lalu dikurangi menjadi 2 dan refresh tetap 2. Total pada jumlah 3 = Rp 2.025.000; tidak ada error runtime, screenshot diperiksa. Tampilan/pembayaran tidak diubah; belum dipublikasikan.
+
 # Beranda: kartu rekomendasi ringkas dan klik langsung
 - [x] Tombol panah dihapus dan seluruh kartu bisa diklik atau diaktifkan dengan keyboard; kartu ponsel memendek dari 96,25 menjadi 74,5px. Tujuh tes lolos, build OK; akun masuk diperiksa pada 393/390/820px di dua tema: lima produk/harga asli tetap, klik membuka detail Bronze, screenshot diperiksa tanpa halaman melebar. Desktop tetap tersembunyi; belum dipublish, pekerjaan lama di luar permintaan ini tidak diubah.
 

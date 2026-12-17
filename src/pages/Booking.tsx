@@ -267,11 +267,20 @@ const Booking = () => {
     });
   }, [servicesLoading, services, preService]);
 
+  const [cartSelectionReady, setCartSelectionReady] = useState(false);
+  useEffect(() => {
+    if (!cart.synced || cartSelectionReady) return;
+    setCartSelectionReady(true);
+    if (!preService) setSelectedServiceIds(cart.items.map((item) => item.id));
+  }, [cart.synced, cart.items, preService, cartSelectionReady]);
+
   // ───────── Sync booking selections ⇄ global cart ─────────
   // Whenever the user picks/unpicks services in the booking page, mirror that
   // into the cart so the floating "Pesanan" pill survives navigation away.
   useEffect(() => {
-    if (servicesLoading) return;
+    if (servicesLoading || !cart.synced || !cartSelectionReady) return;
+    const currentIds = cart.items.map((item) => item.id);
+    if (currentIds.length === selectedServiceIds.length && currentIds.every((id) => selectedServiceIds.includes(id))) return;
     const items = selectedServiceIds
       .map((id) => services.find((s) => s.id === id))
       .filter((s): s is ServiceItem => !!s)
@@ -286,7 +295,7 @@ const Booking = () => {
       }));
     cart.setItems(items);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedServiceIds, services, servicesLoading]);
+  }, [selectedServiceIds, services, servicesLoading, cart.synced, cart.items, cart.setItems, cartSelectionReady]);
 
   // ───────── Load user vehicles ─────────
   useEffect(() => {

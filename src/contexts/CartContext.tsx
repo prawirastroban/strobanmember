@@ -19,6 +19,7 @@ export interface CartItem {
 
 interface CartContextValue {
   items: CartItem[];
+  synced: boolean;
   count: number;
   totalQty: number;
   total: number;
@@ -66,21 +67,41 @@ const writeStorage = (items: CartItem[]) => {
 };
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const [items, setItemsState] = useState<CartItem[]>(() => readStorage());
   const [synced, setSynced] = useState(false);
-  const isHydrated = useRef(true);
+  const itemsRef = useRef(items);
+  const pendingMutations = useRef<Array<() => void>>([]);
+  const writes = useRef<Promise<void>>(Promise.resolve());
+  const replaceState = useCallback((next: CartItem[]) => {
+    itemsRef.current = next;
+    setItemsState(next);
+  }, []);
+  const ready = !loading && (!user || synced);
+  const mutate = useCallback((action: () => void) => {
+    if (!ready) pendingMutations.current.push(action);
+    else action();
+  }, [ready]);
+  useEffect(() => {
+    if (!ready) return;
+    pendingMutations.current.splice(0).forEach((action) => action());
+  }, [ready]);
+  const persist = useCallback((action: () => PromiseLike<{ error: unknown }>) => {
+    writes.current = writes.current.then(async () => {
+      const { error } = await action();
+      if (error) console.error("Failed to save cart:", error);
+    }).catch((error: unknown) => console.error("Failed to save cart:", error));
+  }, []);
 
   // Guest persistence: only write to localStorage when not logged in.
   useEffect(() => {
-    if (user) return;
-    if (!isHydrated.current) return;
+    if (user || loading) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
       /* ignore */
     }
-  }, [items, user]);
+  }, [items, user, loading]);
 
   // On login: merge localStorage into Supabase (qty takes the max on conflict),
   // then clear localStorage and switch to Supabase.
@@ -138,7 +159,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
       const servicesById = new Map<string, ServiceCartRow>();
       for (const service of services ?? []) servicesById.set(service.id, service);
-      setItemsState(
+      replaceState(
         (cartRows ?? []).flatMap((row) => {
           const service = servicesById.get(row.item_id);
           if (!service) return [];
@@ -172,147 +193,89 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     if (user) return;
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY) return;
-      setItemsState(readStorage());
+      replaceState(readStorage());
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, [user]);
 
-  const toSupabase = (item: CartItem) => ({
-    user_id: user!.id,
+  const toRow = (item: CartItem, userId: string) => ({
+    user_id: userId,
     item_id: item.id,
     item_kind: item.kind ?? "service",
     qty: item.qty ?? 1,
   });
-
+  const saveItem = useCallback((item: CartItem) => {
+    if (!user) return;
+    const row = toRow(normalize(item), user.id);
+    persist(() => supabase.from("customer_cart_items").upsert([row], {
+      onConflict: "user_id,item_kind,item_id",
+    }));
+  }, [user, persist]);
+  const deleteItem = useCallback((id: string) => {
+    if (!user) return;
+    persist(() => supabase.from("customer_cart_items").delete().eq("user_id", user.id).eq("item_id", id));
+  }, [user, persist]);
   const has = useCallback((id: string) => items.some((i) => i.id === id), [items]);
-
-  const addItem = useCallback((item: CartItem) => {
-    setItemsState((prev) =>
-      prev.some((i) => i.id === item.id) ? prev : [...prev, normalize(item)]
-    );
-    if (user) {
-      void supabase
-        .from("customer_cart_items")
-        .upsert([toSupabase(item)], { onConflict: "user_id,item_kind,item_id" });
+  const addItem = useCallback((item: CartItem) => mutate(() => {
+    const current = itemsRef.current.find((i) => i.id === item.id);
+    const next = normalize(current
+      ? { ...current, qty: (current.qty ?? 1) + (item.qty ?? 1) }
+      : item);
+    replaceState(current
+      ? itemsRef.current.map((i) => i.id === item.id ? next : i)
+      : [...itemsRef.current, next]);
+    saveItem(next);
+  }), [mutate, replaceState, saveItem]);
+  const removeItem = useCallback((id: string) => mutate(() => {
+    replaceState(itemsRef.current.filter((i) => i.id !== id));
+    deleteItem(id);
+  }), [mutate, replaceState, deleteItem]);
+  const toggleItem = useCallback((item: CartItem) => mutate(() => {
+    if (itemsRef.current.some((i) => i.id === item.id)) {
+      replaceState(itemsRef.current.filter((i) => i.id !== item.id));
+      deleteItem(item.id);
+    } else {
+      const next = normalize(item);
+      replaceState([...itemsRef.current, next]);
+      saveItem(next);
     }
-  }, [items, user]);
-
-  const removeItem = useCallback((id: string) => {
-    setItemsState((prev) => prev.filter((i) => i.id !== id));
-    if (user) {
-      void supabase.from("customer_cart_items").delete().eq("user_id", user.id).eq("item_id", id);
+  }), [mutate, replaceState, deleteItem, saveItem]);
+  const setItems = useCallback((next: CartItem[]) => mutate(() => {
+    const normalized = next.map(normalize);
+    replaceState(normalized);
+    if (!user) return;
+    persist(async () => {
+      const result = await supabase.from("customer_cart_items").delete().eq("user_id", user.id);
+      if (result.error || !normalized.length) return result;
+      return await supabase.from("customer_cart_items").upsert(
+        normalized.map((item) => toRow(item, user.id)),
+        { onConflict: "user_id,item_kind,item_id" },
+      );
+    });
+  }), [mutate, replaceState, user, persist]);
+  const changeQty = useCallback((id: string, resolve: (qty: number) => number) => mutate(() => {
+    const current = itemsRef.current.find((i) => i.id === id);
+    if (!current) return;
+    const qty = Math.floor(resolve(current.qty ?? 1));
+    if (qty <= 0) {
+      replaceState(itemsRef.current.filter((i) => i.id !== id));
+      deleteItem(id);
+    } else {
+      const next = normalize({ ...current, qty });
+      replaceState(itemsRef.current.map((i) => i.id === id ? next : i));
+      saveItem(next);
     }
-  }, [user]);
-
-  const toggleItem = useCallback((item: CartItem) => {
-    setItemsState((prev) =>
-      prev.some((i) => i.id === item.id)
-        ? prev.filter((i) => i.id !== item.id)
-        : [...prev, normalize(item)]
-    );
-    if (user) {
-      const exists = items.some((i) => i.id === item.id);
-      if (exists) {
-        void supabase.from("customer_cart_items").delete().eq("user_id", user.id).eq("item_id", item.id);
-      } else {
-        void supabase.from("customer_cart_items").upsert([toSupabase(item)], { onConflict: "user_id,item_kind,item_id" });
-      }
-    }
-  }, [items, user]);
-
-  const setItems = useCallback((next: CartItem[]) => {
-    setItemsState(next.map(normalize));
-    if (user) {
-      void (async () => {
-        const { error: deleteError } = await supabase
-          .from("customer_cart_items")
-          .delete()
-          .eq("user_id", user.id);
-        if (deleteError) {
-          console.error("Failed to replace cart items:", deleteError);
-          return;
-        }
-        if (next.length) {
-          const { error: upsertError } = await supabase
-            .from("customer_cart_items")
-            .upsert(next.map((item) => toSupabase(normalize(item))), {
-              onConflict: "user_id,item_kind,item_id",
-            });
-          if (upsertError) console.error("Failed to replace cart items:", upsertError);
-        }
-      })();
-    }
-  }, [user]);
-
-  const setQty = useCallback((id: string, qty: number) => {
-    setItemsState((prev) =>
-      qty <= 0
-        ? prev.filter((i) => i.id !== id)
-        : prev.map((i) => (i.id === id ? { ...i, qty: Math.floor(qty) } : i))
-    );
-    if (user) {
-      if (qty <= 0) {
-        void supabase.from("customer_cart_items").delete().eq("user_id", user.id).eq("item_id", id);
-      } else {
-        const kind = items.find((i) => i.id === id)?.kind ?? "service";
-        void supabase
-          .from("customer_cart_items")
-          .upsert([{ user_id: user.id, item_id: id, item_kind: kind, qty: Math.floor(qty) }],
-            { onConflict: "user_id,item_kind,item_id" });
-      }
-    }
-  }, [items, user]);
-
-  const increment = useCallback((id: string) => {
-    setItemsState((prev) =>
-      prev.map((i) => (i.id === id ? { ...i, qty: (i.qty ?? 1) + 1 } : i))
-    );
-    if (user) {
-      const cur = items.find((i) => i.id === id);
-      if (cur) {
-        void supabase
-          .from("customer_cart_items")
-          .upsert([{ user_id: user.id, item_id: id, item_kind: cur.kind, qty: (cur.qty ?? 1) + 1 }],
-            { onConflict: "user_id,item_kind,item_id" });
-      }
-    }
-  }, [items, user]);
-
-  const decrement = useCallback((id: string) => {
-    setItemsState((prev) =>
-      prev.flatMap((i) => {
-        if (i.id !== id) return [i];
-        const next = (i.qty ?? 1) - 1;
-        return next <= 0 ? [] : [{ ...i, qty: next }];
-      })
-    );
-    if (user) {
-      const cur = items.find((i) => i.id === id);
-      if (cur) {
-        const next = (cur.qty ?? 1) - 1;
-        if (next <= 0) {
-          void supabase.from("customer_cart_items").delete().eq("user_id", user.id).eq("item_id", id);
-        } else {
-          void supabase
-            .from("customer_cart_items")
-            .upsert([{ user_id: user.id, item_id: id, item_kind: cur.kind, qty: next }],
-              { onConflict: "user_id,item_kind,item_id" });
-        }
-      }
-    }
-  }, [items, user]);
-
-  const clear = useCallback(() => {
-    setItemsState([]);
-    if (user) {
-      void supabase.from("customer_cart_items").delete().eq("user_id", user.id);
-    }
-  }, [user]);
+  }), [mutate, replaceState, deleteItem, saveItem]);
+  const setQty = useCallback((id: string, qty: number) => changeQty(id, () => qty), [changeQty]);
+  const increment = useCallback((id: string) => changeQty(id, (qty) => qty + 1), [changeQty]);
+  const decrement = useCallback((id: string) => changeQty(id, (qty) => qty - 1), [changeQty]);
+  const clear = useCallback(() => setItems([]), [setItems]);
 
   const value = useMemo<CartContextValue>(
     () => ({
       items,
+      synced: ready,
       count: items.length,
       totalQty: items.reduce((s, i) => s + (i.qty ?? 1), 0),
       total: items.reduce((s, i) => s + (i.price || 0) * (i.qty ?? 1), 0),
@@ -327,7 +290,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       decrement,
       clear,
     }),
-    [items, has, addItem, removeItem, toggleItem, setItems, setQty, increment, decrement, clear]
+    [items, ready, has, addItem, removeItem, toggleItem, setItems, setQty, increment, decrement, clear]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
@@ -339,6 +302,7 @@ export const useCart = (): CartContextValue => {
     // Safe fallback so components don't crash if rendered outside provider.
     return {
       items: [],
+      synced: false,
       count: 0,
       totalQty: 0,
       total: 0,
