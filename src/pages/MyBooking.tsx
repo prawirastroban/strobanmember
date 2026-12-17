@@ -26,6 +26,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { buildWhatsAppUrl, handleWhatsAppNavigation } from "@/lib/whatsapp";
+import { getBookingStatusMeta, stageIndex } from "@/lib/bookingStatus";
 import { PICKUP_STATUS_LABEL } from "@/lib/pickupSettings";
 import { BranchPaymentInfo } from "@/components/payment/BranchPaymentInfo";
 import { InlineProofUpload } from "@/components/payment/InlineProofUpload";
@@ -64,13 +65,7 @@ interface BookingRow {
 
 const BRANCH_PHONE = "628973700800";
 
-const STATUS_STEPS = [
-  { key: "pending", label: "Diterima", icon: Hourglass, color: "bg-muted-foreground" },
-  { key: "confirmed", label: "Konfirmasi", icon: Bell, color: "bg-blue-500" },
-  { key: "checked_in", label: "Check-In", icon: Car, color: "bg-primary" },
-  { key: "in_progress", label: "Dikerjakan", icon: Wrench, color: "bg-orange-500" },
-  { key: "completed", label: "Selesai", icon: CheckCircle2, color: "bg-emerald-500" },
-];
+const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
 const formatDateID = (date: string) =>
   new Date(date).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
@@ -80,13 +75,15 @@ const formatIDR = (n: number) => {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(n);
 };
 
-const getStepIndex = (status: string) => {
-  // Map legacy waiting_confirmation -> Diterima (step 0)
-  if (status === "waiting_confirmation") return 0;
-  if (status === "finishing") return 3; // legacy -> Dikerjakan
-  const i = STATUS_STEPS.findIndex((s) => s.key === status);
-  return i === -1 ? 0 : i;
-};
+const STATUS_STEPS = [
+  { key: "pending", label: "Diterima", icon: Hourglass, color: "bg-muted-foreground" },
+  { key: "confirmed", label: "Konfirmasi", icon: Bell, color: "bg-blue-500" },
+  { key: "checked_in", label: "Check-In", icon: Car, color: "bg-primary" },
+  { key: "in_progress", label: "Dikerjakan", icon: Wrench, color: "bg-orange-500" },
+  { key: "completed", label: "Selesai", icon: CheckCircle2, color: "bg-emerald-500" },
+];
+
+const getStepIndex = (status: string) => stageIndex(status);
 
 const isUnpaid = (b: BookingRow) =>
   ["unpaid", "pending_payment", "pay_later", "pending"].includes(b.payment_status) &&
