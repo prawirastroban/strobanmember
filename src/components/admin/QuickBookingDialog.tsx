@@ -14,7 +14,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, Car, Plus, CalendarCheck, ChevronRight, Tag, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { filterFutureSlots, isSameLocalDay, slotToMinutes, TIME_TICK_MS } from "@/lib/timeSlots";
+import { filterFutureSlots, isSameLocalDay, slotToMinutes, STAFF_TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
 import { useScopedBranches } from "@/hooks/useBranches";
 import { useActivePromos, type ActivePromo } from "@/hooks/useActivePromos";
 import { computeDiscount, formatRp } from "@/lib/promoDiscount";
@@ -46,12 +46,6 @@ const SERVICES = [
   { id: "tire_repair", name: "Tambal Ban", price: 30000, duration: 20 },
   { id: "nitrogen_fill", name: "Isi Nitrogen", price: 25000, duration: 15 },
   { id: "full_service", name: "Full Service", price: 500000, duration: 120 },
-];
-
-const TIME_SLOTS = [
-  "08:00", "08:30", "09:00", "09:30", "10:00", "10:30",
-  "11:00", "11:30", "13:00", "13:30", "14:00", "14:30",
-  "15:00", "15:30", "16:00", "16:30",
 ];
 
 const QuickBookingDialog = ({
@@ -88,7 +82,7 @@ const QuickBookingDialog = ({
     const id = setInterval(() => setNow(new Date()), TIME_TICK_MS);
     return () => clearInterval(id);
   }, []);
-  const availableSlots = filterFutureSlots(TIME_SLOTS, date || null, now);
+  const availableSlots = filterFutureSlots(STAFF_TIME_SLOTS, date || null, now);
   useEffect(() => {
     if (!time || !date) return;
     if (!isSameLocalDay(date, now)) return;

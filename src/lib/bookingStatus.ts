@@ -25,25 +25,25 @@ export interface BookingStatusMeta {
 
 export const BOOKING_STATUS_META: Record<BookingStatus, BookingStatusMeta> = {
   pending: {
-    label: "Diterima",
+    label: "Menunggu konfirmasi",
     description: "Booking diterima, menunggu konfirmasi staff.",
     badgeClass: "bg-muted text-muted-foreground border-border",
     step: 0,
   },
   waiting_confirmation: {
-    label: "Diterima",
+    label: "Menunggu konfirmasi",
     description: "Booking diterima, menunggu konfirmasi staff.",
     badgeClass: "bg-primary/15 text-primary border-primary/30",
     step: 0,
   },
   confirmed: {
-    label: "Konfirmasi",
+    label: "Dikonfirmasi",
     description: "Bengkel telah mengonfirmasi booking Anda.",
     badgeClass: "bg-primary/15 text-primary border-primary/30",
     step: 1,
   },
   in_progress: {
-    label: "Sedang Dikerjakan",
+    label: "Sedang dikerjakan",
     description: "Kendaraan Anda sedang diservis oleh teknisi kami.",
     badgeClass: "bg-primary/20 text-primary border-primary/40",
     step: 3,
@@ -62,19 +62,19 @@ export const BOOKING_STATUS_META: Record<BookingStatus, BookingStatusMeta> = {
   },
   // Legacy fallbacks
   checked_in: {
-    label: "Check-In",
+    label: "Mobil sudah tiba",
     description: "Kendaraan sudah check-in di bengkel.",
     badgeClass: "bg-primary/15 text-primary border-primary/30",
     step: 2,
   },
   finishing: {
-    label: "Finishing",
+    label: "Tahap akhir",
     description: "Tahap akhir penyelesaian servis.",
     badgeClass: "bg-primary/20 text-primary border-primary/40",
     step: 3,
   },
   ready: {
-    label: "Siap Diambil",
+    label: "Siap diambil",
     description: "Pesanan siap untuk dipasang/diambil.",
     badgeClass: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30",
     step: 3,
@@ -116,13 +116,18 @@ const FORWARD: Record<string, BookingStatus[]> = {
   in_progress: ["completed"],
 };
 
-export function canTransition(from: string, to: BookingStatus, paymentStatus?: string): boolean {
-  if (from === to) return true;
-  if (to === "cancelled") return !["completed", "cancelled"].includes(from);
-  if (["completed", "cancelled"].includes(from)) return false;
-  const allowed = FORWARD[from] ?? [];
-  if (!allowed.includes(to)) return false;
-  if (to === "confirmed" && paymentStatus !== "paid") return false;
-  if (to === "completed" && paymentStatus !== "paid") return false;
-  return true;
+export const STAGES = ["Konfirmasi", "Dikerjakan", "Siap", "Selesai"];
+
+export function stageIndex(status: string): number {
+  const meta = getBookingStatusMeta(status);
+  if (meta.step === null) return -1;
+  // Pesanan.tsx stageOf logic:
+  // completed (step 4) -> 3
+  // ready (step 3) -> 2
+  // checked_in (step 2), in_progress (step 3), finishing (step 3) -> 1
+  // others (step 0, 1) -> 0
+  if (status === "completed") return 3;
+  if (status === "ready") return 2;
+  if (["checked_in", "in_progress", "finishing"].includes(status)) return 1;
+  return 0;
 }
