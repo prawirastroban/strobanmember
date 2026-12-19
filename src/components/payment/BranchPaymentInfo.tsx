@@ -100,10 +100,10 @@ export function BranchPaymentInfo({
     if (accounts.length === 0) {
       return (
         <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-2">
-          <p className="text-[13px] font-semibold flex items-center gap-1.5">
+          <p className="text-body font-semibold flex items-center gap-1.5">
             <Banknote className="h-4 w-4 text-primary" /> Transfer Bank
           </p>
-          <p className="text-[11.5px] text-muted-foreground leading-relaxed">
+          <p className="text-small text-muted-foreground leading-relaxed">
             Rekening untuk cabang ini belum diatur. Silakan hubungi admin atau lanjut ke halaman upload bukti.
           </p>
           <Button asChild size="sm" className="w-full gap-1.5 h-9 rounded-full mt-1">
@@ -117,13 +117,13 @@ export function BranchPaymentInfo({
     return (
       <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-[13px] font-semibold flex items-center gap-1.5">
+          <p className="text-body font-semibold flex items-center gap-1.5">
             <Banknote className="h-4 w-4 text-primary" /> Transfer Bank
           </p>
           <button
             type="button"
             onClick={() => copy(String(amount), "Nominal")}
-            className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1"
+            className="text-small font-medium text-primary hover:underline flex items-center gap-1"
           >
             <Copy className="h-3 w-3" /> {formatIDR(amount)}
           </button>
@@ -138,21 +138,21 @@ export function BranchPaymentInfo({
               {acc.logo_url ? (
                 <img src={acc.logo_url} alt="" className="h-10 w-10 object-contain rounded-md shrink-0" />
               ) : (
-                <div className="h-10 w-10 rounded-md bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold shrink-0">
+                <div className="h-10 w-10 rounded-md bg-primary/10 text-primary flex items-center justify-center text-caption font-bold shrink-0">
                   {acc.bank_name.slice(0, 3).toUpperCase()}
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-[12.5px] font-semibold leading-tight truncate">
+                <p className="text-body font-semibold leading-tight truncate">
                   {acc.bank_name}
                   {acc.branch_label && (
                     <span className="text-muted-foreground font-normal"> · {acc.branch_label}</span>
                   )}
                 </p>
-                <p className="font-mono text-[13px] font-semibold tracking-wide leading-tight mt-0.5">
+                <p className="font-mono text-body font-semibold tracking-wide leading-tight mt-0.5">
                   {acc.account_number}
                 </p>
-                <p className="text-[11px] text-muted-foreground truncate">a.n {acc.account_holder}</p>
+                <p className="text-small text-muted-foreground truncate">a.n {acc.account_holder}</p>
               </div>
               <Button
                 size="sm"
@@ -179,10 +179,10 @@ export function BranchPaymentInfo({
   if (!qris) {
     return (
       <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-2">
-        <p className="text-[13px] font-semibold flex items-center gap-1.5">
+        <p className="text-body font-semibold flex items-center gap-1.5">
           <QrCode className="h-4 w-4 text-primary" /> QRIS
         </p>
-        <p className="text-[11.5px] text-muted-foreground leading-relaxed">
+        <p className="text-small text-muted-foreground leading-relaxed">
           QRIS untuk cabang ini belum diatur. Silakan hubungi admin atau lanjut ke halaman upload bukti.
         </p>
         <Button asChild size="sm" className="w-full gap-1.5 h-9 rounded-full mt-1">
@@ -197,13 +197,13 @@ export function BranchPaymentInfo({
   return (
     <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[13px] font-semibold flex items-center gap-1.5">
+        <p className="text-body font-semibold flex items-center gap-1.5">
           <QrCode className="h-4 w-4 text-primary" /> QRIS
         </p>
         <button
           type="button"
           onClick={() => copy(String(amount), "Nominal")}
-          className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1"
+          className="text-small font-medium text-primary hover:underline flex items-center gap-1"
         >
           <Copy className="h-3 w-3" /> {formatIDR(amount)}
         </button>
@@ -214,9 +214,9 @@ export function BranchPaymentInfo({
           alt={qris.label}
           className="h-56 w-56 max-w-full object-contain bg-white rounded-md"
         />
-        <p className="text-[12.5px] font-semibold text-center">{qris.merchant_name}</p>
+        <p className="text-body font-semibold text-center">{qris.merchant_name}</p>
         {qris.notes && (
-          <p className="text-[11px] text-muted-foreground text-center leading-snug">{qris.notes}</p>
+          <p className="text-small text-muted-foreground text-center leading-snug">{qris.notes}</p>
         )}
       </div>
       <Button asChild size="sm" className="w-full gap-1.5 h-9 rounded-full">

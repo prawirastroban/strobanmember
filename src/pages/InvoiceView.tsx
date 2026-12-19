@@ -237,7 +237,7 @@ const InvoiceView = () => {
                           {hasDisc ? `− Rp ${disc.toLocaleString("id-ID")}` : "Rp 0"}
                         </span>
                         {hasDisc && (booking.discount_label || booking.discount_code) && (
-                          <span className="ml-1 text-[10px] text-muted-foreground">
+                          <span className="ml-1 text-caption text-muted-foreground">
                             · {booking.discount_label || booking.discount_code}
                           </span>
                         )}

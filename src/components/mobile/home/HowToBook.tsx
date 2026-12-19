@@ -10,7 +10,7 @@ const ITEMS = [
 /** Keunggulan Stroban — kartu kaca ringkas. */
 const HowToBook = () => (
   <section className="lg:hidden mb-6 px-4" aria-labelledby="why-stroban-title">
-    <h2 id="why-stroban-title" className="text-[0.875rem] font-semibold tracking-tight text-foreground">
+    <h2 id="why-stroban-title" className="text-body font-semibold tracking-tight text-foreground">
       Kenapa Stroban?
     </h2>
     <div className="mt-2.5 grid grid-cols-2 gap-2.5">
@@ -23,8 +23,8 @@ const HowToBook = () => (
           <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-[inset_0_1px_2px_hsl(var(--background)/0.7)]">
             <Icon className="h-[18px] w-[18px]" aria-hidden />
           </span>
-          <p className="relative mt-2.5 text-[13px] font-semibold leading-snug text-foreground">{title}</p>
-          <p className="relative mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">{desc}</p>
+          <p className="relative mt-2.5 text-body font-semibold leading-snug text-foreground">{title}</p>
+          <p className="relative mt-0.5 text-caption leading-relaxed text-muted-foreground">{desc}</p>
         </div>
       ))}
     </div>

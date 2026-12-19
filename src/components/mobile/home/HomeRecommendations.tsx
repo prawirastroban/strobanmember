@@ -117,15 +117,15 @@ const HomeRecommendations = () => {
     <section className="mb-5 mt-5 px-5 lg:hidden" aria-labelledby="home-recommendations-title">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Rekomendasi</span>
-          <h2 id="home-recommendations-title" className="mt-0.5 block min-w-0 text-[1.15rem] font-bold tracking-[-0.03em] text-foreground">
+          <span className="text-caption font-bold uppercase tracking-[0.14em] text-muted-foreground">Rekomendasi</span>
+          <h2 id="home-recommendations-title" className="mt-0.5 block min-w-0 text-title font-bold tracking-[-0.03em] text-foreground">
             {title}
           </h2>
         </div>
         <button
           type="button"
           onClick={() => navigate("/katalog")}
-          className="min-h-11 shrink-0 px-1 text-[0.875rem] font-semibold text-[#4B515C]"
+          className="min-h-11 shrink-0 px-1 text-body font-semibold text-[#4B515C]"
         >
           Lihat semua
         </button>
@@ -138,7 +138,7 @@ const HomeRecommendations = () => {
             key={option.key}
             aria-pressed={sortMode === option.key}
             onClick={() => setSortMode(option.key)}
-            className={`min-h-10 shrink-0 rounded-full px-4 text-[0.875rem] font-semibold ${
+            className={`min-h-10 shrink-0 rounded-full px-4 text-body font-semibold ${
               sortMode === option.key
                 ? "bg-[#1A1D23] text-white"
                 : "bg-[#F1F2F4] text-[#5C6370]"
@@ -152,13 +152,13 @@ const HomeRecommendations = () => {
       {user && (
         <div className="mt-3 flex min-h-11 items-center gap-2">
           <Car className="h-5 w-5 shrink-0 text-[#5C6370]" aria-hidden />
-          <p className="min-w-0 flex-1 truncate text-[0.875rem] font-medium text-[#5C6370]">
+          <p className="min-w-0 flex-1 truncate text-body font-medium text-[#5C6370]">
             {vehicle ? `${vehicle.brand} ${vehicle.model}${vehicle.year ? ` ${vehicle.year}` : ""}` : "Kendaraan belum dipilih"}
           </p>
           <button
             type="button"
             onClick={() => vehicle ? setVehicleSheetOpen(true) : navigate("/my-vehicles")}
-            className="min-h-11 shrink-0 px-2 text-[0.875rem] font-semibold text-[#1A1D23]"
+            className="min-h-11 shrink-0 px-2 text-body font-semibold text-[#1A1D23]"
           >
             {vehicle ? "Ganti" : "Tambah"}
           </button>
@@ -173,8 +173,8 @@ const HomeRecommendations = () => {
         </div>
       ) : error ? (
         <div className="mt-3 rounded-[18px] bg-white p-4 text-center shadow-[0_2px_8px_rgba(26,29,35,0.06)]">
-          <p className="text-[0.875rem] text-[#4B515C]">Rekomendasi belum dapat dimuat.</p>
-          <button type="button" onClick={() => void loadServices()} className="mt-2 min-h-11 px-4 text-[0.875rem] font-semibold text-[#1A1D23]">
+          <p className="text-body text-[#4B515C]">Rekomendasi belum dapat dimuat.</p>
+          <button type="button" onClick={() => void loadServices()} className="mt-2 min-h-11 px-4 text-body font-semibold text-[#1A1D23]">
             Coba lagi
           </button>
         </div>
@@ -196,18 +196,18 @@ const HomeRecommendations = () => {
                   </span>
                 )}
                 {service.badge && (
-                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#D60000]">
+                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-small font-semibold text-[#D60000]">
                     {service.badge}
                   </span>
                 )}
               </span>
               <span className="flex min-h-[112px] items-center gap-3 p-4">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[0.9375rem] font-bold text-[#1A1D23]">{service.name}</span>
-                  <span className="mt-1 block truncate text-[0.8125rem] text-[#4B515C]">
+                  <span className="block truncate text-title-lg font-bold text-[#1A1D23]">{service.name}</span>
+                  <span className="mt-1 block truncate text-small text-[#4B515C]">
                     {formatCategory(service.category)}{service.duration > 0 ? ` · ${service.duration} menit` : ""}
                   </span>
-                  <span className="mt-2 block text-[0.875rem] font-bold text-[#1A1D23]">{formatIDR(service.price)}</span>
+                  <span className="mt-2 block text-body font-bold text-[#1A1D23]">{formatIDR(service.price)}</span>
                 </span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A1D23] text-white" aria-hidden>
                   <ArrowRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ const HomeRecommendations = () => {
                 className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl bg-[#F1F2F4] p-3 text-left"
               >
                 <Car className="h-5 w-5 text-[#4B515C]" />
-                <span className="min-w-0 flex-1 truncate text-[0.875rem] font-semibold text-[#1A1D23]">
+                <span className="min-w-0 flex-1 truncate text-body font-semibold text-[#1A1D23]">
                   {item.brand} {item.model}{item.year ? ` ${item.year}` : ""} · {item.license_plate}
                 </span>
                 {vehicle?.id === item.id && <Check className="h-4 w-4 text-[#1A1D23]" />}
@@ -243,7 +243,7 @@ const HomeRecommendations = () => {
             <button
               type="button"
               onClick={() => { setVehicleSheetOpen(false); navigate("/my-vehicles"); }}
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-dashed border-[#DADDE2] text-[0.875rem] font-semibold text-[#4B515C]"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-dashed border-[#DADDE2] text-body font-semibold text-[#4B515C]"
             >
               <Plus className="h-4 w-4" /> Tambah kendaraan
             </button>

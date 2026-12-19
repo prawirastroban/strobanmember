@@ -215,7 +215,7 @@ export function InlineProofUpload({ bookingId, branch, method, amount, onUploade
             <Upload className="h-4 w-4 text-primary" />
             <span className="truncate text-xs">{file ? file.name : "Pilih File dari Galeri / Dokumen"}</span>
           </Button>
-          <p className="text-[10.5px] text-muted-foreground mt-1 flex items-center gap-1">
+          <p className="text-caption text-muted-foreground mt-1 flex items-center gap-1">
             <ImageIcon className="h-3 w-3" /> Pilih dari Galeri atau File di HP Anda.
           </p>
           {file && (
@@ -223,15 +223,15 @@ export function InlineProofUpload({ bookingId, branch, method, amount, onUploade
               {previewUrl ? (
                 <img src={previewUrl} alt="preview" className="h-16 w-16 object-cover rounded border" />
               ) : isPdf(file) ? (
-                <div className="h-16 w-16 rounded border bg-muted/40 flex flex-col items-center justify-center text-[10px] text-muted-foreground">
+                <div className="h-16 w-16 rounded border bg-muted/40 flex flex-col items-center justify-center text-caption text-muted-foreground">
                   <FileText className="h-5 w-5" /> PDF
                 </div>
               ) : (
-                <div className="h-16 w-16 rounded border bg-muted/40 flex items-center justify-center text-[10px] text-muted-foreground">
+                <div className="h-16 w-16 rounded border bg-muted/40 flex items-center justify-center text-caption text-muted-foreground">
                   File
                 </div>
               )}
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-small text-muted-foreground truncate">
                 {file.name} · {(file.size / 1024).toFixed(0)} KB
               </div>
             </div>

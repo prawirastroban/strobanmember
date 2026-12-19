@@ -185,7 +185,7 @@ const ClaimAccount = () => {
               {submitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
               Aktifkan & Login
             </Button>
-            <p className="text-[11px] text-muted-foreground text-center">
+            <p className="text-small text-muted-foreground text-center">
               Link ini hanya dapat digunakan 1 kali. Setelah aktif, Anda bisa login menggunakan email/WhatsApp kapan saja.
             </p>
           </form>

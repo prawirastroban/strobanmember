@@ -150,7 +150,7 @@ const CashbackHistory = () => {
             {expiringSoon > 0 && (
               <Badge
                 variant="outline"
-                className="text-[11px] border-amber-400 text-amber-700 dark:text-amber-300"
+                className="text-small border-amber-400 text-amber-700 dark:text-amber-300"
               >
                 <AlertCircle className="h-3 w-3 mr-1" />
                 {formatRupiah(expiringSoon)} akan kadaluarsa dalam 14 hari
@@ -204,16 +204,16 @@ const CashbackHistory = () => {
                         <div className="min-w-0 space-y-1">
                           {/* Top row: type badge + amount */}
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="outline" className={`text-[11px] ${meta.badge}`}>
+                            <Badge variant="outline" className={`text-small ${meta.badge}`}>
                               {meta.label}
                             </Badge>
                             {row.type === "credit" && (
                               expired ? (
-                                <Badge variant="outline" className="text-[10px] bg-gray-100 text-gray-600 border-gray-200">
+                                <Badge variant="outline" className="text-caption bg-gray-100 text-gray-600 border-gray-200">
                                   Kadaluarsa
                                 </Badge>
                               ) : (
-                                <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200">
+                                <Badge variant="outline" className="text-caption bg-emerald-50 text-emerald-700 border-emerald-200">
                                   <CheckCircle2 className="h-3 w-3 mr-0.5" /> Aktif
                                 </Badge>
                               )
@@ -255,7 +255,7 @@ const CashbackHistory = () => {
                           </div>
 
                           {/* Dates */}
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground pt-1">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted-foreground pt-1">
                             <span className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" />
                               {formatDateTimeID(row.created_at)}

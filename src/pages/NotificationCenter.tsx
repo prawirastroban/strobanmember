@@ -222,16 +222,16 @@ const NotificationCenter = () => {
                       <span className={`text-sm ${!r.is_read ? "font-semibold" : "font-medium"} truncate`}>
                         {r.title}
                       </span>
-                      <Badge variant="outline" className={`text-[10px] py-0 ${priorityTone[r.priority]}`}>
+                      <Badge variant="outline" className={`text-caption py-0 ${priorityTone[r.priority]}`}>
                         {r.priority}
                       </Badge>
-                      <Badge variant="outline" className="text-[10px] py-0">
+                      <Badge variant="outline" className="text-caption py-0">
                         {r.category}
                       </Badge>
                       {!r.is_read && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{r.message}</p>
-                    <p className="text-[10px] text-muted-foreground/80 mt-1">
+                    <p className="text-caption text-muted-foreground/80 mt-1">
                       {formatDistanceToNow(new Date(r.created_at), { addSuffix: true })}
                     </p>
                   </button>

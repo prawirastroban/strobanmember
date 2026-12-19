@@ -29,7 +29,7 @@ export default function AccountChecklistCard() {
   return (
     <section className="px-4" style={{ marginTop: 20 }}>
       <div className="rounded-2xl border border-border/60 bg-card/70 backdrop-blur-xl p-3">
-        <p className="text-[12.5px] font-semibold mb-2">Lengkapi akun Anda</p>
+        <p className="text-small font-semibold mb-2">Lengkapi akun Anda</p>
         <ul className="space-y-1.5">
           {items.map(({ key, done, icon: Icon, label, to }) => (
             <li key={key}>
@@ -49,7 +49,7 @@ export default function AccountChecklistCard() {
                     <Icon className="h-3.5 w-3.5 text-primary" />
                   )}
                 </span>
-                <span className="flex-1 text-[12.5px]">{label}</span>
+                <span className="flex-1 text-small">{label}</span>
                 {!done && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
               </button>
             </li>

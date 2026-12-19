@@ -48,7 +48,7 @@ const LoyaltyTierCard = () => {
             <Star className="h-3.5 w-3.5 text-[#5C6370]" />
             Poin &amp; tier
           </p>
-          <p className="mt-1.5 text-[1.75rem] font-bold leading-none tabular-nums text-[#1A1D23]">
+          <p className="mt-1.5 text-title-xl font-bold leading-none tabular-nums text-[#1A1D23]">
             {formatPoints(data.balance)} <span className="text-sm font-medium normal-case tracking-normal text-[#5C6370]">poin</span>
           </p>
         </div>

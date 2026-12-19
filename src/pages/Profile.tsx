@@ -202,7 +202,7 @@ const Profile = () => {
   ];
 
   const accountHeaderSlot = (
-    <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+    <h1 className="flex h-[40px] items-center truncate text-title font-semibold tracking-tight text-foreground">
       Akun
     </h1>
   );
@@ -255,39 +255,39 @@ const Profile = () => {
               </div>
 
               <div className="flex-1 min-w-0 pr-1">
-                <p className="text-[1rem] font-medium text-foreground leading-tight truncate">
+                <p className="text-body-lg font-medium text-foreground leading-tight truncate">
                   {fullName || t.common.member}
                 </p>
-                <p className="text-[12px] text-muted-foreground truncate">{user?.email}</p>
-                {phone && <p className="text-[12px] text-muted-foreground truncate">{phone}</p>}
+                <p className="text-small text-muted-foreground truncate">{user?.email}</p>
+                {phone && <p className="text-small text-muted-foreground truncate">{phone}</p>}
                 {customerId && (
-                  <span className="mt-1 inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
+                  <span className="mt-1 inline-flex items-center gap-1 text-small text-muted-foreground">
                     <CreditCard className="h-3 w-3" /> {customerId}
                   </span>
                 )}
               </div>
 
               <div className="shrink-0 border-l border-border/60 pl-3 text-center">
-                <p className="text-[10px] font-normal text-muted-foreground leading-tight">Poin</p>
+                <p className="text-caption font-normal text-muted-foreground leading-tight">Poin</p>
                 {loyaltyLoading ? (
                   <div className="mx-auto mt-2 h-4 w-10 animate-pulse rounded bg-muted" />
                 ) : loyaltyError || !loyaltyData ? (
                   <button
                     type="button"
                     onClick={retryLoyalty}
-                    className="mt-2 min-h-11 rounded-full px-2 text-[10px] font-medium text-destructive"
+                    className="mt-2 min-h-11 rounded-full px-2 text-caption font-medium text-destructive"
                     aria-label="Poin gagal dimuat, coba lagi"
                   >
                     Coba lagi
                   </button>
                 ) : (
                   <>
-                    <p className="mt-0.5 text-[1.25rem] font-medium leading-none text-primary tabular-nums">
+                    <p className="mt-0.5 text-title-lg font-medium leading-none text-primary tabular-nums">
                       {loyaltyData.balance}
-                      <span className="ml-0.5 align-top text-[11px]">pt</span>
+                      <span className="ml-0.5 align-top text-small">pt</span>
                     </p>
                     <span
-                      className="mt-1.5 inline-flex h-6 items-center whitespace-nowrap rounded-full border border-border/60 bg-muted px-2 text-[10px] font-medium text-foreground"
+                      className="mt-1.5 inline-flex h-6 items-center whitespace-nowrap rounded-full border border-border/60 bg-muted px-2 text-caption font-medium text-foreground"
                     >
                       {loyaltyData.tier.tierName}
                     </span>
@@ -297,7 +297,7 @@ const Profile = () => {
             </div>
             {loyaltyData && !loyaltyError && loyaltyData.tier.nextTierName && (
               <div className="mt-3 border-t border-border/60 pt-2">
-                <p className="truncate text-[11px] text-muted-foreground" title={`${new Intl.NumberFormat("id-ID").format(loyaltyData.tier.pointsToNext ?? 0)} poin lagi ke ${loyaltyData.tier.nextTierName}`}>
+                <p className="truncate text-small text-muted-foreground" title={`${new Intl.NumberFormat("id-ID").format(loyaltyData.tier.pointsToNext ?? 0)} poin lagi ke ${loyaltyData.tier.nextTierName}`}>
                   {new Intl.NumberFormat("id-ID").format(loyaltyData.tier.pointsToNext ?? 0)} poin lagi ke {loyaltyData.tier.nextTierName}
                 </p>
                 <div
@@ -323,7 +323,7 @@ const Profile = () => {
             className="h-auto min-h-11 w-full justify-between gap-3 rounded-none border-t border-border/60 bg-primary/5 px-3 py-2 text-left text-foreground hover:bg-muted active:scale-100"
           >
             <Gift className="h-4 w-4 shrink-0 text-primary" />
-            <span className="flex-1 whitespace-normal text-[13px] font-medium">
+            <span className="flex-1 whitespace-normal text-body font-medium">
               Join STROBAN <em className="font-medium">PREMIUM</em> Club
             </span>
             <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -335,7 +335,7 @@ const Profile = () => {
         <div className="grid items-start gap-3 lg:grid-cols-2">
         {menuGroups.map((group) => (
           <section key={group.title} className="space-y-1.5">
-            <h2 className="px-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{group.title}</h2>
+            <h2 className="px-1 text-small font-medium uppercase tracking-wide text-muted-foreground">{group.title}</h2>
             <Card className="rounded-2xl border-border/60 shadow-sm overflow-hidden divide-y divide-border/60">
               {group.items.map(({ icon: Icon, label, note, onClick }) => (
                 <Button
@@ -346,8 +346,8 @@ const Profile = () => {
                 >
                   <Icon className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
                   <div className="flex-1 min-w-0">
-                    <p className="font-normal text-[0.875rem] truncate">{label}</p>
-                    {note && <p className="text-[11px] text-muted-foreground truncate">{note}</p>}
+                    <p className="font-normal text-body truncate">{label}</p>
+                    {note && <p className="text-small text-muted-foreground truncate">{note}</p>}
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 </Button>
@@ -371,29 +371,29 @@ const Profile = () => {
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="rounded-3xl max-w-md p-0 overflow-hidden border-border/60">
           <DialogHeader className="px-6 pt-6 pb-2 text-center sm:text-center">
-            <DialogTitle className="text-[1.125rem] font-semibold tracking-tight">{t.profile.accountDetails}</DialogTitle>
-            <DialogDescription className="text-[12px] text-muted-foreground">
+            <DialogTitle className="text-title-lg font-semibold tracking-tight">{t.profile.accountDetails}</DialogTitle>
+            <DialogDescription className="text-small text-muted-foreground">
               {t.profile.emailCantChange}
             </DialogDescription>
           </DialogHeader>
           <div className="p-6 pt-3 space-y-4">
             <div>
-              <Label htmlFor="email" className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+              <Label htmlFor="email" className="text-small text-muted-foreground flex items-center gap-1.5">
                 <Mail className="h-3 w-3" /> {t.profile.emailLabel}
               </Label>
               <Input id="email" value={user?.email || ""} disabled className="bg-muted/60 rounded-xl h-11 mt-1 text-sm" />
             </div>
             <div>
-              <Label htmlFor="fullName" className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+              <Label htmlFor="fullName" className="text-small text-muted-foreground flex items-center gap-1.5">
                 <User className="h-3 w-3" /> {t.profile.fullNameLabel}
               </Label>
               <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder={t.profile.fullNamePlaceholder} maxLength={100} className="rounded-xl h-11 mt-1 text-sm" />
             </div>
             <div>
-              <Label htmlFor="phone" className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+              <Label htmlFor="phone" className="text-small text-muted-foreground flex items-center gap-1.5">
                 <Phone className="h-3 w-3" /> {t.profile.phoneLabel}
                 {(!phone || phone.trim().length < 8) && (
-                  <span className="ml-1 text-[10px] font-semibold text-[#D60000]">• Wajib diisi</span>
+                  <span className="ml-1 text-caption font-semibold text-[#D60000]">• Wajib diisi</span>
                 )}
               </Label>
               <Input
@@ -410,12 +410,12 @@ const Profile = () => {
                 }`}
               />
               {(!phone || phone.trim().length < 8) && (
-                <p className="text-[10.5px] text-muted-foreground mt-1.5">
+                <p className="text-small text-muted-foreground mt-1.5">
                   Nomor WhatsApp dipakai untuk konfirmasi booking, reminder service, dan reset password.
                 </p>
               )}
             </div>
-            <Button onClick={handleSave} disabled={saving} className="w-full h-11 rounded-full font-semibold text-[0.875rem] mt-2">
+            <Button onClick={handleSave} disabled={saving} className="w-full h-11 rounded-full font-semibold text-body mt-2">
               {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               {t.common.save}
             </Button>

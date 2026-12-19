@@ -191,7 +191,7 @@ const Promo = () => {
                       </span>
                     </div>
                     {p.badge ? (
-                      <Badge variant="secondary" className="text-[10px] bg-background/20 text-primary-foreground border-0">
+                      <Badge variant="secondary" className="text-caption bg-background/20 text-primary-foreground border-0">
                         {p.badge}
                       </Badge>
                     ) : null}
@@ -203,7 +203,7 @@ const Promo = () => {
                       <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{p.description}</p>
                     ) : null}
 
-                    <div className="flex flex-wrap gap-3 text-[11px] text-muted-foreground mb-3">
+                    <div className="flex flex-wrap gap-3 text-small text-muted-foreground mb-3">
                       {p.ends_at ? (
                         <span className="flex items-center gap-1">
                           <Clock className="h-3 w-3" />
@@ -300,7 +300,7 @@ const Promo = () => {
                   </div>
                 ) : null}
                 {detail.ends_at ? (
-                  <p className="text-[11px] text-muted-foreground flex items-center gap-1">
+                  <p className="text-small text-muted-foreground flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     Berlaku hingga {format(new Date(detail.ends_at), "d MMMM yyyy", { locale: idLocale })}
                   </p>
@@ -348,7 +348,7 @@ const Promo = () => {
                 </DialogDescription>
               </DialogHeader>
               <div className="my-4 rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 px-4 py-5">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">Kode Voucher</p>
+                <p className="text-caption uppercase tracking-widest text-muted-foreground mb-1">Kode Voucher</p>
                 <p className="text-xl font-bold tracking-wider text-primary">{success.code}</p>
               </div>
               <div className="flex gap-2">

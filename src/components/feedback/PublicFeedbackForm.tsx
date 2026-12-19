@@ -210,7 +210,7 @@ const PublicFeedbackForm = ({ onSubmitted }: PublicFeedbackFormProps = {}) => {
           rows={5}
           maxLength={2000}
         />
-        <p className="text-[11px] text-muted-foreground">{description.length}/2000</p>
+        <p className="text-small text-muted-foreground">{description.length}/2000</p>
       </div>
 
       <div className="space-y-1.5">
@@ -251,11 +251,11 @@ const PublicFeedbackForm = ({ onSubmitted }: PublicFeedbackFormProps = {}) => {
             <Input value={name} onChange={(e) => setName(e.target.value)} disabled={!!user} />
           </div>
           <div className="space-y-1.5">
-            <Label>Email {!user && <span className="text-muted-foreground text-[11px]">(atau WA)</span>}</Label>
+            <Label>Email {!user && <span className="text-muted-foreground text-small">(atau WA)</span>}</Label>
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!!user} />
           </div>
           <div className="space-y-1.5">
-            <Label>WhatsApp {!user && <span className="text-muted-foreground text-[11px]">(atau email)</span>}</Label>
+            <Label>WhatsApp {!user && <span className="text-muted-foreground text-small">(atau email)</span>}</Label>
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} disabled={!!user} placeholder="08xxxx" />
           </div>
         </div>

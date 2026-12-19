@@ -395,7 +395,7 @@ const BookingStatus = () => {
                       <Icon className="h-4 w-4" />
                     </div>
                     <span
-                      className={`text-[10px] sm:text-xs leading-tight whitespace-nowrap ${
+                      className={`text-caption sm:text-xs leading-tight whitespace-nowrap ${
                         active ? "text-primary font-semibold" : done ? "text-foreground" : "text-muted-foreground"
                       }`}
                     >

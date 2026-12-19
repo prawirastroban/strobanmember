@@ -133,7 +133,7 @@ const NotificationBell = () => {
         <Button variant="ghost" size="icon" aria-label="Notifikasi" className="glass-icon-btn relative overflow-visible h-[40px] w-[40px]">
           <Bell className="!h-[20px] !w-[20px]" />
           {unreadCount > 0 && (
-            <span className="notification-count text-primary pointer-events-none absolute top-0 right-0 text-[11px] font-normal leading-none tabular-nums">
+            <span className="notification-count text-primary pointer-events-none absolute top-0 right-0 text-caption font-normal leading-none tabular-nums">
               {unreadCount}
             </span>
           )}
@@ -146,9 +146,9 @@ const NotificationBell = () => {
         className="w-[340px] max-w-[calc(100vw-24px)] p-0 rounded-2xl border-border/60 shadow-xl overflow-hidden flex flex-col max-h-[70vh]"
       >
         <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-border/60 shrink-0">
-          <h4 className="font-semibold text-[13px] tracking-tight">Notifikasi</h4>
+          <h4 className="font-semibold text-body tracking-tight">Notifikasi</h4>
           {unreadCount > 0 && (
-            <Button variant="ghost" size="sm" className="text-[11px] h-6 px-2 rounded-full" onClick={markAllRead}>
+            <Button variant="ghost" size="sm" className="text-small h-6 px-2 rounded-full" onClick={markAllRead}>
               Tandai dibaca
             </Button>
           )}
@@ -158,7 +158,7 @@ const NotificationBell = () => {
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {notifications.length === 0 ? (
-            <div className="py-10 text-center text-[12px] text-muted-foreground">
+            <div className="py-10 text-center text-small text-muted-foreground">
               Tidak ada notifikasi
             </div>
           ) : (
@@ -177,9 +177,9 @@ const NotificationBell = () => {
                       <IconComp className="h-3.5 w-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-[12.5px] leading-snug tracking-tight truncate ${!notif.is_read ? "font-semibold" : "font-medium"}`}>{notif.title}</p>
-                      <p className="text-[11.5px] text-muted-foreground leading-snug line-clamp-2 mt-0.5">{notif.message}</p>
-                      <p className="text-[10px] text-muted-foreground/80 mt-1">
+                      <p className={`text-small leading-snug tracking-tight truncate ${!notif.is_read ? "font-semibold" : "font-medium"}`}>{notif.title}</p>
+                      <p className="text-caption text-muted-foreground leading-snug line-clamp-2 mt-0.5">{notif.message}</p>
+                      <p className="text-caption text-muted-foreground/80 mt-1">
                         {formatDistanceToNow(new Date(notif.created_at), { addSuffix: true })}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ const NotificationBell = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="w-full justify-center text-[12px] h-7"
+            className="w-full justify-center text-small h-7"
             onClick={() => { setOpen(false); navigate("/notifications"); }}
           >
             Lihat semua notifikasi

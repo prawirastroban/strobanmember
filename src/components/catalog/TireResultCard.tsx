@@ -42,10 +42,10 @@ const TireResultCard = ({ tire, href }: TireResultCardProps) => (
     <div className="flex-1 min-w-0 flex flex-col">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <Badge className="mb-1 bg-primary text-primary-foreground text-[11px] uppercase tracking-wide">
+          <Badge className="mb-1 bg-primary text-primary-foreground text-small uppercase tracking-wide">
             Ban
           </Badge>
-          <h3 className="text-[0.875rem] font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
+          <h3 className="text-body font-semibold tracking-tight text-foreground leading-snug line-clamp-2">
             <Link
               to={href}
               className="after:absolute after:inset-0 after:content-['']"
@@ -82,7 +82,7 @@ const TireResultCard = ({ tire, href }: TireResultCardProps) => (
         <Badge variant="outline" className="font-mono text-xs border-primary/30 text-primary px-1.5 py-0">
           {tire.size}
         </Badge>
-        <Badge variant="secondary" className="text-[11px] px-1.5 py-0">
+        <Badge variant="secondary" className="text-small px-1.5 py-0">
           {tire.category}
         </Badge>
       </div>

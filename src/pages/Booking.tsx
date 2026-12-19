@@ -669,7 +669,7 @@ const Booking = () => {
             ) : (
               <span aria-hidden className="h-11 w-11 shrink-0" />
             )}
-            <h2 className="text-[1.25rem] font-bold text-foreground">Booking servis</h2>
+            <h2 className="text-title-lg font-bold text-foreground">Booking servis</h2>
           </div>
           <div
             className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
@@ -684,7 +684,7 @@ const Booking = () => {
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[12px] font-medium text-muted-foreground">
+          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-small font-medium text-muted-foreground">
             <span className={cn("whitespace-nowrap", step === 1 && "text-foreground")}>Layanan</span>
             <span className={cn("whitespace-nowrap", step === 2 && "text-foreground")}>Jadwal</span>
             <span className={cn("whitespace-nowrap", step === 3 && "text-foreground")}>Ringkasan</span>
@@ -697,8 +697,8 @@ const Booking = () => {
             {selectedServiceIds.length > 0 && !showFullCatalog ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-[13px] font-bold tracking-tight">Layanan Dipilih</h2>
-                  <span className="text-[11px] text-muted-foreground">
+                  <h2 className="text-small font-bold tracking-tight">Layanan Dipilih</h2>
+                  <span className="text-small text-muted-foreground">
                     {selectedServiceIds.length} layanan
                   </span>
                 </div>
@@ -710,15 +710,15 @@ const Booking = () => {
                       className="relative flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3"
                     >
                       <div className="h-9 w-9 rounded-xl bg-[#1A1D23] text-white flex items-center justify-center shrink-0">
-                        <span className="text-[12px] font-bold">{idx + 1}</span>
+                        <span className="text-small font-bold">{idx + 1}</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-semibold text-[13px] text-foreground leading-tight line-clamp-1">
+                        <h3 className="font-semibold text-small text-foreground leading-tight line-clamp-1">
                           {s.name}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1 text-[11px] text-muted-foreground">
+                        <div className="flex items-center gap-2 mt-1 text-small text-muted-foreground">
                           {s.duration > 0 && (
-                            <span className="flex items-center gap-1 text-[12px]">
+                            <span className="flex items-center gap-1 text-small">
                               <Clock className="h-3 w-3" /> {s.duration} menit
                             </span>
                           )}
@@ -740,7 +740,7 @@ const Booking = () => {
                 <button
                   type="button"
                   onClick={() => setShowFullCatalog(true)}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 py-2.5 text-[13px] font-semibold text-primary transition-colors"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 py-2.5 text-small font-semibold text-primary transition-colors"
                 >
                   <Plus className="h-4 w-4" />
                   Ganti / Tambah Layanan
@@ -757,7 +757,7 @@ const Booking = () => {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Cari layanan…"
                       aria-label="Cari layanan"
-                      className="input-plain flex h-full w-full min-w-0 rounded-md border-0 bg-transparent py-2 pl-7 pr-3 text-[1rem] placeholder:text-muted-foreground focus-visible:ring-0"
+                      className="input-plain flex h-full w-full min-w-0 rounded-md border-0 bg-transparent py-2 pl-7 pr-3 text-body-lg placeholder:text-muted-foreground focus-visible:ring-0"
                     />
                   </label>
                   <ScrollHintRow className="flex gap-1.5 overflow-x-auto scrollbar-hide">
@@ -783,7 +783,7 @@ const Booking = () => {
                   <button
                     type="button"
                     onClick={() => setShowFullCatalog(false)}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-border/70 bg-[#F1F2F4] hover:bg-[#E3E5E9] py-2 text-[12px] font-medium text-muted-foreground transition-colors"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-border/70 bg-[#F1F2F4] hover:bg-[#E3E5E9] py-2 text-small font-medium text-muted-foreground transition-colors"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Lihat pilihan
@@ -815,7 +815,7 @@ const Booking = () => {
                           {/* Marketing badge "POPULER" only — custom badge text dihilangkan */}
                           {s.is_popular && (
                             <div className="absolute top-1.5 left-1.5 z-10">
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white text-[#D60000] shadow-sm">
+                              <span className="text-caption font-bold px-1.5 py-0.5 rounded-full bg-white text-[#D60000] shadow-sm">
                                 Populer
                               </span>
                             </div>
@@ -838,24 +838,24 @@ const Booking = () => {
                               isSel ? "bg-[#1A1D23] text-white" : "bg-[#F1F2F4] text-[#1A1D23]"
                             )}>
                               {isSel ? (
-                                <span className="text-[12px] font-bold">{idx + 1}</span>
+                                <span className="text-small font-bold">{idx + 1}</span>
                               ) : (
                                 <Wrench className="h-4 w-4" />
                               )}
                             </div>
                             <h3
                               title={s.name}
-                              className="font-semibold text-[13px] leading-tight line-clamp-1 mb-1.5 pr-6 min-h-[1rem]"
+                              className="font-semibold text-small leading-tight line-clamp-1 mb-1.5 pr-6 min-h-[1rem]"
                             >
                               {s.name}
                             </h3>
                             {s.duration > 0 && (
-                              <div className="flex items-center gap-1 text-[12px] text-muted-foreground mb-1.5">
+                              <div className="flex items-center gap-1 text-small text-muted-foreground mb-1.5">
                                 <Clock className="h-3 w-3" /> {s.duration} menit
                               </div>
                             )}
                             <div className="flex items-center justify-between pt-1.5 border-t border-border/50">
-                              <span className="text-[13px] font-bold text-[#1A1D23] truncate">
+                              <span className="text-small font-bold text-[#1A1D23] truncate">
                                 {formatIDR(s.price)}
                               </span>
                               {isSel && (
@@ -912,8 +912,8 @@ const Booking = () => {
                   <Plus className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-semibold">Tambah Kendaraan</span>
-                  <span className="block text-[11px] text-muted-foreground">Diperlukan untuk booking</span>
+                  <span className="block text-small font-semibold">Tambah Kendaraan</span>
+                  <span className="block text-small text-muted-foreground">Diperlukan untuk booking</span>
                 </span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground" />
               </button>
@@ -943,10 +943,10 @@ const Booking = () => {
                           </span>
                         )}
                       </div>
-                      <p className="text-[12.5px] font-semibold leading-tight line-clamp-1">
+                      <p className="text-small font-semibold leading-tight line-clamp-1">
                         {v.brand} {v.model}
                       </p>
-                      <p className="text-[10px] text-muted-foreground mt-0.5 font-mono uppercase">
+                      <p className="text-caption text-muted-foreground mt-0.5 font-mono uppercase">
                         {v.license_plate}
                       </p>
                     </button>
@@ -958,7 +958,7 @@ const Booking = () => {
                   className="shrink-0 w-[100px] rounded-2xl border border-dashed border-border/80 flex flex-col items-center justify-center gap-1 text-muted-foreground active:scale-[0.98] transition py-3"
                 >
                   <Plus className="h-4 w-4" />
-                  <span className="text-[11px] font-medium">Tambah</span>
+                  <span className="text-small font-medium">Tambah</span>
                 </button>
               </ScrollHintRow>
             )}
@@ -1014,11 +1014,11 @@ const Booking = () => {
                         : "bg-card border-border/60 active:scale-95"
                     )}
                   >
-                    <p className="text-[10px] font-medium opacity-80 leading-none">
+                    <p className="text-caption font-medium opacity-80 leading-none">
                       {i === 0 ? "Hari ini" : d.toLocaleDateString("id-ID", { weekday: "short" })}
                     </p>
                     <p className="text-base font-bold leading-tight mt-1">{d.getDate()}</p>
-                    <p className="text-[10px] opacity-70 leading-none">
+                    <p className="text-caption opacity-70 leading-none">
                       {d.toLocaleDateString("id-ID", { month: "short" })}
                     </p>
                   </button>
@@ -1030,9 +1030,9 @@ const Booking = () => {
             {selectedDate && (
               <div>
                 <div className="flex items-center justify-between mb-1.5 px-0.5">
-                  <span className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground">Jam</span>
+                  <span className="text-small uppercase tracking-wide font-semibold text-muted-foreground">Jam</span>
                   {isSameLocalDay(selectedDate, now) && (
-                    <span className="text-[10px] text-primary">+30 mnt dari sekarang</span>
+                    <span className="text-caption text-primary">+30 mnt dari sekarang</span>
                   )}
                 </div>
                 {slotError ? (
@@ -1069,7 +1069,7 @@ const Booking = () => {
                             : info ? `${info.remaining}/${info.max} tersisa` : undefined
                           }
                           className={cn(
-                            "h-12 rounded-xl border text-[12px] font-semibold transition-all flex flex-col items-center justify-center gap-0.5",
+                            "h-12 rounded-xl border text-small font-semibold transition-all flex flex-col items-center justify-center gap-0.5",
                             disabled && "opacity-50 cursor-not-allowed line-through",
                             !disabled && selectedTime === slot
                               ? "booking-selection-solid bg-[#1A1D23] text-white border-[#1A1D23]"
@@ -1079,7 +1079,7 @@ const Booking = () => {
                           <span>{slot}</span>
                           {info && (
                             <span className={cn(
-                              "text-[9px] font-normal",
+                              "text-caption font-normal",
                               isFull ? "text-destructive" : isClosed ? "text-muted-foreground" : selectedTime === slot ? "text-white/80" : "text-muted-foreground"
                             )}>
                               {isClosed ? "Tutup" : isFull ? "Penuh" : `${info.remaining}/${info.max}`}
@@ -1099,8 +1099,8 @@ const Booking = () => {
 
           <div className={cn("space-y-3", step !== 3 && "hidden lg:block")}>
           <div className="rounded-[24px] bg-white p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)] lg:hidden">
-            <h3 className="text-[1rem] font-bold text-[#1A1D23]">Ringkasan booking</h3>
-            <dl className="mt-3 space-y-2 text-[0.875rem]">
+            <h3 className="text-title font-bold text-[#1A1D23]">Ringkasan booking</h3>
+            <dl className="mt-3 space-y-2 text-body">
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-[#4B515C]">Layanan</dt>
                 <dd className="min-w-0 text-right font-semibold text-[#1A1D23]">
@@ -1127,7 +1127,7 @@ const Booking = () => {
               </div>
             </dl>
             {appliedRedemption && (
-              <p className="mt-3 rounded-2xl bg-[#F1F2F4] px-3 py-2 text-[0.875rem] text-[#1A1D23]">
+              <p className="mt-3 rounded-2xl bg-[#F1F2F4] px-3 py-2 text-body text-[#1A1D23]">
                 Voucher terpilih: <span className="font-semibold">{appliedRedemption.reward_name}</span>
               </p>
             )}
@@ -1140,10 +1140,10 @@ const Booking = () => {
               value={customerNotes}
               onChange={(e) => setCustomerNotes(e.target.value.slice(0, 500))}
               placeholder="Contoh: AC kurang dingin"
-              className="min-h-[84px] resize-none text-[13px] rounded-xl bg-[#F1F2F4] border-border/60"
+              className="min-h-[84px] resize-none text-small rounded-xl bg-[#F1F2F4] border-border/60"
             />
             <div className="flex justify-end">
-              <span className="text-[10px] text-muted-foreground tabular-nums">
+              <span className="text-caption text-muted-foreground tabular-nums">
                 {customerNotes.length}/500
               </span>
             </div>
@@ -1189,7 +1189,7 @@ const Booking = () => {
                 {selectedServices.map((s) => (
                   <li
                     key={s.id}
-                    className="flex items-start justify-between gap-3 text-[13px]"
+                    className="flex items-start justify-between gap-3 text-small"
                   >
                     <span className="text-muted-foreground line-clamp-1 flex-1">
                       {s.name}
@@ -1207,7 +1207,7 @@ const Booking = () => {
               <div className="border-t border-border/50 my-2" />
 
               {/* Summary rows */}
-              <div className="space-y-1.5 text-[13px]">
+              <div className="space-y-1.5 text-small">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">
                     Subtotal Pesanan
@@ -1257,7 +1257,7 @@ const Booking = () => {
                     <span className="text-muted-foreground inline-flex items-center gap-1">
                       <Tag className="h-3.5 w-3.5" /> Voucher Diskon
                       {appliedRedemption?.reward_name && (
-                        <span className="text-[10px] text-muted-foreground/80">
+                        <span className="text-caption text-muted-foreground/80">
                           ({appliedRedemption.reward_name})
                         </span>
                       )}
@@ -1296,7 +1296,7 @@ const Booking = () => {
                 )}
               </div>
               {appliedRedemption?.reward_mode === "cashback" && (
-                <div className="mt-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 text-[11px] text-emerald-700 dark:text-emerald-300">
+                <div className="mt-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 text-small text-emerald-700 dark:text-emerald-300">
                   Akan dapat cashback{" "}
                   <span className="font-semibold">
                     {appliedRedemption.discount_type === "percentage"
@@ -1315,11 +1315,11 @@ const Booking = () => {
                   <p className="text-sm font-bold text-foreground leading-none">
                     Total Pembayaran
                   </p>
-                  <p className="text-[10px] text-muted-foreground mt-1">
+                  <p className="text-caption text-muted-foreground mt-1">
                     {selectedServices.length} layanan
                   </p>
                 </div>
-                <span className="text-2xl font-bold text-[#1A1D23] leading-none tabular-nums">
+                <span className="text-title-xl font-bold text-[#1A1D23] leading-none tabular-nums">
                   {formatIDR(Math.max(0, priceInfo.final + pickupTotalFee - cashbackToUse))}
                 </span>
               </div>
@@ -1334,7 +1334,7 @@ const Booking = () => {
         <div className="container mx-auto px-3 py-3">
           {!isComplete ? (
             <div className="flex items-center gap-2">
-              <div className="flex-1 text-[11px] text-muted-foreground">
+              <div className="flex-1 text-small text-muted-foreground">
                 {!hasService && "Pilih minimal 1 layanan."}
                 {hasService && !hasVehicle && "Pilih kendaraan."}
                 {hasService && hasVehicle && !hasSchedule && "Pilih tanggal & jam."}
@@ -1376,7 +1376,7 @@ const Booking = () => {
               type="button"
               onClick={() => moveToStep(2)}
               disabled={!canContinueStepOne}
-              className="h-[3.125rem] w-full rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+              className="h-[3.125rem] w-full rounded-full bg-[#D60000] text-body font-semibold text-white hover:bg-[#B80000]"
             >
               Lanjut pilih jadwal <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -1386,7 +1386,7 @@ const Booking = () => {
               type="button"
               onClick={() => moveToStep(3)}
               disabled={!canContinueStepTwo}
-              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-body font-semibold text-white hover:bg-[#B80000]"
             >
               Lanjut ringkasan <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -1396,7 +1396,7 @@ const Booking = () => {
               type="button"
               onClick={() => void submitBooking()}
               disabled={!isComplete || isSubmitting || isVerified === false}
-              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-[0.9375rem] font-semibold text-white hover:bg-[#B80000]"
+              className="h-[3.125rem] flex-1 rounded-full bg-[#D60000] text-body font-semibold text-white hover:bg-[#B80000]"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1407,7 +1407,7 @@ const Booking = () => {
           )}
         </div>
         {step === 2 && (!branchPreferenceReady || findingNextSlot || slotLoading) && (
-          <p className="mx-auto mt-2 max-w-lg text-center text-[12px] text-[#4B515C]" aria-live="polite">
+          <p className="mx-auto mt-2 max-w-lg text-center text-small text-[#4B515C]" aria-live="polite">
             {!branchPreferenceReady
               ? "Menyiapkan cabang terakhir…"
               : findingNextSlot
@@ -1426,10 +1426,10 @@ const Booking = () => {
                 <Wrench className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
-                <DialogTitle className="text-[1rem] font-bold leading-tight">
+                <DialogTitle className="text-body-lg font-bold leading-tight">
                   {infoService?.name}
                 </DialogTitle>
-                <DialogDescription className="text-[11px] capitalize mt-0.5">
+                <DialogDescription className="text-small capitalize mt-0.5">
                   {infoService?.category}
                 </DialogDescription>
               </div>
@@ -1437,19 +1437,19 @@ const Booking = () => {
           </DialogHeader>
           <div className="px-5 pb-4 space-y-3">
             {infoService?.description && (
-              <p className="text-[13px] leading-relaxed text-foreground/80">
+              <p className="text-small leading-relaxed text-foreground/80">
                 {infoService.description}
               </p>
             )}
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-[#F1F2F4] p-3">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground leading-none">Durasi</p>
+                <p className="text-caption uppercase tracking-wide text-muted-foreground leading-none">Durasi</p>
                 <p className="text-sm font-bold mt-1.5 flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" /> {infoService?.duration ? `${infoService.duration} menit` : "Ditentukan bengkel"}
                 </p>
               </div>
               <div className="rounded-xl bg-primary/10 p-3">
-                <p className="text-[10px] uppercase tracking-wide text-primary/80 leading-none">Harga</p>
+                <p className="text-caption uppercase tracking-wide text-primary/80 leading-none">Harga</p>
                 <p className="text-sm font-bold text-primary mt-1.5">
                   {infoService ? formatIDR(infoService.price) : "-"}
                 </p>
@@ -1490,9 +1490,9 @@ const SectionHeader = ({
       <span className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
         <Icon className="h-3.5 w-3.5" />
       </span>
-      <h2 className="text-[13px] font-bold tracking-tight">{title}</h2>
+      <h2 className="text-small font-bold tracking-tight">{title}</h2>
     </div>
-    {subtitle && <span className="text-[11px] text-muted-foreground">{subtitle}</span>}
+    {subtitle && <span className="text-small text-muted-foreground">{subtitle}</span>}
   </div>
 );
 
@@ -1516,14 +1516,14 @@ const CollapsedRow = ({
       <Icon className="h-4 w-4" />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block text-[10px] uppercase tracking-wide text-muted-foreground leading-none">
+      <span className="block text-caption uppercase tracking-wide text-muted-foreground leading-none">
         {label}
       </span>
-      <span className="block text-[13px] font-semibold leading-tight mt-1 truncate">
+      <span className="block text-small font-semibold leading-tight mt-1 truncate">
         {summary}
       </span>
       {detail && (
-        <span className="block text-[11px] text-muted-foreground truncate mt-0.5">
+        <span className="block text-small text-muted-foreground truncate mt-0.5">
           {detail}
         </span>
       )}

@@ -110,7 +110,7 @@ const BottomNav = () => {
             )}
           >
             <tab.icon className="!h-[22px] !w-[22px] shrink-0" strokeWidth={2} fill={tab.active && tab.path === "/" ? "currentColor" : "none"} />
-            {tab.active && <span className="min-w-0 truncate text-[12px] font-semibold">{tab.label}</span>}
+            {tab.active && <span className="min-w-0 truncate text-small font-semibold">{tab.label}</span>}
           </Button>
         ))}
       </div>

@@ -127,22 +127,22 @@ const Testimonials = () => {
     <section className="py-4 md:py-10 bg-background">
       <div className="container mx-auto px-4 max-w-2xl">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-[1.0625rem] md:text-2xl font-semibold tracking-tight text-foreground">Ulasan Pelanggan</h2>
-          <span className="text-[12px] text-muted-foreground">Ulasan terverifikasi</span>
+          <h2 className="text-title-lg font-bold text-foreground tracking-tight">Ulasan Pelanggan</h2>
+          <span className="text-small text-muted-foreground">Ulasan terverifikasi</span>
         </div>
 
         <div className="relative overflow-hidden rounded-[22px] border border-border/60 bg-card/70 backdrop-blur-2xl shadow-[0_20px_50px_-20px_hsl(0_0%_0%/0.18),inset_0_2px_4px_hsl(0_0%_100%/0.5)]">
           <div className="relative flex items-start justify-between gap-4 p-4 border-b border-border/60">
             <div>
-              <p className="text-[2.125rem] font-bold leading-none tabular-nums text-foreground">4.9</p>
+              <p className="text-title-xl font-bold leading-none tabular-nums text-foreground">4.9</p>
               <div className="mt-2 flex gap-0.5">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star key={s} className="h-3.5 w-3.5 fill-foreground text-foreground" />
                 ))}
               </div>
-              <p className="mt-1 text-[12px] text-muted-foreground">1.200+ ulasan</p>
+              <p className="mt-1 text-small text-muted-foreground">1.200+ ulasan</p>
             </div>
-            <div className="flex flex-col gap-1.5 pt-1 text-[12px] text-muted-foreground tabular-nums">
+            <div className="flex flex-col gap-1.5 pt-1 text-small text-muted-foreground tabular-nums">
               {[{ s: 5, p: 92 }, { s: 4, p: 6 }, { s: 3, p: 2 }].map((r) => (
                 <div key={r.s} className="flex items-center gap-2">
                   <span className="w-6 text-right">{r.s}★</span>
@@ -167,27 +167,27 @@ const Testimonials = () => {
               {loopItems.map((item, idx) => (
                 <div key={`${item.key}-${idx}`} className="flex-shrink-0 px-4 py-3">
                   <div className="flex items-start gap-3">
-                    <div className="h-9 w-9 shrink-0 rounded-full bg-muted flex items-center justify-center text-[12px] font-semibold text-muted-foreground">
+                    <div className="h-9 w-9 shrink-0 rounded-full bg-muted flex items-center justify-center text-small font-semibold text-muted-foreground">
                       {item.avatar}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-[0.875rem] font-medium text-foreground truncate">{item.name}</p>
-                          <p className="text-[12px] text-muted-foreground truncate">
+                          <p className="text-body font-medium text-foreground truncate">{item.name}</p>
+                          <p className="text-small text-muted-foreground truncate">
                             {[item.serviceLabel, item.location].filter(Boolean).join(" · ")}
                           </p>
                         </div>
                         {item.isReal && (
-                          <span className="shrink-0 rounded-md bg-success/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
+                          <span className="shrink-0 rounded-md bg-success/10 px-2 py-0.5 text-caption font-semibold uppercase tracking-wide text-success">
                             Verified
                           </span>
                         )}
                       </div>
                     </div>
                   </div>
-                  <p className="mt-2 text-[0.875rem] italic leading-relaxed text-foreground/75 line-clamp-3">"{item.quote}"</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground tabular-nums">
+                  <p className="mt-2 text-body italic leading-relaxed text-foreground/75 line-clamp-3">"{item.quote}"</p>
+                  <p className="mt-1 text-small text-muted-foreground tabular-nums">
                     {item.date} · {"★".repeat(Math.round(item.rating || 5))}
                   </p>
                 </div>

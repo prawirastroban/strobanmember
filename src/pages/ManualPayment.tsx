@@ -271,7 +271,7 @@ const ManualPayment = () => {
           <CardContent className="space-y-2">
             <div className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase tracking-wide">Total tagihan</p>
+                <p className="text-small text-muted-foreground uppercase tracking-wide">Total tagihan</p>
                 <p className="text-2xl font-bold text-primary">{formatIDR(booking.service_price)}</p>
               </div>
               <Button size="sm" variant="outline" onClick={() => copyText(String(booking.service_price), "Nominal disalin")}>
@@ -361,7 +361,7 @@ const ManualPayment = () => {
                         </button>
                       </div>
                       <p className="text-xs text-muted-foreground">a.n {acc.account_holder}</p>
-                      {acc.notes && <p className="text-[11px] text-muted-foreground mt-1">{acc.notes}</p>}
+                      {acc.notes && <p className="text-small text-muted-foreground mt-1">{acc.notes}</p>}
                     </div>
                     {selected && <Badge variant="outline" className="border-primary/40 text-primary">Dipilih</Badge>}
                   </div>
@@ -381,7 +381,7 @@ const ManualPayment = () => {
                   <p className="text-sm font-semibold">{qris.merchant_name}</p>
                   <img src={qris.qris_image_url} alt="QRIS" className="mx-auto max-w-[260px] w-full rounded-lg border" />
                   <p className="text-xs text-muted-foreground">{qris.label}</p>
-                  {qris.notes && <p className="text-[11px] text-muted-foreground">{qris.notes}</p>}
+                  {qris.notes && <p className="text-small text-muted-foreground">{qris.notes}</p>}
                   <Button size="sm" variant="outline" asChild>
                     <a href={qris.qris_image_url} download target="_blank" rel="noopener noreferrer">Download QR</a>
                   </Button>
@@ -443,20 +443,20 @@ const ManualPayment = () => {
                   <Upload className="h-4 w-4 text-primary" />
                   <span className="truncate">{file ? file.name : "Pilih File dari Galeri / Dokumen"}</span>
                 </Button>
-                <p className="text-[11px] text-muted-foreground mt-1">
+                <p className="text-small text-muted-foreground mt-1">
                   Pilih dari <span className="font-medium">Galeri</span> atau <span className="font-medium">File</span> di HP Anda.
                 </p>
-                {file && <p className="text-[11px] text-muted-foreground mt-1">{file.name} · {(file.size / 1024).toFixed(0)} KB</p>}
+                {file && <p className="text-small text-muted-foreground mt-1">{file.name} · {(file.size / 1024).toFixed(0)} KB</p>}
                 {file && (
                   <div className="mt-2 flex items-center gap-2">
                     {previewUrl ? (
                       <img src={previewUrl} alt="preview" className="h-20 w-20 object-cover rounded border" />
                     ) : isPdfFile(file) ? (
-                      <div className="h-20 w-20 rounded border bg-muted/40 flex flex-col items-center justify-center text-[10px] text-muted-foreground">
+                      <div className="h-20 w-20 rounded border bg-muted/40 flex flex-col items-center justify-center text-caption text-muted-foreground">
                         <FileText className="h-6 w-6" /> PDF
                       </div>
                     ) : (
-                      <div className="h-20 w-20 rounded border bg-muted/40 flex items-center justify-center text-[10px] text-muted-foreground">
+                      <div className="h-20 w-20 rounded border bg-muted/40 flex items-center justify-center text-caption text-muted-foreground">
                         File
                       </div>
                     )}

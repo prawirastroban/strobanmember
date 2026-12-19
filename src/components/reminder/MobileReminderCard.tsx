@@ -58,11 +58,11 @@ export const MobileReminderCard = ({ data, onBookNow }: Props) => {
               <Info className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="flex items-center gap-2 text-[11px] mt-0.5">
+          <div className="flex items-center gap-2 text-small mt-0.5">
             <span className="text-muted-foreground truncate">{data.licensePlate}</span>
             <Badge
               variant="outline"
-              className={`text-[10px] px-1.5 py-0 h-4 ${
+              className={`text-caption px-1.5 py-0 h-4 ${
                 overdue
                   ? "bg-destructive/10 text-destructive border-destructive/30"
                   : "bg-primary/10 text-primary border-primary/20"

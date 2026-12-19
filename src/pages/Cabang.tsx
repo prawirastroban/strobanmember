@@ -49,7 +49,7 @@ const Cabang = () => {
       <Navbar
         redHeader
         mobileSearchSlot={
-          <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+          <h1 className="flex h-[40px] items-center truncate text-title font-semibold tracking-tight text-foreground">
             Cabang
           </h1>
         }
@@ -93,14 +93,14 @@ const Cabang = () => {
                       {b.name}
                     </h3>
                     <p className="text-xs text-muted-foreground mb-2">{b.address}</p>
-                    <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-3">
+                    <div className="flex items-center gap-1.5 text-small text-muted-foreground mb-3">
                       <Clock className="h-3 w-3" />
                       <span>{b.hours}</span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
                       {b.phone && (
-                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-small font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={`tel:${b.phone}`}
                           aria-label={`Telepon ${b.name}`}
@@ -111,7 +111,7 @@ const Cabang = () => {
                         </Button>
                       )}
                       {b.whatsapp && (
-                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-small font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={buildWhatsAppUrl({ phone: b.whatsapp, text: `Halo ${b.name}` })}
                           onClick={(event) => handleWhatsAppNavigation(event, { phone: b.whatsapp, text: `Halo ${b.name}` })}
@@ -125,7 +125,7 @@ const Cabang = () => {
                         </Button>
                       )}
                       {b.directions_url && (
-                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-[11px] font-medium text-foreground hover:bg-accent active:scale-100">
+                        <Button asChild variant="ghost" className="h-auto min-h-11 flex-col gap-1 rounded-lg bg-muted px-1 py-2 text-small font-medium text-foreground hover:bg-accent active:scale-100">
                         <a
                           href={b.directions_url}
                           target="_blank"
