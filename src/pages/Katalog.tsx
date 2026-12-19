@@ -5,7 +5,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import HomeCatalogSearch from "@/components/mobile/home/HomeCatalogSearch";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
 import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
@@ -373,11 +372,11 @@ const Katalog = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-lg border border-border bg-card">
-                <Skeleton className="aspect-square w-full rounded-none" />
+                <div className="aspect-square w-full bg-muted" />
                 <div className="space-y-2 p-2.5">
-                  <Skeleton className="h-9 w-full" />
-                  <Skeleton className="h-4 w-2/3" />
-                  <Skeleton className="h-9 w-full" />
+                  <div className="h-9 w-full bg-muted rounded" />
+                  <div className="h-4 w-2/3 bg-muted rounded" />
+                  <div className="h-9 w-full bg-muted rounded" />
                 </div>
               </div>
             ))}
