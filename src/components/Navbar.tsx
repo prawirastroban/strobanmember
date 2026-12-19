@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -60,7 +61,7 @@ const Navbar = ({
     return () => window.removeEventListener("scroll", onScroll, true);
   }, [neutralHomeHeader]);
 
-  return (
+  const navbarContent = (
     <>
     {/* Spacer to offset fixed navbar height (incl. safe-area for notch/status bar on Android edge-to-edge) */}
     <div
@@ -140,6 +141,9 @@ const Navbar = ({
     <PullToRefresh />
     </>
   );
+
+  const portal = document.getElementById("navbar-portal");
+  return portal ? createPortal(navbarContent, portal) : navbarContent;
 };
 
 export default Navbar;
