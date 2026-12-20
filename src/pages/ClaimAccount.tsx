@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, CheckCircle2, ShieldAlert, Eye, EyeOff, KeyRound } from "lucide-react";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { toast } from "sonner";
 
 interface ClaimInfo {
@@ -100,11 +101,7 @@ const ClaimAccount = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (error || !info) {
@@ -185,7 +182,7 @@ const ClaimAccount = () => {
               {submitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
               Aktifkan & Login
             </Button>
-            <p className="text-[11px] text-muted-foreground text-center">
+            <p className="text-small text-muted-foreground text-center">
               Link ini hanya dapat digunakan 1 kali. Setelah aktif, Anda bisa login menggunakan email/WhatsApp kapan saja.
             </p>
           </form>

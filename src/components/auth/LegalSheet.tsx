@@ -50,8 +50,8 @@ export default function LegalSheet({ slug, onClose, onAgree }: Props) {
       <DrawerContent className="max-h-[85dvh] rounded-t-[1.75rem] border-0 bg-white font-sans text-[#1A1D23]">
         <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
           <div className="min-w-0">
-            <DrawerTitle className="text-[1.125rem] font-bold leading-tight">{title}</DrawerTitle>
-            <DrawerDescription className="mt-1 text-[12px] text-[#6B7280]">
+            <DrawerTitle className="text-title font-bold leading-tight">{title}</DrawerTitle>
+            <DrawerDescription className="mt-1 text-small text-[#6B7280]">
               {doc?.updated_at
                 ? `Terakhir diperbarui ${new Date(doc.updated_at).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`
                 : "Stroban Service"}
@@ -73,7 +73,7 @@ export default function LegalSheet({ slug, onClose, onAgree }: Props) {
               <Loader2 className="h-6 w-6 animate-spin text-[#8A9099]" />
             </div>
           ) : (
-            <div className="whitespace-pre-wrap text-[13px] leading-[1.6] text-[#4B515C]">
+            <div className="whitespace-pre-wrap text-body leading-[1.6] text-[#4B515C]">
               {doc?.content || "Isi dokumen belum tersedia. Silakan coba lagi nanti."}
             </div>
           )}
@@ -83,7 +83,7 @@ export default function LegalSheet({ slug, onClose, onAgree }: Props) {
           <button
             type="button"
             onClick={() => { onAgree(); onClose(); }}
-            className="h-[3.125rem] w-full rounded-full bg-[#D60000] text-[1rem] font-bold text-white transition-colors hover:bg-[#B80000]"
+            className="h-[3.125rem] w-full rounded-full bg-[#D60000] text-body-lg font-bold text-white transition-colors hover:bg-[#B80000]"
           >
             Saya setuju
           </button>

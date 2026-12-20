@@ -96,7 +96,7 @@ export const WaitingConfirmationPanel = ({ bookingId, branch, bookingDate, lastU
         <div className="rounded-lg bg-muted/40 border border-border/50 px-3 py-2 flex items-center gap-2">
           <Users className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
-            <p className="text-muted-foreground text-[10px]">Posisi antrian</p>
+            <p className="text-muted-foreground text-caption">Posisi antrian</p>
             <p className="font-semibold truncate">
               {queuePos === null ? "Menghitung..." : queuePos === 1 ? "Anda berikutnya" : `Antrian ke-${queuePos}`}
             </p>
@@ -105,7 +105,7 @@ export const WaitingConfirmationPanel = ({ bookingId, branch, bookingDate, lastU
         <div className="rounded-lg bg-muted/40 border border-border/50 px-3 py-2 flex items-center gap-2">
           <RefreshCw className="h-3.5 w-3.5 text-primary shrink-0 animate-spin [animation-duration:3s]" />
           <div className="min-w-0">
-            <p className="text-muted-foreground text-[10px]">Terakhir diperbarui</p>
+            <p className="text-muted-foreground text-caption">Terakhir diperbarui</p>
             <p className="font-semibold truncate">{formatRelative(now - lastUpdatedAt)}</p>
           </div>
         </div>

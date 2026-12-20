@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import PaymentDialog from "@/components/PaymentDialog";
 import BookingQRCard from "@/components/booking/BookingQRCard";
 import CustomerSPKCard from "@/components/spk/CustomerSPKCard";
@@ -281,12 +282,7 @@ const MyBooking = () => {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
         <Navbar />
-        <div className="container mx-auto px-4 pt-3 md:pt-4 pb-20 max-w-2xl">
-          <div className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-xl p-12 text-center space-y-3">
-            <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
-            <p className="font-semibold">Memuat status booking...</p>
-          </div>
-        </div>
+        <PageLoader />
       </div>
     );
   }
@@ -354,13 +350,13 @@ const MyBooking = () => {
                 </div>
               </div>
               <div className="space-y-1.5">
-                <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
+                <p className="text-small uppercase tracking-[0.14em] text-muted-foreground font-medium">
                   Status Booking
                 </p>
-                <h1 className="text-[1.375rem] sm:text-2xl font-semibold tracking-tight leading-tight">
+                <h1 className="text-title-lg sm:text-2xl font-semibold tracking-tight leading-tight">
                   {booking.service_name}
                 </h1>
-                <p className="text-[13px] text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                   {formatDateID(booking.booking_date)} · {booking.booking_time}
                 </p>
               </div>
@@ -388,7 +384,7 @@ const MyBooking = () => {
                         <Icon className="h-3.5 w-3.5" strokeWidth={2} />
                       </div>
                       <span
-                        className={`text-[10px] sm:text-[11px] leading-tight tracking-tight text-center whitespace-nowrap ${
+                        className={`text-caption sm:text-small leading-tight tracking-tight text-center whitespace-nowrap ${
                           active ? "text-foreground font-medium" : done ? "text-foreground/80" : "text-muted-foreground"
                         }`}
                       >
@@ -406,15 +402,15 @@ const MyBooking = () => {
             <div className="rounded-3xl border border-purple-500/30 bg-purple-500/5 overflow-hidden shadow-sm">
               <div className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[13px] font-semibold text-purple-700 dark:text-purple-300">
+                  <span className="text-small font-semibold text-purple-700 dark:text-purple-300">
                     Pick-up Service {booking.pickup_return ? "+ Antar" : ""}
                   </span>
-                  <Badge className="bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30 border text-[10px]">
+                  <Badge className="bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30 border text-caption">
                     {PICKUP_STATUS_LABEL[booking.pickup_status || "idle"] || "Belum Dijemput"}
                   </Badge>
                 </div>
-                <div className="text-[13px] text-foreground/90">
-                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-0.5">Alamat Penjemputan</p>
+                <div className="text-small text-foreground/90">
+                  <p className="text-small uppercase tracking-wide text-muted-foreground mb-0.5">Alamat Penjemputan</p>
                   <p className="whitespace-pre-wrap leading-snug">{booking.pickup_address || "-"}</p>
                 </div>
                 {booking.pickup_distance_km != null && (
@@ -440,14 +436,14 @@ const MyBooking = () => {
           <div className="rounded-3xl border border-border/40 bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
             {Number(booking.discount_amount || 0) > 0 || estimasiTotal > 0 ? (
               <div className="p-6 space-y-2">
-                <div className="flex items-baseline justify-between text-[13px]">
+                <div className="flex items-baseline justify-between text-small">
                   <span className="text-muted-foreground">Harga Servis</span>
                   <span className="tabular-nums">
                     {formatIDR(Number(booking.original_service_price ?? booking.service_price))}
                   </span>
                 </div>
                 {Number(booking.discount_amount || 0) > 0 && (
-                <div className="flex items-baseline justify-between text-[13px]">
+                <div className="flex items-baseline justify-between text-small">
                   <span className="text-emerald-600 dark:text-emerald-400 truncate pr-2">
                     Diskon
                     {booking.discount_code ? ` (${booking.discount_code})` : ""}
@@ -459,28 +455,28 @@ const MyBooking = () => {
                 </div>
                 )}
                 {estimasiTotal > 0 && (
-                  <div className="flex items-baseline justify-between text-[13px]">
+                  <div className="flex items-baseline justify-between text-small">
                     <span className="text-muted-foreground truncate pr-2">Estimasi Sparepart (SPK)</span>
                     <span className="tabular-nums">{formatIDR(estimasiTotal)}</span>
                   </div>
                 )}
                 <div className="pt-2 mt-2 border-t border-border/40 flex items-baseline justify-between">
-                  <span className="text-[13px] text-muted-foreground">Total Tagihan</span>
-                  <span className="text-[1.375rem] font-semibold tracking-tight tabular-nums">
+                  <span className="text-small text-muted-foreground">Total Tagihan</span>
+                  <span className="text-title-lg font-semibold tracking-tight tabular-nums">
                     {formatIDR(Number(booking.service_price) + estimasiTotal)}
                   </span>
                 </div>
               </div>
             ) : (
               <div className="p-6 flex items-baseline justify-between">
-                <span className="text-[13px] text-muted-foreground">Total Tagihan</span>
-                <span className="text-[1.375rem] font-semibold tracking-tight tabular-nums">
+                <span className="text-small text-muted-foreground">Total Tagihan</span>
+                <span className="text-title-lg font-semibold tracking-tight tabular-nums">
                   {formatIDR(booking.service_price)}
                 </span>
               </div>
             )}
             <div className="px-6 py-4 flex items-center justify-between border-t border-border/40">
-              <span className="text-[13px] text-muted-foreground">Status Pembayaran</span>
+              <span className="text-small text-muted-foreground">Status Pembayaran</span>
               {booking.payment_status === "paid" ? (
                 <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 border font-medium">
                   <CheckCircle2 className="h-3 w-3 mr-1" /> Lunas
@@ -496,7 +492,7 @@ const MyBooking = () => {
               )}
             </div>
             <div className="px-6 py-4 flex items-center justify-between border-t border-border/40">
-              <span className="text-[13px] text-muted-foreground">Metode Pembayaran</span>
+              <span className="text-small text-muted-foreground">Metode Pembayaran</span>
               {booking.payment_method === "cash" ? (
                 <Badge variant="outline" className="font-medium gap-1">
                   <Banknote className="h-3 w-3" /> Bayar di Tempat
@@ -528,7 +524,7 @@ const MyBooking = () => {
                       <Hourglass className="h-4 w-4" />
                       Menunggu Konfirmasi Admin
                     </Button>
-                    <p className="text-[11.5px] text-muted-foreground text-center leading-relaxed">
+                    <p className="text-small text-muted-foreground text-center leading-relaxed">
                       Pesanan Anda sedang ditinjau. Setelah dikonfirmasi, Anda bisa memilih metode pembayaran.
                     </p>
                   </>
@@ -552,8 +548,8 @@ const MyBooking = () => {
                 {/* Pilih metode = cash (bayar di tempat) */}
                 {payAllowed && booking.payment_method === "cash" && (
                   <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 text-center space-y-1">
-                    <p className="text-[13px] font-semibold">Bayar di Tempat</p>
-                    <p className="text-[11.5px] text-muted-foreground leading-relaxed">
+                    <p className="text-small font-semibold">Bayar di Tempat</p>
+                    <p className="text-small text-muted-foreground leading-relaxed">
                       Silakan selesaikan pembayaran di kasir bengkel saat check-in.
                     </p>
                     <ChangeMethodButton
@@ -592,7 +588,7 @@ const MyBooking = () => {
               booking.status !== "cancelled" &&
               (booking.payment_method === "transfer" || booking.payment_method === "qris") && (
               <div className="px-6 pb-6 pt-4 space-y-2 border-t border-border/40">
-                <div className="flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+                <div className="flex items-center gap-1.5 text-small font-semibold text-muted-foreground">
                   <Paperclip className="h-3.5 w-3.5" />
                   Lampiran Bukti Pembayaran
                 </div>
@@ -617,11 +613,11 @@ const MyBooking = () => {
                       </button>
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-[12px] font-medium">Bukti pembayaran terkirim</p>
+                      <p className="text-small font-medium">Bukti pembayaran terkirim</p>
                       {booking.payment_status === "paid" ? (
-                        <p className="text-[11px] text-emerald-600 font-medium">Bukti diterima · Lunas</p>
+                        <p className="text-caption text-emerald-600 font-medium">Bukti diterima · Lunas</p>
                       ) : (
-                        <p className="text-[11px] text-muted-foreground capitalize">
+                        <p className="text-caption text-muted-foreground capitalize">
                           Status: {latestProof.status === "approved" ? "disetujui" : latestProof.status === "rejected" ? "ditolak" : "menunggu verifikasi"}
                         </p>
                       )}
@@ -664,7 +660,7 @@ const MyBooking = () => {
                         <div className="text-center">
                           <Link
                             to={`/payment/manual/${booking.id}`}
-                            className="text-[11px] text-muted-foreground hover:text-primary underline"
+                            className="text-caption text-muted-foreground hover:text-primary underline"
                           >
                             Buka halaman pembayaran lengkap
                           </Link>
@@ -678,7 +674,7 @@ const MyBooking = () => {
                       </Button>
                     )}
                     {!payAllowed && (
-                      <p className="text-[11px] text-muted-foreground leading-relaxed text-center">
+                      <p className="text-caption text-muted-foreground leading-relaxed text-center">
                         Bukti yang dikirim akan diverifikasi admin saat konfirmasi booking.
                       </p>
                     )}
@@ -692,24 +688,24 @@ const MyBooking = () => {
           <div className="rounded-3xl border border-border/40 bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
             <DetailRow icon={Car} label="Kendaraan">
               <div className="text-right">
-                <p className="text-[0.875rem] font-medium leading-tight">{booking.car_type || "—"}</p>
+                <p className="text-body font-medium leading-tight">{booking.car_type || "—"}</p>
                 {booking.car_plate_number && (
-                  <p className="text-[11px] font-mono uppercase text-muted-foreground mt-0.5">
+                  <p className="text-small font-mono uppercase text-muted-foreground mt-0.5">
                     {booking.car_plate_number}
                   </p>
                 )}
               </div>
             </DetailRow>
             <DetailRow icon={MapPin} label="Cabang">
-              <span className="text-[0.875rem] font-medium capitalize">{booking.branch || "—"}</span>
+              <span className="text-body font-medium capitalize">{booking.branch || "—"}</span>
             </DetailRow>
             <DetailRow icon={Clock} label="Jadwal">
-              <span className="text-[0.875rem] font-medium">
+              <span className="text-body font-medium">
                 {formatDateID(booking.booking_date)} · {booking.booking_time}
               </span>
             </DetailRow>
             <DetailRow icon={Wrench} label="Booking ID" last>
-              <span className="text-[12px] font-mono text-muted-foreground">
+              <span className="text-small font-mono text-muted-foreground">
                 {booking.id.slice(0, 8).toUpperCase()}
               </span>
             </DetailRow>
@@ -754,7 +750,7 @@ const MyBooking = () => {
           </div>
 
           {!isOwner && (
-            <p className="text-[12px] text-muted-foreground text-center">
+            <p className="text-small text-muted-foreground text-center">
               Anda melihat status booking pengguna lain.
             </p>
           )}
@@ -852,7 +848,7 @@ function DetailRow({
       }`}
     >
       <Icon className="h-4 w-4 text-muted-foreground shrink-0" strokeWidth={1.75} />
-      <span className="text-[13px] text-muted-foreground flex-1">{label}</span>
+      <span className="text-small text-muted-foreground flex-1">{label}</span>
       <div className="text-right">{children}</div>
     </div>
   );
@@ -924,7 +920,7 @@ function PaymentMethodPicker({
 
   return (
     <div className="space-y-2">
-      <p className="text-[12px] font-semibold text-foreground/80 px-1">Pilih Metode Pembayaran</p>
+      <p className="text-small font-semibold text-foreground/80 px-1">Pilih Metode Pembayaran</p>
       <div className="grid gap-2">
         {opts.filter((o) => !(o.key === "qris" && qrisAvailable === false)).map((o) => {
           const Icon = o.icon;
@@ -943,8 +939,8 @@ function PaymentMethodPicker({
                 {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-semibold leading-tight">{o.title}</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+                <p className="text-small font-semibold leading-tight">{o.title}</p>
+                <p className="text-caption text-muted-foreground mt-0.5 leading-snug">
                   {disabledByAvail ? "Belum tersedia untuk cabang ini" : o.desc}
                 </p>
               </div>
@@ -982,7 +978,7 @@ function ChangeMethodButton({
       type="button"
       disabled={saving}
       onClick={handleClick}
-      className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline disabled:opacity-50"
+      className="mt-2 inline-flex items-center gap-1 text-caption font-medium text-primary hover:underline disabled:opacity-50"
     >
       {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
       Ubah Metode Pembayaran

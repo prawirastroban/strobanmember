@@ -15,15 +15,15 @@ export default function StepWhatsApp({ value, onChange }: Props) {
           <MessageCircle className="h-5 w-5 text-[#25D366]" />
         </span>
         <div>
-          <h3 className="text-[1.0625rem] font-semibold tracking-tight">Nomor WhatsApp Anda</h3>
-          <p className="text-[12.5px] text-muted-foreground mt-0.5">
+          <h3 className="text-title font-semibold tracking-tight">Nomor WhatsApp Anda</h3>
+          <p className="text-small text-muted-foreground mt-0.5">
             Dipakai untuk konfirmasi booking, reminder servis, dan reset password.
           </p>
         </div>
       </div>
 
       <div>
-        <Label htmlFor="onb-phone" className="text-[11px] text-muted-foreground">
+        <Label htmlFor="onb-phone" className="text-small text-muted-foreground">
           Nomor WhatsApp aktif <span className="text-[#D60000] font-semibold">• Wajib</span>
         </Label>
         <div className="flex mt-1">
@@ -42,7 +42,7 @@ export default function StepWhatsApp({ value, onChange }: Props) {
             className="rounded-l-none rounded-r-xl h-11 text-sm"
           />
         </div>
-        <p className="text-[10.5px] text-muted-foreground mt-1.5">
+        <p className="text-small text-muted-foreground mt-1.5">
           Tanpa angka 0 di depan. Contoh: 81234567890
         </p>
       </div>

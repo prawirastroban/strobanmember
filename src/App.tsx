@@ -1,6 +1,8 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AnimatePresence } from "framer-motion";
+import { PageTransition } from "@/components/ui/PageTransition";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
@@ -40,48 +42,52 @@ import WhatsAppRequiredGate from "@/components/WhatsAppRequiredGate";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 import NativeCompleteProfile from "@/components/onboarding/NativeCompleteProfile";
 import NativeLoginGate from "@/components/auth/NativeLoginGate";
+import { SplashController } from "@/components/SplashController";
 import MergedAccountGuard from "@/components/auth/MergedAccountGuard";
 import AndroidBackHandler from "@/components/AndroidBackHandler";
 import NativeAuthBridge from "@/components/NativeAuthBridge";
 import Index from "./pages/Index";
-import Booking from "./pages/Booking";
-import Auth from "./pages/Auth";
-import ResetPassword from "./pages/ResetPassword";
-import ResetPasswordWA from "./pages/ResetPasswordWA";
-import AuthCallback from "./pages/AuthCallback";
-import Admin from "./pages/Admin";
-import Profile from "./pages/Profile";
-import NotFound from "./pages/NotFound";
-import MyVehicles from "./pages/MyVehicles";
-import VehicleDetail from "./pages/VehicleDetail";
-import InvoiceView from "./pages/InvoiceView";
-import BookingStatus from "./pages/BookingStatus";
-import ServiceCompleted from "./pages/ServiceCompleted";
-import MyBooking from "./pages/MyBooking";
-import ManualPayment from "./pages/ManualPayment";
-import ReminderService from "./pages/ReminderService";
-import Loyalty from "./pages/Loyalty";
-import Promo from "./pages/Promo";
-import Cabang from "./pages/Cabang";
-import Katalog from "./pages/Katalog";
-import ProductDetail from "./pages/ProductDetail";
-import Pricelist from "./pages/Pricelist";
-import Pesanan from "./pages/Pesanan";
+import React, { Suspense } from "react";
+import { PageLoader } from "@/components/ui/PageLoader";
 
-import LegalPage from "./pages/LegalPage";
-import PublicReviewForm from "./pages/PublicReviewForm";
-import PublicBookingTracker from "./pages/PublicBookingTracker";
-import ClaimAccount from "./pages/ClaimAccount";
-import Feedback from "./pages/Feedback";
-import CashbackHistory from "./pages/CashbackHistory";
-import NotificationCenter from "./pages/NotificationCenter";
-import OAuthBrokerFallback from "./pages/OAuthBrokerFallback";
-import SPKDetail from "./pages/spk/SPKDetail";
-import SPKNewForm from "./pages/spk/SPKNewForm";
-import SPKPrint from "./pages/spk/SPKPrint";
-import SPKPublicTracker from "./pages/spk/SPKPublicTracker";
-import SPKCustomerApprove from "./pages/spk/SPKCustomerApprove";
-import LegacyRedirect from "@/components/LegacyRedirect";
+const Booking = React.lazy(() => import("./pages/Booking"));
+const Auth = React.lazy(() => import("./pages/Auth"));
+const ResetPassword = React.lazy(() => import("./pages/ResetPassword"));
+const ResetPasswordWA = React.lazy(() => import("./pages/ResetPasswordWA"));
+const AuthCallback = React.lazy(() => import("./pages/AuthCallback"));
+const Admin = React.lazy(() => import("./pages/Admin"));
+const Profile = React.lazy(() => import("./pages/Profile"));
+const NotFound = React.lazy(() => import("./pages/NotFound"));
+const MyVehicles = React.lazy(() => import("./pages/MyVehicles"));
+const VehicleDetail = React.lazy(() => import("./pages/VehicleDetail"));
+const InvoiceView = React.lazy(() => import("./pages/InvoiceView"));
+const BookingStatus = React.lazy(() => import("./pages/BookingStatus"));
+const ServiceCompleted = React.lazy(() => import("./pages/ServiceCompleted"));
+const MyBooking = React.lazy(() => import("./pages/MyBooking"));
+const ManualPayment = React.lazy(() => import("./pages/ManualPayment"));
+const ReminderService = React.lazy(() => import("./pages/ReminderService"));
+const Loyalty = React.lazy(() => import("./pages/Loyalty"));
+const Promo = React.lazy(() => import("./pages/Promo"));
+const Cabang = React.lazy(() => import("./pages/Cabang"));
+const Katalog = React.lazy(() => import("./pages/Katalog"));
+const ProductDetail = React.lazy(() => import("./pages/ProductDetail"));
+const Pricelist = React.lazy(() => import("./pages/Pricelist"));
+const Pesanan = React.lazy(() => import("./pages/Pesanan"));
+
+const LegalPage = React.lazy(() => import("./pages/LegalPage"));
+const PublicReviewForm = React.lazy(() => import("./pages/PublicReviewForm"));
+const PublicBookingTracker = React.lazy(() => import("./pages/PublicBookingTracker"));
+const ClaimAccount = React.lazy(() => import("./pages/ClaimAccount"));
+const Feedback = React.lazy(() => import("./pages/Feedback"));
+const CashbackHistory = React.lazy(() => import("./pages/CashbackHistory"));
+const NotificationCenter = React.lazy(() => import("./pages/NotificationCenter"));
+const OAuthBrokerFallback = React.lazy(() => import("./pages/OAuthBrokerFallback"));
+const SPKDetail = React.lazy(() => import("./pages/spk/SPKDetail"));
+const SPKNewForm = React.lazy(() => import("./pages/spk/SPKNewForm"));
+const SPKPrint = React.lazy(() => import("./pages/spk/SPKPrint"));
+const SPKPublicTracker = React.lazy(() => import("./pages/spk/SPKPublicTracker"));
+const SPKCustomerApprove = React.lazy(() => import("./pages/spk/SPKCustomerApprove"));
+const LegacyRedirect = React.lazy(() => import("@/components/LegacyRedirect"));
 
 const queryClient = new QueryClient();
 
@@ -185,48 +191,13 @@ const NativeBootstrap = () => {
   return null;
 };
 
-const App = () => (
-  <HelmetProvider>
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-    <LanguageProvider>
-    <AuthProvider>
-      <LoginDialogProvider>
-      <CartProvider>
-      <FavoriteProvider>
-      <CartDialogProvider>
-      <OverlayQueueProvider>
-      <VersionCheckProvider>
-      <ContentSyncProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <a href="#main" className="skip-to-content">Lewati ke konten</a>
-          <LoginDialog />
-          <RouteTracker />
-          <ReferralCapture />
-          <PresenceTracker />
-          <PresenceRouteBeat />
-          <InstallTracker />
-          <ClientVersionTracker />
-          <ClientCommandsListener />
-          <PushNavigateBridge />
-          <NativeBootstrap />
-          <ScrollManager />
-          <BrandingSync />
-          <SEOMeta />
-          <GAPageviewTracker />
-          <WhatsAppRequiredGate />
-          <OnboardingWizard />
-          <NativeLoginGate />
-          <MergedAccountGuard />
-          <NativeCompleteProfile />
-          <AndroidBackHandler />
-          <NativeAuthBridge />
-          <SwipeBackProvider>
-          <VersionEnforcementGate>
-          <Routes>
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <PageTransition key={location.pathname}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes location={location}>
             <Route path="/~oauth/*" element={<OAuthBrokerFallback />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/auth/callback" element={<AuthCallback />} />
@@ -415,6 +386,55 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+        </Suspense>
+      </PageTransition>
+    </AnimatePresence>
+  );
+};
+
+const App = () => (
+  <HelmetProvider>
+  <QueryClientProvider client={queryClient}>
+    <ThemeProvider>
+    <LanguageProvider>
+    <AuthProvider>
+      <LoginDialogProvider>
+      <CartProvider>
+      <FavoriteProvider>
+      <CartDialogProvider>
+      <OverlayQueueProvider>
+      <VersionCheckProvider>
+      <ContentSyncProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <a href="#main" className="skip-to-content">Lewati ke konten</a>
+          <LoginDialog />
+          <RouteTracker />
+          <ReferralCapture />
+          <PresenceTracker />
+          <PresenceRouteBeat />
+          <InstallTracker />
+          <ClientVersionTracker />
+          <ClientCommandsListener />
+          <PushNavigateBridge />
+          <NativeBootstrap />
+          <ScrollManager />
+          <BrandingSync />
+          <SEOMeta />
+          <GAPageviewTracker />
+          <SplashController />
+          <WhatsAppRequiredGate />
+          <OnboardingWizard />
+          <NativeLoginGate />
+          <MergedAccountGuard />
+          <NativeCompleteProfile />
+          <AndroidBackHandler />
+          <NativeAuthBridge />
+          <SwipeBackProvider>
+          <VersionEnforcementGate>
+          <AnimatedRoutes />
           </VersionEnforcementGate>
           </SwipeBackProvider>
           <BottomNav />

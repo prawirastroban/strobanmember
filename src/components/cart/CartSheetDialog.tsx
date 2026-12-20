@@ -131,7 +131,7 @@ const CartSheetDialog = () => {
           <ScrollHintColumn className="flex-1 min-h-0 overflow-y-auto px-5" data-sheet-scroll>
             <div className="divide-y divide-border/60">
               {grouped && services.length > 0 && (
-                <p className="pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="pt-3 text-caption font-semibold uppercase tracking-wide text-muted-foreground">
                   Layanan
                 </p>
               )}
@@ -139,7 +139,7 @@ const CartSheetDialog = () => {
                 <ItemRow key={i.id} item={i} />
               ))}
               {grouped && (
-                <p className="pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="pt-3 text-caption font-semibold uppercase tracking-wide text-muted-foreground">
                   Produk
                 </p>
               )}

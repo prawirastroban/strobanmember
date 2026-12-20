@@ -156,7 +156,7 @@ const InstallAppBanner = () => {
           />
           <div className="relative flex-1 min-w-0">
             <p className="text-sm font-bold truncate">{title}</p>
-            <p className="text-[11px] text-muted-foreground leading-tight">
+            <p className="text-small text-muted-foreground leading-tight">
               {subtitle}
             </p>
           </div>

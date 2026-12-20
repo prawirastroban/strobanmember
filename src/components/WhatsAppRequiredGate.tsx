@@ -125,17 +125,17 @@ export default function WhatsAppRequiredGate() {
           <div className="mx-auto h-12 w-12 rounded-full bg-[#25D366]/15 flex items-center justify-center mb-2">
             <MessageCircle className="h-6 w-6 text-[#25D366]" />
           </div>
-          <DialogTitle className="text-[1.125rem] font-semibold tracking-tight">
+          <DialogTitle className="text-title-lg font-semibold tracking-tight">
             Lengkapi nomor WhatsApp Anda
           </DialogTitle>
-          <DialogDescription className="text-[12.5px] text-muted-foreground">
+          <DialogDescription className="text-small text-muted-foreground">
             Nomor WhatsApp dipakai untuk konfirmasi booking, reminder servis, dan reset password.
             Anda bisa mengisinya nanti, tetapi akan diminta lagi saat memesan servis.
           </DialogDescription>
         </DialogHeader>
         <div className="p-6 pt-3 space-y-4">
           <div>
-            <Label htmlFor="wa-gate-phone" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="wa-gate-phone" className="text-small text-muted-foreground">
               Nomor WhatsApp aktif
             </Label>
             <div className="flex mt-1">
@@ -154,13 +154,13 @@ export default function WhatsAppRequiredGate() {
                 className="rounded-l-none rounded-r-xl h-11 text-sm ring-2 ring-[#D60000]/40 focus-visible:ring-[#D60000]"
               />
             </div>
-            <p className="text-[10.5px] text-muted-foreground mt-1.5">
+            <p className="text-small text-muted-foreground mt-1.5">
               Masukkan tanpa angka 0 di depan. Contoh: 81234567890
             </p>
           </div>
 
           {saveError && (
-            <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-[12px] text-destructive">
+            <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-small text-destructive">
               {saveError}
             </div>
           )}
@@ -168,7 +168,7 @@ export default function WhatsAppRequiredGate() {
           <Button
             onClick={handleSave}
             disabled={saving || signingOut}
-            className="w-full h-11 rounded-full font-semibold text-[0.875rem] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
+            className="w-full h-11 rounded-full font-semibold text-body bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {saveError ? "Coba lagi" : "Simpan & Lanjutkan"}
@@ -177,7 +177,7 @@ export default function WhatsAppRequiredGate() {
           <button
             onClick={snooze}
             disabled={saving || signingOut}
-            className="w-full text-[12.5px] text-muted-foreground hover:text-foreground transition-colors py-1"
+            className="w-full text-small text-muted-foreground hover:text-foreground transition-colors py-1"
           >
             Isi nanti
           </button>
@@ -185,7 +185,7 @@ export default function WhatsAppRequiredGate() {
           <button
             onClick={handleSignOut}
             disabled={saving || signingOut}
-            className="w-full flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground hover:text-destructive transition-colors py-1"
+            className="w-full flex items-center justify-center gap-1.5 text-small text-muted-foreground hover:text-destructive transition-colors py-1"
           >
             {signingOut ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <LogOut className="h-3.5 w-3.5" />}
             Keluar dari akun

@@ -53,7 +53,7 @@ const TrustStrip = () => {
 
   return (
     <section className="lg:hidden mt-5 mb-5 px-4" aria-labelledby="reco-title">
-      <h2 id="reco-title" className="text-[0.875rem] font-semibold text-foreground">Rekomendasi untuk kendaraanmu</h2>
+      <h2 id="reco-title" className="text-body font-semibold text-foreground">Rekomendasi untuk kendaraanmu</h2>
 
       <div role="region" aria-label="Pilihan rekomendasi" tabIndex={0}
         className="-mx-4 mt-2 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 pt-1 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -74,7 +74,7 @@ const TrustStrip = () => {
             <Button variant="outline" className="mt-2 min-h-11" onClick={() => setAttempt((value) => value + 1)}>Coba lagi</Button>
           </div>
         ) : list.length === 0 ? (
-          <p className="w-full py-5 text-center text-[13px] text-muted-foreground">Belum ada rekomendasi.</p>
+          <p className="w-full py-5 text-center text-body text-muted-foreground">Belum ada rekomendasi.</p>
         ) : (
           list.map((it) => {
             const ItemIcon = it.kind === "ban" ? Disc3 : it.kind === "oli" ? Droplet : Wrench;
@@ -89,9 +89,9 @@ const TrustStrip = () => {
               }}
               className="inline-flex w-fit max-w-[calc(100vw-48px)] shrink-0 snap-start cursor-pointer items-end gap-2 overflow-hidden rounded-xl p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="inline-flex w-fit min-w-0 flex-col items-stretch">
-                  <p className="truncate text-[12px] font-medium text-primary">{pretty(it.brand)}</p>
-                  <h3 className="relative -top-[2px] mt-1 break-words text-[13px] font-semibold leading-snug text-foreground">{it.title}</h3>
-                  {it.price != null && <p className="whitespace-nowrap text-[12px] font-bold tabular-nums text-primary">{rp(it.price)}</p>}
+                  <p className="truncate text-small font-medium text-primary">{pretty(it.brand)}</p>
+                  <h3 className="relative -top-[2px] mt-1 break-words text-body font-semibold leading-snug text-foreground">{it.title}</h3>
+                  {it.price != null && <p className="whitespace-nowrap text-small font-bold tabular-nums text-primary">{rp(it.price)}</p>}
                 </div>
                 <div className="recommendation-media flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                   {it.image ? <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-contain" /> : <ItemIcon className="h-8 w-8 text-muted-foreground" />}

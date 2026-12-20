@@ -24,6 +24,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useFavorite, type FavoriteItem } from "@/contexts/FavoriteContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { type MediaItem } from "@/components/catalog/ServiceMediaSlideshow";
 import { Button } from "@/components/ui/button";
 import { catalogProductId, catalogProductPath } from "@/lib/catalogProductUrl";
@@ -275,18 +276,11 @@ const ProductDetail = () => {
       } />
       <main id="main">
         {id && query.isPending ? (
-          <div aria-busy="true" aria-label="Memuat produk" className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:gap-8 lg:px-6 lg:pt-8">
-            <div className="aspect-square w-full animate-pulse rounded-b-[28px] bg-muted lg:rounded-[32px]" />
-            <div className="space-y-4 px-5 pt-6 lg:px-0">
-              <p className="text-[0.875rem] font-semibold text-muted-foreground">Memuat produk…</p>
-              <div className="h-8 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="h-32 w-full animate-pulse rounded-2xl bg-muted" />
-            </div>
-          </div>
+          <PageLoader />
         ) : query.isError || !query.data ? (
           <section className="mx-auto max-w-xl px-5 py-16 text-center">
-            <h1 className="text-[1.5rem] font-bold text-foreground">{title}</h1>
-            <p className="mt-2 text-[0.875rem] text-muted-foreground">
+            <h1 className="text-title-xl font-bold text-foreground">{title}</h1>
+            <p className="mt-2 text-body text-muted-foreground">
               {query.isError ? "Periksa koneksi lalu coba lagi." : "Produk mungkin sudah tidak tersedia."}
             </p>
             <div className="mt-5 flex justify-center gap-3">
@@ -295,12 +289,12 @@ const ProductDetail = () => {
                   type="button"
                   onClick={() => void query.refetch()}
                   disabled={query.isFetching}
-                  className="min-h-[3.125rem] rounded-full bg-primary px-5 text-[0.9375rem] font-semibold text-primary-foreground disabled:opacity-60"
+                  className="min-h-[3.125rem] rounded-full bg-primary px-5 text-body font-semibold text-primary-foreground disabled:opacity-60"
                 >
                   Coba lagi
                 </Button>
               )}
-              <Link to="/katalog" className="inline-flex min-h-[3.125rem] items-center rounded-full border border-border bg-card px-5 text-[0.9375rem] font-semibold text-foreground">
+              <Link to="/katalog" className="inline-flex min-h-[3.125rem] items-center rounded-full border border-border bg-card px-5 text-title-lg font-semibold text-foreground">
                 Kembali ke katalog
               </Link>
             </div>
@@ -364,7 +358,7 @@ const ProductDetail = () => {
                         <img src={item.url} alt="" loading="lazy" className="h-full w-full object-cover" />
                       )}
                       {hasMore && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-foreground/75 text-[0.875rem] font-bold text-background">
+                        <span className="absolute inset-0 flex items-center justify-center bg-foreground/75 text-body font-bold text-background">
                           +{mediaItems.length - 3}
                         </span>
                       )}
@@ -411,8 +405,8 @@ const ProductDetail = () => {
                     <ShieldCheck className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-[0.9375rem] font-bold text-foreground">Garansi servis Stroban</h2>
-                    <p className="mt-1 whitespace-pre-line text-[0.8125rem] text-muted-foreground">{service.warranty_info}</p>
+                    <h2 className="text-title-lg font-bold text-foreground">Garansi servis Stroban</h2>
+                    <p className="mt-1 whitespace-pre-line text-small text-muted-foreground">{service.warranty_info}</p>
                   </div>
                   <span className="shrink-0 rounded-full bg-success/10 px-3 py-1 text-sm font-semibold text-success">
                     Bergaransi
@@ -423,10 +417,10 @@ const ProductDetail = () => {
               {(service?.description || detailItems.length > 0) && (
                 <section id="rincian" className="scroll-mt-6">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <h2 className="text-[1.25rem] font-semibold text-foreground">
+                    <h2 className="text-title-lg font-semibold text-foreground">
                       {service ? "Yang dikerjakan" : "Spesifikasi"}
                     </h2>
-                    <a href="#rincian-grid" className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-semibold text-muted-foreground">
+                    <a href="#rincian-grid" className="inline-flex min-h-11 items-center gap-1 text-body font-semibold text-muted-foreground">
                       Rincian <ChevronRight className="h-4 w-4" />
                     </a>
                   </div>
@@ -438,13 +432,13 @@ const ProductDetail = () => {
                             {index + 1}
                           </span>
                           <p className="mt-2 text-sm text-muted-foreground">{item.label}</p>
-                          <p className="break-words text-[0.875rem] font-bold text-foreground">{item.value}</p>
+                          <p className="break-words text-body font-bold text-foreground">{item.value}</p>
                         </div>
                       ))}
                     </div>
                   )}
                   {localizedServiceDescription && (
-                    <p className="mt-3 whitespace-pre-line rounded-2xl border border-border/60 bg-card p-4 text-[0.875rem] leading-relaxed text-muted-foreground">
+                    <p className="mt-3 whitespace-pre-line rounded-2xl border border-border/60 bg-card p-4 text-body leading-relaxed text-muted-foreground">
                       {localizedServiceDescription}
                     </p>
                   )}
@@ -453,10 +447,10 @@ const ProductDetail = () => {
 
               {tire?.oem_compatibility?.length ? (
                 <section className="rounded-2xl border border-border/60 bg-card p-4">
-                  <h2 className="flex items-center gap-2 text-[0.9375rem] font-bold text-foreground">
+                  <h2 className="flex items-center gap-2 text-title-lg font-bold text-foreground">
                     <Car className="h-5 w-5 text-muted-foreground" /> Kompatibilitas kendaraan
                   </h2>
-                  <p className="mt-2 text-[0.875rem] text-muted-foreground">{tire.oem_compatibility.join(", ")}</p>
+                  <p className="mt-2 text-body text-muted-foreground">{tire.oem_compatibility.join(", ")}</p>
                 </section>
               ) : null}
 
@@ -465,7 +459,7 @@ const ProductDetail = () => {
                   <Button variant="outline"
                     type="button"
                     onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin konsultasi ${name}. ${pageUrl}` })}
-                    className="flex min-h-[3.125rem] flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-[0.9375rem] font-semibold text-foreground"
+                    className="flex min-h-[3.125rem] flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-title-lg font-semibold text-foreground"
                   >
                     <MessageCircle className="h-5 w-5" /> Konsultasi WhatsApp
                   </Button>
@@ -495,7 +489,7 @@ const ProductDetail = () => {
           <div className="mx-auto flex min-h-[52px] max-w-6xl items-center gap-2">
             <div className="min-w-0 flex-1">
               <p className="text-sm text-muted-foreground">{service ? "Harga" : "Ukuran"}</p>
-              <p className="truncate text-[1.125rem] font-semibold leading-tight text-foreground sm:text-[1.5rem]">
+              <p className="truncate text-title-lg font-semibold leading-tight text-foreground sm:text-title-xl">
                 {service ? money(service.price) : tire?.size}
               </p>
             </div>
@@ -513,7 +507,7 @@ const ProductDetail = () => {
                 <Button variant="default"
                   type="button"
                   onClick={book}
-                  className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-[0.875rem] font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
+                  className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-body font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-title-lg"
                 >
                   Booking <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -522,7 +516,7 @@ const ProductDetail = () => {
               <Button variant="outline"
                 type="button"
                 onClick={() => openWhatsApp({ phone: "+628973700800", text: `Halo, saya ingin tanya stok dan harga ${name} ukuran ${tire?.size}. ${pageUrl}` })}
-                className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-[0.875rem] font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-[0.9375rem]"
+                className="flex h-[3.125rem] shrink-0 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-body font-bold text-primary-foreground active:bg-primary/90 sm:gap-2 sm:px-5 sm:text-title-lg"
               >
                 Tanya stok <ArrowRight className="h-4 w-4" />
               </Button>

@@ -98,13 +98,13 @@ const MobileHomeHeader = () => {
             {/* Kolom kiri: akun, tier, tombol poin & voucher */}
             <div className="flex min-w-0 flex-col justify-between gap-2 pr-md">
               <div className="relative min-w-0 translate-y-[4px]">
-              <p className="translate-y-1 pr-9 text-[11px] leading-snug text-muted-foreground">Selamat datang</p>
+              <p className="translate-y-1 pr-9 text-caption leading-snug text-muted-foreground">Selamat datang</p>
               {user ? (
-                <p className="mt-1.5 flex translate-y-1 items-center pr-9 text-[15px] font-semibold leading-snug text-foreground">
+                <p className="mt-1.5 flex translate-y-1 items-center pr-9 text-body-lg font-semibold leading-snug text-foreground">
                   <span className="min-w-0 truncate">{name}</span>
                 </p>
               ) : (
-                <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-[14px] text-primary">Masuk / Daftar <ChevronRight /></Button>
+                <Button variant="ghost" onClick={() => openLoginDialog()} className="h-auto min-h-[44px] px-0 text-body-lg text-primary">Masuk / Daftar <ChevronRight /></Button>
               )}
               {user && tier && (() => { const Icon = TIER_ICON[tier.tier]; return (
                 <span aria-label={`Tier ${tier.tierName}`} className="absolute right-0 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted">
@@ -117,12 +117,12 @@ const MobileHomeHeader = () => {
               {tier && (
                 <div className="mb-px">
                   {tier.nextTierName && tier.pointsToNext != null ? (
-                    <p className="text-[11px] leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
+                    <p className="text-caption leading-snug text-muted-foreground">{tier.pointsToNext.toLocaleString("id-ID")} Poin lagi menuju {tier.nextTierName}</p>
                   ) : (
-                    <p className="flex w-fit max-w-full items-center gap-1 rounded-md bg-success/10 px-1.5 py-1 text-[11px] font-medium leading-snug text-success">
+                    <span className="flex w-fit max-w-full items-center gap-1 rounded-md bg-success/10 px-1.5 py-1 text-caption font-medium leading-snug text-success">
                       <span className="inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-success text-success-foreground"><Check aria-hidden className="h-2 w-2" /></span>
                       <span className="min-w-0">Tier {tier.tierName} · Level Maks</span>
-                    </p>
+                    </span>
                   )}
                   {barPercent != null && <Progress value={barPercent} aria-label="Saldo poin terhadap target" aria-valuenow={barPercent} className="mt-2 h-[5px] border-0 bg-muted-foreground/20 dark:bg-muted-foreground/25" />}
                 </div>
@@ -136,8 +136,8 @@ const MobileHomeHeader = () => {
                   aria-label={`Poin saya: ${poinLabel}`}
                   className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-xl px-2 py-1.5 text-center active:opacity-70"
                 >
-                  <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
-                  <span className={`mt-1 text-[13px] font-semibold leading-none tabular-nums ${poinAktif ? "text-foreground" : "text-muted-foreground"}`}>{poinLabel}</span>
+                  <span className="flex items-center gap-1 text-caption leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
+                  <span className={`mt-1 text-body font-semibold leading-none tabular-nums ${poinAktif ? "text-foreground" : "text-muted-foreground"}`}>{poinLabel}</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -146,8 +146,8 @@ const MobileHomeHeader = () => {
                   aria-label={`Voucher saya: ${voucherLabel}`}
                   className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-xl px-2 py-1.5 text-center active:opacity-70"
                 >
-                  <span className="flex items-center gap-1 text-[10px] leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
-                  <span className={`mt-1 text-[13px] font-semibold leading-none tabular-nums ${voucherAktif ? "text-foreground" : "text-muted-foreground"}`}>{voucherLabel}</span>
+                  <span className="flex items-center gap-1 text-caption leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
+                  <span className={`mt-1 text-body font-semibold leading-none tabular-nums ${voucherAktif ? "text-foreground" : "text-muted-foreground"}`}>{voucherLabel}</span>
                 </Button>
               </div>
               </div>
@@ -156,7 +156,7 @@ const MobileHomeHeader = () => {
             {/* Kolom kanan: kendaraan terpilih & riwayat SPK */}
             <div className="flex min-w-0 flex-col justify-between gap-2 border-l border-transparent pl-md">
               {/* Baris kanan mengikuti baris kiri: nama mobil = "Selamat datang", pelat + Ganti = baris nama akun */}
-              <div className="flex min-w-0 flex-col text-[11px] leading-snug">
+              <div className="flex min-w-0 flex-col text-small leading-snug">
                 {vehicle ? (
                   <>
                     <p className="flex min-w-0 translate-y-[calc(0.25rem+4px)] items-center gap-1 font-medium text-foreground">
@@ -171,7 +171,7 @@ const MobileHomeHeader = () => {
                         aria-label="Ganti kendaraan"
                         disabled={vehicleLoading}
                         onClick={() => setSheet(true)}
-                        className="home-account-action home-account-stat h-[32px] min-h-0 w-fit shrink-0 gap-0.5 rounded-xl px-2 py-1.5 text-[10px] font-normal text-primary"
+                        className="home-account-action home-account-stat h-[32px] min-h-0 w-fit shrink-0 gap-0.5 rounded-xl px-2 py-1.5 text-caption font-normal text-primary"
                       >
                         <Pencil className="!h-[9px] !w-[9px]" />Ganti
                       </Button>
@@ -180,24 +180,24 @@ const MobileHomeHeader = () => {
                 ) : (
                   <>
                     <p className="text-muted-foreground">{vehicleLoading ? "Memuat…" : loadError ? "Gagal dimuat" : "Belum ada kendaraan"}</p>
-                    <Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="mt-0.5 h-[22px] min-h-0 px-2 text-[11px]">Tambah</Button>
+                    <Button variant="ghost" onClick={() => user ? navigate("/my-vehicles") : openLoginDialog("/my-vehicles")} className="mt-0.5 h-[22px] min-h-0 px-2 text-small">Tambah</Button>
                   </>
                 )}
               </div>
 
               <div className="flex min-w-0 flex-col border-t border-transparent pt-1" aria-label="Riwayat servis SPK">
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-medium leading-snug">Riwayat servis SPK</span>
-                  <span className="shrink-0 text-[10px] font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
+                  <span className="text-small font-medium leading-snug">Riwayat servis SPK</span>
+                  <span className="shrink-0 text-caption font-medium tabular-nums text-primary">{spkCount ?? "–"} SPK</span>
                 </div>
                 <div className="mt-1.5 h-[48px] w-full min-w-0 translate-y-0.5 shrink-0">
-                  {spkLoading ? <p role="status" className="text-[11px] text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-[11px] text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-[11px] text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
+                  {spkLoading ? <p role="status" className="text-caption text-muted-foreground">Memuat…</p> : spkError ? <Button variant="ghost" onClick={() => setAttempt((a) => a + 1)} className="h-[40px] min-h-0 px-0 text-caption text-primary">Coba lagi</Button> : !spkRows.length ? <p className="pt-2 text-caption text-muted-foreground">Belum ada SPK dalam 6 bulan terakhir</p> : <div className="h-full" role="img" aria-label={chartData.map((m) => `${m.month}: ${m.count} SPK`).join(", ")}><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{ top: 2, right: 5, bottom: 2, left: 5 }}><XAxis dataKey="month" axisLine={false} tickLine={false} interval={0} tickMargin={2} tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} height={22} /><Tooltip formatter={(value) => [value, "SPK"]} /><Bar dataKey="count" fill="hsl(var(--primary))" fillOpacity={0.16} barSize={10} isAnimationActive={false} /><Line type="linear" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div>}
                 </div>
-                <Button variant="outline" size="sm" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="home-account-action home-account-stat mt-auto h-[32px] min-h-0 w-fit max-w-full shrink-0 self-end gap-1 rounded-xl px-2 py-1.5 text-[11px] font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
+                <Button variant="outline" size="sm" onClick={() => openLoyalty("/pesanan?tab=riwayat")} className="home-account-action home-account-stat mt-auto h-[32px] min-h-0 w-fit max-w-full shrink-0 self-end gap-1 rounded-xl px-2 py-1.5 text-small font-normal text-primary">Lihat riwayat <ChevronRight className="!h-[12px] !w-[12px]" /></Button>
               </div>
             </div>
           </div>
-          {(loyaltyError || loadError) && <Button variant="ghost" onClick={() => { retry(); setAttempt((a) => a + 1); }} className="mt-1 h-auto min-h-[44px] px-0 text-[12px] text-primary">Coba lagi</Button>}
+          {(loyaltyError || loadError) && <Button variant="ghost" onClick={() => { retry(); setAttempt((a) => a + 1); }} className="mt-1 h-auto min-h-[44px] px-0 text-small text-primary">Coba lagi</Button>}
         </div>
       </div>
       <Sheet open={sheet} onOpenChange={setSheet}>

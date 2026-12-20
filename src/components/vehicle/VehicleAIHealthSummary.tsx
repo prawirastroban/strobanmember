@@ -28,7 +28,7 @@ interface Props {
 export function VehicleAIHealthBadge({ entry, className }: { entry: VehicleHealthEntry; className?: string }) {
   const tone = toneFor(entry.report.overall_status);
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold", tone.wrap, tone.text, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-small font-semibold", tone.wrap, tone.text, className)}>
       <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
       AI {tone.label}
       {entry.report.score > 0 && <span className="opacity-70">· {entry.report.score}</span>}
@@ -58,7 +58,7 @@ export function VehicleAIHealthSummary({ entry, compact, vehicleLabel, onOpenSpk
               <span className="text-xs text-muted-foreground">/100</span>
             </div>
             {entry.at && (
-              <span className="text-[10px] text-muted-foreground mt-1">
+              <span className="text-caption text-muted-foreground mt-1">
                 {format(parseISO(entry.at), "dd MMM yyyy", { locale: localeID })}
               </span>
             )}
@@ -100,7 +100,7 @@ export function VehicleAIHealthSummary({ entry, compact, vehicleLabel, onOpenSpk
         )}
 
         <div className="flex items-center justify-between gap-2 pt-1">
-          <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+          <span className="text-small text-muted-foreground inline-flex items-center gap-1">
             <Activity className="h-3 w-3" /> {entry.spkNumber}
             {report.next_service_km ? ` · Servis berikut ~${report.next_service_km.toLocaleString("id-ID")} km` : ""}
           </span>

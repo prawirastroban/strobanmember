@@ -44,13 +44,13 @@ const CashbackBalanceCard = () => {
           {expiringSoon > 0 && (
             <Badge
               variant="outline"
-              className="text-[11px] border-amber-400 text-amber-700 dark:text-amber-300"
+              className="text-small border-amber-400 text-amber-700 dark:text-amber-300"
             >
               <Clock className="h-3 w-3 mr-1" />
               {formatIDR(expiringSoon)} akan kadaluarsa &lt; 14 hari
             </Badge>
           )}
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             Saldo otomatis ditambahkan setelah servis selesai dari promo bertipe
             cashback. Bisa dipakai sebagai potongan di transaksi berikutnya.
           </p>
@@ -91,10 +91,10 @@ const CashbackBalanceCard = () => {
                         <Icon className={`h-3.5 w-3.5 ${meta.cls}`} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[13px] font-medium leading-snug truncate">
+                        <p className="text-body font-medium leading-snug truncate">
                           {row.description || meta.label}
                         </p>
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           {format(new Date(row.created_at), "d MMM yyyy HH:mm", {
                             locale: idLocale,
                           })}

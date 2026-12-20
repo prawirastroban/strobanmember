@@ -16,6 +16,7 @@ import {
   Gauge, Fuel, CircleDot, Disc3, Calendar, Car, Wrench, ShoppingBag, Upload, ImageIcon, X
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { useVehicleHealthReports } from "@/hooks/useVehicleHealthReports";
 import { VehicleAIHealthSummary, VehicleAIHealthEmpty } from "@/components/vehicle/VehicleAIHealthSummary";
 
@@ -205,9 +206,7 @@ const VehicleDetail = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
+        <PageLoader />
       </div>
     );
   }

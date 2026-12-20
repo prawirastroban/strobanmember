@@ -52,7 +52,7 @@ const Footer = ({ embedded = false }: { embedded?: boolean }) => {
             WebkitMaskSize: "contain", maskSize: "contain",
           }}
         />
-        <p className="text-[13px] leading-relaxed text-background/75 mb-4">{t.footer.brandDesc}</p>
+        <p className="text-body leading-relaxed text-background/75 mb-4">{t.footer.brandDesc}</p>
         <div className="flex flex-wrap items-center gap-2 mb-5">
           {socialLinks.map(({ icon: Icon, label, href }) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
@@ -61,14 +61,14 @@ const Footer = ({ embedded = false }: { embedded?: boolean }) => {
             </a>
           ))}
         </div>
-        <nav aria-label="Tautan footer" className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
+        <nav aria-label="Tautan footer" className="flex flex-wrap gap-x-5 gap-y-1 text-body">
           {[["/legal/terms","Syarat & Ketentuan"],["/legal/privacy","Kebijakan Privasi"],["/legal/faq","FAQ"],["/legal/contact","Kontak"],["/cabang","Lokasi Cabang"]].map(([to, label]) => (
             <Link key={to} to={to} className="py-1.5 text-background/75 hover:text-background transition-colors">{label}</Link>
           ))}
           <Link to="/feedback" className="py-1.5 text-background/75 hover:text-background transition-colors">Lapor Bug</Link>
           <a href={supportWhatsAppUrl} onClick={(event) => handleWhatsAppNavigation(event, supportWhatsAppUrl)} target="_blank" rel="noopener noreferrer" className="py-1.5 text-background/75 hover:text-background transition-colors">WhatsApp Support</a>
         </nav>
-        <div className="mt-5 flex items-center gap-2 border-t border-background/10 pt-4 text-[12px] text-background/65">
+        <div className="mt-5 flex items-center gap-2 border-t border-background/10 pt-4 text-small text-background/65">
           <CarFront className="h-3.5 w-3.5 shrink-0 text-primary" />
           <p>© {new Date().getFullYear()} Stroban Service. {t.footer.tagline}</p>
         </div>

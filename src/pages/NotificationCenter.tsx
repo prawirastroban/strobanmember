@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Bell, Check, Search, AlertTriangle, Trash2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { formatDistanceToNow } from "date-fns";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -202,7 +203,7 @@ const NotificationCenter = () => {
 
         <TabsContent value={tab} className="mt-4">
           {loading && rows.length === 0 ? (
-            <div className="py-16 text-center text-sm text-muted-foreground">Memuat…</div>
+            <PageLoader />
           ) : filtered.length === 0 ? (
             <div className="py-16 text-center text-sm text-muted-foreground">
               Tidak ada notifikasi pada filter ini.
@@ -222,16 +223,16 @@ const NotificationCenter = () => {
                       <span className={`text-sm ${!r.is_read ? "font-semibold" : "font-medium"} truncate`}>
                         {r.title}
                       </span>
-                      <Badge variant="outline" className={`text-[10px] py-0 ${priorityTone[r.priority]}`}>
+                      <Badge variant="outline" className={`text-caption py-0 ${priorityTone[r.priority]}`}>
                         {r.priority}
                       </Badge>
-                      <Badge variant="outline" className="text-[10px] py-0">
+                      <Badge variant="outline" className="text-caption py-0">
                         {r.category}
                       </Badge>
                       {!r.is_read && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{r.message}</p>
-                    <p className="text-[10px] text-muted-foreground/80 mt-1">
+                    <p className="text-caption text-muted-foreground/80 mt-1">
                       {formatDistanceToNow(new Date(r.created_at), { addSuffix: true })}
                     </p>
                   </button>

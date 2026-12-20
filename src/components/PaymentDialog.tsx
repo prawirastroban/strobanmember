@@ -190,11 +190,11 @@ const PaymentDialog = ({ open, onOpenChange, bookingId, amount, serviceName, boo
                     <p className="font-medium text-sm flex items-center gap-2">
                       {pm.label}
                       {pm.auto ? (
-                        <Badge variant="outline" className="text-[10px] py-0 px-1.5 border-emerald-500/40 text-emerald-600">Otomatis</Badge>
+                        <Badge variant="outline" className="text-caption py-0 px-1.5 border-emerald-500/40 text-emerald-600">Otomatis</Badge>
                       ) : pm.value === "pay_at_workshop" ? (
-                        <Badge variant="outline" className="text-[10px] py-0 px-1.5 border-blue-500/40 text-blue-600">Bayar Nanti</Badge>
+                        <Badge variant="outline" className="text-caption py-0 px-1.5 border-blue-500/40 text-blue-600">Bayar Nanti</Badge>
                       ) : (
-                        <Badge variant="outline" className="text-[10px] py-0 px-1.5 border-primary/40 text-primary">Verifikasi</Badge>
+                        <Badge variant="outline" className="text-caption py-0 px-1.5 border-primary/40 text-primary">Verifikasi</Badge>
                       )}
                     </p>
                     <p className="text-xs text-muted-foreground">{pm.description}</p>

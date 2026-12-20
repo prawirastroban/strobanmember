@@ -165,7 +165,7 @@ export default function PublicReviewForm() {
             {submitting && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
             Kirim
           </Button>
-          <p className="text-[11px] text-center text-muted-foreground">
+          <p className="text-small text-center text-muted-foreground">
             Bengkel Mobil Stroban Service • bengkelstroban.com
           </p>
         </CardContent>

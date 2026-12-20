@@ -157,7 +157,7 @@ const DesktopSidebar = () => {
                     <p className="text-sm font-semibold truncate">
                       {user.user_metadata?.full_name || user.email?.split("@")[0]}
                     </p>
-                    <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
+                    <p className="text-small text-muted-foreground truncate">{user.email}</p>
                   </div>
                 </button>
               ) : (
@@ -180,7 +180,7 @@ const DesktopSidebar = () => {
 
             {/* Browse */}
             <div className="px-4 pt-5">
-              <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
+              <p className="text-caption uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
                 Jelajahi
               </p>
               <nav className="space-y-1">
@@ -215,7 +215,7 @@ const DesktopSidebar = () => {
             {/* Admin */}
             {isAdminOrStaff && (
               <div className="px-4 pt-5">
-                <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
+                <p className="text-caption uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
                   Staff
                 </p>
                 <button
@@ -230,7 +230,7 @@ const DesktopSidebar = () => {
 
             {/* Preferences */}
             <div className="px-4 pt-5 pb-4">
-              <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
+              <p className="text-caption uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
                 Preferensi
               </p>
               <div className="space-y-1">
@@ -258,7 +258,7 @@ const DesktopSidebar = () => {
 
             {/* Bantuan */}
             <div className="px-4 pb-5">
-              <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
+              <p className="text-caption uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
                 Bantuan
               </p>
               <button
@@ -273,7 +273,7 @@ const DesktopSidebar = () => {
             {/* Aplikasi */}
             {showInstall && (
               <div className="px-4 pb-5">
-                <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
+                <p className="text-caption uppercase tracking-wide font-semibold text-muted-foreground mb-2 px-1">
                   Aplikasi
                 </p>
                 <button
@@ -282,7 +282,7 @@ const DesktopSidebar = () => {
                 >
                   <Download className="h-4 w-4 shrink-0 text-primary" />
                   <span className="flex-1 text-left">Install App</span>
-                  <span className="text-[10px] font-semibold text-primary uppercase">
+                  <span className="text-caption font-semibold text-primary uppercase">
                     {canPrompt ? "Siap" : isIOS ? "iOS" : "Panduan"}
                   </span>
                 </button>

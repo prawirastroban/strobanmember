@@ -125,7 +125,7 @@ function FilterPanel({ items, filters, setFilters, category, openMap, setOpenMap
       {category === "sparepart" && (
         <div className="rounded-2xl border border-border/60 bg-muted/30 p-3">
           <div className="mb-1.5 text-xs font-semibold">Ketentuan Spareparts <span className="font-normal text-muted-foreground">(beli di luar)</span></div>
-          <ul className="space-y-0.5 text-[11px] leading-4 text-muted-foreground">
+          <ul className="space-y-0.5 text-small leading-4 text-muted-foreground">
             <li className="flex justify-between gap-2"><span>Rp 0 s/d Rp 50.000</span><span className="shrink-0 font-medium text-foreground">dibagi 50%</span></li>
             <li className="flex justify-between gap-2"><span>Rp 51.000 s/d Rp 250.000</span><span className="shrink-0 font-medium text-foreground">dibagi 60%</span></li>
             <li className="flex justify-between gap-2"><span>Rp 251.000 s/d Rp 500.000</span><span className="shrink-0 font-medium text-foreground">dibagi 65%</span></li>
@@ -149,7 +149,7 @@ function FilterPanel({ items, filters, setFilters, category, openMap, setOpenMap
               <ChevronRight className={cn("h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200", open && "rotate-90")} />
               <span className="h-3.5 w-[3px] rounded bg-primary" />
               <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-              {picked > 0 && <span className="shrink-0 rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{picked}</span>}
+              {picked > 0 && <span className="shrink-0 rounded-full bg-primary px-1.5 text-caption font-semibold text-primary-foreground">{picked}</span>}
             </button>
             {open && (
               <div id={`filter-group-${key}`} className={cn("flex flex-wrap gap-2 lg:gap-1", key === "pattern" && "max-h-36 overflow-auto pr-1")}>
@@ -157,7 +157,7 @@ function FilterPanel({ items, filters, setFilters, category, openMap, setOpenMap
                   const on = filters[key].includes(v);
                   return (
                     <Button variant="ghost" key={v} onClick={() => toggle(key, v)} aria-pressed={on}
-                      className={cn("min-h-[36px] lg:min-h-[22px] h-auto min-w-0 max-w-full gap-1 whitespace-normal rounded-full border px-3 py-1 text-xs leading-4 tabular-nums transition-colors lg:px-2 lg:py-0.5 lg:text-[11px] lg:leading-[14px]",
+                      className={cn("min-h-[36px] lg:min-h-[22px] h-auto min-w-0 max-w-full gap-1 whitespace-normal rounded-full border px-3 py-1 text-xs leading-4 tabular-nums transition-colors lg:px-2 lg:py-0.5 lg:text-small lg:leading-[14px]",
                         on ? "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : "border-border bg-muted/40 text-foreground hover:bg-muted hover:text-foreground")}>
                       <span className="min-w-0 break-words [overflow-wrap:anywhere]">{key === "rim" ? `R${v}` : v}</span> <span className="shrink-0 opacity-80">{c}</span>
                     </Button>
@@ -196,11 +196,11 @@ function PromoList({ items }: { items: PricelistItem[] }) {
           <div key={head.id} className="overflow-hidden rounded-2xl border border-border/60">
             <div className="flex items-start justify-between gap-3 bg-muted/50 px-3 py-2.5">
               <div className="min-w-0">
-                <div className="truncate text-[11px] font-semibold uppercase text-primary">{head.kategori}</div>
+                <div className="truncate text-small font-semibold uppercase text-primary">{head.kategori}</div>
                 <div className="text-sm font-semibold leading-5 [overflow-wrap:anywhere]">{head.type}</div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="text-[10px] text-muted-foreground">Harga Jual</div>
+                <div className="text-caption text-muted-foreground">Harga Jual</div>
                 <div className="text-sm font-bold text-primary">{priceText}</div>
               </div>
             </div>
@@ -214,7 +214,7 @@ function PromoList({ items }: { items: PricelistItem[] }) {
               <div className="border-t border-border/50 px-3 py-2 text-xs"><span className="text-muted-foreground">Tune Up: </span><span className="whitespace-pre-line font-semibold">{tunes.join("\n")}</span></div>
             ); })()}
             {barang.map((it) => (
-              <div key={it.id} className="flex items-center gap-3 border-t border-border/50 px-3 py-1.5 text-[13px]">
+              <div key={it.id} className="flex items-center gap-3 border-t border-border/50 px-3 py-1.5 text-body">
                 <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">{it.item_name}</div>
                 {it.price_retail != null && it.price_retail !== price && <div className="shrink-0 text-xs font-semibold text-primary">{rp(it.price_retail)}</div>}
                 <div className="w-20 shrink-0 text-right text-xs text-muted-foreground">{[qtyFmt(it.price_gol_a), it.unit].filter(Boolean).join(" ")}</div>
@@ -309,12 +309,12 @@ const PricelistPage = () => {
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} placeholder={category === "promo" ? "Cari paket, kategori, barang, benefit…" : isJasa(category) ? "Cari nama jasa atau kategori…" : category === "sparepart" ? "Cari kode, nama part, brand, mobil…" : category === "oli" ? "Cari kode, nama, brand, viskositas…" : "Cari ukuran, brand, mobil… (1856514)"}
-                    className="glass-search h-9 w-full rounded-full border-0 bg-card pl-9 pr-10 text-base sm:text-[13px]" aria-label="Cari pricelist" />
+                    className="glass-search h-9 w-full rounded-full border-0 bg-card pl-9 pr-10 text-base sm:text-body" aria-label="Cari pricelist" />
                   {q && <button type="button" onClick={() => setQ("")} className="absolute right-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Hapus pencarian"><X className="h-4 w-4 text-muted-foreground" /></button>}
                 </div>
                 <Button variant="outline" size="icon" className="relative h-9 w-9 shrink-0 rounded-full lg:hidden" onClick={() => setFilterOpen(true)} aria-label="Filter">
                   <SlidersHorizontal className="h-4 w-4" />
-                  {activeCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-primary px-1.5 text-[10px] text-primary-foreground">{activeCount}</span>}
+                  {activeCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-primary px-1.5 text-caption text-primary-foreground">{activeCount}</span>}
                 </Button>
               </div>
             </div>
@@ -351,7 +351,7 @@ const PricelistPage = () => {
               <PromoList items={filtered} />
             ) : (
               <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-border/60">
-                <div className="hidden items-center border-b border-border/60 bg-muted/50 px-3 py-2 text-[11px] font-semibold uppercase text-muted-foreground lg:flex">
+                <div className="hidden items-center border-b border-border/60 bg-muted/50 px-3 py-2 text-small font-semibold uppercase text-muted-foreground lg:flex">
                   <div className="min-w-0 flex-1 text-center">Nama barang</div>
                   {hasUnitCol(category) && <div className="w-16 shrink-0 text-center">Satuan</div>}
                   <div className={cn("grid shrink-0 text-center", getPriceAreaClass(category), gridCols(category))}>
@@ -362,13 +362,13 @@ const PricelistPage = () => {
                   <div key={it.id} className="overflow-hidden border-b border-border/50 px-3 py-2 last:border-b-0 hover:bg-muted/30 lg:flex lg:items-center lg:gap-4">
                     <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 items-center gap-1">
-                        <div className="truncate text-[11px] font-semibold uppercase text-primary">{isJasa(category) ? it.kategori : it.brand}{category === "ban" && it.pattern ? ` · ${it.pattern}` : ""}</div>
-                        {it.type && <Badge variant="secondary" className="h-4 min-h-0 shrink-0 border px-1 py-0 text-[10px] leading-none">{it.type}</Badge>}
-                        {it.rim != null && <Badge variant="outline" className="h-4 min-h-0 shrink-0 border px-1 py-0 text-[10px] leading-none">R{it.rim}</Badge>}
+                        <div className="truncate text-small font-semibold uppercase text-primary">{isJasa(category) ? it.kategori : it.brand}{category === "ban" && it.pattern ? ` · ${it.pattern}` : ""}</div>
+                        {it.type && <Badge variant="secondary" className="h-4 min-h-0 shrink-0 border px-1 py-0 text-caption leading-none">{it.type}</Badge>}
+                        {it.rim != null && <Badge variant="outline" className="h-4 min-h-0 shrink-0 border px-1 py-0 text-caption leading-none">R{it.rim}</Badge>}
                       </div>
                       <PricelistItemName name={category !== "ban" ? it.item_name : it.size} vehicleModel={it.vehicle_model} />
                       {category !== "ban" && !isJasa(category) && (it.item_code || it.unit) && (
-                        <div className="truncate text-[11px] leading-5 text-muted-foreground">
+                        <div className="truncate text-small leading-5 text-muted-foreground">
                           {[it.item_code, hasUnitCol(category) ? null : it.unit].filter(Boolean).join(" · ")}
                           {hasUnitCol(category) && it.unit && <span className="lg:hidden">{it.item_code ? " · " : ""}{it.unit}</span>}
                         </div>
@@ -380,8 +380,8 @@ const PricelistPage = () => {
                     <div className={cn("mt-1.5 grid shrink-0 divide-x divide-border/60 rounded bg-muted/35 lg:mt-0 lg:bg-transparent", getPriceAreaClass(category), gridCols(category))}>
                       {getPriceColumns(category, it).map(([label, value]) => (
                         <div key={label} className="min-w-0 px-1 py-1 text-center lg:px-0 lg:py-0">
-                          <div className="truncate text-[10px] text-muted-foreground lg:hidden">{label}</div>
-                          <div className={cn("truncate whitespace-nowrap text-xs font-semibold tabular-nums sm:text-[13px]", (label === "Retail" || label === "Gol A" || label === "Small") && "text-primary")}>{rp(value)}</div>
+                          <div className="truncate text-caption text-muted-foreground lg:hidden">{label}</div>
+                          <div className={cn("truncate whitespace-nowrap text-xs font-semibold tabular-nums sm:text-body", (label === "Retail" || label === "Gol A" || label === "Small") && "text-primary")}>{rp(value)}</div>
                         </div>
                       ))}
                     </div>

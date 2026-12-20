@@ -207,7 +207,7 @@ const MyVouchers = () => {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="text-sm font-semibold truncate">{v.name}</p>
-                          <p className="text-[11px] text-muted-foreground capitalize">
+                          <p className="text-small text-muted-foreground capitalize">
                             {v.source === "reward"
                               ? "Tukar Poin"
                               : v.source === "referral"
@@ -229,7 +229,7 @@ const MyVouchers = () => {
 
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
                         <code
-                          className={`text-[11px] font-mono px-2 py-1 rounded border ${
+                          className={`text-small font-mono px-2 py-1 rounded border ${
                             inactive ? "bg-muted/50" : "bg-background border-primary/20"
                           }`}
                         >
@@ -239,7 +239,7 @@ const MyVouchers = () => {
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="h-6 px-2 text-[10px]"
+                            className="h-6 px-2 text-caption"
                             onClick={() => copyCode(v.code)}
                           >
                             <Copy className="h-3 w-3 mr-1" /> Salin
@@ -251,14 +251,14 @@ const MyVouchers = () => {
                         <div className="mt-2 flex items-center gap-1 flex-wrap">
                           <Tag className="h-3 w-3 text-muted-foreground" />
                           {v.applicable_categories.map((c) => (
-                            <Badge key={c} variant="secondary" className="text-[9px] py-0 h-4">
+                            <Badge key={c} variant="secondary" className="text-caption py-0 h-4">
                               {CATEGORY_LABELS[c] || c}
                             </Badge>
                           ))}
                         </div>
                       )}
 
-                      <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
+                      <div className="mt-2 flex items-center justify-between text-caption text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           {used
@@ -270,7 +270,7 @@ const MyVouchers = () => {
                             : "Tanpa batas waktu"}
                         </span>
                         {!inactive && (
-                          <Button size="sm" className="h-7 px-3 text-[11px]" onClick={() => useNow(v)}>
+                          <Button size="sm" className="h-7 px-3 text-small" onClick={() => useNow(v)}>
                             Pakai
                           </Button>
                         )}

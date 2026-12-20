@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   Loader2, Clock, CheckCircle2, ArrowLeft, Phone, Car, Wrench, MapPin, Hourglass, X, Wifi, WifiOff, CalendarClock,
 } from "lucide-react";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -251,13 +252,7 @@ const BookingStatus = () => {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
         <div className="container mx-auto px-4 pt-3 md:pt-4 pb-20 max-w-2xl">
-          <div className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-xl p-12 shadow-2xl text-center space-y-4">
-            <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
-            <p className="font-semibold">Memuat status booking...</p>
-            <p className="text-sm text-muted-foreground">
-              Sedang menyinkronkan data dengan bengkel.
-            </p>
-          </div>
+          <PageLoader />
         </div>
       </div>
     );
@@ -382,7 +377,7 @@ const BookingStatus = () => {
                       <Icon className="h-4 w-4" />
                     </div>
                     <span
-                      className={`text-[10px] sm:text-xs leading-tight whitespace-nowrap ${
+                      className={`text-caption sm:text-xs leading-tight whitespace-nowrap ${
                         active ? "text-primary font-semibold" : done ? "text-foreground" : "text-muted-foreground"
                       }`}
                     >

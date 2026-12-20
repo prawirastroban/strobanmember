@@ -272,18 +272,18 @@ const LoginDialog = () => {
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-sm max-h-[90vh] overflow-y-auto compact-form p-4">
         <DialogHeader className="space-y-1">
-          <DialogTitle className="text-[0.9375rem] font-semibold tracking-tight">{t.auth.title}</DialogTitle>
-          <DialogDescription className="text-[11px] text-center text-muted-foreground line-clamp-2">
+          <DialogTitle className="text-body font-semibold tracking-tight">{t.auth.title}</DialogTitle>
+          <DialogDescription className="text-small text-center text-muted-foreground line-clamp-2">
             {t.auth.subtitle}
           </DialogDescription>
         </DialogHeader>
 
         <Tabs defaultValue="login" className="w-full mt-1">
           <TabsList className="grid w-full grid-cols-2 h-auto p-[3px] rounded-[10px] bg-muted">
-            <TabsTrigger value="login" className="text-[12px] font-semibold py-[7px] rounded-[8px] data-[state=active]:bg-background data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+            <TabsTrigger value="login" className="text-small font-semibold py-[7px] rounded-[8px] data-[state=active]:bg-background data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
               {t.auth.login}
             </TabsTrigger>
-            <TabsTrigger value="signup" className="text-[12px] font-semibold py-[7px] rounded-[8px] data-[state=active]:bg-background data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+            <TabsTrigger value="signup" className="text-small font-semibold py-[7px] rounded-[8px] data-[state=active]:bg-background data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
               {t.auth.signUp}
             </TabsTrigger>
           </TabsList>
@@ -292,7 +292,7 @@ const LoginDialog = () => {
             <Button
               type="button"
               variant="outline"
-              className="w-full h-[38px] min-h-0 text-[12px] rounded-[9px] px-[14px]"
+              className="w-full h-[38px] min-h-0 text-small rounded-[9px] px-[14px]"
               onClick={handleGoogleSignIn}
               disabled={isGoogleLoading}
             >
@@ -304,7 +304,7 @@ const LoginDialog = () => {
           <div className="relative my-3">
             <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
             <div className="relative flex justify-center">
-              <span className="bg-background px-2 text-[9px] uppercase tracking-[0.08em] text-muted-foreground/70">
+              <span className="bg-background px-2 text-caption uppercase tracking-[0.08em] text-muted-foreground/70">
                 {t.auth.orContinueWith}
               </span>
             </div>
@@ -313,27 +313,27 @@ const LoginDialog = () => {
           <TabsContent value="login">
             <form onSubmit={handleLogin} className="space-y-3">
               <div className="space-y-1.5">
-                <Label className="text-[10px] font-medium">{t.auth.loginWith}</Label>
+                <Label className="text-caption font-medium">{t.auth.loginWith}</Label>
                 <RadioGroup value={loginMethod} onValueChange={(v: "email" | "phone") => setLoginMethod(v)} className="flex gap-3 my-1.5">
                   <div className="flex items-center space-x-1.5">
                     <RadioGroupItem value="email" id="dialog-login-email" className="h-3.5 w-3.5" />
-                    <Label htmlFor="dialog-login-email" className="flex items-center gap-1 cursor-pointer text-[11px]"><Mail className="h-3 w-3" /> {t.auth.email}</Label>
+                    <Label htmlFor="dialog-login-email" className="flex items-center gap-1 cursor-pointer text-small"><Mail className="h-3 w-3" /> {t.auth.email}</Label>
                   </div>
                   <div className="flex items-center space-x-1.5">
                     <RadioGroupItem value="phone" id="dialog-login-phone" className="h-3.5 w-3.5" />
-                    <Label htmlFor="dialog-login-phone" className="flex items-center gap-1 cursor-pointer text-[11px]"><Phone className="h-3 w-3" /> {t.auth.phone}</Label>
+                    <Label htmlFor="dialog-login-phone" className="flex items-center gap-1 cursor-pointer text-small"><Phone className="h-3 w-3" /> {t.auth.phone}</Label>
                   </div>
                 </RadioGroup>
               </div>
 
               {loginMethod === "email" ? (
                 <div className="space-y-1">
-                  <Label htmlFor="dialog-email" className="text-[10px] font-medium">{t.auth.email}</Label>
+                  <Label htmlFor="dialog-email" className="text-caption font-medium">{t.auth.email}</Label>
                   <Input id="dialog-email" type="email" placeholder="you@example.com" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} required />
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <Label htmlFor="dialog-phone" className="text-[10px] font-medium">{t.auth.phoneIndonesia}</Label>
+                  <Label htmlFor="dialog-phone" className="text-caption font-medium">{t.auth.phoneIndonesia}</Label>
                   <div className="phone-prefix">
                     <span>+62</span>
                     <input
@@ -351,11 +351,11 @@ const LoginDialog = () => {
               )}
 
               <div className="space-y-1">
-                <Label htmlFor="dialog-password" className="text-[10px] font-medium">{t.auth.password}</Label>
+                <Label htmlFor="dialog-password" className="text-caption font-medium">{t.auth.password}</Label>
                 <PasswordInput id="dialog-password" placeholder="••••••••" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required />
               </div>
 
-              <Button type="submit" className="w-full h-[42px] min-h-0 text-[13px] font-bold rounded-[10px]" disabled={isLoading}>
+              <Button type="submit" className="w-full h-[42px] min-h-0 text-body font-bold rounded-[10px]" disabled={isLoading}>
                 {isLoading ? <><Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />{t.auth.signingIn}</> : t.common.signIn}
               </Button>
               <div className="text-center pt-1">
@@ -370,7 +370,7 @@ const LoginDialog = () => {
                       setIsForgotWaOpen(true);
                     }
                   }}
-                  className="text-[11px] text-muted-foreground hover:text-primary underline-offset-2 hover:underline"
+                  className="text-small text-muted-foreground hover:text-primary underline-offset-2 hover:underline"
                 >
                   Lupa password?
                 </button>
@@ -381,32 +381,32 @@ const LoginDialog = () => {
           <TabsContent value="signup">
             <form onSubmit={handleSignup} className="space-y-3">
               <div className="space-y-1">
-                <Label htmlFor="dialog-signup-name" className="text-[10px] font-medium">{t.auth.fullName}</Label>
+                <Label htmlFor="dialog-signup-name" className="text-caption font-medium">{t.auth.fullName}</Label>
                 <Input id="dialog-signup-name" type="text" placeholder="John Doe" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} required />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-[10px] font-medium">{t.auth.signUpWith}</Label>
+                <Label className="text-caption font-medium">{t.auth.signUpWith}</Label>
                 <RadioGroup value={signupMethod} onValueChange={(v: "email" | "phone") => setSignupMethod(v)} className="flex gap-3 my-1.5">
                   <div className="flex items-center space-x-1.5">
                     <RadioGroupItem value="email" id="dialog-signup-email" className="h-3.5 w-3.5" />
-                    <Label htmlFor="dialog-signup-email" className="flex items-center gap-1 cursor-pointer text-[11px]"><Mail className="h-3 w-3" /> {t.auth.email}</Label>
+                    <Label htmlFor="dialog-signup-email" className="flex items-center gap-1 cursor-pointer text-small"><Mail className="h-3 w-3" /> {t.auth.email}</Label>
                   </div>
                   <div className="flex items-center space-x-1.5">
                     <RadioGroupItem value="phone" id="dialog-signup-phone" className="h-3.5 w-3.5" />
-                    <Label htmlFor="dialog-signup-phone" className="flex items-center gap-1 cursor-pointer text-[11px]"><Phone className="h-3 w-3" /> {t.auth.phone}</Label>
+                    <Label htmlFor="dialog-signup-phone" className="flex items-center gap-1 cursor-pointer text-small"><Phone className="h-3 w-3" /> {t.auth.phone}</Label>
                   </div>
                 </RadioGroup>
               </div>
 
               {signupMethod === "email" ? (
                 <div className="space-y-1">
-                  <Label htmlFor="dialog-signup-email-input" className="text-[10px] font-medium">{t.auth.email}</Label>
+                  <Label htmlFor="dialog-signup-email-input" className="text-caption font-medium">{t.auth.email}</Label>
                   <Input id="dialog-signup-email-input" type="email" placeholder="you@example.com" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <Label htmlFor="dialog-signup-phone-input" className="text-[10px] font-medium">{t.auth.phoneIndonesia}</Label>
+                  <Label htmlFor="dialog-signup-phone-input" className="text-caption font-medium">{t.auth.phoneIndonesia}</Label>
                   <div className="phone-prefix">
                     <span>+62</span>
                     <input
@@ -420,16 +420,16 @@ const LoginDialog = () => {
                       maxLength={12}
                     />
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">{t.auth.enterWithout0}</p>
+                  <p className="text-caption text-muted-foreground mt-0.5">{t.auth.enterWithout0}</p>
                 </div>
               )}
 
               <div className="space-y-1">
-                <Label htmlFor="dialog-signup-password" className="text-[10px] font-medium">{t.auth.password}</Label>
+                <Label htmlFor="dialog-signup-password" className="text-caption font-medium">{t.auth.password}</Label>
                 <PasswordInput id="dialog-signup-password" placeholder="••••••••" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} required minLength={6} />
               </div>
 
-              <Button type="submit" className="w-full h-[42px] min-h-0 text-[13px] font-bold rounded-[10px]" disabled={isLoading}>
+              <Button type="submit" className="w-full h-[42px] min-h-0 text-body font-bold rounded-[10px]" disabled={isLoading}>
                 {isLoading ? <><Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />{t.auth.creatingAccount}</> : t.auth.createAccount}
               </Button>
             </form>
@@ -490,7 +490,7 @@ const LoginDialog = () => {
                   maxLength={13}
                 />
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Hanya untuk akun yang mendaftar via nomor WhatsApp. Pengguna Google silakan login dengan Google.
               </p>
             </div>

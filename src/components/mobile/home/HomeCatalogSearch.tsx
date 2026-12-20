@@ -76,7 +76,7 @@ const HomeCatalogSearch = () => {
           onFocus={() => void load()}
           placeholder="Cari ban, oli, servis…"
           aria-label="Cari ban, oli, atau servis"
-          className="min-w-0 flex-1 bg-transparent text-[1rem] scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!shadow-none"
+          className="min-w-0 flex-1 bg-transparent text-body-lg scale-[0.8125] origin-left w-[123%] text-foreground placeholder:text-muted-foreground border-0 outline-none ring-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!shadow-none"
           enterKeyHint="search"
         />
         {q && (
@@ -92,16 +92,16 @@ const HomeCatalogSearch = () => {
       {q.trim() && (
         <div className="absolute inset-x-0 top-[calc(100%+6px)] z-50 max-h-[55dvh] overflow-y-auto rounded-2xl border border-border bg-card p-1 shadow-xl">
           {loading ? (
-            <p className="px-3 py-3 text-[13px] text-muted-foreground">Mencari…</p>
+            <p className="px-3 py-3 text-body text-muted-foreground">Mencari…</p>
           ) : hits.length === 0 ? (
-            <p className="px-3 py-3 text-[13px] text-muted-foreground">Tidak ada hasil untuk “{q}”.</p>
+            <p className="px-3 py-3 text-body text-muted-foreground">Tidak ada hasil untuk “{q}”.</p>
           ) : (
             hits.map((h) => (
               <button key={`${h.kind}-${h.id}`} type="button" onClick={() => open(h)} className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-muted">
                 {h.kind === "ban" ? <CircleDot className="h-4 w-4 shrink-0 text-primary" /> : <Wrench className="h-4 w-4 shrink-0 text-primary" />}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-semibold text-foreground">{h.title}</span>
-                  <span className="block truncate text-[11px] text-muted-foreground">{h.kind === "ban" ? "Ban" : "Jasa"} · {h.sub}</span>
+                  <span className="block truncate text-body font-semibold text-foreground">{h.title}</span>
+                  <span className="block truncate text-caption text-muted-foreground">{h.kind === "ban" ? "Ban" : "Jasa"} · {h.sub}</span>
                 </span>
               </button>
             ))

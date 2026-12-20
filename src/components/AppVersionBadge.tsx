@@ -15,7 +15,7 @@ const AppVersionBadge = ({ variant = "inline", className = "" }: Props) => {
 
   if (variant === "inline") {
     return (
-      <span className={`text-[11px] text-muted-foreground font-mono ${className}`}>
+      <span className={`text-small text-muted-foreground font-mono ${className}`}>
         {loading ? "…" : `v${display}`}
       </span>
     );
@@ -23,7 +23,7 @@ const AppVersionBadge = ({ variant = "inline", className = "" }: Props) => {
 
   if (variant === "pill") {
     return (
-      <Badge variant="outline" className={`gap-1 font-mono text-[11px] ${className}`}>
+      <Badge variant="outline" className={`gap-1 font-mono text-small ${className}`}>
         <Rocket className="h-3 w-3 text-primary" />
         v{loading ? "…" : display}
       </Badge>
@@ -40,16 +40,16 @@ const AppVersionBadge = ({ variant = "inline", className = "" }: Props) => {
         <div className="flex items-center gap-2 flex-wrap">
           <p className="font-semibold text-sm">Versi Aplikasi</p>
           {mismatch ? (
-            <Badge variant="destructive" className="text-[10px] gap-1">
+            <Badge variant="destructive" className="text-caption gap-1">
               <AlertTriangle className="h-3 w-3" /> Tertinggal
             </Badge>
           ) : (
-            <Badge className="text-[10px] gap-1 bg-green-500/15 text-green-600 hover:bg-green-500/15">
+            <Badge className="text-caption gap-1 bg-green-500/15 text-green-600 hover:bg-green-500/15">
               <CheckCircle2 className="h-3 w-3" /> Terbaru
             </Badge>
           )}
         </div>
-        <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+        <p className="text-small text-muted-foreground font-mono mt-0.5">
           Live: v{latest || "—"} · Build Anda: v{current} · #{APP_BUILD_NUMBER}
         </p>
       </div>

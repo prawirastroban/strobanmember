@@ -192,7 +192,7 @@ const ServiceCatalog = () => {
                           <ServiceIcon icon={service.icon} className="h-5 w-5 text-primary" size={20} />
                         </div>
                         {service.badge && (
-                          <Badge className="bg-primary text-primary-foreground text-[10px] font-bold gap-1 shadow-md">
+                          <Badge className="bg-primary text-primary-foreground text-caption font-bold gap-1 shadow-md">
                             <Flame className="h-3 w-3" />
                             {service.badge}
                           </Badge>
@@ -215,7 +215,7 @@ const ServiceCatalog = () => {
                       {/* Price + Book */}
                       <div className="flex items-end justify-between">
                         <div>
-                          <p className="text-[10px] text-muted-foreground">
+                          <p className="text-caption text-muted-foreground">
                             {t.catalog?.startingFrom || "Mulai dari"}
                           </p>
                           <p className="text-base md:text-lg font-bold text-primary leading-tight">

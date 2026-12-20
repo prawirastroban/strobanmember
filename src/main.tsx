@@ -25,13 +25,4 @@ if (rootEl) {
       <App />
     </AppErrorBoundary>
   );
-
-  const loader = document.getElementById("il");
-  if (loader) {
-    requestAnimationFrame(() => {
-      loader.style.transition = "opacity .3s";
-      loader.style.opacity = "0";
-      window.setTimeout(() => loader.remove(), 300);
-    });
-  }
 }

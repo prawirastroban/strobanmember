@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { cn } from "@/lib/utils";
 import { getBookingStatusMeta, stageIndex, STAGES } from "@/lib/bookingStatus";
 
@@ -124,7 +124,7 @@ const Pesanan = () => {
       <Navbar
         redHeader
         mobileSearchSlot={
-          <h1 className="flex h-[40px] items-center truncate text-[17px] font-semibold tracking-tight text-foreground">
+          <h1 className="flex h-[40px] items-center truncate text-title font-semibold tracking-tight text-foreground">
             Pesanan
           </h1>
         }
@@ -177,7 +177,7 @@ const Pesanan = () => {
 
         <div className="relative space-y-3">
           {loading ? (
-            [0, 1].map((i) => <Skeleton key={i} className="h-28 w-full rounded-[20px]" />)
+            <PageLoader />
           ) : error ? (
             <GlassCard className="p-6 text-center">
               <p className="mb-3 text-sm text-muted-foreground">Gagal memuat pesanan. Periksa koneksi Anda.</p>
@@ -234,7 +234,7 @@ const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; h
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{b.service_name}</p>
-            <p className="truncate text-[11px] text-muted-foreground">
+            <p className="truncate text-small text-muted-foreground">
               {[b.car_type, b.car_plate_number].filter(Boolean).join(" · ") || "Kendaraan"}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
@@ -244,7 +244,7 @@ const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; h
           </div>
           <div className="shrink-0 text-right">
             <p className="text-sm font-semibold tabular-nums">{formatIDR(b.service_price)}</p>
-            <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium",
+            <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-small font-medium",
               cancelled ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary")}>
               {needsApproval ? "Butuh persetujuan" : getBookingStatusMeta(b.status).label}
             </span>
@@ -256,7 +256,7 @@ const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; h
             {STAGES.map((s, i) => (
               <li key={s} className="min-w-0">
                 <div className={cn("h-1.5 rounded-full", i <= stage ? "bg-primary" : "bg-muted")} />
-                <p className={cn("mt-1 truncate text-[11px]", i <= stage ? "font-medium text-foreground" : "text-muted-foreground")}>{s}</p>
+                <p className={cn("mt-1 truncate text-small", i <= stage ? "font-medium text-foreground" : "text-muted-foreground")}>{s}</p>
               </li>
             ))}
           </ol>

@@ -38,7 +38,7 @@ const BookingQRCard = ({ bookingId, amount, paymentMethod, compact }: Props) => 
       <div className="mb-4 flex flex-col items-center">
         <div className="inline-flex flex-col items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-center">
           <ScanLine className="h-4 w-4 text-primary" />
-          <span className="max-w-[260px] text-[11px] font-semibold uppercase leading-tight tracking-[0.12em] text-primary">
+          <span className="max-w-[260px] text-caption font-semibold uppercase leading-tight tracking-[0.12em] text-primary">
             KODE BOOKING BERHASIL DIBUAT, SILAHKAN TUNJUKAN KE KASIR
           </span>
         </div>
@@ -57,14 +57,14 @@ const BookingQRCard = ({ bookingId, amount, paymentMethod, compact }: Props) => 
         </button>
         {amount !== undefined && (
           <div className="text-center space-y-0.5">
-            <p className="text-[11px] text-muted-foreground uppercase tracking-wide">Total</p>
+            <p className="text-caption text-muted-foreground uppercase tracking-wide">Total</p>
             <p className="text-lg font-semibold tabular-nums">{formatIDR(amount)}</p>
             {paymentMethod && (
-              <p className="text-[11px] text-muted-foreground">via {methodLabel(paymentMethod)}</p>
+              <p className="text-caption text-muted-foreground">via {methodLabel(paymentMethod)}</p>
             )}
           </div>
         )}
-        <p className="text-[11.5px] text-muted-foreground text-center leading-relaxed max-w-[240px]">
+        <p className="text-caption text-muted-foreground text-center leading-relaxed max-w-[240px]">
           Tunjukkan layar ini ke kasir bengkel untuk konfirmasi kedatangan.
         </p>
       </div>

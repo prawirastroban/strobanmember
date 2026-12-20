@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Loader2, CheckCircle2, Car, Wrench, Calendar, Star, Sparkles, FileText, RefreshCw, Phone,
 } from "lucide-react";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -121,11 +122,7 @@ const ServiceCompleted = () => {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
         <Navbar />
-        <div className="container mx-auto px-4 pt-3 md:pt-4 pb-20 max-w-2xl">
-          <div className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-xl p-12 text-center">
-            <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
-          </div>
-        </div>
+        <PageLoader />
       </div>
     );
   }

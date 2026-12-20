@@ -111,9 +111,9 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
     </div>
   );
 
-  const redButton = "login-submit relative h-[50px] w-full rounded-full text-[16px] font-semibold";
-  const linkBtn = "login-link py-1 text-[14px] font-medium underline underline-offset-[3px]";
-  const title = "text-[20px] font-bold";
+  const redButton = "login-submit relative h-[50px] w-full rounded-full text-body-lg font-semibold";
+  const linkBtn = "login-link py-1 text-body font-medium underline underline-offset-[3px]";
+  const title = "text-title-lg font-bold";
 
   return (
     <div className="login-screen">
@@ -124,7 +124,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="login-agree mb-3 flex items-start gap-2 px-1 text-[14px] leading-[1.5]">
+            <label className="login-agree mb-3 flex items-start gap-2 px-1 text-body leading-[1.5]">
               <input
                 type="checkbox"
                 checked={agree}
@@ -142,7 +142,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             <div className="login-phone-row">
             <label className="login-phone field-wrap flex h-[50px] min-w-0 flex-1 items-center gap-2 rounded-full px-4">
               <MessageCircle className="h-5 w-5 text-[color:var(--login-muted)]" aria-hidden="true" />
-              <span className="text-[16px] font-semibold">+62</span>
+              <span className="text-body-lg font-semibold">+62</span>
               <span className="h-[22px] w-px bg-[var(--login-border)]" aria-hidden="true" />
               <input
                 type="tel"
@@ -153,7 +153,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
                 maxLength={14}
-                className="input-plain min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[color:var(--login-placeholder)]"
+                className="input-plain min-w-0 flex-1 bg-transparent text-body-lg font-medium outline-none placeholder:text-[color:var(--login-placeholder)]"
               />
             </label>
             <Button variant="ghost" type="submit" disabled={loading} aria-label="Kirim kode WhatsApp" aria-busy={loading} className="login-submit login-send-arrow">
@@ -161,7 +161,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
             </Button>
             </div>
             <div className="mt-5 flex flex-col gap-3">
-              <div className="flex items-center gap-3 text-[14px] font-medium text-[color:var(--login-muted)]">
+              <div className="flex items-center gap-3 text-body font-medium text-[color:var(--login-muted)]">
                 <span className="h-px flex-1 bg-[var(--login-border)]" />atau masuk dengan<span className="h-px flex-1 bg-[var(--login-border)]" />
               </div>
               {otherLogins}
@@ -173,7 +173,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
           <form onSubmit={verify} className="login-panel flex flex-col gap-3 rounded-lg p-4">
             <div>
               <p className={title}>Masukkan kode</p>
-              <p className="mt-1 text-[0.875rem] leading-snug text-[color:var(--login-muted)]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[color:var(--login-ink)]">{masked}</b>.</p>
+              <p className="mt-1 text-body leading-snug text-[color:var(--login-muted)]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[color:var(--login-ink)]">{masked}</b>.</p>
             </div>
             {/* 6 kotak angka; satu input transparan di atasnya supaya tempel/isi otomatis SMS tetap jalan. */}
             <div className="relative rounded-2xl">
@@ -181,7 +181,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 {Array.from({ length: 6 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`flex h-[2.75rem] items-center justify-center rounded-xl text-[1.25rem] font-bold leading-none transition-colors ${
+                    className={`flex h-[2.75rem] items-center justify-center rounded-xl text-title-xl font-bold leading-none transition-colors ${
                       i === Math.min(code.length, 5) ? "bg-[var(--login-border)]" : "bg-[var(--login-soft)]"
                     }`}
                   >
@@ -212,7 +212,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 type="button"
                 onClick={() => sendCode()}
                 disabled={cooldown > 0 || loading}
-                className="py-1 text-[13px] font-semibold text-[color:var(--login-ink)] disabled:font-medium disabled:text-[color:var(--login-placeholder)]"
+                className="py-1 text-body font-semibold text-[color:var(--login-ink)] disabled:font-medium disabled:text-[color:var(--login-placeholder)]"
               >
                 {cooldown > 0 ? `Kirim ulang (${cooldown})` : "Kirim ulang kode"}
               </Button>
@@ -223,7 +223,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         {step === "other" && (
           <div className="login-panel flex flex-col gap-3 rounded-lg p-4" role="status">
             <p className={title}>Akun Anda sudah ada</p>
-            <p className="text-[0.875rem] leading-relaxed text-[color:var(--login-muted)]">
+            <p className="text-body leading-relaxed text-[color:var(--login-muted)]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[color:var(--login-ink)]">{maskedEmail}</b> : "lain"}.
               Masuk lewat Google supaya riwayat servis dan poin Anda tetap ada.
             </p>

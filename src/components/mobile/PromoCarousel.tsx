@@ -58,9 +58,9 @@ const PromoCarousel = () => {
               <img src={s.image} alt="" loading="eager" className="block h-full w-full object-cover" />
             ) : (
               <div className="home-red-bg flex h-full w-full flex-col justify-center p-5 text-primary-foreground">
-                <span className="self-start text-[10px] font-bold tracking-widest bg-primary-foreground/20 px-2 py-0.5 rounded mb-2">{s.badge}</span>
-                <span className="text-[1.125rem] font-bold leading-tight">{s.title}</span>
-                <span className="text-[12px] opacity-90 mt-1">{s.subtitle}</span>
+                <span className="self-start text-caption font-bold tracking-widest bg-primary-foreground/20 px-2 py-0.5 rounded mb-2">{s.badge}</span>
+                <span className="text-title-lg font-bold leading-tight">{s.title}</span>
+                <span className="text-small opacity-90 mt-1">{s.subtitle}</span>
               </div>
             )}
           </button>
