@@ -191,52 +191,13 @@ const NativeBootstrap = () => {
   return null;
 };
 
-const App = () => (
-  <HelmetProvider>
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-    <LanguageProvider>
-    <AuthProvider>
-      <LoginDialogProvider>
-      <CartProvider>
-      <FavoriteProvider>
-      <CartDialogProvider>
-      <OverlayQueueProvider>
-      <VersionCheckProvider>
-      <ContentSyncProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <a href="#main" className="skip-to-content">Lewati ke konten</a>
-          <LoginDialog />
-          <RouteTracker />
-          <ReferralCapture />
-          <PresenceTracker />
-          <PresenceRouteBeat />
-          <InstallTracker />
-          <ClientVersionTracker />
-          <ClientCommandsListener />
-          <PushNavigateBridge />
-          <NativeBootstrap />
-          <ScrollManager />
-          <BrandingSync />
-          <SEOMeta />
-          <GAPageviewTracker />
-          <SplashController />
-          <WhatsAppRequiredGate />
-          <OnboardingWizard />
-          <NativeLoginGate />
-          <MergedAccountGuard />
-          <NativeCompleteProfile />
-          <AndroidBackHandler />
-          <NativeAuthBridge />
-          <SwipeBackProvider>
-          <VersionEnforcementGate>
-          <AnimatePresence mode="wait">
-            <PageTransition>
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <PageTransition key={location.pathname}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes location={location}>
             <Route path="/~oauth/*" element={<OAuthBrokerFallback />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/auth/callback" element={<AuthCallback />} />
@@ -428,6 +389,52 @@ const App = () => (
         </Suspense>
       </PageTransition>
     </AnimatePresence>
+  );
+};
+
+const App = () => (
+  <HelmetProvider>
+  <QueryClientProvider client={queryClient}>
+    <ThemeProvider>
+    <LanguageProvider>
+    <AuthProvider>
+      <LoginDialogProvider>
+      <CartProvider>
+      <FavoriteProvider>
+      <CartDialogProvider>
+      <OverlayQueueProvider>
+      <VersionCheckProvider>
+      <ContentSyncProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <a href="#main" className="skip-to-content">Lewati ke konten</a>
+          <LoginDialog />
+          <RouteTracker />
+          <ReferralCapture />
+          <PresenceTracker />
+          <PresenceRouteBeat />
+          <InstallTracker />
+          <ClientVersionTracker />
+          <ClientCommandsListener />
+          <PushNavigateBridge />
+          <NativeBootstrap />
+          <ScrollManager />
+          <BrandingSync />
+          <SEOMeta />
+          <GAPageviewTracker />
+          <SplashController />
+          <WhatsAppRequiredGate />
+          <OnboardingWizard />
+          <NativeLoginGate />
+          <MergedAccountGuard />
+          <NativeCompleteProfile />
+          <AndroidBackHandler />
+          <NativeAuthBridge />
+          <SwipeBackProvider>
+          <VersionEnforcementGate>
+          <AnimatedRoutes />
           </VersionEnforcementGate>
           </SwipeBackProvider>
           <BottomNav />

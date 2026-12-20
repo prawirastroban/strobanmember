@@ -32,7 +32,7 @@ export default {
   			'ui-title-lg': ['22px', { lineHeight: '1.3',  fontWeight: '700', letterSpacing: '-0.015em' }],
   			'ui-title-xl': ['26px', { lineHeight: '1.25', fontWeight: '700', letterSpacing: '-0.02em' }],
 			// 7 skala standar halaman pelanggan (Image #7): text-caption, text-small, text-body, text-body-lg, text-title, text-title-lg, text-title-xl.
-			'caption':   ['10px', { lineHeight: '1.4' }],
+			'caption':   ['11px', { lineHeight: '1.4' }],
 			'small':     ['12px', { lineHeight: '1.45' }],
 			'body':      ['14px', { lineHeight: '1.5' }],
 			'body-lg':   ['16px', { lineHeight: '1.55' }],
