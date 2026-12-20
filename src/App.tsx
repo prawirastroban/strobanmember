@@ -42,7 +42,7 @@ import WhatsAppRequiredGate from "@/components/WhatsAppRequiredGate";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 import NativeCompleteProfile from "@/components/onboarding/NativeCompleteProfile";
 import NativeLoginGate from "@/components/auth/NativeLoginGate";
-import SplashController from "@/components/SplashController";
+import { SplashController } from "@/components/SplashController";
 import MergedAccountGuard from "@/components/auth/MergedAccountGuard";
 import AndroidBackHandler from "@/components/AndroidBackHandler";
 import NativeAuthBridge from "@/components/NativeAuthBridge";
