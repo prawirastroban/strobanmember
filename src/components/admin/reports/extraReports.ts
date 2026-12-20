@@ -114,11 +114,16 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
       { key: "claims", label: "Klaim", format: "number", align: "right", total: true },
       { key: "discount", label: "Diskon", format: "currency", align: "right", total: true },
     ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("promo_claims")
-        .select("claimed_at, discount_amount")
-        .gte("claimed_at", `${start}T00:00:00`).lte("claimed_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => (r.claimed_at || "").slice(0, 10));
+    load: async ({ start, end, branch }) => {
+      let q = supabase.from("bookings")
+        .select("created_at, discount_amount, discount_code, discount_label")
+        .gt("discount_amount", 0)
+        .neq("status", "cancelled")
+        .gte("created_at", `${start}T00:00:00`)
+        .lte("created_at", `${end}T23:59:59`);
+      q = withBranch(q, branch);
+      const { data } = await q;
+      const grp = groupBy(data || [], (r: any) => (r.created_at || "").slice(0, 10));
       return Object.entries(grp).sort(([a], [b]) => a.localeCompare(b)).map(([date, items]) => ({
         date,
         claims: items.length,
@@ -161,13 +166,18 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
       { key: "claims", label: "Klaim", format: "number", align: "right", total: true },
       { key: "discount", label: "Total Diskon", format: "currency", align: "right", total: true },
     ],
-    load: async ({ start, end }) => {
-      const { data } = await supabase.from("promo_claims")
-        .select("promo_code, discount_amount, claimed_at")
-        .gte("claimed_at", `${start}T00:00:00`).lte("claimed_at", `${end}T23:59:59`);
-      const grp = groupBy(data || [], (r: any) => r.promo_code || "-");
-      return Object.entries(grp).map(([code, items]) => ({
-        promo_code: code,
+    load: async ({ start, end, branch }) => {
+      let q = supabase.from("bookings")
+        .select("created_at, discount_amount, discount_code, discount_label")
+        .gt("discount_amount", 0)
+        .neq("status", "cancelled")
+        .gte("created_at", `${start}T00:00:00`)
+        .lte("created_at", `${end}T23:59:59`);
+      q = withBranch(q, branch);
+      const { data } = await q;
+      const grp = groupBy(data || [], (r: any) => r.discount_code || r.discount_label || "-");
+      return Object.entries(grp).map(([promo_code, items]) => ({
+        promo_code,
         claims: items.length,
         discount: items.reduce((s: number, r: any) => s + Number(r.discount_amount || 0), 0),
       })).sort((a, b) => b.claims - a.claims);
@@ -222,27 +232,6 @@ export const EXTRA_REPORTS: ReportDefinition[] = [
     },
   },
 
-
-  // ===== INVENTORY (Tires) =====
-  {
-    id: "inventory-stock",
-    category: "inventory",
-    title: "Stok Ban",
-    description: "Daftar stok ban saat ini",
-    columns: [
-      { key: "brand", label: "Brand" },
-      { key: "size", label: "Ukuran" },
-      { key: "pattern", label: "Pattern" },
-      { key: "stock", label: "Stok", format: "number", align: "right", total: true },
-      { key: "price", label: "Harga", format: "currency", align: "right" },
-    ],
-    load: async () => {
-      const { data } = await supabase.from("tires")
-        .select("brand, size, pattern, stock, price")
-        .order("brand", { ascending: true });
-      return (data || []) as any[];
-    },
-  },
 
   // ===== ADOPSI PLATFORM =====
   {

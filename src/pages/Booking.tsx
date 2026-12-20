@@ -30,7 +30,7 @@ import PickupLocationSection, { buildInitialPickupValue, type PickupValue } from
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserVerification } from "@/hooks/useUserVerification";
-import { filterFutureSlots, isSameLocalDay, TIME_TICK_MS } from "@/lib/timeSlots";
+import { filterFutureSlots, isSameLocalDay, TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
 import { cn } from "@/lib/utils";
 import { fetchBranchesWithGeo, type BranchGeo } from "@/lib/geoUtils";
 import { findNextAvailableSlot, useSlotAvailability } from "@/hooks/useSlotAvailability";
@@ -60,8 +60,6 @@ interface RedemptionData {
   cashback_max_amount?: number | null;
   cashback_validity_days?: number | null;
 }
-
-const TIME_SLOTS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
 const DEFAULT_BRANCH = "bandung";
 const SERVICE_CATEGORY_LABELS: Record<string, string> = {

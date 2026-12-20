@@ -18,9 +18,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useScopedBranches } from "@/hooks/useBranches";
-import { isSameLocalDay, slotToMinutes, TIME_TICK_MS } from "@/lib/timeSlots";
+import { isSameLocalDay, slotToMinutes, TIME_SLOTS, TIME_TICK_MS } from "@/lib/timeSlots";
 
-const TIME_SLOTS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 const DEFAULT_CAPACITY = 3;
 const CAPACITY_PRESETS = [2, 3, 5, 8];
 const PAST_BUFFER_MIN = 60; // slot dianggap "lewat" setelah jam berjalan menyentuh jam berikutnya

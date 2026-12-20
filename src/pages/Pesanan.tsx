@@ -12,6 +12,7 @@ import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { cn } from "@/lib/utils";
+import { getBookingStatusMeta, stageIndex, STAGES } from "@/lib/bookingStatus";
 
 interface BookingItem {
   id: string;
@@ -34,22 +35,6 @@ interface SpkMini {
   ai_health_report: { overall_status?: string; summary?: string } | null;
   created_at: string;
 }
-
-const STATUS_LABEL: Record<string, string> = {
-  pending: "Menunggu konfirmasi",
-  waiting_confirmation: "Menunggu konfirmasi",
-  confirmed: "Dikonfirmasi",
-  checked_in: "Mobil sudah tiba",
-  in_progress: "Sedang dikerjakan",
-  finishing: "Tahap akhir",
-  ready: "Siap diambil",
-  completed: "Selesai",
-  cancelled: "Dibatalkan",
-};
-
-const STAGES = ["Konfirmasi", "Dikerjakan", "Siap", "Selesai"];
-const stageOf = (s: string) =>
-  s === "completed" ? 3 : s === "ready" ? 2 : ["checked_in", "in_progress", "finishing"].includes(s) ? 1 : 0;
 
 const formatIDR = (n: number) => (!n || n <= 0 ? "Gratis" : `Rp ${Number(n).toLocaleString("id-ID")}`);
 const formatDate = (d: string) => {
@@ -235,7 +220,7 @@ const Pesanan = () => {
 const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; history: boolean }) => {
   const navigate = useNavigate();
   const needsApproval = spk?.status === "awaiting_customer_approval";
-  const stage = stageOf(b.status);
+  const stage = stageIndex(b.status);
   const cancelled = b.status === "cancelled";
   const detailPath = b.status === "completed" ? `/service/completed/${b.id}` : `/my-booking/${b.id}`;
 
@@ -261,7 +246,7 @@ const OrderCard = ({ b, spk, history }: { b: BookingItem; spk: SpkMini | null; h
             <p className="text-sm font-semibold tabular-nums">{formatIDR(b.service_price)}</p>
             <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-small font-medium",
               cancelled ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary")}>
-              {needsApproval ? "Butuh persetujuan" : STATUS_LABEL[b.status] || b.status}
+              {needsApproval ? "Butuh persetujuan" : getBookingStatusMeta(b.status).label}
             </span>
           </div>
         </div>
