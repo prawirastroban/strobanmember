@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { cn } from "@/lib/utils";
 
 interface BookingItem {
@@ -192,7 +192,7 @@ const Pesanan = () => {
 
         <div className="relative space-y-3">
           {loading ? (
-            [0, 1].map((i) => <Skeleton key={i} className="h-28 w-full rounded-[20px]" />)
+            <PageLoader />
           ) : error ? (
             <GlassCard className="p-6 text-center">
               <p className="mb-3 text-sm text-muted-foreground">Gagal memuat pesanan. Periksa koneksi Anda.</p>

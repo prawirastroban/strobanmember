@@ -16,6 +16,7 @@ import {
   ArrowLeft, Copy, Loader2, Upload, CheckCircle2, Clock, XCircle, Banknote, QrCode, FileText, Eye,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface BankAccount {
@@ -244,11 +245,7 @@ const ManualPayment = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
+    return <PageLoader />;
   }
   if (!booking) {
     return (

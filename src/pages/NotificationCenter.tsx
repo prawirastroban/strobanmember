@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Bell, Check, Search, AlertTriangle, Trash2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { formatDistanceToNow } from "date-fns";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -202,7 +203,7 @@ const NotificationCenter = () => {
 
         <TabsContent value={tab} className="mt-4">
           {loading && rows.length === 0 ? (
-            <div className="py-16 text-center text-sm text-muted-foreground">Memuat…</div>
+            <PageLoader />
           ) : filtered.length === 0 ? (
             <div className="py-16 text-center text-sm text-muted-foreground">
               Tidak ada notifikasi pada filter ini.

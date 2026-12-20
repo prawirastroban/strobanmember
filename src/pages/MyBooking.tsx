@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import PaymentDialog from "@/components/PaymentDialog";
 import BookingQRCard from "@/components/booking/BookingQRCard";
 import CustomerSPKCard from "@/components/spk/CustomerSPKCard";
@@ -282,12 +283,7 @@ const MyBooking = () => {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
         <Navbar />
-        <div className="container mx-auto px-4 pt-3 md:pt-4 pb-20 max-w-2xl">
-          <div className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-xl p-12 text-center space-y-3">
-            <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
-            <p className="font-semibold">Memuat status booking...</p>
-          </div>
-        </div>
+        <PageLoader />
       </div>
     );
   }

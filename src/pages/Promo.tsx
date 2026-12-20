@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 interface Promo {
   id: string;
@@ -154,11 +155,7 @@ const Promo = () => {
         </div>
 
         {loading ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-44 rounded-2xl bg-muted animate-pulse" />
-            ))}
-          </div>
+          <PageLoader />
         ) : promos.length === 0 ? (
           <div className="text-center py-16">
             <Gift className="h-12 w-12 mx-auto text-muted-foreground mb-3" />

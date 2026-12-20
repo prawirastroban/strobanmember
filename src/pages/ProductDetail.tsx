@@ -24,6 +24,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useFavorite, type FavoriteItem } from "@/contexts/FavoriteContext";
 import { useCartDialog } from "@/contexts/CartDialogContext";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { type MediaItem } from "@/components/catalog/ServiceMediaSlideshow";
 import { Button } from "@/components/ui/button";
 import { catalogProductId, catalogProductPath } from "@/lib/catalogProductUrl";
@@ -275,14 +276,7 @@ const ProductDetail = () => {
       } />
       <main id="main">
         {id && query.isPending ? (
-          <div aria-busy="true" aria-label="Memuat produk" className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:gap-8 lg:px-6 lg:pt-8">
-            <div className="aspect-square w-full animate-pulse rounded-b-[28px] bg-muted lg:rounded-[32px]" />
-            <div className="space-y-4 px-5 pt-6 lg:px-0">
-              <p className="text-body font-semibold text-muted-foreground">Memuat produk…</p>
-              <div className="h-8 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="h-32 w-full animate-pulse rounded-2xl bg-muted" />
-            </div>
-          </div>
+          <PageLoader />
         ) : query.isError || !query.data ? (
           <section className="mx-auto max-w-xl px-5 py-16 text-center">
             <h1 className="text-title-xl font-bold text-foreground">{title}</h1>

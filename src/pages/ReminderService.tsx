@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { useVehicleHealthReports } from "@/hooks/useVehicleHealthReports";
 import { VehicleAIHealthSummary } from "@/components/vehicle/VehicleAIHealthSummary";
 import Footer from "@/components/Footer";
@@ -200,9 +201,7 @@ const ReminderService = () => {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          </div>
+          <PageLoader />
         ) : (
           <div className="space-y-3 md:space-y-4">
             {/* Rekomendasi dari Analisis Kesehatan AI */}

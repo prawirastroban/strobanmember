@@ -791,9 +791,7 @@ const Booking = () => {
                 )}
 
                 {servicesLoading ? (
-                  <div className="flex items-center justify-center py-10">
-                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                  </div>
+                  <PageLoader />
                 ) : filteredServices.length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-8">Tidak ada layanan.</p>
                 ) : (
@@ -899,9 +897,7 @@ const Booking = () => {
           <div className="rounded-2xl border border-border/70 bg-card p-3 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-200">
             {!hasVehicle && <SectionHeader icon={Car} title="Kendaraan" />}
             {vehiclesLoading ? (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" /> Memuat kendaraan…
-              </div>
+              <PageLoader />
             ) : vehicles.length === 0 ? (
               <button
                 type="button"

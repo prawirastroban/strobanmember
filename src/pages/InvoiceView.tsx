@@ -6,7 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, ArrowLeft, Printer, FileText, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { ArrowLeft, Printer, FileText, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { format } from "date-fns";
 
 interface InvoiceData {
@@ -89,11 +90,7 @@ const InvoiceView = () => {
   }, [bookingId, user]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-background">
-        <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!invoice || !booking) {

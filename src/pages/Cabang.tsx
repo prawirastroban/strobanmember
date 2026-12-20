@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { MapPin, Phone, MessageCircle, Navigation, Clock, Loader2 } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Navigation, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import branchBandung from "@/assets/branch-bandung.jpg";
@@ -65,9 +66,7 @@ const Cabang = () => {
         </section>
 
         {loading ? (
-          <div className="py-16 flex justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-          </div>
+          <PageLoader />
         ) : branches.length === 0 ? (
           <p className="rounded-lg border border-border/60 bg-card px-4 py-5 text-center text-sm text-muted-foreground">Belum ada cabang aktif</p>
         ) : (

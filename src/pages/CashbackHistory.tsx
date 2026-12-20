@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -162,11 +163,7 @@ const CashbackHistory = () => {
         {/* Ledger list */}
         <div className="space-y-3">
           {loading ? (
-            <Card>
-              <CardContent className="pt-6 pb-6 text-center">
-                <p className="text-sm text-muted-foreground">Memuat riwayat…</p>
-              </CardContent>
-            </Card>
+            <PageLoader />
           ) : entries.length === 0 ? (
             <Card>
               <CardContent className="pt-8 pb-8 text-center space-y-3">

@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import HomeCatalogSearch from "@/components/mobile/home/HomeCatalogSearch";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
 import { ScrollHintRow } from "@/components/ui/scroll-hint-row";
 import { Search, Clock, ShoppingCart, Car, ShieldCheck, Check, Heart, Share2 } from "lucide-react";
@@ -370,18 +370,7 @@ const Katalog = () => {
 
         {/* Service grid — vertical product cards */}
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-lg border border-border bg-card">
-                <Skeleton className="aspect-square w-full rounded-none" />
-                <div className="space-y-2 p-2.5">
-                  <Skeleton className="h-9 w-full" />
-                  <Skeleton className="h-4 w-2/3" />
-                  <Skeleton className="h-9 w-full" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <PageLoader />
         ) : visibleServices.length === 0 && tireResults.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground text-sm">
             {isTireMode
@@ -563,13 +552,7 @@ const Katalog = () => {
             </section>
           )}
 
-          {isTireMode && tiresLoading && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-6">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <Skeleton key={i} className="h-32 rounded-2xl" />
-              ))}
-            </div>
-          )}
+          {isTireMode && tiresLoading && <PageLoader />}
           </>
         )}
       </main>
