@@ -20,6 +20,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import Navbar from "@/components/Navbar";
+import { PageLoader } from "@/components/ui/PageLoader";
 import RedemptionCodeInput from "@/components/booking/RedemptionCodeInput";
 import CashbackUsageInput from "@/components/booking/CashbackUsageInput";
 import { cashbackErrorMessage } from "@/lib/cashbackRules";

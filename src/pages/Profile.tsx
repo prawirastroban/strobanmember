@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { User, Phone, Mail, CreditCard, Save, Camera, History, ChevronRight, Gift, Car, Pencil, LogOut, HelpCircle, MessageSquare, ShieldCheck } from "lucide-react";
+import { User, Phone, Mail, CreditCard, Save, Camera, History, ChevronRight, Gift, Car, Pencil, LogOut, HelpCircle, MessageSquare, ShieldCheck, Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
