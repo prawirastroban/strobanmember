@@ -359,7 +359,7 @@ const Profile = () => {
         <Button
           variant="ghost"
           onClick={() => setLogoutOpen(true)}
-          className="h-11 w-full justify-start gap-3 rounded-lg px-3.5 font-medium text-[0.875rem] text-destructive hover:bg-muted active:scale-100 lg:self-end"
+          className="h-11 w-full justify-start gap-3 rounded-lg px-3.5 font-medium text-body text-destructive hover:bg-muted active:scale-100 lg:self-end"
         >
           <LogOut className="h-4 w-4" /> Logout
         </Button>

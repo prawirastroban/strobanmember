@@ -12,8 +12,8 @@ export default function StepTour() {
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-[1.0625rem] font-semibold tracking-tight">Kenalan dengan fiturnya</h3>
-        <p className="text-[12.5px] text-muted-foreground mt-0.5">
+        <h3 className="text-title font-semibold tracking-tight">Kenalan dengan fiturnya</h3>
+        <p className="text-small text-muted-foreground mt-0.5">
           Semua ada di menu bawah aplikasi.
         </p>
       </div>
@@ -27,8 +27,8 @@ export default function StepTour() {
               <Icon className="h-4 w-4 text-primary" />
             </span>
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold leading-tight">{title}</p>
-              <p className="text-[11.5px] text-muted-foreground leading-snug">{desc}</p>
+              <p className="text-body font-semibold leading-tight">{title}</p>
+              <p className="text-small text-muted-foreground leading-snug">{desc}</p>
             </div>
           </li>
         ))}

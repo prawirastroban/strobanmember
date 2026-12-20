@@ -186,7 +186,7 @@ export default function OnboardingWizard() {
                 />
               ))}
             </div>
-            <span className="text-[11px] text-muted-foreground tabular-nums">
+            <span className="text-small text-muted-foreground tabular-nums">
               {current + 1}/{ONBOARDING_TOTAL_STEPS}
             </span>
           </div>
@@ -204,14 +204,14 @@ export default function OnboardingWizard() {
           style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
         >
           {saveError && (
-            <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-[12px] text-destructive">
+            <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-small text-destructive">
               {saveError}
             </div>
           )}
           <Button
             onClick={handleNext}
             disabled={saving}
-            className="w-full h-11 rounded-full font-semibold text-[0.875rem] bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
+            className="w-full h-11 rounded-full font-semibold text-body bg-[#D60000] hover:bg-[#D60000]/90 text-white shadow-[0_0_14px_rgba(214,0,0,0.4)]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {saveError ? "Coba lagi" : current === 0 ? "Mulai" : current === 3 ? "Mulai pakai aplikasi" : "Lanjut"}
@@ -220,7 +220,7 @@ export default function OnboardingWizard() {
             <button
               onClick={handleSkipStep}
               disabled={saving}
-              className="w-full text-[12px] text-muted-foreground hover:text-foreground transition-colors py-1"
+              className="w-full text-small text-muted-foreground hover:text-foreground transition-colors py-1"
             >
               {current === 1 ? "Isi nanti" : current === 2 ? "Nanti saja" : "Lewati"}
             </button>

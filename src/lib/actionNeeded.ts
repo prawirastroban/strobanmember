@@ -44,4 +44,4 @@ export const actionPriority = (scope: ActionScope, row: any): number =>
 
 /** Shared compact badge style. */
 export const ACTION_BADGE_CLASS =
-  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border bg-red-500/15 text-red-500 border-red-500/40 animate-pulse";
+  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption font-semibold border bg-red-500/15 text-red-500 border-red-500/40 animate-pulse";

@@ -645,7 +645,7 @@ const RedemptionCodeInput = ({
                   <p className="font-semibold text-accent inline-flex items-center gap-1.5">
                     {appliedRedemption.reward_name}
                     {appliedRedemption.reward_mode === "cashback" && (
-                      <Badge variant="secondary" className="text-[10px]">Cashback</Badge>
+                      <Badge variant="secondary" className="text-caption">Cashback</Badge>
                     )}
                   </p>
                   <p className="text-sm text-muted-foreground">
@@ -659,7 +659,7 @@ const RedemptionCodeInput = ({
                         : ` Potongan Rp ${Number(appliedRedemption.discount_value).toLocaleString("id-ID")}`}
                   </p>
                   {appliedRedemption.reward_mode === "cashback" && (
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-small text-muted-foreground mt-0.5">
                       Tidak memotong harga sekarang — masuk ke Saldo Cashback setelah servis selesai.
                     </p>
                   )}
@@ -712,7 +712,7 @@ const RedemptionCodeInput = ({
                   <span className="flex items-center gap-2 text-sm font-semibold">
                     <Ticket className="h-4 w-4 text-primary" />
                     Voucher Saya
-                    <Badge variant="secondary" className="text-[10px] tabular-nums">
+                    <Badge variant="secondary" className="text-caption tabular-nums">
                       {availableCodes.length + ineligibleCodes.length}
                     </Badge>
                   </span>
@@ -758,11 +758,11 @@ const RedemptionCodeInput = ({
                               <p className="text-sm font-semibold truncate inline-flex items-center gap-1.5">
                                 {r.reward_name}
                                 {r.reward_mode === "cashback" && (
-                                  <Badge variant="secondary" className="text-[9px]">Cashback</Badge>
+                                  <Badge variant="secondary" className="text-caption">Cashback</Badge>
                                 )}
                               </p>
-                              <p className="text-[11px] text-muted-foreground font-mono truncate">{r.redemption_code}</p>
-                              <p className="text-[10px] text-muted-foreground">
+                              <p className="text-small text-muted-foreground font-mono truncate">{r.redemption_code}</p>
+                              <p className="text-caption text-muted-foreground">
                                 {formatDiscount(r)}
                                 {" • exp "}{new Date(r.expires_at).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })}
                               </p>
@@ -772,7 +772,7 @@ const RedemptionCodeInput = ({
                         </li>
                       ))}
                       {ineligibleCodes.length > 0 && (
-                        <li className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <li className="px-3 pt-2 pb-1 text-caption uppercase tracking-wider text-muted-foreground">
                           Belum memenuhi syarat
                         </li>
                       )}
@@ -784,8 +784,8 @@ const RedemptionCodeInput = ({
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium truncate">{r.reward_name}</p>
-                              <p className="text-[11px] text-muted-foreground font-mono truncate">{r.redemption_code}</p>
-                              <p className="text-[10px] text-muted-foreground">
+                              <p className="text-small text-muted-foreground font-mono truncate">{r.redemption_code}</p>
+                              <p className="text-caption text-muted-foreground">
                                 {ineligibleReason(r)}
                               </p>
                             </div>
@@ -799,7 +799,7 @@ const RedemptionCodeInput = ({
             </Popover>
 
             {loadError && (
-              <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-destructive/5 border border-destructive/20 text-[11px] text-destructive">
+              <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-destructive/5 border border-destructive/20 text-small text-destructive">
                 <span className="flex items-center gap-1.5 truncate">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                   Gagal memuat voucher

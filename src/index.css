@@ -692,11 +692,11 @@ All colors MUST be HSL.
   .ui-row-lg { @apply flex items-center gap-lg; }
 
   /* Typography helpers (mobile-first, scales up on desktop) */
-  .ui-title    { @apply text-[18px] md:text-[22px] font-bold tracking-tight leading-tight text-foreground; }
-  .ui-title-lg { @apply text-[20px] md:text-[26px] font-bold tracking-tight leading-tight text-foreground; }
-  .ui-subtitle { @apply text-[14px] md:text-[16px] font-medium text-foreground/80 leading-snug; }
-  .ui-body     { @apply text-[13px] md:text-[15px] text-foreground/90 leading-relaxed; }
-  .ui-caption  { @apply text-[12px] md:text-[13px] text-muted-foreground leading-snug; }
+  .ui-title    { @apply text-title-lg md:text-title-lg font-bold tracking-tight leading-tight text-foreground; }
+  .ui-title-lg { @apply text-title-lg md:text-title-xl font-bold tracking-tight leading-tight text-foreground; }
+  .ui-subtitle { @apply text-body md:text-body-lg font-medium text-foreground/80 leading-snug; }
+  .ui-body     { @apply text-body md:text-body text-foreground/90 leading-relaxed; }
+  .ui-caption  { @apply text-small md:text-body text-muted-foreground leading-snug; }
 
   /* Section header — title + optional subtitle, consistent bottom rhythm */
   .ui-section-header { @apply flex flex-col gap-xs mb-md md:mb-lg; }
@@ -712,11 +712,11 @@ All colors MUST be HSL.
 
   /* Button base — mobile tap-target compliant */
   .ui-btn {
-    @apply inline-flex items-center justify-center gap-sm rounded-xl font-semibold text-[14px] md:text-[15px] transition active:scale-[0.98] px-lg;
+    @apply inline-flex items-center justify-center gap-sm rounded-xl font-semibold text-body md:text-body transition active:scale-[0.98] px-lg;
     min-height: 44px;
   }
   .ui-btn-sm {
-    @apply inline-flex items-center justify-center gap-xs rounded-lg font-semibold text-[13px] transition active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-xs rounded-lg font-semibold text-body transition active:scale-[0.98];
     min-height: 36px;
     padding: 0 12px;
   }

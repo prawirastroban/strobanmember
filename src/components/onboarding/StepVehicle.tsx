@@ -24,8 +24,8 @@ export default function StepVehicle({ value, onChange }: Props) {
           <Car className="h-5 w-5 text-primary" />
         </span>
         <div>
-          <h3 className="text-[1.0625rem] font-semibold tracking-tight">Data kendaraan Anda</h3>
-          <p className="text-[12.5px] text-muted-foreground mt-0.5">
+          <h3 className="text-title font-semibold tracking-tight">Data kendaraan Anda</h3>
+          <p className="text-small text-muted-foreground mt-0.5">
             Agar rekomendasi servis, harga ban, dan riwayat perawatan lebih akurat.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function StepVehicle({ value, onChange }: Props) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="col-span-1">
-          <Label className="text-[11px] text-muted-foreground">Merk</Label>
+          <Label className="text-small text-muted-foreground">Merk</Label>
           <Input
             className="h-11 rounded-xl mt-1 text-sm"
             placeholder="Toyota"
@@ -43,7 +43,7 @@ export default function StepVehicle({ value, onChange }: Props) {
           />
         </div>
         <div className="col-span-1">
-          <Label className="text-[11px] text-muted-foreground">Model</Label>
+          <Label className="text-small text-muted-foreground">Model</Label>
           <Input
             className="h-11 rounded-xl mt-1 text-sm"
             placeholder="Avanza"
@@ -53,7 +53,7 @@ export default function StepVehicle({ value, onChange }: Props) {
           />
         </div>
         <div className="col-span-1">
-          <Label className="text-[11px] text-muted-foreground">Tahun</Label>
+          <Label className="text-small text-muted-foreground">Tahun</Label>
           <Input
             className="h-11 rounded-xl mt-1 text-sm"
             inputMode="numeric"
@@ -63,7 +63,7 @@ export default function StepVehicle({ value, onChange }: Props) {
           />
         </div>
         <div className="col-span-1">
-          <Label className="text-[11px] text-muted-foreground">Plat nomor</Label>
+          <Label className="text-small text-muted-foreground">Plat nomor</Label>
           <Input
             className="h-11 rounded-xl mt-1 text-sm uppercase"
             placeholder="B 1234 XYZ"

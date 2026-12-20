@@ -6,7 +6,7 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[14px] text-[0.9375rem] font-semibold normal-case ring-offset-background transition-all duration-150 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.97]",
+  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[14px] text-body font-semibold normal-case ring-offset-background transition-all duration-150 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.97]",
   {
     variants: {
       variant: {
@@ -27,7 +27,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "min-h-[44px] px-6 py-3",
-        sm: "min-h-[36px] rounded-[12px] px-4 text-[13px]",
+        sm: "min-h-[36px] rounded-[12px] px-4 text-body",
         lg: "min-h-[48px] rounded-[14px] px-8",
         icon: "h-9 w-9 rounded-full bg-white/8 hover:bg-white/12 p-0",
       },

@@ -293,7 +293,7 @@ export default function PickupLocationSection({
           <MapPin className="h-3.5 w-3.5" />
         </span>
         <div>
-          <p className="text-[13px] font-semibold leading-none">Lokasi Servis</p>
+          <p className="text-body font-semibold leading-none">Lokasi Servis</p>
         </div>
       </div>
 
@@ -310,8 +310,8 @@ export default function PickupLocationSection({
           )}
         >
           <Building2 className={cn("h-4 w-4 shrink-0 mt-0.5", !isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
-          <span className="whitespace-nowrap text-[13px] font-semibold">Ke bengkel</span>
-          <span className="col-span-2 whitespace-nowrap text-[10px] text-muted-foreground leading-snug">Gratis</span>
+          <span className="whitespace-nowrap text-body font-semibold">Ke bengkel</span>
+          <span className="col-span-2 whitespace-nowrap text-caption text-muted-foreground leading-snug">Gratis</span>
         </button>
         <button
           type="button"
@@ -324,10 +324,10 @@ export default function PickupLocationSection({
           )}
         >
           <Truck className={cn("h-4 w-4 shrink-0 mt-0.5", isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
-          <span className="whitespace-nowrap text-[13px] font-semibold">Jemput</span>
+          <span className="whitespace-nowrap text-body font-semibold">Jemput</span>
           <span
             title={pickupFeeLabel}
-            className="col-span-2 min-w-0 truncate whitespace-nowrap text-[10px] text-muted-foreground leading-snug"
+            className="col-span-2 min-w-0 truncate whitespace-nowrap text-caption text-muted-foreground leading-snug"
           >
             {pickupFeeLabel}
           </span>
@@ -337,7 +337,7 @@ export default function PickupLocationSection({
       {/* WORKSHOP MODE — pilih cabang manual */}
       {!isPickup && onSelectBranchSlug && (
         <div className="space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
-          <p className="text-[11px] font-medium text-muted-foreground px-0.5">
+          <p className="text-caption font-medium text-muted-foreground px-0.5">
             Pilih Cabang
           </p>
           <Select
@@ -359,17 +359,17 @@ export default function PickupLocationSection({
                 <div className="min-w-0 flex-1">
                   {activeBranch ? (
                     <>
-                      <p className="text-[13px] font-semibold leading-tight line-clamp-1">
+                      <p className="text-body font-semibold leading-tight line-clamp-1">
                         {activeBranch.name}
                       </p>
                       {activeBranch.address && (
-                        <p className="text-[11px] text-muted-foreground line-clamp-1">
+                        <p className="text-caption text-muted-foreground line-clamp-1">
                           {activeBranch.address}
                         </p>
                       )}
                     </>
                   ) : (
-                    <span className="text-[13px] text-muted-foreground">
+                    <span className="text-body text-muted-foreground">
                       Pilih cabang bengkel
                     </span>
                   )}
@@ -382,7 +382,7 @@ export default function PickupLocationSection({
             >
               <SelectGroup>
                 {branches.length === 0 && (
-                  <div className="px-3 py-2 text-[11px] text-muted-foreground italic">
+                  <div className="px-3 py-2 text-caption text-muted-foreground italic">
                     Memuat cabang…
                   </div>
                 )}
@@ -397,11 +397,11 @@ export default function PickupLocationSection({
                         <Building2 className="h-3 w-3" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-semibold leading-tight truncate">
+                        <p className="text-body font-semibold leading-tight truncate">
                           {b.name}
                         </p>
                         {b.address && (
-                          <p className="text-[10.5px] text-muted-foreground truncate">
+                          <p className="text-small text-muted-foreground truncate">
                             {b.address}
                           </p>
                         )}
@@ -426,10 +426,10 @@ export default function PickupLocationSection({
               </span>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <p className="text-[12.5px] font-semibold leading-tight">
+                  <p className="text-small font-semibold leading-tight">
                     {activeBranch?.name ?? "Cabang otomatis"}
                   </p>
-                  <span className="inline-flex items-center gap-0.5 text-[9.5px] px-1.5 py-0.5 rounded-full bg-primary/15 text-primary font-semibold">
+                  <span className="inline-flex items-center gap-0.5 text-caption px-1.5 py-0.5 rounded-full bg-primary/15 text-primary font-semibold">
                     <Lock className="h-2.5 w-2.5" /> OTOMATIS
                   </span>
                 </div>
@@ -455,7 +455,7 @@ export default function PickupLocationSection({
               </Button>
               <div className="relative flex items-center">
                 <span className="flex-1 border-t border-border/60" />
-                <span className="px-2 text-[10px] uppercase tracking-wide text-muted-foreground">atau</span>
+                <span className="px-2 text-caption uppercase tracking-wide text-muted-foreground">atau</span>
                 <span className="flex-1 border-t border-border/60" />
               </div>
               <div className="flex gap-2">
@@ -466,7 +466,7 @@ export default function PickupLocationSection({
                     onChange={(e) => setLinkInput(e.target.value)}
                     onPaste={handleLinkPaste}
                     placeholder="https://maps.app.goo.gl/..."
-                    className="h-10 pl-8 rounded-xl text-[12px]"
+                    className="h-10 pl-8 rounded-xl text-small"
                   />
                 </div>
                 <Button
@@ -479,7 +479,7 @@ export default function PickupLocationSection({
                   {resolvingLink ? <Loader2 className="h-4 w-4 animate-spin" /> : "Pakai"}
                 </Button>
               </div>
-              <p className="text-[10.5px] text-muted-foreground leading-snug px-0.5">
+              <p className="text-caption text-muted-foreground leading-snug px-0.5">
                 Tempel tautan Maps.
               </p>
             </div>
@@ -487,7 +487,7 @@ export default function PickupLocationSection({
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2.5 space-y-2">
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div className="flex-1 min-w-0 text-[12px]">
+                <div className="flex-1 min-w-0 text-small">
                   <p className="font-semibold text-emerald-700 leading-tight">
                     Lokasi terdeteksi
                     {value.source === "gps" && value.accuracyM ? (
@@ -498,7 +498,7 @@ export default function PickupLocationSection({
                     ) : null}
                   </p>
                   {value.nearestBranchName && (
-                    <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                    <p className="text-small text-muted-foreground mt-0.5 leading-tight">
                       Cabang terdekat: <b className="text-foreground">{value.nearestBranchName}</b>
                       {value.distanceKm ? ` • ${value.distanceKm} km` : ""}
                     </p>
@@ -524,7 +524,7 @@ export default function PickupLocationSection({
           )}
 
           <div>
-            <label className="text-[11px] font-medium text-muted-foreground">
+            <label className="text-caption font-medium text-muted-foreground">
               {hasCoords
                 ? "Patokan (opsional)"
                 : "Alamat lengkap penjemputan"}
@@ -537,21 +537,21 @@ export default function PickupLocationSection({
                   ? "Contoh: depan Indomaret"
                   : "Contoh: Jl. Merdeka No. 12"
               }
-              className="mt-1 min-h-[60px] resize-none text-[13px] rounded-xl bg-[#F1F2F4] border-border/60"
+              className="mt-1 min-h-[60px] resize-none text-body rounded-xl bg-[#F1F2F4] border-border/60"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-medium text-muted-foreground">
+                <label className="text-caption font-medium text-muted-foreground">
                   Jarak (km)
                 </label>
                 {hasCoords && !manualKm && (
                   <button
                     type="button"
                     onClick={() => setManualKm(true)}
-                    className="text-[10px] text-primary hover:underline"
+                    className="text-caption text-primary hover:underline"
                   >
                     Ubah
                   </button>
@@ -567,7 +567,7 @@ export default function PickupLocationSection({
                 onChange={(e) => update({ distanceKm: e.target.value })}
                 placeholder="contoh: 8"
                 className={cn(
-                  "mt-1 h-10 rounded-xl text-[13px]",
+                  "mt-1 h-10 rounded-xl text-body",
                   overLimit && "border-destructive",
                   hasCoords && !manualKm && "bg-[#F1F2F4] cursor-default",
                 )}
@@ -580,9 +580,9 @@ export default function PickupLocationSection({
                 onChange={(e) => update({ withReturn: e.target.checked })}
                 className="h-4 w-4 accent-primary"
               />
-              <span className="text-[12px] text-foreground leading-tight">
+              <span className="text-small text-foreground leading-tight">
                 Antar pulang
-                <span className="block text-[10px] text-muted-foreground">
+                <span className="block text-caption text-muted-foreground">
                   {settings.fee_mode === "per_km"
                     ? `+Rp ${(settings.return_per_km_fee || 0).toLocaleString("id-ID")}/km`
                     : `+${formatIDR(settings.return_fee)}`}
@@ -592,14 +592,14 @@ export default function PickupLocationSection({
           </div>
 
           {overLimit ? (
-            <div className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-[12px] text-destructive">
+            <div className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-small text-destructive">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <p className="font-semibold leading-tight">
                   Jarak {dist} km melebihi batas.
                 </p>
                 <p
-                  className="truncate text-[11px] leading-snug opacity-90"
+                  className="truncate text-caption leading-snug opacity-90"
                   title={`Maks. ${settings.max_distance_km} km dari ${value.nearestBranchName ?? "cabang terdekat"}`}
                 >
                   Maks. {settings.max_distance_km} km dari {value.nearestBranchName ?? "cabang terdekat"}
@@ -607,12 +607,12 @@ export default function PickupLocationSection({
               </div>
             </div>
           ) : (
-            <div className="rounded-xl bg-[#F1F2F4] border border-border/40 p-2.5 text-[12px] space-y-1">
+            <div className="rounded-xl bg-[#F1F2F4] border border-border/40 p-2.5 text-small space-y-1">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
                   Biaya jemput
                   {settings.fee_mode === "per_km" && dist > 0 && (
-                    <span className="ml-1 text-[10.5px] opacity-80">
+                    <span className="ml-1 text-caption opacity-80">
                       ({dist} km × Rp {(settings.pickup_per_km_fee || 0).toLocaleString("id-ID")})
                     </span>
                   )}
@@ -624,7 +624,7 @@ export default function PickupLocationSection({
                   <span className="text-muted-foreground">
                     Biaya antar pulang
                     {settings.fee_mode === "per_km" && dist > 0 && (
-                      <span className="ml-1 text-[10.5px] opacity-80">
+                      <span className="ml-1 text-caption opacity-80">
                         ({dist} km × Rp {(settings.return_per_km_fee || 0).toLocaleString("id-ID")})
                       </span>
                     )}
