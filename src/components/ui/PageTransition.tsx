@@ -55,7 +55,6 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       exit={{ opacity: 0, x: 0 }}
       transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
       className="relative"
-      style={{ willChange: "transform, opacity" }}
     >
       {children}
     </motion.div>
