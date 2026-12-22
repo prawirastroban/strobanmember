@@ -1,3 +1,7 @@
+# Booking: lokasi dan pilihan jadwal mode gelap
+- [x] Warna adaptif Lokasi Servis, pilihan cabang dan rincian jemput; tanggal/jam aktif merah dengan teks putih hanya di mode gelap.
+- [ ] Verifikasi visual/klik menunggu Chromium pemeriksaan tersedia: browser gagal dibuka karena executable bawaan tidak ditemukan. Pemeriksaan kode lolos; jangan menyatakan hasil visual teruji.
+
 # Booking: tampilan mode gelap
 - [x] Tambahkan warna adaptif mode gelap pada layanan, halaman, ringkasan, kontrol netral, dan bilah bawah; kelas tema terang, tata letak, dan seluruh logika tetap.
 - [ ] Verifikasi visual/navigasi pada ponsel, tablet, dan desktop di kedua tema terhambat: Chromium bawaan pemeriksaan tidak tersedia. Skrip pemeriksaan disiapkan, tetapi tidak berhasil membuka browser; jangan menyatakan hasil visual sudah lolos.

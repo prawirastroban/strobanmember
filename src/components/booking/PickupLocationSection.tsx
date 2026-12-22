@@ -305,11 +305,11 @@ export default function PickupLocationSection({
           className={cn(
             "rounded-xl border p-3 text-left transition-all grid grid-cols-[16px_minmax(0,1fr)] gap-x-2 gap-y-1",
             !isPickup
-              ? "border-[#1A1D23] bg-[#F1F2F4]"
-              : "border-border/60 hover:border-border bg-white"
+              ? "border-[#1A1D23] dark:border-foreground/40 bg-[#F1F2F4] dark:bg-muted"
+              : "border-border/60 hover:border-border bg-white dark:bg-card"
           )}
         >
-          <Building2 className={cn("h-4 w-4 shrink-0 mt-0.5", !isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
+          <Building2 className={cn("h-4 w-4 shrink-0 mt-0.5", !isPickup ? "text-[#1A1D23] dark:text-foreground" : "text-muted-foreground")} />
           <span className="whitespace-nowrap text-body font-semibold">Ke bengkel</span>
           <span className="col-span-2 whitespace-nowrap text-caption text-muted-foreground leading-snug">Gratis</span>
         </button>
@@ -319,11 +319,11 @@ export default function PickupLocationSection({
           className={cn(
             "rounded-xl border p-3 text-left transition-all grid grid-cols-[16px_minmax(0,1fr)] gap-x-2 gap-y-1",
             isPickup
-              ? "border-[#1A1D23] bg-[#F1F2F4]"
-              : "border-border/60 hover:border-border bg-white"
+              ? "border-[#1A1D23] dark:border-foreground/40 bg-[#F1F2F4] dark:bg-muted"
+              : "border-border/60 hover:border-border bg-white dark:bg-card"
           )}
         >
-          <Truck className={cn("h-4 w-4 shrink-0 mt-0.5", isPickup ? "text-[#1A1D23]" : "text-muted-foreground")} />
+          <Truck className={cn("h-4 w-4 shrink-0 mt-0.5", isPickup ? "text-[#1A1D23] dark:text-foreground" : "text-muted-foreground")} />
           <span className="whitespace-nowrap text-body font-semibold">Jemput</span>
           <span
             title={pickupFeeLabel}
@@ -350,7 +350,7 @@ export default function PickupLocationSection({
           >
             <SelectTrigger
               aria-label={activeBranch?.name ?? "Pilih cabang bengkel"}
-              className="h-auto min-h-[52px] w-full rounded-xl border-border/70 bg-white px-3 py-2.5 text-left [&>svg]:opacity-100 [&>svg]:text-muted-foreground"
+              className="h-auto min-h-[52px] w-full rounded-xl border-border/70 bg-white dark:bg-card text-foreground px-3 py-2.5 text-left [&>svg]:opacity-100 [&>svg]:text-muted-foreground"
             >
               <div className="flex w-full items-center gap-2.5">
                 <span className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -537,7 +537,7 @@ export default function PickupLocationSection({
                   ? "Contoh: depan Indomaret"
                   : "Contoh: Jl. Merdeka No. 12"
               }
-              className="mt-1 min-h-[60px] resize-none text-body rounded-xl bg-[#F1F2F4] border-border/60"
+              className="mt-1 min-h-[60px] resize-none text-body rounded-xl bg-[#F1F2F4] dark:bg-muted border-border/60"
             />
           </div>
 
@@ -569,7 +569,7 @@ export default function PickupLocationSection({
                 className={cn(
                   "mt-1 h-10 rounded-xl text-body",
                   overLimit && "border-destructive",
-                  hasCoords && !manualKm && "bg-[#F1F2F4] cursor-default",
+                  hasCoords && !manualKm && "bg-[#F1F2F4] dark:bg-muted cursor-default",
                 )}
               />
             </div>
@@ -607,7 +607,7 @@ export default function PickupLocationSection({
               </div>
             </div>
           ) : (
-            <div className="rounded-xl bg-[#F1F2F4] border border-border/40 p-2.5 text-small space-y-1">
+            <div className="rounded-xl bg-[#F1F2F4] dark:bg-muted border border-border/40 p-2.5 text-small space-y-1">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
                   Biaya jemput
