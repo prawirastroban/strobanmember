@@ -1,3 +1,7 @@
+# Searchbar bersama: lebih ramping
+- [x] Tinggi searchbar dan tombol hapus 34px pada Beranda dan Katalog; warna, lebar, ikon, dan fungsi tetap.
+- [ ] Pemeriksaan visual Beranda/Katalog di dua tema menunggu browser pengujian tersedia; Chromium bawaan gagal dibuka. Build OK dan diff bersih; fungsi/klik belum teruji dalam browser pada perubahan ini.
+
 # Booking: lokasi dan pilihan jadwal mode gelap
 - [x] Warna adaptif Lokasi Servis, pilihan cabang dan rincian jemput; tanggal/jam aktif merah dengan teks putih hanya di mode gelap.
 - [ ] Verifikasi visual/klik menunggu Chromium pemeriksaan tersedia: browser gagal dibuka karena executable bawaan tidak ditemukan. Pemeriksaan kode lolos; jangan menyatakan hasil visual teruji.

@@ -68,7 +68,7 @@ const HomeCatalogSearch = () => {
 
   return (
     <div className="relative z-50" data-search-open={q.trim() ? "true" : "false"}>
-      <label className="home-catalog-search relative z-50 home-solid flex h-[40px] items-center gap-2 rounded-full border-0 bg-card px-3.5 shadow-none">
+      <label className="home-catalog-search relative z-50 home-solid flex h-[34px] items-center gap-2 rounded-full border-0 bg-card px-3.5 shadow-none">
         <Search className="h-[16px] w-[16px] shrink-0 text-muted-foreground" />
         <input
           value={q}
@@ -80,7 +80,7 @@ const HomeCatalogSearch = () => {
           enterKeyHint="search"
         />
         {q && (
-          <button type="button" onClick={() => setQ("")} aria-label="Hapus pencarian" className="-mr-2 flex h-[40px] w-[40px] items-center justify-center text-muted-foreground">
+          <button type="button" onClick={() => setQ("")} aria-label="Hapus pencarian" className="-mr-2 flex h-[34px] w-[40px] items-center justify-center text-muted-foreground">
             <X className="h-4 w-4" />
           </button>
         )}
