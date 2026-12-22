@@ -1,3 +1,7 @@
+# Booking: tampilan mode gelap
+- [x] Tambahkan warna adaptif mode gelap pada layanan, halaman, ringkasan, kontrol netral, dan bilah bawah; kelas tema terang, tata letak, dan seluruh logika tetap.
+- [ ] Verifikasi visual/navigasi pada ponsel, tablet, dan desktop di kedua tema terhambat: Chromium bawaan pemeriksaan tidak tersedia. Skrip pemeriksaan disiapkan, tetapi tidak berhasil membuka browser; jangan menyatakan hasil visual sudah lolos.
+
 # Keranjang: jumlah tetap setelah refresh
 - [x] Perbaiki penambahan/jumlah aktif dan antrekan penyimpanan keranjang.
 - [x] Tunggu keranjang termuat sebelum sinkronisasi pilihan Booking.
