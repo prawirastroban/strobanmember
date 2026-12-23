@@ -2854,17 +2854,17 @@ html.dark body label.home-catalog-search.home-solid {
   }
 }
 
-/* Home account actions: solid neutral capsules, isolated from glass styling. */
-@media screen {
-  html:not(.dark) body .home-account-card.home-account-card button.home-account-action.home-account-stat.stroban-btn-box,
-  html.dark body .home-account-card.home-account-card button.home-account-action.home-account-stat.stroban-btn-box {
-    border: 1px solid transparent !important;
-    border-radius: 9999px !important;
-    background: color-mix(in srgb, hsl(var(--foreground)) 10%, hsl(var(--background))) !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
+/* Selected account actions retain their existing geometry and appearance. */
+html body .home-account-card button.home-account-action {
+  border: 1px solid hsl(var(--border) / 0.6) !important;
+  border-radius: 8px !important;
+  background: var(--stroban-button-surface) !important;
+  box-shadow: var(--stroban-button-shadow) !important;
+}
+
+/* Account stat and action boxes share the same rounded geometry. */
+html body .home-account-card button.home-account-stat {
+  border-radius: 12px !important;
 }
 
 /* Dark mode: the bottom dock drops the forced light surface and follows the dark
