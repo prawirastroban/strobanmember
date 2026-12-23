@@ -127,14 +127,14 @@ const MobileHomeHeader = () => {
                   {barPercent != null && <Progress value={barPercent} aria-label="Saldo poin terhadap target" aria-valuenow={barPercent} className="mt-2 h-[5px] border-0 bg-muted-foreground/20 dark:bg-muted-foreground/25" />}
                 </div>
               )}
-              {/* Poin & voucher: label dan angka di tengah masing-masing kolom */}
-              <div className="relative grid grid-cols-2 gap-2 border-t border-transparent pt-1.5 home-loyalty-split">
+              {/* Poin & voucher mengikuti lebar isi; tambahan lebar mengarah ke kiri. */}
+              <div className="relative flex items-stretch justify-end gap-2 border-t border-transparent pt-1.5 home-loyalty-split">
                 <Button
                   variant="outline"
                   type="button"
                   onClick={() => openLoyalty("/loyalty")}
                   aria-label={`Poin saya: ${poinLabel}`}
-                  className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-xl px-2 py-1.5 text-center active:opacity-70"
+                  className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0 rounded-xl px-2 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-caption leading-none text-muted-foreground"><Star aria-hidden className="h-[10px] w-[10px] fill-current text-warning" />Poin</span>
                   <span className={`mt-1 text-body font-semibold leading-none tabular-nums ${poinAktif ? "text-foreground" : "text-muted-foreground"}`}>{poinLabel}</span>
@@ -144,7 +144,7 @@ const MobileHomeHeader = () => {
                   type="button"
                   onClick={() => openLoyalty("/loyalty?tab=vouchers")}
                   aria-label={`Voucher saya: ${voucherLabel}`}
-                  className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 justify-self-center flex-col items-center justify-center gap-0 rounded-xl px-2 py-1.5 text-center active:opacity-70"
+                  className="home-account-action home-account-stat h-auto min-h-[44px] w-fit max-w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0 rounded-xl px-3 py-1.5 text-center active:opacity-70"
                 >
                   <span className="flex items-center gap-1 text-caption leading-none text-muted-foreground"><Ticket aria-hidden className="h-[10px] w-[10px] text-primary" />Voucher</span>
                   <span className={`mt-1 text-body font-semibold leading-none tabular-nums ${voucherAktif ? "text-foreground" : "text-muted-foreground"}`}>{voucherLabel}</span>
