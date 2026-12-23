@@ -1,3 +1,7 @@
+# Tombol akun Beranda: kapsul abu-abu
+- [x] Empat tombol memakai kapsul abu-abu solid tanpa efek kaca; Ganti dan Lihat riwayat setinggi 24px, teks/ikon riwayat diperkecil. Tujuan klik dan ukuran Poin/Voucher tetap.
+- [x] Pemeriksaan browser pada 390/820px di dua tema: empat tombol tanpa gradien/bayangan, sudut kapsul; Ganti/riwayat 24px dan teks 11px. Screenshot diperiksa, dua tes kesejajaran lolos dan build OK. Desktop tidak menampilkan kartu mobile; tujuan klik tidak diubah tetapi tidak diuji ulang.
+
 # Searchbar bersama: lebih ramping
 - [x] Tinggi searchbar dan tombol hapus 34px pada Beranda dan Katalog; warna, lebar, ikon, dan fungsi tetap.
 - [ ] Pemeriksaan visual Beranda/Katalog di dua tema menunggu browser pengujian tersedia; Chromium bawaan gagal dibuka. Build OK dan diff bersih; fungsi/klik belum teruji dalam browser pada perubahan ini.
