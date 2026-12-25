@@ -1,21 +1,27 @@
 import { useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
+/** Lama animasi buka (il-open di index.html). Layar tidak menutup sebelum animasi buka selesai. */
+const OPEN_MS = 650;
+/** Lama animasi tutup (il-close di index.html). */
+const CLOSE_MS = 450;
+
 export function hideSplash() {
   const loader = document.getElementById("il");
   if (!loader) return;
   if (loader.dataset.hiding === "1") return;
   loader.dataset.hiding = "1";
 
-  requestAnimationFrame(() => {
-    loader.style.transition = "opacity 200ms ease-out";
-    loader.style.opacity = "0";
+  const start = (window as Window & { __ilStart?: number }).__ilStart ?? 0;
+  const wait = Math.max(0, OPEN_MS - (performance.now() - start));
+  window.setTimeout(() => {
+    loader.classList.add("il-close");
     window.setTimeout(() => {
       try {
         loader.remove();
       } catch (e) {}
-    }, 200);
-  });
+    }, CLOSE_MS + 30);
+  }, wait);
 }
 
 let safetyTimer: any = null;
