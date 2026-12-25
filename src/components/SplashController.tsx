@@ -38,27 +38,46 @@ export function showSplash() {
   document.body.appendChild(loader);
 }
 
-/** true selama layar loading Stroban masih menutupi (animasi halaman ditahan sampai layar mulai menutup). */
+/** true selama layar loading Stroban masih menutupi. */
 function splashActive() {
   return document.documentElement.classList.contains("splash-active");
 }
 
-/** Jadi true saat layar loading Stroban mulai menutup (atau langsung, kalau tidak ada layar). */
-export function useSplashDone(): boolean {
-  const [done, setDone] = useState(() => typeof document === "undefined" || !splashActive());
+/** true selama layar loading menutupi ATAU halaman masih disembunyikan PageTransition (konten belum lengkap). */
+function pageNotShown() {
+  return splashActive() || document.querySelector("[data-page-hidden]") !== null;
+}
+
+function useBecomesFalse(check: () => boolean): boolean {
+  const [done, setDone] = useState(() => typeof document === "undefined" || !check());
   useEffect(() => {
     if (done) return;
-    if (!splashActive()) {
+    if (!check()) {
       setDone(true);
       return;
     }
     const obs = new MutationObserver(() => {
-      if (!splashActive()) setDone(true);
+      if (!check()) setDone(true);
     });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    obs.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["class", "data-page-hidden"] });
     return () => obs.disconnect();
-  }, [done]);
+  }, [done, check]);
   return done;
+}
+
+/** Layar loading menutupi penuh (belum mulai menutup ke tengah). */
+function splashCovering() {
+  return splashActive() && document.querySelector("#il.il-close") === null;
+}
+
+/** Jadi true saat layar loading mulai menutup / sudah hilang (dipakai PageTransition: halaman terlihat di balik lingkaran yang mengecil). */
+export function useSplashGone(): boolean {
+  return useBecomesFalse(splashCovering);
+}
+
+/** Jadi true setelah halaman benar-benar terlihat: layar loading hilang dan konten halaman sudah lengkap. */
+export function useSplashDone(): boolean {
+  return useBecomesFalse(pageNotShown);
 }
 
 /** Tutup layar loading Stroban (kembali ke tengah), setelah animasi buka selesai. */

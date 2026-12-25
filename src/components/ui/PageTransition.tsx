@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { motion } from "framer-motion";
 import { tabDirection } from "@/lib/tabOrder";
+import { waitForContent } from "@/lib/contentReady";
+import { useSplashGone } from "@/components/SplashController";
 
 /** Path halaman sebelumnya; diperbarui setelah halaman baru tampil. */
 let lastPath: string | null = null;
@@ -12,6 +14,8 @@ let lastPath: string | null = null;
  * Antar tab menu bawah: masuk dari kanan kalau tab tujuan ada di kanan, dari kiri kalau di kiri.
  * Halaman lain: maju dari kanan (+16px), kembali/POP dari kiri (-16px).
  * Exit: fade out. Respects prefers-reduced-motion (fade only, 120ms).
+ * Halaman baru disembunyikan sampai kontennya lengkap (tidak ada skeleton/spinner/gambar setengah),
+ * lalu masuk sekaligus. Kalau layar loading Stroban tampil, masuknya setelah layar itu hilang.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const location = useLocation();
@@ -28,6 +32,11 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     lastPath = location.pathname;
   }, [location.pathname]);
 
+  const [contentReady, setContentReady] = useState(false);
+  useEffect(() => waitForContent(() => setContentReady(true), 6000), []);
+  const splashGone = useSplashGone();
+  const show = contentReady && splashGone;
+
   useEffect(() => {
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mql.matches);
@@ -40,9 +49,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     return (
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={{ opacity: show ? 1 : 0 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.12 }}
+        data-page-hidden={show ? undefined : ""}
         className="relative"
       >
         {children}
@@ -53,9 +63,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, x: direction }}
-      animate={{ opacity: 1, x: 0 }}
+      animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: direction }}
       exit={{ opacity: 0, x: 0 }}
       transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+      data-page-hidden={show ? undefined : ""}
       className="relative"
     >
       {children}

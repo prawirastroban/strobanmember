@@ -3200,6 +3200,8 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
 /* ===== Animasi detail & transaksi (reanimate bagian 3) =====
    .after-splash: animasi ditahan selama layar loading Stroban masih menutupi, lalu jalan saat layar menutup. */
 html.splash-active .after-splash { animation-play-state: paused !important; }
+/* Halaman yang masih disembunyikan PageTransition (konten belum lengkap): animasi masuknya juga ditahan. */
+[data-page-hidden] .after-splash, [data-page-hidden] .after-splash::after { animation-play-state: paused !important; }
 
 /* A2 · tombol keranjang & angka keranjang di header */
 @keyframes cart-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
