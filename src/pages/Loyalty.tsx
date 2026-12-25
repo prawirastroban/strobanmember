@@ -5,6 +5,7 @@ import MyVouchers from "@/components/MyVouchers";
 import CashbackBalanceCard from "@/components/CashbackBalanceCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Gift, Ticket, Wallet } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { loyaltyTabFromUrl } from "@/lib/loyaltyTab";
 
@@ -12,6 +13,11 @@ const Loyalty = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const activeTab = loyaltyTabFromUrl(location.search, location.hash);
+  // Isi tab masuk dari kanan kalau tab tujuan di kanan, dari kiri kalau di kiri.
+  const TAB_ORDER = ["loyalty", "cashback", "rewards", "vouchers"];
+  const prevTab = useRef(activeTab);
+  const tabDir = TAB_ORDER.indexOf(activeTab) >= TAB_ORDER.indexOf(prevTab.current) ? "fwd" : "back";
+  useEffect(() => { prevTab.current = activeTab; }, [activeTab]);
 
   const changeTab = (tab: string) => {
     const params = new URLSearchParams(location.search);
@@ -30,7 +36,7 @@ const Loyalty = () => {
           </p>
         </div>
 
-        <Tabs value={activeTab} onValueChange={changeTab} className="w-full">
+        <Tabs value={activeTab} onValueChange={changeTab} className="w-full" data-tab-dir={tabDir}>
           <TabsList className="grid grid-cols-4 w-full">
             <TabsTrigger value="loyalty" className="gap-1.5 text-xs">
               <Sparkles className="h-3.5 w-3.5" /> Poin
@@ -45,16 +51,16 @@ const Loyalty = () => {
               <Ticket className="h-3.5 w-3.5" /> Voucher
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="loyalty" className="mt-4">
+          <TabsContent value="loyalty" className="loyalty-tab-in mt-4">
             <LoyaltyPoints />
           </TabsContent>
-          <TabsContent value="cashback" className="mt-4">
+          <TabsContent value="cashback" className="loyalty-tab-in mt-4">
             <CashbackBalanceCard />
           </TabsContent>
-          <TabsContent value="rewards" className="mt-4">
+          <TabsContent value="rewards" className="loyalty-tab-in mt-4">
             <RewardsStore />
           </TabsContent>
-          <TabsContent value="vouchers" className="mt-4">
+          <TabsContent value="vouchers" className="loyalty-tab-in mt-4">
             <MyVouchers />
           </TabsContent>
         </Tabs>

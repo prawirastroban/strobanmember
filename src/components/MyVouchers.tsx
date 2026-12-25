@@ -182,14 +182,15 @@ const MyVouchers = () => {
           </div>
         ) : (
           <ul className="space-y-2.5">
-            {vouchers.map((v) => {
+            {vouchers.map((v, vi) => {
               const expired = v.expires_at ? new Date(v.expires_at) < new Date() : false;
               const used = v.status === "used";
               const inactive = used || expired;
               return (
                 <li
                   key={`${v.source}-${v.id}`}
-                  className={`relative rounded-xl border p-3 transition-colors ${
+                  style={{ "--i": Math.min(vi, 8) } as React.CSSProperties}
+                  className={`list-item-in after-splash relative rounded-xl border p-3 transition-colors ${
                     inactive
                       ? "bg-muted/30 border-border opacity-60"
                       : "bg-gradient-to-br from-primary/5 to-accent/5 border-primary/30"

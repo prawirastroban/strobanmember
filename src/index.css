@@ -3227,8 +3227,12 @@ html.splash-active .after-splash { animation-play-state: paused !important; }
 .invoice-print { animation: invoice-print 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .invoice-row-in { animation: invoice-row-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 350ms); }
 
+/* Bagian 4 · daftar (kendaraan, voucher) muncul berurutan; isi tab loyalty geser sesuai arah tab */
+.list-item-in { animation: invoice-row-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+[data-tab-dir="fwd"] .loyalty-tab-in[data-state="active"] { animation: step-in-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+[data-tab-dir="back"] .loyalty-tab-in[data-state="active"] { animation: step-in-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media print { .invoice-print, .invoice-row-in { animation: none !important; clip-path: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .cart-pop, .cart-badge-bump, .booking-step, .status-dot-in, .invoice-print, .invoice-row-in { animation: login-fade-in 200ms ease-out both !important; clip-path: none !important; }
+  .cart-pop, .cart-badge-bump, .booking-step, .status-dot-in, .invoice-print, .invoice-row-in, .list-item-in, .loyalty-tab-in { animation: login-fade-in 200ms ease-out both !important; clip-path: none !important; }
   .booking-progress-fill, .status-progress-fill { transition: none !important; }
 }

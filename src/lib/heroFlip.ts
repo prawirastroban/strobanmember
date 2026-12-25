@@ -23,7 +23,7 @@ export function takeHero(path: string): Saved["rect"] | null {
 }
 
 /** Mainkan animasi dari posisi kartu ke posisi akhir elemen. */
-export function playHero(el: HTMLElement, from: Saved["rect"]): Animation | null {
+export function playHero(el: HTMLElement, from: Saved["rect"], toRadius = "0 0 28px 28px"): Animation | null {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
   const to = el.getBoundingClientRect();
   if (!to.width || !to.height) return null;
@@ -34,7 +34,7 @@ export function playHero(el: HTMLElement, from: Saved["rect"]): Animation | null
   return el.animate(
     [
       { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: "12px" },
-      { transformOrigin: "0 0", transform: "none", borderRadius: "0 0 28px 28px" },
+      { transformOrigin: "0 0", transform: "none", borderRadius: toRadius },
     ],
     { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
   );
