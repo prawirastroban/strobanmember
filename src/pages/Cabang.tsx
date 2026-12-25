@@ -71,19 +71,20 @@ const Cabang = () => {
           <p className="rounded-lg border border-border/60 bg-card px-4 py-5 text-center text-sm text-muted-foreground">Belum ada cabang aktif</p>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {branches.map((b) => {
+            {branches.map((b, bi) => {
               const image = b.image_url || fallbackImage[b.slug] || branchBandung;
               return (
                 <article
                   key={b.id}
-                  className="overflow-hidden rounded-lg border border-border bg-card"
+                  style={{ "--i": Math.min(bi, 8) } as React.CSSProperties}
+                  className="list-item-in after-splash overflow-hidden rounded-lg border border-border bg-card"
                 >
                   <div className="aspect-[2/1] overflow-hidden bg-muted">
                     <img
                       src={image}
                       alt={b.name}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="branch-img-in after-splash h-full w-full object-cover"
                     />
                   </div>
                   <div className="p-3">

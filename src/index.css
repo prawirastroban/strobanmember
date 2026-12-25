@@ -3231,8 +3231,15 @@ html.splash-active .after-splash { animation-play-state: paused !important; }
 .list-item-in { animation: invoice-row-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
 [data-tab-dir="fwd"] .loyalty-tab-in[data-state="active"] { animation: step-in-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 [data-tab-dir="back"] .loyalty-tab-in[data-state="active"] { animation: step-in-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Bagian 5 · foto cabang zoom pelan; strip merah promo disapu kilau sekali */
+html.splash-active .after-splash::after { animation-play-state: paused !important; }
+@keyframes branch-img-in { from { transform: scale(1.08); } to { transform: none; } }
+.branch-img-in { animation: branch-img-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes promo-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.promo-shine::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent); pointer-events: none; animation: promo-shine 900ms ease-in-out both; animation-delay: calc(var(--i, 0) * 70ms + 380ms); }
 @media print { .invoice-print, .invoice-row-in { animation: none !important; clip-path: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .cart-pop, .cart-badge-bump, .booking-step, .status-dot-in, .invoice-print, .invoice-row-in, .list-item-in, .loyalty-tab-in { animation: login-fade-in 200ms ease-out both !important; clip-path: none !important; }
+  .cart-pop, .cart-badge-bump, .booking-step, .status-dot-in, .invoice-print, .invoice-row-in, .list-item-in, .loyalty-tab-in, .branch-img-in { animation: login-fade-in 200ms ease-out both !important; clip-path: none !important; }
   .booking-progress-fill, .status-progress-fill { transition: none !important; }
+  .promo-shine::after { animation: none !important; opacity: 0; }
 }
