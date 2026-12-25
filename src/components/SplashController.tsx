@@ -1,18 +1,45 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { isContentLoading, waitForContent } from "@/lib/contentReady";
 
 /** Lama animasi buka (il-open di index.html). Layar tidak menutup sebelum animasi buka selesai. */
 const OPEN_MS = 650;
 /** Lama animasi tutup (il-close di index.html). */
 const CLOSE_MS = 450;
+/** Batas aman: layar loading pasti menutup setelah ini. */
+const APP_CAP_MS = 8000;
+const ROUTE_CAP_MS = 6000;
+/**
+ * Setelah pindah halaman, berapa lama dicek apakah halaman baru menampilkan loading.
+ * Cukup panjang karena halaman lazy baru tampil setelah file-nya selesai diunduh (startTransition).
+ */
+const ROUTE_WATCH_MS = 2500;
 
+type SplashWindow = Window & { __ilStart?: number };
+
+/** Tampilkan lagi layar loading Stroban (buka dari tengah). */
+export function showSplash() {
+  if (document.getElementById("il")) return;
+  const loader = document.createElement("div");
+  loader.id = "il";
+  loader.setAttribute("role", "status");
+  loader.setAttribute("aria-label", "Memuat Stroban");
+  const art = document.createElement("div");
+  art.className = "il-art";
+  loader.appendChild(art);
+  (window as SplashWindow).__ilStart = performance.now();
+  document.body.appendChild(loader);
+}
+
+/** Tutup layar loading Stroban (kembali ke tengah), setelah animasi buka selesai. */
 export function hideSplash() {
   const loader = document.getElementById("il");
   if (!loader) return;
   if (loader.dataset.hiding === "1") return;
   loader.dataset.hiding = "1";
 
-  const start = (window as Window & { __ilStart?: number }).__ilStart ?? 0;
+  const start = (window as SplashWindow).__ilStart ?? 0;
   const wait = Math.max(0, OPEN_MS - (performance.now() - start));
   window.setTimeout(() => {
     loader.classList.add("il-close");
@@ -24,29 +51,48 @@ export function hideSplash() {
   }, wait);
 }
 
-let safetyTimer: any = null;
-
 export function SplashController() {
   const { loading } = useAuth();
+  const { pathname } = useLocation();
+  const firstPath = useRef(pathname);
+  const appReady = useRef(false);
 
+  // Buka app: tutup setelah auth selesai DAN konten di layar tidak memuat lagi.
   useEffect(() => {
-    // Safety timer: paksa hilang setelah 6 detik supaya tidak pernah macet
-    if (!safetyTimer) {
-      safetyTimer = window.setTimeout(() => {
-        hideSplash();
-      }, 6000);
-    }
-
-    if (!loading) {
-      // Auth sudah selesai dicek (AuthContext tidak loading).
-      // Tunggu render halaman pertama selesai (next microtask / rAF)
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          hideSplash();
-        });
-      });
-    }
+    if (loading) return;
+    return waitForContent(() => {
+      appReady.current = true;
+      hideSplash();
+    }, Math.max(0, APP_CAP_MS - performance.now()));
   }, [loading]);
+
+  // Pindah halaman: kalau halaman baru menampilkan loading, tutupi dengan layar Stroban sampai lengkap.
+  useEffect(() => {
+    if (pathname === firstPath.current && !appReady.current) return;
+    firstPath.current = "";
+    let stopWait: (() => void) | null = null;
+    const started = Date.now();
+    let timer = 0;
+    const watch = () => {
+      const open = document.getElementById("il");
+      if (open && open.dataset.hiding !== "1") {
+        // Layar masih terbuka (mis. pindah halaman lagi saat loading): tutup setelah halaman ini lengkap.
+        stopWait = waitForContent(hideSplash, ROUTE_CAP_MS);
+        return;
+      }
+      if (!open && isContentLoading()) {
+        showSplash();
+        stopWait = waitForContent(hideSplash, ROUTE_CAP_MS);
+        return;
+      }
+      if (Date.now() - started < ROUTE_WATCH_MS) timer = window.setTimeout(watch, 40);
+    };
+    timer = window.setTimeout(watch, 0);
+    return () => {
+      window.clearTimeout(timer);
+      stopWait?.();
+    };
+  }, [pathname]);
 
   return null;
 }

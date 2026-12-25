@@ -3192,3 +3192,7 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
     background: hsl(var(--muted-foreground) / 0.25) !important;
   }
 }
+
+/* Loading lama (skeleton, fallback halaman) tidak ditampilkan: layar loading Stroban (#il) yang menutupinya.
+   Elemennya tetap ada supaya SplashController tahu halaman masih memuat. */
+#root [data-loading], #root [data-page-loading] { visibility: hidden; }
