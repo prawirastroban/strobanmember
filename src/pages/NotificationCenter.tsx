@@ -210,10 +210,11 @@ const NotificationCenter = () => {
             </div>
           ) : (
             <ul className="rounded-xl border border-border/60 overflow-hidden divide-y divide-border/50 bg-card/40 backdrop-blur-xl">
-              {filtered.map(r => (
+              {filtered.map((r, ri) => (
                 <li
                   key={r.id}
-                  className={`group flex items-start gap-3 px-4 py-3 transition-colors ${!r.is_read ? "bg-primary/5" : ""}`}
+                  style={{ "--i": Math.min(ri, 8) } as React.CSSProperties}
+                  className={`list-item-in after-splash group flex items-start gap-3 px-4 py-3 transition-colors ${!r.is_read ? "bg-primary/5" : ""}`}
                 >
                   <button
                     onClick={() => open(r)}

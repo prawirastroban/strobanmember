@@ -36,20 +36,11 @@ export async function signInWithGoogle(opts?: { redirectPath?: string | null }):
     return { redirected: true };
   }
 
-  // Preview lokal tidak punya broker /~oauth; kembali langsung ke origin lokal yang diizinkan.
-  if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-    return error ? { redirected: false, error: error as Error } : { redirected: true };
-  }
-
-  const result = await lovable.auth.signInWithOAuth("google", {
-    redirect_uri: window.location.origin,
+  // Paksa pakai Supabase Auth langsung di semua environment pengembangan/lokal.
+  // Jangan gunakan lovable.auth karena ia sering melempar ke domain public.
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${window.location.origin}/auth/callback` },
   });
-  if ((result as any)?.error) {
-    return { redirected: false, error: (result as any).error as Error };
-  }
-  return { redirected: true };
+  return error ? { redirected: false, error: error as Error } : { redirected: true };
 }

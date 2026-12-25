@@ -3,6 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
+import { rememberHero } from "@/lib/heroFlip";
 import Navbar from "@/components/Navbar";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
@@ -171,11 +172,14 @@ const MyVehicles = () => {
             {vehicles.map((v, i) => (
               <Card
                 key={v.id}
-                className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                style={{ animationDelay: `${i * 80}ms` }}
-                onClick={() => navigate(`/my-vehicles/${v.id}`)}
+                className="list-item-in after-splash group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                style={{ "--i": Math.min(i, 8) } as React.CSSProperties}
+                onClick={(e) => {
+                  rememberHero(`/my-vehicles/${v.id}`, e.currentTarget.querySelector("[data-hero-from]"));
+                  navigate(`/my-vehicles/${v.id}`);
+                }}
               >
-                <div className="relative h-40 overflow-hidden">
+                <div data-hero-from="" className="relative h-40 overflow-hidden">
                   <img
                     src={v.image_url || DEFAULT_CAR_IMG}
                     alt={`${v.brand} ${v.model}`}

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -33,6 +33,10 @@ const Navbar = ({
   const { logoLight, brandName } = useBranding();
   const { openLoginDialog } = useLoginDialog();
   const { count: cartCount } = useCart();
+  // Angka keranjang "membal" hanya saat bertambah (bukan saat halaman pertama tampil).
+  const prevCartCount = useRef(cartCount);
+  const cartBumped = cartCount > prevCartCount.current;
+  useEffect(() => { prevCartCount.current = cartCount; }, [cartCount]);
   const { openCart } = useCartDialog();
   const navigate = useNavigate();
   const location = useLocation();
@@ -120,7 +124,9 @@ const Navbar = ({
                 <ShoppingBag className="h-[20px] w-[20px]" />
                 {cartCount > 0 && (
                   <span className="absolute top-0 right-0 text-small font-normal leading-none tabular-nums">
-                    {cartCount > 9 ? "9+" : cartCount}
+                    <span key={cartCount} className={cartBumped ? "cart-badge-bump" : undefined}>
+                      {cartCount > 9 ? "9+" : cartCount}
+                    </span>
                   </span>
                 )}
               </button>

@@ -163,7 +163,7 @@ const Promo = () => {
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {promos.map((p) => {
+            {promos.map((p, pi) => {
               const userClaims = claims[p.id] || [];
               const userClaimCount = userClaims.length;
               const lastClaim = userClaims[userClaims.length - 1];
@@ -177,10 +177,11 @@ const Promo = () => {
               return (
                 <article
                   key={p.id}
-                  className="group relative rounded-2xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-lg hover:border-primary/40 transition-all"
+                  style={{ "--i": Math.min(pi, 8) } as React.CSSProperties}
+                  className="list-item-in after-splash group relative rounded-2xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-lg hover:border-primary/40 transition-all"
                 >
                   {/* Top accent strip */}
-                  <div className="bg-gradient-to-r from-primary to-primary/70 text-primary-foreground px-4 py-3 flex items-center justify-between">
+                  <div style={{ "--i": Math.min(pi, 8) } as React.CSSProperties} className="promo-shine after-splash relative overflow-hidden bg-gradient-to-r from-primary to-primary/70 text-primary-foreground px-4 py-3 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Tag className="h-4 w-4" />
                       <span className="text-sm font-bold tracking-wide">

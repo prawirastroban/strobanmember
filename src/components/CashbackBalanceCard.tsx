@@ -6,6 +6,8 @@ import { Wallet, ArrowUp, ArrowDown, Clock, RefreshCcw, ChevronRight } from "luc
 import { useCashbackBalance } from "@/hooks/useCashbackBalance";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
+import { useSplashDone } from "@/components/SplashController";
+import { useCountUp } from "@/hooks/useCountUp";
 import { useNavigate } from "react-router-dom";
 
 const formatIDR = (n: number) =>
@@ -27,6 +29,7 @@ const CashbackBalanceCard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { balance, expiringSoon, history, loading } = useCashbackBalance(user?.id);
+  const balanceShown = useCountUp(balance, useSplashDone() && !loading, 700);
 
   return (
     <div className="space-y-4">
@@ -39,7 +42,7 @@ const CashbackBalanceCard = () => {
             </span>
           </div>
           <div className="text-3xl font-bold tabular-nums text-foreground">
-            {loading ? "…" : formatIDR(balance)}
+            {loading ? "…" : <span aria-label={formatIDR(balance)}>{formatIDR(balanceShown)}</span>}
           </div>
           {expiringSoon > 0 && (
             <Badge

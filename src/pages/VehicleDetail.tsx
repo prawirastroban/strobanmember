@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { PageLoader } from "@/components/ui/PageLoader";
+import { playHero, takeHero } from "@/lib/heroFlip";
+import { useSplashDone } from "@/components/SplashController";
 import { useVehicleHealthReports } from "@/hooks/useVehicleHealthReports";
 import { VehicleAIHealthSummary, VehicleAIHealthEmpty } from "@/components/vehicle/VehicleAIHealthSummary";
 
@@ -50,6 +52,15 @@ const VehicleDetail = () => {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  // Foto kartu di "Kendaraan Saya" mengembang jadi foto utama (setelah layar loading hilang).
+  const heroRef = useRef<HTMLDivElement>(null);
+  const splashDone = useSplashDone();
+  const hasVehicle = Boolean(vehicle);
+  useEffect(() => {
+    if (!splashDone || !hasVehicle || !heroRef.current || !id) return;
+    const from = takeHero(`/my-vehicles/${id}`);
+    if (from) playHero(heroRef.current, from, "16px");
+  }, [splashDone, hasVehicle, id]);
 
   // Edit form
   const [editBrand, setEditBrand] = useState("");
@@ -224,7 +235,7 @@ const VehicleDetail = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-muted/30 to-background">
       <Navbar />
-      <main className="container mx-auto px-4 py-6 max-w-3xl pb-24 animate-[fadeSlideUp_0.5s_ease-out]">
+      <main className="after-splash container mx-auto px-4 py-6 max-w-3xl pb-24 animate-[fadeSlideUp_0.5s_ease-out]">
         {/* Back Button */}
         <button
           onClick={() => navigate("/my-vehicles")}
@@ -235,7 +246,7 @@ const VehicleDetail = () => {
         </button>
 
         {/* Hero Card */}
-        <div className="relative rounded-2xl overflow-hidden mb-6 shadow-xl group">
+        <div ref={heroRef} className="relative rounded-2xl overflow-hidden mb-6 shadow-xl group">
           <img
             src={vehicle.image_url || DEFAULT_CAR_IMG}
             alt={`${vehicle.brand} ${vehicle.model}`}

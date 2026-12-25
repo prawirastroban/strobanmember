@@ -232,8 +232,8 @@ const ReminderService = () => {
                   </div>
                 ) : (
                   <div className="space-y-2 sm:space-y-3 sm:max-h-none max-h-[260px] overflow-y-auto sm:overflow-visible pr-1 sm:pr-0">
-                    {upcoming.map((b) => (
-                      <div key={b.id}>
+                    {upcoming.map((b, bi) => (
+                      <div key={b.id} style={{ "--i": Math.min(bi, 8) } as React.CSSProperties} className="list-item-in after-splash">
                         {/* Mobile compact */}
                         <div className="sm:hidden">
                           <MobileBookingCard
@@ -327,10 +327,10 @@ const ReminderService = () => {
                   </div>
                 ) : (
                   <div className="space-y-2 sm:space-y-3 sm:max-h-none max-h-[260px] overflow-y-auto sm:overflow-visible pr-1 sm:pr-0">
-                    {reminders.map(({ vehicle, rec, daysLeft, dueDate }) => {
+                    {reminders.map(({ vehicle, rec, daysLeft, dueDate }, ri) => {
                       const overdue = daysLeft < 0;
                       return (
-                        <div key={vehicle.id}>
+                        <div key={vehicle.id} style={{ "--i": Math.min(ri, 8) } as React.CSSProperties} className="list-item-in after-splash">
                           {/* Mobile compact */}
                           <div className="sm:hidden">
                             <MobileReminderCard
@@ -426,8 +426,8 @@ const ReminderService = () => {
                   <p className="text-center text-muted-foreground py-6">{t.reminderService.noCancelled}</p>
                 ) : (
                   <div className="space-y-2 sm:space-y-3 sm:max-h-none max-h-[260px] overflow-y-auto sm:overflow-visible pr-1 sm:pr-0">
-                    {cancelled.map((b) => (
-                      <div key={b.id}>
+                    {cancelled.map((b, ci) => (
+                      <div key={b.id} style={{ "--i": Math.min(ci, 8) } as React.CSSProperties} className="list-item-in after-splash">
                         {/* Mobile compact */}
                         <div className="sm:hidden">
                           <MobileBookingCard

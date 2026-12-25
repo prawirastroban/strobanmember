@@ -22,6 +22,7 @@ import { useCartDialog } from "@/contexts/CartDialogContext";
 import { toast } from "sonner";
 import { useServiceCategories } from "@/hooks/useServiceCategories";
 import { catalogProductPath } from "@/lib/catalogProductUrl";
+import { rememberHero } from "@/lib/heroFlip";
 import { shareProduct } from "@/lib/share";
 
 interface ServiceRow {
@@ -396,6 +397,7 @@ const Katalog = () => {
                 >
                   {/* Media block */}
                   <div
+                    data-hero-from=""
                     className="relative aspect-square w-full shrink-0 overflow-hidden bg-muted"
                   >
                     <div className="absolute inset-0">
@@ -430,6 +432,7 @@ const Katalog = () => {
                     <h3 className="text-body font-medium text-foreground leading-[18px] line-clamp-2 break-words">
                       <Link
                         to={catalogProductPath(s.id, s.name)}
+                        onClick={(e) => rememberHero(catalogProductPath(s.id, s.name), e.currentTarget.closest("article")?.querySelector("[data-hero-from]") ?? null)}
                         className="after:absolute after:inset-0 after:content-['']"
                       >
                         {s.name}

@@ -3110,6 +3110,25 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
 }
 .login-form-content > form, .login-form-content > [role="status"] { flex-shrink: 0; }
 .login-phone-row { display: flex; align-items: center; gap: 12px; }
+
+/* Login masuk (reanimate C): foto zoom pelan, panel bawah naik, isi muncul berurutan. Total ±1 detik. */
+@keyframes login-photo-in { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes login-panel-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateZ(0); } }
+@keyframes login-item-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes login-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.login-screen .login-background { transform-origin: 50% 0; animation: login-photo-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.login-screen .login-form-gradient { animation: login-panel-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+.login-screen .login-enter { animation: login-item-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.login-screen .login-enter-1 { animation-delay: 350ms; }
+.login-screen .login-enter-2 { animation-delay: 430ms; }
+.login-screen .login-enter-3 { animation-delay: 510ms; }
+/* Ganti langkah (nomor -> kode OTP / akun lain): panel geser masuk dari kanan. */
+@keyframes login-step-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.login-screen .login-step-in { animation: login-step-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .login-screen .login-background { animation: none; }
+  .login-screen .login-form-gradient, .login-screen .login-enter, .login-screen .login-step-in { animation: login-fade-in 200ms ease-out both; }
+}
 .login-screen .login-submit.login-send-arrow {
   width: 44px;
   height: 44px;
@@ -3172,4 +3191,57 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
   html.dark body .home-account-card [role="progressbar"][aria-label="Saldo poin terhadap target"] {
     background: hsl(var(--muted-foreground) / 0.25) !important;
   }
+}
+
+/* Loading lama (skeleton, fallback halaman) tidak ditampilkan: layar loading Stroban (#il) yang menutupinya.
+   Elemennya tetap ada supaya SplashController tahu halaman masih memuat. */
+#root [data-loading], #root [data-page-loading] { visibility: hidden; }
+
+/* ===== Animasi detail & transaksi (reanimate bagian 3) =====
+   .after-splash: animasi ditahan selama layar loading Stroban masih menutupi, lalu jalan saat layar menutup. */
+html.splash-active .after-splash { animation-play-state: paused !important; }
+/* Halaman yang masih disembunyikan PageTransition (konten belum lengkap): animasi masuknya juga ditahan. */
+[data-page-hidden] .after-splash, [data-page-hidden] .after-splash::after { animation-play-state: paused !important; }
+
+/* A2 · tombol keranjang & angka keranjang di header */
+@keyframes cart-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
+@keyframes cart-badge-bump { 0% { transform: scale(1); } 35% { transform: scale(1.6); } 100% { transform: none; } }
+.cart-pop { animation: cart-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.cart-badge-bump { display: inline-block; animation: cart-badge-bump 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* B1 · pindah langkah booking (hanya layar HP; desktop menampilkan semua langkah sekaligus) */
+@keyframes step-in-right { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes step-in-left { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1023px) {
+  [data-step-dir="fwd"] .booking-step { animation: step-in-right 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [data-step-dir="back"] .booking-step { animation: step-in-left 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+.booking-progress-fill { transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* C1/C2 · titik langkah status booking menyala berurutan; langkah yang baru berubah "pop" */
+@keyframes status-dot-in { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
+.status-dot-in { animation: status-dot-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.status-progress-fill { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) !important; }
+
+/* D1 · invoice "tercetak": kertas turun, baris rincian berurutan */
+@keyframes invoice-print { from { opacity: 0; transform: translateY(-28px); clip-path: inset(0 0 100% 0 round 16px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 16px); } }
+@keyframes invoice-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.invoice-print { animation: invoice-print 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.invoice-row-in { animation: invoice-row-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 350ms); }
+
+/* Bagian 4 · daftar (kendaraan, voucher) muncul berurutan; isi tab loyalty geser sesuai arah tab */
+.list-item-in { animation: invoice-row-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+[data-tab-dir="fwd"] .loyalty-tab-in[data-state="active"] { animation: step-in-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+[data-tab-dir="back"] .loyalty-tab-in[data-state="active"] { animation: step-in-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Bagian 5 · foto cabang zoom pelan; strip merah promo disapu kilau sekali */
+html.splash-active .after-splash::after { animation-play-state: paused !important; }
+@keyframes branch-img-in { from { transform: scale(1.08); } to { transform: none; } }
+.branch-img-in { animation: branch-img-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes promo-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.promo-shine::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent); pointer-events: none; animation: promo-shine 900ms ease-in-out both; animation-delay: calc(var(--i, 0) * 70ms + 380ms); }
+@media print { .invoice-print, .invoice-row-in { animation: none !important; clip-path: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .cart-pop, .cart-badge-bump, .booking-step, .status-dot-in, .invoice-print, .invoice-row-in, .list-item-in, .loyalty-tab-in, .branch-img-in { animation: login-fade-in 200ms ease-out both !important; clip-path: none !important; }
+  .booking-progress-fill, .status-progress-fill { transition: none !important; }
+  .promo-shine::after { animation: none !important; opacity: 0; }
 }

@@ -5,6 +5,8 @@ import { Star, Gift, TrendingUp, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { useSplashDone } from "@/components/SplashController";
+import { useCountUp } from "@/hooks/useCountUp";
 import { format, startOfMonth, endOfMonth } from "date-fns";
 
 interface LoyaltyData {
@@ -28,6 +30,9 @@ const LoyaltyPoints = () => {
   const nextRewardAt = 1000;
   const progressPercentage = Math.min((loyaltyData.totalPoints / nextRewardAt) * 100, 100);
   const availableRewards = Math.floor(loyaltyData.totalPoints / nextRewardAt);
+  // Poin menghitung naik & bar terisi setelah data siap dan layar loading hilang.
+  const animateNow = useSplashDone() && !loading;
+  const pointsShown = useCountUp(loyaltyData.totalPoints, animateNow, 700);
 
   useEffect(() => {
     // Fetch editable "how to earn" content (public-readable for this key)
@@ -133,7 +138,7 @@ const LoyaltyPoints = () => {
             )}
           </div>
           <div className="text-right">
-            <p className="text-3xl font-bold text-primary">{loyaltyData.totalPoints}</p>
+            <p className="text-3xl font-bold text-primary tabular-nums" aria-label={String(loyaltyData.totalPoints)}>{pointsShown}</p>
             <p className="text-xs text-muted-foreground">{t.common.points}</p>
           </div>
         </div>
@@ -149,7 +154,7 @@ const LoyaltyPoints = () => {
                 : `${nextRewardAt - (loyaltyData.totalPoints % nextRewardAt)} ${t.loyalty.pointsToGo}`}
             </span>
           </div>
-          <Progress value={progressPercentage} className="h-3" />
+          <Progress value={animateNow ? progressPercentage : 0} className="h-3" indicatorClassName="status-progress-fill" />
         </div>
 
         <div className="grid grid-cols-2 gap-4">

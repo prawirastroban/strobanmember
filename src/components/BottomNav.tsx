@@ -1,9 +1,14 @@
+import { startTransition } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Home, User, ClipboardList, LayoutGrid, MapPin, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoginDialog } from "@/contexts/LoginDialogContext";
+import { MotionConfig, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+/** Pegas ringan untuk kapsul aktif & lebar tab (±0,3 detik). */
+const dockSpring = { type: "spring", stiffness: 520, damping: 42, mass: 0.8 } as const;
 
 const BottomNav = () => {
   const navigate = useNavigate();
@@ -23,7 +28,8 @@ const BottomNav = () => {
     if (location.pathname === path) {
       scrollToTop();
     } else {
-      navigate(path);
+      // Render halaman baru tanpa memblok animasi kapsul di menu bawah.
+      startTransition(() => navigate(path));
       // ensure new page starts at top
       requestAnimationFrame(scrollToTop);
     }
@@ -87,6 +93,7 @@ const BottomNav = () => {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <nav
       aria-label="Navigasi utama"
       className="light fixed left-3 right-3 z-50 flex items-center gap-2 md:hidden"
@@ -105,12 +112,27 @@ const BottomNav = () => {
             className={cn(
               "relative h-[50px] min-w-[44px] flex-1 gap-1 rounded-full bg-transparent px-0 text-foreground transition-colors duration-200 motion-reduce:transform-none",
               tab.active
-                ? "flex-[2.1] bg-foreground/10 px-2 hover:bg-foreground/10"
+                ? "flex-[2.1] px-2 hover:bg-transparent"
                 : "hover:bg-muted/50"
             )}
           >
-            <tab.icon className="!h-[22px] !w-[22px] shrink-0" strokeWidth={2} fill={tab.active && tab.path === "/" ? "currentColor" : "none"} />
-            {tab.active && <span className="min-w-0 truncate text-small font-semibold">{tab.label}</span>}
+            {tab.active && (
+              <motion.span layoutId="dock-active" transition={dockSpring} aria-hidden="true" className="absolute inset-0 rounded-full bg-foreground/10" />
+            )}
+            <motion.span layout="position" transition={dockSpring} className="relative flex shrink-0">
+              <tab.icon className="!h-[22px] !w-[22px] shrink-0" strokeWidth={2} fill={tab.active && tab.path === "/" ? "currentColor" : "none"} />
+            </motion.span>
+            {tab.active && (
+              <motion.span
+                layout="position"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ ...dockSpring, opacity: { duration: 0.2, delay: 0.08 } }}
+                className="relative min-w-0 truncate text-small font-semibold"
+              >
+                {tab.label}
+              </motion.span>
+            )}
           </Button>
         ))}
       </div>
@@ -125,6 +147,7 @@ const BottomNav = () => {
         <Plus className="!h-[30px] !w-[30px]" strokeWidth={1.8} />
       </Button>
     </nav>
+    </MotionConfig>
   );
 };
 
