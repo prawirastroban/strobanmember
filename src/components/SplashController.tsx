@@ -11,6 +11,11 @@ const CLOSE_MS = 450;
 const APP_CAP_MS = 8000;
 const ROUTE_CAP_MS = 6000;
 /**
+ * Pindah halaman: layar Stroban baru muncul kalau halaman masih memuat lebih lama dari ini.
+ * Halaman yang cepat tidak ditutupi, jadi animasi masuk halamannya kelihatan.
+ */
+const ROUTE_SPLASH_DELAY_MS = 600;
+/**
  * Setelah pindah halaman, berapa lama dicek apakah halaman baru menampilkan loading.
  * Cukup panjang karena halaman lazy baru tampil setelah file-nya selesai diunduh (startTransition).
  */
@@ -67,12 +72,12 @@ export function hideSplash() {
   const wait = Math.max(0, OPEN_MS - (performance.now() - start));
   window.setTimeout(() => {
     loader.classList.add("il-close");
-    // Animasi masuk halaman (yang ditahan) mulai bersamaan dengan layar menutup ke tengah.
-    document.documentElement.classList.remove("splash-active");
     window.setTimeout(() => {
       try {
         loader.remove();
       } catch (e) {}
+      // Animasi masuk halaman (yang ditahan) baru jalan setelah layar benar-benar hilang, supaya kelihatan utuh.
+      document.documentElement.classList.remove("splash-active");
     }, CLOSE_MS + 30);
   }, wait);
 }
@@ -98,6 +103,7 @@ export function SplashController() {
     firstPath.current = "";
     let stopWait: (() => void) | null = null;
     const started = Date.now();
+    let loadingSince = 0;
     let timer = 0;
     const watch = () => {
       const open = document.getElementById("il");
@@ -107,11 +113,16 @@ export function SplashController() {
         return;
       }
       if (!open && isContentLoading()) {
-        showSplash();
-        stopWait = waitForContent(hideSplash, ROUTE_CAP_MS);
-        return;
+        if (loadingSince === 0) loadingSince = Date.now();
+        if (Date.now() - loadingSince >= ROUTE_SPLASH_DELAY_MS) {
+          showSplash();
+          stopWait = waitForContent(hideSplash, ROUTE_CAP_MS);
+          return;
+        }
+      } else {
+        loadingSince = 0;
       }
-      if (Date.now() - started < ROUTE_WATCH_MS) timer = window.setTimeout(watch, 40);
+      if (Date.now() - started < ROUTE_WATCH_MS || loadingSince !== 0) timer = window.setTimeout(watch, 40);
     };
     timer = window.setTimeout(watch, 0);
     return () => {
