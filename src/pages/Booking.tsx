@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import {
@@ -463,7 +464,10 @@ const Booking = () => {
     [vehicles, selectedVehicleId]
   );
 
+  // B1: arah animasi pindah langkah (maju masuk dari kanan, mundur dari kiri).
+  const [stepDir, setStepDir] = useState<"fwd" | "back" | null>(null);
   const moveToStep = (nextStep: 1 | 2 | 3) => {
+    setStepDir(nextStep > step ? "fwd" : "back");
     setStep(nextStep);
     if (nextStep === 2) setOpenSchedule(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -646,6 +650,7 @@ const Booking = () => {
       )}
 
       <main
+        data-step-dir={stepDir ?? undefined}
         className={cn(
           "container mx-auto px-5 py-4 md:py-6 grid grid-cols-1 gap-2 transition-all",
           openServices ? "lg:grid-cols-3 lg:gap-6" : "lg:grid-cols-1 lg:max-w-2xl"
@@ -679,7 +684,7 @@ const Booking = () => {
             aria-valuenow={step}
           >
             <span
-              className="block h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
+              className="booking-progress-fill block h-full rounded-full bg-primary"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
@@ -690,7 +695,7 @@ const Booking = () => {
           </div>
         </div>
         {/* ───────── Left: Services ───────── */}
-        <section className={cn(openServices ? "space-y-3 lg:col-span-2" : "", step !== 1 && "hidden lg:block")}>
+        <section className={cn("booking-step", openServices ? "space-y-3 lg:col-span-2" : "", step !== 1 && "hidden lg:block")}>
           {openServices && (
           <div className="rounded-2xl border border-border/70 bg-card p-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
             {selectedServiceIds.length > 0 && !showFullCatalog ? (
@@ -701,12 +706,21 @@ const Booking = () => {
                     {selectedServiceIds.length} layanan
                   </span>
                 </div>
-                <div className="space-y-2">
+                <div className="-mb-2">
+                  <AnimatePresence initial={false}>
                   {selectedServices.map((s, idx) => (
-                    <div
+                    <motion.div
                       key={s.id}
+                      layout="position"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                    <div
                       data-service-id={s.id}
-                      className="relative flex items-center gap-3 rounded-xl border border-[#E5E7EB] dark:border-border/70 bg-white dark:bg-muted/30 p-3"
+                      className="relative mb-2 flex items-center gap-3 rounded-xl border border-[#E5E7EB] dark:border-border/70 bg-white dark:bg-muted/30 p-3"
                     >
                       <div className="h-9 w-9 rounded-xl bg-[#1A1D23] text-white flex items-center justify-center shrink-0">
                         <span className="text-small font-bold">{idx + 1}</span>
@@ -734,7 +748,9 @@ const Booking = () => {
                         <X className="h-4 w-4" />
                       </button>
                     </div>
+                    </motion.div>
                   ))}
+                  </AnimatePresence>
                 </div>
                 <button
                   type="button"
@@ -962,7 +978,7 @@ const Booking = () => {
           </div>
 
           {/* Schedule */}
-          <div className={cn("space-y-3", step !== 2 && "hidden lg:block")}>
+          <div className={cn("booking-step space-y-3", step !== 2 && "hidden lg:block")}>
           {/* Lokasi Servis + pemilihan cabang */}
           <PickupLocationSection
             value={pickup}
@@ -1092,7 +1108,7 @@ const Booking = () => {
 
           </div>
 
-          <div className={cn("space-y-3", step !== 3 && "hidden lg:block")}>
+          <div className={cn("booking-step space-y-3", step !== 3 && "hidden lg:block")}>
           <div className="rounded-[24px] bg-white dark:bg-card p-4 shadow-[0_2px_8px_rgba(26,29,35,0.06)] lg:hidden">
             <h3 className="text-title font-bold text-[#1A1D23] dark:text-foreground">Ringkasan booking</h3>
             <dl className="mt-3 space-y-2 text-body">

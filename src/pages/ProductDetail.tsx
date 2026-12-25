@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -28,6 +28,8 @@ import { PageLoader } from "@/components/ui/PageLoader";
 import { type MediaItem } from "@/components/catalog/ServiceMediaSlideshow";
 import { Button } from "@/components/ui/button";
 import { catalogProductId, catalogProductPath } from "@/lib/catalogProductUrl";
+import { playHero, takeHero } from "@/lib/heroFlip";
+import { useSplashDone } from "@/components/SplashController";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { shareProduct } from "@/lib/share";
 import CatalogReviews from "@/components/catalog/CatalogReviews";
@@ -204,6 +206,16 @@ const ProductDetail = () => {
     if (query.data && path !== `/katalog/${slug}`) navigate(path, { replace: true });
   }, [query.data, path, slug, navigate]);
 
+  // A1: gambar kartu katalog yang diklik mengembang jadi gambar utama (setelah layar loading mulai menutup).
+  const heroRef = useRef<HTMLDivElement>(null);
+  const splashDone = useSplashDone();
+  const hasProduct = Boolean(service || tire);
+  useEffect(() => {
+    if (!splashDone || !hasProduct || !heroRef.current) return;
+    const from = takeHero(path);
+    if (from) playHero(heroRef.current, from);
+  }, [splashDone, hasProduct, path]);
+
   const add = () => {
     if (!service) return;
     cart.addItem({
@@ -302,7 +314,7 @@ const ProductDetail = () => {
         ) : (
           <article className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-6 lg:pt-8">
             <section aria-label={`Foto ${name}`}>
-              <div className="relative overflow-hidden rounded-b-[28px] border-0 bg-transparent shadow-none lg:rounded-[32px]">
+              <div ref={heroRef} className="relative overflow-hidden rounded-b-[28px] border-0 bg-transparent shadow-none lg:rounded-[32px]">
                 {selectedMedia ? (
                   selectedMedia.type === "video" ? (
                     <video
@@ -502,7 +514,7 @@ const ProductDetail = () => {
                   aria-label={cart.has(service.id) ? "Lihat keranjang" : "Tambah ke keranjang"}
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground"
                 >
-                  {cart.has(service.id) ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
+                  {cart.has(service.id) ? <Check key="in-cart" className="cart-pop h-5 w-5" /> : <ShoppingCart key="add" className="h-5 w-5" />}
                 </Button>
                 <Button variant="default"
                   type="button"

@@ -9,6 +9,7 @@ import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { useSplashDone } from "@/components/SplashController";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -93,6 +94,8 @@ const BookingStatus = () => {
   const [newTime, setNewTime] = useState("");
 
   const navigatedRef = useRef(false);
+  // C1: garis progres mulai dari 0 dan terisi setelah layar loading mulai menutup.
+  const splashDone = useSplashDone();
 
   useEffect(() => {
     if (!bookingId) return;
@@ -305,7 +308,7 @@ const BookingStatus = () => {
           {/* Hero status */}
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl animate-pulse" />
+              <div data-decor="" className="absolute inset-0 rounded-full bg-primary/20 blur-2xl animate-pulse" />
               <div className="relative h-20 w-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30">
                 <Clock className="h-10 w-10 text-primary" />
               </div>
@@ -357,7 +360,7 @@ const BookingStatus = () => {
 
           {/* Progress bar */}
           <div className="space-y-3">
-            <Progress value={progressPct} className="h-2" />
+            <Progress value={splashDone ? progressPct : 0} className="h-2" indicatorClassName="status-progress-fill" />
             <div className="grid grid-cols-5 gap-1">
               {PROGRESS_STEPS.map((step, idx) => {
                 const Icon = step.icon;
@@ -365,6 +368,13 @@ const BookingStatus = () => {
                 const active = idx === stepIdx && booking.status !== "cancelled";
                 return (
                   <div key={step.key} className="flex flex-col items-center text-center gap-1">
+                    {/* C1/C2: titik menyala berurutan; kalau status berubah realtime, titik yang berubah "pop" lagi (key berubah). */}
+                    <div
+                      key={`${step.key}-${active ? "a" : done ? "d" : "p"}`}
+                      data-decor=""
+                      className="status-dot-in after-splash"
+                      style={{ "--i": idx } as React.CSSProperties}
+                    >
                     <div
                       className={`h-8 w-8 rounded-full flex items-center justify-center border transition-all ${
                         active
@@ -375,6 +385,7 @@ const BookingStatus = () => {
                       }`}
                     >
                       <Icon className="h-4 w-4" />
+                    </div>
                     </div>
                     <span
                       className={`text-caption sm:text-xs leading-tight whitespace-nowrap ${

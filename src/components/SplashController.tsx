@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { isContentLoading, waitForContent } from "@/lib/contentReady";
@@ -29,7 +29,31 @@ export function showSplash() {
   art.className = "il-art";
   loader.appendChild(art);
   (window as SplashWindow).__ilStart = performance.now();
+  document.documentElement.classList.add("splash-active");
   document.body.appendChild(loader);
+}
+
+/** true selama layar loading Stroban masih menutupi (animasi halaman ditahan sampai layar mulai menutup). */
+function splashActive() {
+  return document.documentElement.classList.contains("splash-active");
+}
+
+/** Jadi true saat layar loading Stroban mulai menutup (atau langsung, kalau tidak ada layar). */
+export function useSplashDone(): boolean {
+  const [done, setDone] = useState(() => typeof document === "undefined" || !splashActive());
+  useEffect(() => {
+    if (done) return;
+    if (!splashActive()) {
+      setDone(true);
+      return;
+    }
+    const obs = new MutationObserver(() => {
+      if (!splashActive()) setDone(true);
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, [done]);
+  return done;
 }
 
 /** Tutup layar loading Stroban (kembali ke tengah), setelah animasi buka selesai. */
@@ -43,6 +67,8 @@ export function hideSplash() {
   const wait = Math.max(0, OPEN_MS - (performance.now() - start));
   window.setTimeout(() => {
     loader.classList.add("il-close");
+    // Animasi masuk halaman (yang ditahan) mulai bersamaan dengan layar menutup ke tengah.
+    document.documentElement.classList.remove("splash-active");
     window.setTimeout(() => {
       try {
         loader.remove();

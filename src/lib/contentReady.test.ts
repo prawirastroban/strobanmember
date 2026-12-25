@@ -32,6 +32,21 @@ describe("isContentLoading", () => {
   });
 });
 
+describe("dekorasi berkedip", () => {
+  it("cahaya blur, ikon berkedip dan [data-decor] tidak menahan layar loading", () => {
+    const root = document.createElement("div");
+    root.appendChild(box(Object.assign(document.createElement("div"), { className: "blur-2xl animate-pulse" })));
+    const dot = box(Object.assign(document.createElement("div"), { className: "animate-pulse" }), 32, 32);
+    dot.appendChild(document.createElement("svg"));
+    root.appendChild(dot);
+    const wrap = document.createElement("div");
+    wrap.setAttribute("data-decor", "");
+    wrap.appendChild(box(Object.assign(document.createElement("div"), { className: "animate-pulse" })));
+    root.appendChild(wrap);
+    expect(isContentLoading(root)).toBe(false);
+  });
+});
+
 describe("waitForContent", () => {
   it("berhenti di batas aman walau tetap memuat", () => {
     vi.useFakeTimers();

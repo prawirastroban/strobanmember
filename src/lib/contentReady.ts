@@ -18,7 +18,11 @@ export function isContentLoading(root: ParentNode | null = document.getElementBy
   if (document.fonts && document.fonts.status !== "loaded") return true;
   for (const el of root.querySelectorAll(PULSE)) {
     if (el.closest(IGNORE)) continue;
-    if (el.hasAttribute("data-page-loading") || onScreen(el, 24, 10)) return true; // titik kecil dekoratif dilewati
+    if (el.hasAttribute("data-page-loading")) return true;
+    // .animate-pulse mentah dihitung hanya kalau berupa kotak kosong (skeleton), bukan ikon/cahaya dekorasi.
+    const decor = el.closest("[data-decor]") || /\bblur/.test(String((el as HTMLElement).className)) ||
+      (!el.hasAttribute("data-loading") && (el.childElementCount > 0 || (el.textContent ?? "").trim() !== ""));
+    if (!decor && onScreen(el, 24, 10)) return true; // titik kecil dekoratif dilewati
   }
   for (const el of root.querySelectorAll(SPIN)) {
     if (!el.closest(IGNORE) && onScreen(el, 1, 1)) return true;

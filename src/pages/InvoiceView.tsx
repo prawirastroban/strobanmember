@@ -9,6 +9,8 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Printer, FileText, CheckCircle2, Clock, XCircle } from "lucide-react";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { format } from "date-fns";
+import { useSplashDone } from "@/components/SplashController";
+import { useCountUp } from "@/hooks/useCountUp";
 
 interface InvoiceData {
   id: string;
@@ -68,6 +70,9 @@ const InvoiceView = () => {
   const [invoice, setInvoice] = useState<InvoiceData | null>(null);
   const [booking, setBooking] = useState<BookingData | null>(null);
   const [loading, setLoading] = useState(true);
+  // D1: total "menghitung naik" setelah layar loading mulai menutup.
+  const splashDone = useSplashDone();
+  const totalShown = useCountUp(Number(invoice?.amount ?? 0), splashDone && Boolean(invoice));
 
   useEffect(() => {
     if (!bookingId || !user) return;
@@ -119,7 +124,7 @@ const InvoiceView = () => {
         </div>
 
         {/* Invoice Card */}
-        <Card className="bg-card/60 backdrop-blur-xl border-border/50 rounded-2xl overflow-hidden print:shadow-none print:border print:bg-white">
+        <Card className="invoice-print after-splash bg-card/60 backdrop-blur-xl border-border/50 rounded-2xl overflow-hidden print:shadow-none print:border print:bg-white">
           <CardContent className="p-6 sm:p-8">
             {/* Invoice Header */}
             <div className="flex items-start justify-between mb-6">
@@ -182,7 +187,8 @@ const InvoiceView = () => {
                   return (
                     <div
                       key={i}
-                      className={`flex items-center justify-between py-2 px-3 rounded-lg ${
+                      style={{ "--i": i } as React.CSSProperties}
+                      className={`invoice-row-in after-splash flex items-center justify-between py-2 px-3 rounded-lg ${
                         isDiscount
                           ? "bg-emerald-500/10 border border-emerald-500/20"
                           : "bg-muted/20"
@@ -241,7 +247,7 @@ const InvoiceView = () => {
                       </p>
                       <div className="border-t border-border/60 mt-1 pt-1">
                         <p className="text-xs text-muted-foreground">Total Harga</p>
-                        <p className="text-2xl font-bold text-primary">{formatIDR(Number(invoice.amount))}</p>
+                        <p className="text-2xl font-bold text-primary tabular-nums" aria-label={formatIDR(Number(invoice.amount))}>{formatIDR(totalShown)}</p>
                       </div>
                     </>
                   );
