@@ -1,21 +1,32 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { motion } from "framer-motion";
+import { tabDirection } from "@/lib/tabOrder";
+
+/** Path halaman sebelumnya; diperbarui setelah halaman baru tampil. */
+let lastPath: string | null = null;
 
 /**
  * Page transition between client-side routes.
  *
- * Forward navigation: slide in from +16px (right).
- * Back/POP navigation: slide in from -16px (left).
- * Exit: fade out to opacity 0.
- * respects prefers-reduced-motion (fade only, 120ms).
+ * Antar tab menu bawah: masuk dari kanan kalau tab tujuan ada di kanan, dari kiri kalau di kiri.
+ * Halaman lain: maju dari kanan (+16px), kembali/POP dari kiri (-16px).
+ * Exit: fade out. Respects prefers-reduced-motion (fade only, 120ms).
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navType = useNavigationType();
   const [reduced, setReduced] = useState(false);
-  const [isBack, setIsBack] = useState(false);
-  const prevPath = useRef<string | null>(null);
+  // Arah dihitung sekali saat halaman ini dipasang (bukan di effect), supaya animasi pertama sudah benar.
+  const [direction] = useState(() => {
+    const tab = tabDirection(lastPath, location.pathname);
+    if (tab !== 0) return tab * 16;
+    return navType === "POP" ? -16 : 16;
+  });
+
+  useEffect(() => {
+    lastPath = location.pathname;
+  }, [location.pathname]);
 
   useEffect(() => {
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,15 +35,6 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     mql.addEventListener("change", handler);
     return () => mql.removeEventListener("change", handler);
   }, []);
-
-  // Detect back (POP) vs forward navigation by comparing current path with previous.
-  useEffect(() => {
-    const isPop = navType === "POP";
-    setIsBack(isPop);
-    prevPath.current = location.pathname;
-  }, [location, navType]);
-
-  const direction = isBack ? -16 : 16;
 
   if (reduced) {
     return (

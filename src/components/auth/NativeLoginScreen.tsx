@@ -124,7 +124,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       <div className="login-form-content relative flex flex-col px-5">
         {step === "phone" && (
           <form onSubmit={sendCode} className="flex flex-col">
-            <label className="login-agree mb-3 flex items-start gap-2 px-1 text-body leading-[1.5]">
+            <label className="login-agree login-enter login-enter-1 mb-3 flex items-start gap-2 px-1 text-body leading-[1.5]">
               <input
                 type="checkbox"
                 checked={agree}
@@ -139,7 +139,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
                 Stroban.
               </span>
             </label>
-            <div className="login-phone-row">
+            <div className="login-phone-row login-enter login-enter-2">
             <label className="login-phone field-wrap flex h-[50px] min-w-0 flex-1 items-center gap-2 rounded-full px-4">
               <MessageCircle className="h-5 w-5 text-[color:var(--login-muted)]" aria-hidden="true" />
               <span className="text-body-lg font-semibold">+62</span>
@@ -160,7 +160,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" strokeWidth={2.4} />}
             </Button>
             </div>
-            <div className="mt-5 flex flex-col gap-3">
+            <div className="login-enter login-enter-3 mt-5 flex flex-col gap-3">
               <div className="flex items-center gap-3 text-body font-medium text-[color:var(--login-muted)]">
                 <span className="h-px flex-1 bg-[var(--login-border)]" />atau masuk dengan<span className="h-px flex-1 bg-[var(--login-border)]" />
               </div>
@@ -170,7 +170,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "code" && (
-          <form onSubmit={verify} className="login-panel flex flex-col gap-3 rounded-lg p-4">
+          <form onSubmit={verify} className="login-panel login-step-in flex flex-col gap-3 rounded-lg p-4">
             <div>
               <p className={title}>Masukkan kode</p>
               <p className="mt-1 text-body leading-snug text-[color:var(--login-muted)]">Kode 6 angka dikirim ke WhatsApp <b className="font-semibold text-[color:var(--login-ink)]">{masked}</b>.</p>
@@ -221,7 +221,7 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
         )}
 
         {step === "other" && (
-          <div className="login-panel flex flex-col gap-3 rounded-lg p-4" role="status">
+          <div className="login-panel login-step-in flex flex-col gap-3 rounded-lg p-4" role="status">
             <p className={title}>Akun Anda sudah ada</p>
             <p className="text-body leading-relaxed text-[color:var(--login-muted)]">
               Nomor ini terhubung ke akun {maskedEmail ? <b className="font-semibold text-[color:var(--login-ink)]">{maskedEmail}</b> : "lain"}.

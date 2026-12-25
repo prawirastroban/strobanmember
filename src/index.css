@@ -3110,6 +3110,25 @@ html:has(.login-screen) #root { background: var(--login-paper) !important; min-h
 }
 .login-form-content > form, .login-form-content > [role="status"] { flex-shrink: 0; }
 .login-phone-row { display: flex; align-items: center; gap: 12px; }
+
+/* Login masuk (reanimate C): foto zoom pelan, panel bawah naik, isi muncul berurutan. Total ±1 detik. */
+@keyframes login-photo-in { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes login-panel-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateZ(0); } }
+@keyframes login-item-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes login-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.login-screen .login-background { transform-origin: 50% 0; animation: login-photo-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.login-screen .login-form-gradient { animation: login-panel-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+.login-screen .login-enter { animation: login-item-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.login-screen .login-enter-1 { animation-delay: 350ms; }
+.login-screen .login-enter-2 { animation-delay: 430ms; }
+.login-screen .login-enter-3 { animation-delay: 510ms; }
+/* Ganti langkah (nomor -> kode OTP / akun lain): panel geser masuk dari kanan. */
+@keyframes login-step-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.login-screen .login-step-in { animation: login-step-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .login-screen .login-background { animation: none; }
+  .login-screen .login-form-gradient, .login-screen .login-enter, .login-screen .login-step-in { animation: login-fade-in 200ms ease-out both; }
+}
 .login-screen .login-submit.login-send-arrow {
   width: 44px;
   height: 44px;
