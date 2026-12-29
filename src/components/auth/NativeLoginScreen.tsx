@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import { callPhoneOtp, toPhone62 } from "@/lib/phoneOtp";
 import heroMasuk from "@/assets/hero-masuk.webp";
 import LegalSheet, { type LegalSheetSlug } from "./LegalSheet";
@@ -100,14 +101,17 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       toast({ variant: "destructive", title: "Verifikasi gagal", description: res.error || "Tidak dapat membuat sesi." });
       return;
     }
-    if (!res.token_hash) {
+    // Server versi lama belum kirim token_hash; token di action_link adalah hash yang sama.
+    let tokenHash = res.token_hash;
+    try { tokenHash ||= new URL(res.action_link).searchParams.get("token") || undefined; } catch { /* link tidak valid */ }
+    if (!tokenHash) {
       setLoading(false);
       toast({ variant: "destructive", title: "Verifikasi gagal", description: "Tidak ada token sesi untuk aplikasi. Coba masuk ulang." });
       return;
     }
     setLoading(true);
     const { error: otpError } = await supabase.auth.verifyOtp({
-      token_hash: res.token_hash,
+      token_hash: tokenHash,
       type: "magiclink",
     });
     if (otpError) {
