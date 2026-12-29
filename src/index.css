@@ -3249,4 +3249,12 @@ html.splash-active .after-splash::after { animation-play-state: paused !importan
 /* App Android: blur kaca sangat berat di WebView HP → matikan (latar tetap pakai warna kartu). */
 html.native-android *, html.native-android *::before, html.native-android *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Latar padat di belakang tombol navigasi Android supaya isi halaman tidak tembus di bawah dock. */
-html.native-android body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: hsl(var(--background)); z-index: 49; pointer-events: none; }
+html.native-android body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); background: hsl(var(--background)); z-index: 49; pointer-events: none; }
+
+/* Dock di atas tombol sistem Android (Capacitor mengisi --safe-area-inset-bottom), beri jarak 10px. */
+html.native-android nav[aria-label="Navigasi utama"] { bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px) !important; }
+html.native-android .pb-safe-nav { padding-bottom: calc(var(--bottom-nav-height) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 1.5rem); }
+/* Cahaya dekoratif ber-blur besar mahal di-render saat scroll; sembunyikan di app Android. */
+html.native-android .absolute.rounded-full:is(.blur-xl, .blur-2xl, .blur-3xl) { display: none !important; }
+/* Animasi clip-path (invoice) diganti fade di Android supaya tidak tersendat. */
+html.native-android .invoice-print { clip-path: none !important; animation: login-fade-in 260ms ease-out both !important; }
