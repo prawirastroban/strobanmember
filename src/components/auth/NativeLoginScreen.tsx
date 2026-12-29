@@ -100,19 +100,23 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       toast({ variant: "destructive", title: "Verifikasi gagal", description: res.error || "Tidak dapat membuat sesi." });
       return;
     }
-    try {
-      const url = new URL(res.action_link);
-      const access_token = url.searchParams.get("access_token");
-      const refresh_token = url.searchParams.get("refresh_token");
-      if (access_token) {
-        await supabase.auth.setSession({ access_token, refresh_token });
-        window.location.href = "/";
-        return;
-      }
-    } catch {
-      // fallback
+    if (!res.token_hash) {
+      setLoading(false);
+      toast({ variant: "destructive", title: "Verifikasi gagal", description: "Tidak ada token sesi untuk aplikasi. Coba masuk ulang." });
+      return;
     }
-    window.location.href = res.action_link;
+    setLoading(true);
+    const { error: otpError } = await supabase.auth.verifyOtp({
+      token_hash: res.token_hash,
+      type: "magiclink",
+    });
+    if (otpError) {
+      setLoading(false);
+      toast({ variant: "destructive", title: "Verifikasi gagal", description: otpError.message || "Tidak dapat membuat sesi." });
+      return;
+    }
+    setLoading(false);
+    window.location.href = "/";
   };
 
   const otherLogins = (

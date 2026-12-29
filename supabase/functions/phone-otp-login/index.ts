@@ -300,7 +300,11 @@ Deno.serve(async (req) => {
         return json({ error: linkErr?.message || "Gagal membuat sesi" }, 500);
       }
 
-      return json({ ok: true, action_link: linkData.properties.action_link });
+      return json({
+        ok: true,
+        action_link: linkData.properties.action_link,
+        token_hash: linkData.properties.hashed_token,
+      });
     }
 
     // -------- LINK: verifikasi nomor untuk user yang sudah login (mis. Google) --------

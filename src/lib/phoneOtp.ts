@@ -7,6 +7,7 @@ export type PhoneOtpResult = {
   masked?: string;
   masked_email?: string;
   action_link?: string;
+  token_hash?: string;
   phone?: string;
 };
 
