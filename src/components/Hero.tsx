@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { MessageCircle, Phone, Wrench, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import heroImage from "@/assets/hero-bengkel.jpg";
+import heroImage from "@/assets/hero-bengkel.webp";
 import { buildWhatsAppUrl, handleWhatsAppNavigation } from "@/lib/whatsapp";
 
 const WHATSAPP_NUMBER = "628973700800";

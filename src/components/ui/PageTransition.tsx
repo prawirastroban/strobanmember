@@ -63,8 +63,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       // transform sebagai string = dijalankan GPU (WAAPI); `x` dijalankan JS per frame dan tersendat saat halaman baru dirender.
+      // transitionEnd wajib: transform yang tertinggal membuat elemen `fixed` di halaman (layar login, dock) ikut ukuran wrapper → layar putih.
       initial={{ opacity: 0, transform: `translateX(${direction}px)` }}
-      animate={show ? { opacity: 1, transform: "translateX(0px)" } : { opacity: 0, transform: `translateX(${direction}px)` }}
+      animate={show ? { opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } } : { opacity: 0, transform: `translateX(${direction}px)` }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
       data-page-hidden={show ? undefined : ""}
