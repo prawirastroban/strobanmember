@@ -1,3 +1,5 @@
+import { isNative } from "@/lib/platform";
+
 // Guarded service-worker registration for app-shell PWA.
 // Refuses to register in dev, iframes, and Lovable preview hostnames.
 // Auto-updates installed app: when a new SW takes control, reload once.
@@ -21,6 +23,8 @@ function shouldRefuse(): boolean {
   if (typeof window === "undefined") return true;
   if (!("serviceWorker" in navigator)) return true;
   if (!import.meta.env.PROD) return true;
+  // App native sudah membawa semua file di APK; service worker cuma menambah beban & reload otomatis.
+  if (isNative()) return true;
   try {
     if (window.self !== window.top) return true;
   } catch {
