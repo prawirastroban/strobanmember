@@ -3245,3 +3245,8 @@ html.splash-active .after-splash::after { animation-play-state: paused !importan
   .booking-progress-fill, .status-progress-fill { transition: none !important; }
   .promo-shine::after { animation: none !important; opacity: 0; }
 }
+
+/* App Android: blur kaca sangat berat di WebView HP → matikan (latar tetap pakai warna kartu). */
+html.native-android *, html.native-android *::before, html.native-android *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* Latar padat di belakang tombol navigasi Android supaya isi halaman tidak tembus di bawah dock. */
+html.native-android body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: hsl(var(--background)); z-index: 49; pointer-events: none; }
