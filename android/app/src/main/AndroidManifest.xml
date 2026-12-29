@@ -22,6 +22,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Login Google: balik ke app dari halaman jembatan (App Link + intent:// AuthCallback) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.bengkelstroban.com" android:path="/auth/native-callback" />
+            </intent-filter>
+
+            <!-- Cadangan skema khusus: com.bengkelstroban.app://auth/native-callback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.bengkelstroban.app" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <provider
