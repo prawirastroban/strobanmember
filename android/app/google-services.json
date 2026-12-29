@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "447666256502",
+    "project_id": "bengkel-stroban",
+    "storage_bucket": "bengkel-stroban.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:447666256502:android:980e16712bb223309cbd57",
+        "android_client_info": {
+          "package_name": "com.bengkelstroban.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "447666256502-064t7mb4nbjh3c149rdip9969nunfpd9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bengkelstroban.app",
+            "certificate_hash": "306987ce44e25774d0813e4d7e2b7ef758a22d67"
+          }
+        },
+        {
+          "client_id": "447666256502-8781a98r0e3pnoo89kepvmr4t4vki1rs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3iW7WakLmvEOseAJ3P6vGlftPVfr0Br8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "447666256502-8781a98r0e3pnoo89kepvmr4t4vki1rs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

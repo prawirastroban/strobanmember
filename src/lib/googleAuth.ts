@@ -1,5 +1,6 @@
 import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
+import { Browser } from "@capacitor/browser";
 import { isNative } from "@/lib/platform";
 import { saveIntendedRoute } from "@/lib/lastRoute";
 
@@ -23,14 +24,20 @@ export async function signInWithGoogle(opts?: { redirectPath?: string | null }):
   saveIntendedRoute(opts?.redirectPath ?? null);
 
   if (isNative()) {
-    const { error } = await supabase.auth.signInWithOAuth({
+    // Buka Google di Custom Tab (lembar di atas app), bukan pindah ke Chrome; NativeAuthBridge menutupnya.
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: NATIVE_AUTH_CALLBACK_URL,
         queryParams: { native: "1" },
+        skipBrowserRedirect: true,
       },
     });
-    return error ? { redirected: false, error: error as Error } : { redirected: true };
+    if (error || !data?.url) {
+      return { redirected: false, error: (error ?? new Error("Gagal membuka login Google")) as Error };
+    }
+    await Browser.open({ url: data.url });
+    return { redirected: true };
   }
 
   // Paksa pakai Supabase Auth langsung di semua environment pengembangan/lokal.
