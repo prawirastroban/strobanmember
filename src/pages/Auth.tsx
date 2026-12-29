@@ -230,7 +230,8 @@ const Auth = () => {
       return;
     }
     toast({ title: "Berhasil!", description: "Mengarahkan ke akun Anda..." });
-    window.location.href = link;
+    // Biarkan Supabase listener otomatis menangani sesi.
+    // Navigasi akan dipicu oleh useEffect di baris 272.
   };
 
   // Surface OAuth callback errors (e.g. duplicate_ip) as a toast.

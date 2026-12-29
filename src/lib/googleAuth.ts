@@ -30,10 +30,7 @@ export async function signInWithGoogle(opts?: { redirectPath?: string | null }):
         queryParams: { native: "1" },
       },
     });
-    if (error) {
-      return { redirected: false, error: error as Error };
-    }
-    return { redirected: true };
+    return error ? { redirected: false, error: error as Error } : { redirected: true };
   }
 
   // Paksa pakai Supabase Auth langsung di semua environment pengembangan/lokal.
