@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 package-lock.json
 .reanimate/
+# Kunci tanda tangan Android
+*.jks
+*.keystore
+keystore.properties
