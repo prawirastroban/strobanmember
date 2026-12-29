@@ -49,6 +49,9 @@ const Navbar = ({
       if (event?.target instanceof Element && !event.target.matches('[data-home-scroll]')) return;
       const homeScroll = document.querySelector<HTMLElement>('[data-home-scroll]');
       const s = (homeScroll && window.innerWidth < 1024 ? homeScroll.scrollTop : window.scrollY) > 10;
+      // Event scroll datang tiap frame; kerja berat di bawah (getComputedStyle, atribut <html>) hanya saat status berubah.
+      if (s === lastScrolled) return;
+      lastScrolled = s;
       setScrolled(s);
       // iOS: hindari bilah blur merah di atas konten putih saat digulir
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -59,6 +62,7 @@ const Navbar = ({
       }
       document.documentElement.dataset.scrolled = s ? "true" : "false";
     };
+    let lastScrolled: boolean | null = null;
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     return () => window.removeEventListener("scroll", onScroll, true);
