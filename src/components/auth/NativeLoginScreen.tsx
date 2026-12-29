@@ -100,6 +100,18 @@ export default function NativeLoginScreen({ logo, brandName, googleLoading, onGo
       toast({ variant: "destructive", title: "Verifikasi gagal", description: res.error || "Tidak dapat membuat sesi." });
       return;
     }
+    try {
+      const url = new URL(res.action_link);
+      const access_token = url.searchParams.get("access_token");
+      const refresh_token = url.searchParams.get("refresh_token");
+      if (access_token) {
+        await supabase.auth.setSession({ access_token, refresh_token });
+        window.location.href = "/";
+        return;
+      }
+    } catch {
+      // fallback
+    }
     window.location.href = res.action_link;
   };
 
